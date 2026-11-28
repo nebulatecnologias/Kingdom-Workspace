@@ -384,6 +384,33 @@ tfoot td { font-weight: 600; border-top: 1px solid var(--line-2); border-bottom:
   .card { padding: 16px; }
   .topbar { padding: 10px 10px 10px 16px; }
 }
+/* Leads e clientes */
+.lst-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-bottom: 12px; }
+.seg { display: inline-flex; background: var(--shell); border-radius: 999px; padding: 4px; gap: 2px; }
+.seg button { border: 0; background: transparent; font: 500 14px/1 var(--f-body); color: var(--ink-2); padding: 9px 16px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.seg button span { font-size: 12.5px; color: var(--ink-3); background: var(--card); border-radius: 999px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
+.seg button[aria-selected="true"] { background: var(--blue-600); color: #fff; }
+.seg button[aria-selected="true"] span { background: rgba(255,255,255,.2); color: #fff; }
+.lst-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.lst-tools input, .lst-tools select { font: 14px/1.2 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 14px; min-width: 0; }
+.lst-tools input { width: 260px; max-width: 100%; }
+.lst table th, .lst table td { text-align: left; }
+.lst table th.r, .lst table td.r { text-align: right; }
+.lst td a { color: var(--blue-600); text-decoration: none; }
+.lst td a:hover { text-decoration: underline; }
+.lst td.obs { white-space: normal; min-width: 200px; max-width: 260px; color: var(--ink-2); font-size: 13px; line-height: 1.35; }
+.lst td .muted { color: var(--ink-3); }
+.pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 500; background: var(--shell); color: var(--ink-2); }
+.pill.comprou { background: var(--good-bg); color: var(--good); }
+.pill.vai { background: var(--blue-100); color: var(--blue-700); }
+.pill.conversa { background: var(--blue-50); color: var(--blue-600); }
+.pill.nao { background: var(--warn-bg); color: var(--warn); }
+.pill.invalido { background: var(--crit-bg); color: var(--crit); }
+.lst-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--ink-3); }
+.lst-foot button { border: 1px solid var(--line-2); background: var(--card); color: var(--blue-600); border-radius: 999px; padding: 8px 16px; font: 500 13.5px/1 var(--f-body); cursor: pointer; }
+.lst-foot button:hover { background: var(--blue-50); }
+.lst .empty { padding: 18px 4px; }
+@media (max-width: 720px) { .lst-tools, .lst-tools input { width: 100%; } .lst-tools select { flex: 1; } .seg { width: 100%; } .seg button { flex: 1; padding: 9px 8px; font-size: 13px; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 16px; }
@@ -418,6 +445,7 @@ section[id] { scroll-margin-top: 16px; }
       <a href="#calendario">Calendário</a>
       <a href="#equipa-sec">Equipa</a>
       <a href="#base">Base de contactos</a>
+      <a href="#contactos">Leads e clientes</a>
     </nav>
     <div class="top-right">
       <span class="live snap" id="live" role="status"><i aria-hidden="true"></i><span id="live-txt">A carregar…</span></span>
@@ -511,9 +539,26 @@ section[id] { scroll-margin-top: 16px; }
       <div id="canais"></div>
     </article>
   </section>
+
+  <section class="card" id="contactos" style="margin-top:18px" aria-label="Leads e clientes">
+    <div class="card-h"><div><h2>Leads e clientes</h2><p class="sub">Quem já comprou e todos os contactos que a equipa já trabalhou</p></div></div>
+    <div class="lst-bar">
+      <div class="seg" role="tablist" aria-label="Lista">
+        <button type="button" role="tab" id="tab-clientes" aria-selected="true" aria-controls="lista" data-tab="clientes">Clientes <span id="n-clientes">0</span></button>
+        <button type="button" role="tab" id="tab-leads" aria-selected="false" aria-controls="lista" data-tab="leads">Leads contactados <span id="n-leads">0</span></button>
+      </div>
+      <div class="lst-tools">
+        <select id="f-status" aria-label="Filtrar por status" hidden></select>
+        <select id="f-resp" aria-label="Filtrar por responsável"></select>
+        <input type="search" id="f-q" placeholder="Procurar nome, telefone ou email" aria-label="Procurar nome, telefone ou email">
+      </div>
+    </div>
+    <div class="tbl lst" id="lista" role="tabpanel"><p class="empty">A carregar as listas…</p></div>
+    <div class="lst-foot"><span id="lst-info"></span><button type="button" id="lst-mais" hidden>Mostrar mais</button></div>
+  </section>
 </div>
 <footer>
-  <span>Números agregados a partir da planilha de vendas. Esta página não mostra nomes, telefones nem emails de contactos.</span>
+  <span>Dados lidos da planilha de vendas. A secção Leads e clientes mostra nomes e contactos: partilhe o link só com quem acompanha a campanha.</span>
   <span id="foot-upd"></span>
 </footer>
 </div>
@@ -936,8 +981,108 @@ section[id] { scroll-margin-top: 16px; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)); }); });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['visao-geral', 'funil', 'calendario', 'equipa-sec', 'base'].forEach(function (id) { io.observe($(id)); });
+    ['visao-geral', 'funil', 'calendario', 'equipa-sec', 'base', 'contactos'].forEach(function (id) { io.observe($(id)); });
   }
+
+  // ---------- leads e clientes ----------
+  var L = null, lErro = null, aba = 'clientes', limite = 50, PASSO = 50;
+  var ORDEM_STATUS = ['Comprou', 'Vai comprar', 'Em conversa', 'Sem resposta', 'Não vai participar', 'Contacto inválido'];
+  var classeStatus = function (s) {
+    return { 'Comprou': 'comprou', 'Vai comprar': 'vai', 'Em conversa': 'conversa', 'Não vai participar': 'nao', 'Contacto inválido': 'invalido' }[s] || '';
+  };
+  var dCurta = function (iso) { return iso ? curto(iso) : '<span class="muted">—</span>'; };
+  var tel = function (t) {
+    if (!t) return '<span class="muted">—</span>';
+    var n = String(t).replace(/[^\d+]/g, '');
+    return '<a href="tel:' + esc(n) + '">' + esc(t) + '</a>';
+  };
+  var mail = function (m) { return m ? '<a href="mailto:' + esc(m) + '">' + esc(m) + '</a>' : '<span class="muted">—</span>'; };
+  var semAcento = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+
+  function opcoes(sel, valores, todos) {
+    var atual = sel.value;
+    sel.innerHTML = '<option value="">' + esc(todos) + '</option>' + valores.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+    if (valores.indexOf(atual) >= 0) sel.value = atual;
+  }
+
+  function renderListas() {
+    var box = $('lista');
+    if (!L) {
+      box.innerHTML = '<p class="empty">' + esc(lErro ? 'Não foi possível carregar as listas: ' + lErro : 'A carregar as listas…') + '</p>';
+      $('lst-info').textContent = ''; $('lst-mais').hidden = true;
+      return;
+    }
+    $('n-clientes').textContent = N(L.clientes.length);
+    $('n-leads').textContent = N(L.leads.length);
+    var fs = $('f-status'), fr = $('f-resp');
+    fs.hidden = aba !== 'leads';
+    var presentes = {};
+    L.leads.forEach(function (p) { presentes[p.status] = 1; });
+    opcoes(fs, ORDEM_STATUS.filter(function (s) { return presentes[s]; }).concat(Object.keys(presentes).filter(function (s) { return ORDEM_STATUS.indexOf(s) < 0; })), 'Todos os status');
+    var resps = {};
+    (aba === 'leads' ? L.leads : L.clientes).forEach(function (p) { resps[p.resp] = 1; });
+    opcoes(fr, Object.keys(resps).sort(function (a, b) { return a === 'Sem responsável' ? 1 : b === 'Sem responsável' ? -1 : a.localeCompare(b, 'pt'); }), 'Todos os responsáveis');
+
+    var q = semAcento($('f-q').value.trim()), qd = q.replace(/\D/g, '');
+    var lista = (aba === 'leads' ? L.leads : L.clientes).filter(function (p) {
+      if (aba === 'leads' && fs.value && p.status !== fs.value) return false;
+      if (fr.value && p.resp !== fr.value) return false;
+      if (!q) return true;
+      return semAcento(p.nome).indexOf(q) >= 0 || semAcento(p.email).indexOf(q) >= 0 ||
+        (qd.length >= 3 && String(p.telefone || '').replace(/\D/g, '').indexOf(qd) >= 0);
+    });
+    var chave = aba === 'leads' ? 'ultimoContacto' : 'dataCompra';
+    lista.sort(function (a, b) { return String(b[chave] || '').localeCompare(String(a[chave] || '')) || String(a.nome).localeCompare(String(b.nome), 'pt'); });
+
+    if (!lista.length) {
+      box.innerHTML = '<p class="empty">' + (q || fs.value || fr.value ? 'Nenhum contacto corresponde à pesquisa.' : aba === 'leads' ? 'Ainda ninguém foi contactado.' : 'Ainda não há clientes.') + '</p>';
+      $('lst-info').textContent = ''; $('lst-mais').hidden = true;
+      return;
+    }
+    var vis = lista.slice(0, limite), html;
+    if (aba === 'clientes') {
+      var tq = 0, tv = 0;
+      lista.forEach(function (p) { tq += p.qtd || 0; tv += p.valor || 0; });
+      html = '<table><thead><tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Sector</th><th class="r">Ingressos</th><th>Cupão</th><th class="r">Valor</th><th>Data da compra</th><th>Responsável</th></tr></thead><tbody>' +
+        vis.map(function (p) {
+          return '<tr><td class="who">' + esc(p.nome || '—') + '</td><td>' + tel(p.telefone) + '</td><td>' + mail(p.email) + '</td><td>' + (esc(p.sector) || '<span class="muted">—</span>') +
+            '</td><td class="r">' + N(p.qtd) + '</td><td>' + (esc(p.cupao) || '<span class="muted">—</span>') + '</td><td class="r">' + M(p.valor) + '</td><td>' + dCurta(p.dataCompra) + '</td><td>' + esc(p.resp) + '</td></tr>';
+        }).join('') + '</tbody><tfoot><tr><td>Total · ' + N(lista.length) + (lista.length === 1 ? ' cliente' : ' clientes') + '</td><td></td><td></td><td></td><td class="r">' + N(tq) + '</td><td></td><td class="r">' + M(tv) + '</td><td></td><td></td></tr></tfoot></table>';
+    } else {
+      html = '<table><thead><tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Status</th><th>Responsável</th><th>Canal</th><th class="r">Tentativas</th><th>Último contacto</th><th>Próximo follow-up</th><th>Motivo / observação</th></tr></thead><tbody>' +
+        vis.map(function (p) {
+          var nota = [p.motivo, p.obs].filter(Boolean).join(' · ');
+          return '<tr><td class="who">' + esc(p.nome || '—') + '</td><td>' + tel(p.telefone) + '</td><td>' + mail(p.email) + '</td><td><span class="pill ' + classeStatus(p.status) + '">' + esc(p.status) + '</span></td><td>' + esc(p.resp) +
+            '</td><td>' + (esc(p.canal) || '<span class="muted">—</span>') + '</td><td class="r">' + N(p.tentativas) + '</td><td>' + dCurta(p.ultimoContacto) + '</td><td>' + dCurta(p.followup) + '</td><td class="obs">' + (esc(nota) || '<span class="muted">—</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    box.innerHTML = html;
+    $('lst-info').textContent = 'A mostrar ' + N(vis.length) + ' de ' + N(lista.length) + (aba === 'leads' ? ' leads contactados' : ' clientes') + ' · lista lida às ' + hora(new Date(L.geradoEm));
+    $('lst-mais').hidden = vis.length >= lista.length;
+  }
+
+  var aCarregarListas = false;
+  function carregarListas() {
+    if (aCarregarListas) return Promise.resolve();
+    aCarregarListas = true;
+    return fetch('/api/listas?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.erro) throw new Error(j.erro || ('Erro ' + r.status)); return j; }); })
+      .then(function (j) { L = j; lErro = null; })
+      .catch(function (e) { lErro = e.message || String(e); })
+      .then(function () { aCarregarListas = false; renderListas(); });
+  }
+  [].slice.call(document.querySelectorAll('.seg button')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      aba = b.getAttribute('data-tab'); limite = PASSO;
+      [].slice.call(document.querySelectorAll('.seg button')).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      $('f-resp').value = '';
+      renderListas();
+    });
+  });
+  ['f-status', 'f-resp'].forEach(function (id) { $(id).addEventListener('change', function () { limite = PASSO; renderListas(); }); });
+  var tBusca;
+  $('f-q').addEventListener('input', function () { clearTimeout(tBusca); tBusca = setTimeout(function () { limite = PASSO; renderListas(); }, 150); });
+  $('lst-mais').addEventListener('click', function () { limite += PASSO; renderListas(); });
 
   // ---------- estado e atualização ----------
   function estado() {
@@ -980,10 +1125,12 @@ section[id] { scroll-margin-top: 16px; }
         btn.disabled = false; btn.classList.remove('loading'); btn.querySelector('span').textContent = 'Atualizar';
       });
   }
-  $('btn-refresh').addEventListener('click', function () { carregar(true); });
+  $('btn-refresh').addEventListener('click', function () { carregar(true); carregarListas(); });
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (D) { renderFunil(); renderRelatorio(); } }, 200); });
   carregar();
+  carregarListas();
+  setInterval(function () { if (document.visibilityState === 'visible') carregarListas(); }, 180000);
   setInterval(function () {
     if (document.visibilityState === 'visible' && Date.now() >= proxima) carregar(); else if (D) estado();
   }, 5000);

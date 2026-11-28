@@ -13,7 +13,7 @@ Google Sheets "O Despertar · Pipeline de Vendas"
 Vercel /api/dados (cache de 30 s)  ──►  Dashboard dos clientes (atualiza a cada minuto)
 ```
 
-O dashboard **nunca recebe nomes, telefones nem emails** de contactos. Recebe só contagens, os nomes dos responsáveis da equipa e os totais por dia.
+Os gráficos e indicadores usam só números agregados. A secção **Leads e clientes** (no fim do dashboard) mostra, sem palavra-passe, o nome, telefone e email de cada contacto já trabalhado e os dados de compra dos clientes. Por isso, partilhe o link só com quem acompanha a campanha. A página não aparece nos motores de busca (`noindex`).
 
 ## O que está em cada pasta
 
@@ -78,6 +78,8 @@ Valor de cada venda = Qtd × preço do sector × (1 − desconto), arredondado a
 4. Opcional: para que só o dashboard consiga ler os dados, no Apps Script vá a **Definições do projeto → Propriedades do script** e crie `CHAVE_DASHBOARD` com uma palavra-passe longa. Defina a mesma palavra-passe na Vercel como `CHAVE_DASHBOARD`.
 
 Quando mudar o código do script, use **Implementar → Gerir implementações → editar → Nova versão**. Assim o URL mantém-se.
+
+A secção **Leads e clientes** precisa da versão do script com a função `listas_` (pedido `?listas=1`). Enquanto o script antigo estiver publicado, essa secção mostra um aviso a pedir a atualização; o resto do dashboard continua a funcionar.
 
 Enquanto o passo 3 não estiver feito, o dashboard mostra um **instantâneo** da planilha de 28/11, identificado como tal no topo da página.
 

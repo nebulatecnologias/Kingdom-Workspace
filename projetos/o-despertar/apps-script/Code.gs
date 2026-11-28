@@ -6,6 +6,8 @@
  * 2. doGet: devolve ao dashboard os números agregados (sem nomes, telefones
  *    nem emails de leads), calculados a partir das abas Leads, Histórico,
  *    Relatório diário e Config.
+ * 3. doGet com ?listas=1: devolve a lista de leads já contactados e a de clientes
+ *    (nome, telefone, email e dados da compra). Usa a mesma CHAVE_DASHBOARD, se existir.
  *
  * Instalação: ver projetos/o-despertar/GUIA.md.
  */
@@ -163,12 +165,50 @@ function doGet(e) {
   if (chave && (!e || !e.parameter || e.parameter.chave !== chave)) {
     return json_({ erro: 'Acesso negado: chave em falta ou errada.' });
   }
+  if (e && e.parameter && e.parameter.listas) return listas_();
   var cache = CacheService.getScriptCache();
   var guardado = cache.get('dados');
   if (guardado) return ContentService.createTextOutput(guardado).setMimeType(ContentService.MimeType.JSON);
   var texto = JSON.stringify(calcularDados_());
   try { cache.put('dados', texto, SEGUNDOS_CACHE); } catch (err) { /* resposta grande demais para a cache */ }
   return ContentService.createTextOutput(texto).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Leads já contactados e clientes (Status = Comprou), com nome, contacto e dados da compra. */
+function listas_() {
+  var ss = SpreadsheetApp.getActive();
+  var tz = ss.getSpreadsheetTimeZone();
+  var dia = function (d) { return (d instanceof Date) ? Utilities.formatDate(d, tz, 'yyyy-MM-dd') : ''; };
+  var sh = ss.getSheetByName(ABA.LEADS);
+  var lr = sh ? sh.getLastRow() : 0;
+  var leads = [], clientes = [];
+  if (lr >= 2) {
+    var vals = sh.getRange(1, 1, lr, sh.getLastColumn()).getValues();
+    var cab = vals.shift().map(function (h) { return String(h).trim(); });
+    var t = function (v) { return v == null ? '' : String(v).trim(); };
+    vals.forEach(function (row) {
+      var l = {};
+      cab.forEach(function (h, i) { l[h] = row[i]; });
+      var status = t(l[COL_STATUS]);
+      if (!t(l['Nome']) && !t(l['Telefone'])) return;
+      if (!status || status === 'Por contactar') return;
+      var p = {
+        id: t(l['ID']), nome: t(l['Nome']), telefone: t(l['Telefone']), email: t(l['Email']),
+        resp: t(l['Responsável']), status: status, canal: t(l['Canal']),
+        tentativas: Number(l['Tentativas']) || 0, ultimoContacto: dia(l['Último contacto']),
+        followup: dia(l['Próximo follow-up']), motivo: t(l['Motivo (se não vai)']), obs: t(l['Observação'])
+      };
+      leads.push(p);
+      if (status === 'Comprou') {
+        clientes.push({
+          id: p.id, nome: p.nome, telefone: p.telefone, email: p.email, resp: p.resp, canal: p.canal,
+          sector: t(l['Sector']), qtd: Number(l['Qtd ingressos']) || 0, cupao: t(l['Cupão']),
+          valor: Number(l['Valor']) || 0, dataCompra: dia(l['Data da compra']), obs: p.obs
+        });
+      }
+    });
+  }
+  return json_({ geradoEm: new Date().toISOString(), leads: leads, clientes: clientes });
 }
 
 /** Lê a planilha e entrega a agregar_() só dados planos. */
