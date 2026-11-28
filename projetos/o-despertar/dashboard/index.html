@@ -407,8 +407,13 @@ tfoot td { font-weight: 600; border-top: 1px solid var(--line-2); border-bottom:
 .pill.nao { background: var(--warn-bg); color: var(--warn); }
 .pill.invalido { background: var(--crit-bg); color: var(--crit); }
 .lst-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--ink-3); }
-.lst-foot button { border: 1px solid var(--line-2); background: var(--card); color: var(--blue-600); border-radius: 999px; padding: 8px 16px; font: 500 13.5px/1 var(--f-body); cursor: pointer; }
-.lst-foot button:hover { background: var(--blue-50); }
+.pager { display: inline-flex; align-items: center; gap: 10px; }
+.pager button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line-2); background: var(--card); color: var(--blue-600); border-radius: 50%; cursor: pointer; padding: 0; }
+.pager button svg { width: 16px; height: 16px; }
+.pager button:hover:not(:disabled) { background: var(--blue-50); border-color: var(--blue-300); }
+.pager button:disabled { color: var(--line-2); cursor: default; }
+.pager .pg { font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 9em; text-align: center; }
+.pager .pg b { color: var(--ink); font-weight: 600; }
 .lst .empty { padding: 18px 4px; }
 @media (max-width: 720px) { .lst-tools, .lst-tools input { width: 100%; } .lst-tools select { flex: 1; } .seg { width: 100%; } .seg button { flex: 1; padding: 9px 8px; font-size: 13px; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -554,7 +559,13 @@ section[id] { scroll-margin-top: 16px; }
       </div>
     </div>
     <div class="tbl lst" id="lista" role="tabpanel"><p class="empty">A carregar as listas…</p></div>
-    <div class="lst-foot"><span id="lst-info"></span><button type="button" id="lst-mais" hidden>Mostrar mais</button></div>
+    <div class="lst-foot"><span id="lst-info"></span>
+      <nav class="pager" id="lst-pager" aria-label="Páginas da lista" hidden>
+        <button type="button" id="pg-ant" aria-label="Página anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <span class="pg" id="pg-txt" aria-live="polite"></span>
+        <button type="button" id="pg-seg" aria-label="Página seguinte"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      </nav>
+    </div>
   </section>
 </div>
 <footer>
@@ -985,7 +996,7 @@ section[id] { scroll-margin-top: 16px; }
   }
 
   // ---------- leads e clientes ----------
-  var L = null, lErro = null, aba = 'clientes', limite = 50, PASSO = 50;
+  var L = null, lErro = null, aba = 'clientes', pagina = 1, POR_PAGINA = 10;
   var ORDEM_STATUS = ['Comprou', 'Vai comprar', 'Em conversa', 'Sem resposta', 'Não vai participar', 'Contacto inválido'];
   var classeStatus = function (s) {
     return { 'Comprou': 'comprou', 'Vai comprar': 'vai', 'Em conversa': 'conversa', 'Não vai participar': 'nao', 'Contacto inválido': 'invalido' }[s] || '';
@@ -1009,7 +1020,7 @@ section[id] { scroll-margin-top: 16px; }
     var box = $('lista');
     if (!L) {
       box.innerHTML = '<p class="empty">' + esc(lErro ? 'Não foi possível carregar as listas: ' + lErro : 'A carregar as listas…') + '</p>';
-      $('lst-info').textContent = ''; $('lst-mais').hidden = true;
+      $('lst-info').textContent = ''; $('lst-pager').hidden = true;
       return;
     }
     $('n-clientes').textContent = N(L.clientes.length);
@@ -1036,10 +1047,13 @@ section[id] { scroll-margin-top: 16px; }
 
     if (!lista.length) {
       box.innerHTML = '<p class="empty">' + (q || fs.value || fr.value ? 'Nenhum contacto corresponde à pesquisa.' : aba === 'leads' ? 'Ainda ninguém foi contactado.' : 'Ainda não há clientes.') + '</p>';
-      $('lst-info').textContent = ''; $('lst-mais').hidden = true;
+      $('lst-info').textContent = ''; $('lst-pager').hidden = true;
       return;
     }
-    var vis = lista.slice(0, limite), html;
+    var paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+    pagina = Math.min(Math.max(1, pagina), paginas);
+    var ini = (pagina - 1) * POR_PAGINA;
+    var vis = lista.slice(ini, ini + POR_PAGINA), html;
     if (aba === 'clientes') {
       var tq = 0, tv = 0;
       lista.forEach(function (p) { tq += p.qtd || 0; tv += p.valor || 0; });
@@ -1057,8 +1071,11 @@ section[id] { scroll-margin-top: 16px; }
         }).join('') + '</tbody></table>';
     }
     box.innerHTML = html;
-    $('lst-info').textContent = 'A mostrar ' + N(vis.length) + ' de ' + N(lista.length) + (aba === 'leads' ? ' leads contactados' : ' clientes') + ' · lista lida às ' + hora(new Date(L.geradoEm));
-    $('lst-mais').hidden = vis.length >= lista.length;
+    $('lst-info').textContent = N(ini + 1) + '–' + N(ini + vis.length) + ' de ' + N(lista.length) + (aba === 'leads' ? ' leads contactados' : (lista.length === 1 ? ' cliente' : ' clientes')) + ' · lista lida às ' + hora(new Date(L.geradoEm));
+    $('lst-pager').hidden = paginas <= 1;
+    $('pg-txt').innerHTML = 'Página <b>' + N(pagina) + '</b> de <b>' + N(paginas) + '</b>';
+    $('pg-ant').disabled = pagina <= 1;
+    $('pg-seg').disabled = pagina >= paginas;
   }
 
   var aCarregarListas = false;
@@ -1073,16 +1090,22 @@ section[id] { scroll-margin-top: 16px; }
   }
   [].slice.call(document.querySelectorAll('.seg button')).forEach(function (b) {
     b.addEventListener('click', function () {
-      aba = b.getAttribute('data-tab'); limite = PASSO;
+      aba = b.getAttribute('data-tab'); pagina = 1;
       [].slice.call(document.querySelectorAll('.seg button')).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
       $('f-resp').value = '';
       renderListas();
     });
   });
-  ['f-status', 'f-resp'].forEach(function (id) { $(id).addEventListener('change', function () { limite = PASSO; renderListas(); }); });
+  ['f-status', 'f-resp'].forEach(function (id) { $(id).addEventListener('change', function () { pagina = 1; renderListas(); }); });
   var tBusca;
-  $('f-q').addEventListener('input', function () { clearTimeout(tBusca); tBusca = setTimeout(function () { limite = PASSO; renderListas(); }, 150); });
-  $('lst-mais').addEventListener('click', function () { limite += PASSO; renderListas(); });
+  $('f-q').addEventListener('input', function () { clearTimeout(tBusca); tBusca = setTimeout(function () { pagina = 1; renderListas(); }, 150); });
+  function irPara(n) {
+    pagina = n; renderListas();
+    var sec = $('contactos');
+    if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' });
+  }
+  $('pg-ant').addEventListener('click', function () { irPara(pagina - 1); });
+  $('pg-seg').addEventListener('click', function () { irPara(pagina + 1); });
 
   // ---------- estado e atualização ----------
   function estado() {
