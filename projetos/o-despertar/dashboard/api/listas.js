@@ -2,8 +2,10 @@
 // Traz nome, telefone, email e dados da compra. Nunca fica em cache na Vercel.
 const { provisorio, mapaNomes } = require('./_nomes');
 
-function responsaveisCompletos(d) {
-  const todos = [...(d.leads || []), ...(d.clientes || [])].map((p) => String(p.resp || '').trim());
+// nomesEquipa: nomes completos da equipa (vindos de /dados), para "Maria" → "Maria Matavele"
+// mesmo quando nenhum contacto já trabalhado tem o nome completo.
+function responsaveisCompletos(d, nomesEquipa = []) {
+  const todos = [...(d.leads || []), ...(d.clientes || [])].map((p) => String(p.resp || '').trim()).concat(nomesEquipa);
   const destino = mapaNomes(todos);
   const nome = (r) => {
     r = String(r || '').trim();
@@ -23,11 +25,20 @@ module.exports = async function handler(req, res) {
 
   const url = new URL(base);
   url.searchParams.set('listas', '1');
-  if (process.env.CHAVE_DASHBOARD) url.searchParams.set('chave', process.env.CHAVE_DASHBOARD);
+  const urlEquipa = new URL(base);
+  if (process.env.CHAVE_DASHBOARD) {
+    url.searchParams.set('chave', process.env.CHAVE_DASHBOARD);
+    urlEquipa.searchParams.set('chave', process.env.CHAVE_DASHBOARD);
+  }
 
   const controlo = new AbortController();
   const limite = setTimeout(() => controlo.abort(), 25000);
   try {
+    // Os números agregados só servem para os nomes da equipa; se falharem, as listas seguem na mesma.
+    const equipa = fetch(urlEquipa, { redirect: 'follow', signal: controlo.signal })
+      .then((r) => r.json())
+      .then((j) => (j.equipa || []).map((p) => String(p.nome || '').trim()))
+      .catch(() => []);
     const r = await fetch(url, { redirect: 'follow', signal: controlo.signal });
     let dados;
     try {
@@ -39,7 +50,7 @@ module.exports = async function handler(req, res) {
     if (!Array.isArray(dados.leads)) {
       throw new Error('O script da planilha ainda não tem as listas. Cole o Code.gs novo no Apps Script e publique uma nova versão.');
     }
-    return res.status(200).send(JSON.stringify(responsaveisCompletos(dados)));
+    return res.status(200).send(JSON.stringify(responsaveisCompletos(dados, await equipa)));
   } catch (err) {
     return res.status(502).send(JSON.stringify({ erro: String((err && err.message) || err) }));
   } finally {
