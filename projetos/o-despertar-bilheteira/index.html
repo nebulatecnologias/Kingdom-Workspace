@@ -1,0 +1,1106 @@
+<title>O Despertar · Bilheteira</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* Mesmo mundo do dashboard da equipa de O Despertar: moldura azul-clara, cartões brancos de 22px,
+   navegação em cápsula, azuis do cartaz e a estrela vermelha só para o dia do evento.
+   Ordem: resumo → picos de vendas → calendário + raio-x do dia → quando compram → ritmo → preços → compradores → estratégia. */
+:root {
+  color-scheme: light;
+  --page: #e4eaf3; --shell: #f3f6fb; --card: #ffffff;
+  --ink: #0e1d3a; --ink-2: #4f6080; --ink-3: #56657f;
+  --line: #e2e8f1; --line-2: #cfd9e8;
+  --blue-800: #123a85; --blue-700: #1648a6; --blue-600: #1c5cc4; --blue-500: #2f7be5; --blue-400: #5c9cf0; --blue-300: #93c0f6; --blue-200: #c4dcfa; --blue-100: #e6effc; --blue-50: #f1f6fe;
+  --sec-a: #123a85; --sec-b: #2f7be5; --sec-c: #93c0f6;
+  --star: #e2312f;
+  --good: #15803d; --good-bg: #e7f6ec;
+  --warn: #b45309; --warn-bg: #fff4dc;
+  --crit: #c62828; --crit-bg: #fdeaea;
+  --tip: #10213f;
+  --f-body: "Google Sans", "Product Sans", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  --r-shell: 32px; --r-card: 22px;
+  --shadow: 0 1px 2px rgba(16, 33, 63, .04), 0 8px 24px rgba(16, 33, 63, .05);
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font: 15px/1.45 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--blue-400); outline-offset: 2px; border-radius: 10px; }
+h1, h2, h3 { text-wrap: balance; }
+
+.page { padding-block: 20px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.shell { max-width: 1360px; margin: 0 auto; background: var(--shell); border-radius: var(--r-shell); padding: 18px 22px 28px; }
+
+/* Barra de topo */
+.topbar { display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 999px; padding: 10px 12px 10px 22px; box-shadow: var(--shadow); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.brand img { height: 34px; width: auto; display: block; }
+.brand .tour { font: italic 500 11px/1 var(--f-body); letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; border-left: 1px solid var(--line-2); padding-left: 10px; }
+.star { width: 14px; height: 14px; flex-shrink: 0; color: var(--star); }
+.nav { display: flex; gap: 6px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { text-decoration: none; padding: 9px 13px; font-size: 14px; border-radius: 999px; background: var(--shell); color: var(--ink-2); font-weight: 500; white-space: nowrap; transition: background .2s, color .2s; }
+.nav a:hover { background: var(--blue-100); color: var(--blue-700); }
+.nav a[aria-current="true"] { background: linear-gradient(180deg, var(--blue-500), var(--blue-600)); color: #fff; box-shadow: 0 4px 10px rgba(16, 33, 63, .16); }
+.src { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: var(--shell); font-size: 13px; color: var(--ink-2); white-space: nowrap; flex-shrink: 0; }
+.src i { width: 8px; height: 8px; border-radius: 50%; background: #9aa6b8; flex-shrink: 0; }
+
+/* Saudação */
+.greet { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin: 26px 6px 22px; }
+.greet h1 { margin: 0; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; color: var(--blue-600); }
+.greet h1 span { color: var(--blue-500); }
+.greet .lead { margin: 6px 0 14px; color: var(--ink-2); max-width: 70ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--card); border-radius: 999px; font-size: 14px; color: var(--ink); box-shadow: var(--shadow); }
+.chip svg { width: 18px; height: 18px; color: var(--blue-600); flex-shrink: 0; }
+.count-chip { background: var(--blue-600); color: #fff; }
+.count-chip svg { color: var(--star); }
+.filtro { display: grid; gap: 6px; }
+.filtro .l { font-size: 13px; color: var(--ink-2); padding-left: 4px; }
+
+/* Segmentos */
+.seg { display: inline-flex; background: var(--card); border-radius: 999px; padding: 4px; gap: 2px; box-shadow: var(--shadow); }
+.card .seg { background: var(--shell); box-shadow: none; }
+.seg button { border: 0; background: transparent; font: 500 14px/1 var(--f-body); color: var(--ink-2); padding: 9px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+.seg button:hover { color: var(--blue-700); }
+.seg button[aria-pressed="true"] { background: var(--blue-600); color: #fff; }
+.seg button i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* Grelhas e cartões */
+.grid { display: grid; gap: 18px; margin-top: 18px; }
+.ghero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); margin-top: 0; }
+.gcal { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.g2 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { background: var(--card); border-radius: var(--r-card); padding: 20px 22px; box-shadow: var(--shadow); min-width: 0; position: relative; }
+.card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.card h2 { font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -.005em; }
+.card .sub { color: var(--ink-3); font-size: 13px; margin: 2px 0 0; max-width: 70ch; }
+.tag { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); color: var(--blue-600); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--card); }
+.tag.solid { background: var(--tip); color: #fff; border-color: var(--tip); }
+.tag.hot { background: var(--crit-bg); color: var(--crit); border-color: transparent; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend b { color: var(--ink); font-weight: 600; }
+.legend .muted { color: var(--ink-3); }
+.empty { color: var(--ink-3); font-size: 14px; padding: 10px 0; }
+.sec-title { display: flex; align-items: baseline; gap: 12px; margin: 34px 6px 0; }
+.sec-title h2 { margin: 0; font-size: 24px; font-weight: 700; color: var(--blue-700); letter-spacing: -.01em; }
+.sec-title p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* Herói */
+.hero-n { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+.hero-n .v { font-size: clamp(58px, 7vw, 84px); font-weight: 700; line-height: .95; letter-spacing: -.03em; }
+.hero-n .u { color: var(--ink-2); font-size: 15px; }
+.split { display: flex; gap: 3px; height: 14px; border-radius: 999px; overflow: hidden; background: var(--blue-100); }
+.split span { display: block; height: 100%; min-width: 4px; }
+.legend.mods { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.money .big { margin: 2px 0 4px; font-size: clamp(34px, 4vw, 44px); font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.money .big small { font-size: 18px; font-weight: 500; color: var(--ink-2); margin-left: 6px; }
+.money dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 14px 0 0; font-size: 14px; }
+.money dt { color: var(--ink-2); }
+.money dd { margin: 0; text-align: right; font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.tile { background: var(--card); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+.tile .l { font-size: 13.5px; color: var(--ink-2); }
+.tile .v { font-size: 32px; font-weight: 600; letter-spacing: -.01em; margin: 6px 0 4px; line-height: 1.1; }
+.tile .v small { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-left: 4px; }
+.tile .d { font-size: 13px; color: var(--ink-3); }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: var(--shell); color: var(--ink-2); }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.crit { background: var(--crit-bg); color: var(--crit); }
+.pill.blue { background: var(--blue-100); color: var(--blue-700); }
+
+/* Gráficos */
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink-3); font: 12px var(--f-body); font-variant-numeric: tabular-nums; }
+.chart .grid-l { stroke: var(--line); stroke-width: 1; }
+.chart .guide { stroke: var(--blue-500); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.chart .mk { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .mk-t { fill: var(--ink-2); font-size: 11.5px; }
+.chart .hit { fill: transparent; cursor: pointer; }
+.chart .hit:focus-visible { outline: none; stroke: var(--blue-500); stroke-width: 2; }
+.chart .cap { fill: var(--ink); font-weight: 600; }
+.chart .pin { fill: var(--blue-700); }
+.chart .pin-t { fill: #fff; font-size: 11px; font-weight: 700; }
+.chart .sel-r { fill: var(--blue-100); }
+.scroll-x { overflow-x: auto; }
+
+/* Picos */
+.peaks-sec { margin-top: 18px; padding: 24px 26px; }
+.kp { display: flex; gap: 10px; flex-wrap: wrap; }
+.kp div { background: var(--shell); border-radius: 14px; padding: 10px 14px; min-width: 150px; }
+.kp .l { font-size: 12.5px; color: var(--ink-2); }
+.kp .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.kp .v small { font-size: 12.5px; font-weight: 500; color: var(--ink-3); margin-left: 4px; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: right; font-weight: 500; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: 13px; }
+td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.l, th.l { text-align: left; }
+td.wrap { text-align: left; white-space: normal; min-width: 220px; color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
+tbody tr.click { cursor: pointer; transition: background .15s; }
+tbody tr.click:hover { background: var(--blue-50); }
+tfoot td { font-weight: 600; border-top: 1px solid var(--line-2); border-bottom: 0; }
+.rank { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--blue-700); }
+.tbl { width: 100%; overflow-x: auto; }
+.peak-list { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+#pk-tabela table { min-width: 860px; }
+#tipos table { min-width: 640px; }
+.peak-list h3, .panel h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Calendário (mapa de calor) */
+.hm-cal { display: grid; gap: 4px; grid-auto-flow: column; }
+.hm-cal .wd { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; padding-right: 4px; }
+.hm-cal .mo { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; height: 14px; }
+.cell { aspect-ratio: 1; min-width: 14px; border-radius: 5px; border: 0; padding: 0; background: var(--blue-50); position: relative; cursor: pointer; }
+.cell.out { background: transparent; cursor: default; }
+.cell.fut { background: var(--card); border: 1px dashed var(--line-2); cursor: default; }
+.cell.ev { background: var(--card); border: 1.5px solid var(--star); cursor: default; display: grid; place-items: center; }
+.cell.ev svg { width: 60%; height: 60%; color: var(--star); }
+.cell.sel { outline: 2.5px solid var(--ink); outline-offset: 1px; }
+.cell.today { border: 2px solid var(--ink); }
+.l0 { background: var(--blue-50); } .l1 { background: var(--blue-200); } .l2 { background: var(--blue-400); } .l3 { background: var(--blue-600); } .l4 { background: var(--blue-800); }
+.cal-leg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-top: 14px; }
+.cal-leg i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.camp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.camp div { background: var(--shell); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.camp .l { font-size: 12.5px; color: var(--ink-2); }
+.camp .v { font-weight: 600; font-size: 17px; margin-top: 2px; }
+.camp .v small { font-weight: 500; color: var(--ink-3); font-size: 12.5px; margin-left: 4px; }
+
+/* Raio-x do dia */
+.report-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.report-h h2 { font-size: 22px; }
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.stat { background: var(--shell); border-radius: 16px; padding: 12px 14px; min-width: 0; }
+.stat .l { font-size: 12.5px; color: var(--ink-2); }
+.stat .v { font-size: 24px; font-weight: 600; margin-top: 2px; letter-spacing: -.01em; white-space: nowrap; }
+.stat .v small { font-size: 13px; font-weight: 500; }
+.stat.hl { background: linear-gradient(165deg, var(--blue-800), var(--blue-600)); color: #fff; }
+.stat.hl .l { color: rgba(255,255,255,.88); }
+.report-b { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+.panel { border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; min-width: 0; }
+.why { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.why li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; color: var(--ink); line-height: 1.4; }
+.why li svg { width: 16px; height: 16px; color: var(--blue-600); margin-top: 1px; }
+
+/* Barras horizontais */
+.hb { display: grid; gap: 10px; }
+.hb-row { display: grid; grid-template-columns: minmax(96px, 36%) 1fr; gap: 10px; align-items: center; }
+.hb-row .n { font-size: 13.5px; color: var(--ink); overflow-wrap: anywhere; }
+.hb-row .n small { display: block; color: var(--ink-3); font-size: 12px; }
+.hb-row .track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hb-row .b { height: 14px; border-radius: 0 7px 7px 0; background: var(--blue-500); min-width: 3px; }
+.hb-row .val { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.hb-row .val small { font-weight: 500; color: var(--ink-3); margin-left: 3px; }
+
+/* Quando compram */
+.hm-wh { display: grid; grid-template-columns: 40px repeat(24, minmax(16px, 1fr)); gap: 3px; min-width: 560px; }
+.hm-wh .h { font-size: 11px; color: var(--ink-3); text-align: center; }
+.hm-wh .w { font-size: 12px; color: var(--ink-2); display: flex; align-items: center; }
+.hm-wh .c { height: 30px; border-radius: 6px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--blue-600); }
+.best { display: grid; gap: 10px; margin-top: 6px; }
+.best div { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 14px; background: var(--shell); }
+.best b { font-weight: 600; }
+.best span { font-size: 12.5px; color: var(--ink-3); grid-column: 1; }
+.best strong { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 18px; }
+
+/* Preços e compradores */
+.big2 { font-size: 44px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.big2 small { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-left: 6px; letter-spacing: 0; }
+.note { margin-top: 14px; border-radius: 14px; padding: 11px 14px; font-size: 13.5px; background: var(--warn-bg); color: var(--warn); line-height: 1.45; }
+.note b { color: inherit; }
+.fx dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 0; font-size: 14px; }
+.fx dt { color: var(--ink-2); }
+.fx dd { margin: 0; text-align: right; font-weight: 600; }
+.fx .sep { grid-column: 1 / -1; border-top: 1px solid var(--line); margin: 4px 0; }
+
+/* Estratégia */
+.rec.full { grid-column: 1 / -1; }
+.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rec { border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rec .top { display: flex; align-items: center; gap: 10px; }
+.rec .nr { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; background: var(--blue-700); flex-shrink: 0; }
+.rec h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.rec .facto { margin: 0; font-size: 14px; color: var(--ink-2); }
+.rec .facto b { color: var(--ink); }
+.rec .accao { margin: 0; font-size: 14px; padding: 10px 12px; background: var(--blue-50); border-radius: 12px; color: var(--ink); }
+.rec .accao b { color: var(--blue-700); }
+
+footer { max-width: 1360px; margin: 14px auto 0; color: var(--ink-3); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 0 12px; }
+#tip { position: fixed; z-index: 30; pointer-events: none; background: var(--tip); color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.5; max-width: 280px; box-shadow: 0 10px 24px rgba(16, 33, 63, .25); }
+#tip b { font-weight: 600; display: block; margin-bottom: 2px; }
+
+@media (max-width: 1240px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1180px) { .src { display: none; } }
+@media (max-width: 1020px) {
+  .gcal, .g2, .g3 { grid-template-columns: minmax(0, 1fr); }
+  .topbar { flex-wrap: wrap; border-radius: 26px; }
+  .nav { order: 3; width: 100%; margin: 0; }
+  .src { margin-left: auto; }
+  .recs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .ghero { grid-template-columns: minmax(0, 1fr); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles .tile:last-child { grid-column: 1 / -1; }
+  .shell { padding: 12px 12px 20px; border-radius: 24px; }
+  .report-b { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand .tour { display: none; }
+  .card, .peaks-sec { padding: 16px; }
+  .topbar { padding: 10px 10px 10px 16px; }
+  .kp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 8px; }
+  .kp div { min-width: 0; padding: 10px; }
+  .filtro, .filtro .seg { width: 100%; }
+  .filtro .seg button { flex: 1; justify-content: center; padding: 9px 6px; }
+  .sec-title { flex-direction: column; gap: 2px; }
+  .tile .v { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 16px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#visao-geral" aria-label="O Despertar, início">
+      <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+      <img src="data:image/png;base64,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" alt="o Despertar" width="101" height="34">
+      <span class="tour">Bilheteira</span>
+    </a>
+    <nav class="nav" aria-label="Secções">
+      <a href="#visao-geral" aria-current="true">Visão geral</a>
+      <a href="#picos">Picos</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#quando">Quando compram</a>
+      <a href="#ritmo">Ritmo</a>
+      <a href="#precos">Ingressos e preços</a>
+      <a href="#compradores">Compradores</a>
+      <a href="#estrategia">Estratégia</a>
+    </nav>
+    <span class="src" id="src"><i aria-hidden="true"></i><span id="src-txt"></span></span>
+  </header>
+
+  <section class="greet" id="visao-geral">
+    <div>
+      <h1 id="hello">Olá!</h1>
+      <p class="lead" id="lead"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="filtro">
+      <span class="l" id="f-l">Ver dados de</span>
+      <div class="seg" role="group" aria-labelledby="f-l" id="f-sector"></div>
+    </div>
+  </section>
+
+  <section class="grid ghero" aria-label="Resumo das vendas">
+    <article class="card">
+      <div class="card-h"><div><h2>Ingressos vendidos</h2><p class="sub">Por sector da sala e por tipo de preço</p></div></div>
+      <div class="hero-n"><span class="v num" id="hero-v">0</span><span class="u" id="hero-u">ingressos</span></div>
+      <div id="hero-bar"></div>
+      <div class="legend" id="hero-legend" style="margin-top:12px"></div>
+      <div class="legend mods" id="hero-mods"></div>
+    </article>
+    <article class="card money">
+      <div class="card-h"><div><h2>Receita</h2><p class="sub">Soma da coluna Preço de cada ingresso</p></div></div>
+      <div class="big num" id="m-v">0</div>
+      <dl id="m-dl"></dl>
+    </article>
+  </section>
+
+  <section class="tiles" id="tiles" aria-label="Indicadores"></section>
+
+  <section class="card peaks-sec" id="picos" aria-label="Picos de vendas">
+    <div class="card-h">
+      <div><h2>Picos de vendas</h2><p class="sub">Cada barra é um dia. Os números azuis marcam os maiores picos; a linha tracejada é a média. Toque numa barra para ver o raio-x desse dia.</p></div>
+      <div class="kp" id="pk-kpis"></div>
+    </div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Medida" id="pk-medida">
+        <button type="button" data-v="ingressos" aria-pressed="true">Ingressos</button>
+        <button type="button" data-v="receita" aria-pressed="false">Receita</button>
+      </div>
+      <div class="seg" role="group" aria-label="Agrupar" id="pk-grao">
+        <button type="button" data-v="dia" aria-pressed="true">Por dia</button>
+        <button type="button" data-v="semana" aria-pressed="false">Por semana</button>
+      </div>
+    </div>
+    <div class="scroll-x"><div class="chart" id="ch-picos" style="min-width:640px"></div></div>
+    <div class="peak-list">
+      <h3>O que explica cada pico</h3>
+      <div class="tbl" id="pk-tabela"></div>
+    </div>
+  </section>
+
+  <section class="grid gcal" id="calendario" aria-label="Calendário e raio-x do dia">
+    <article class="card">
+      <div class="card-h"><div><h2>Calendário de vendas</h2><p class="sub">Quanto mais escuro, mais ingressos nesse dia. Escolha um dia.</p></div><span class="tag" id="cal-n"></span></div>
+      <div class="scroll-x"><div class="hm-cal" id="cal" role="group" aria-label="Dias da campanha"></div></div>
+      <div class="cal-leg" id="cal-leg"></div>
+      <div class="camp" id="camp"></div>
+    </article>
+    <article class="card" id="raio" aria-live="polite">
+      <div class="report-h"><h2>Raio-x de <span id="r-dia">—</span></h2><span id="r-tags" class="chips"></span></div>
+      <div class="stats" id="r-stats"></div>
+      <div class="report-b">
+        <div class="panel"><h3>Vendas por hora neste dia</h3><div class="chart" id="ch-hora"></div></div>
+        <div class="panel"><h3>O que se vendeu</h3><div id="r-mix"></div><ul class="why" id="r-why"></ul></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="sec-title" id="quando"><h2>Quando compram</h2><p>Dia da semana e hora em que os ingressos foram comprados</p></div>
+  <section class="grid g2" aria-label="Quando compram">
+    <article class="card">
+      <div class="card-h">
+        <div><h2>Dia × hora</h2><p class="sub">Ingressos por dia da semana e hora (hora de Maputo). Mais escuro = mais vendas.</p></div>
+        <label class="toggle"><input type="checkbox" id="sem-picos" checked> Sem os dias de pico</label>
+      </div>
+      <div class="scroll-x"><div class="hm-wh" id="hm-wh"></div></div>
+      <div class="chart" id="ch-horas" style="margin-top:18px"></div>
+    </article>
+    <article class="card">
+      <div class="card-h"><div><h2>Melhores momentos</h2><p class="sub" id="best-sub">Média de ingressos por dia da semana</p></div></div>
+      <div class="chart" id="ch-semana"></div>
+      <div class="best" id="best"></div>
+    </article>
+  </section>
+
+  <section class="card" id="ritmo" style="margin-top:18px" aria-label="Ritmo acumulado">
+    <div class="card-h">
+      <div><h2>Ritmo acumulado e previsão</h2><p class="sub" id="rt-sub">Ingressos acumulados por sector desde a abertura. O tracejado projeta o ritmo dos últimos 14 dias até ao dia do evento.</p></div>
+      <div class="kp" id="rt-kpis"></div>
+    </div>
+    <div class="legend" id="rt-leg" style="margin-bottom:8px"></div>
+    <div class="scroll-x"><div class="chart" id="ch-ritmo" style="min-width:640px"></div></div>
+  </section>
+
+  <div class="sec-title" id="precos"><h2>Ingressos e preços</h2><p>O que cada tipo de ingresso vende e o efeito das promoções</p></div>
+  <section class="grid g2" aria-label="Ingressos e preços">
+    <article class="card">
+      <div class="card-h"><div><h2>Por tipo de ingresso</h2><p class="sub">Como aparece na bilheteira</p></div></div>
+      <div class="tbl" id="tipos"></div>
+      <div id="qualidade"></div>
+    </article>
+    <article class="card fx">
+      <div class="card-h"><div><h2>Efeito das promoções</h2><p class="sub">Ingressos por dia nos Sectores A e B, antes e durante cada oferta</p></div></div>
+      <div class="chart" id="ch-promo"></div>
+      <dl id="promo-dl" style="margin-top:14px"></dl>
+    </article>
+  </section>
+
+  <div class="sec-title" id="compradores"><h2>Compradores</h2><p>Quem compra, em que quantidade e por que rede</p></div>
+  <section class="grid g3" aria-label="Compradores">
+    <article class="card">
+      <div class="card-h"><div><h2>Ingressos por pedido</h2><p class="sub">Tamanho de cada compra (por referência)</p></div></div>
+      <div id="tam"></div>
+    </article>
+    <article class="card">
+      <div class="card-h"><div><h2>Base de compradores</h2><p class="sub">Contados pelo email da compra</p></div></div>
+      <div class="big2 num" id="cmp-v">0</div>
+      <div class="fx" style="margin-top:16px"><dl id="cmp-dl"></dl></div>
+    </article>
+    <article class="card">
+      <div class="card-h"><div><h2>Rede do WhatsApp</h2><p class="sub">Operadora pelo prefixo do número do comprador</p></div></div>
+      <div id="ops"></div>
+    </article>
+  </section>
+
+  <div class="sec-title" id="estrategia"><h2>Estratégia para os últimos dias</h2><p>Leituras dos dados e o que fazer com cada uma</p></div>
+  <section class="card" style="margin-top:18px" aria-label="Recomendações">
+    <div class="recs" id="recs"></div>
+  </section>
+</div>
+<footer>
+  <span id="foot-src"></span>
+  <span>O dashboard não mostra nomes, emails nem telefones dos compradores.</span>
+</footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var RAW = {"exportadoEm":"2026-11-30T11:47","tipos":[{"nome":"SECTOR C","preco":750.0,"sector":"C","mod":"Preço normal"},{"nome":"SECTOR A","preco":4500.0,"sector":"A","mod":"Preço normal"},{"nome":"SECTOR B","preco":3000.0,"sector":"B","mod":"Preço normal"},{"nome":"SECTOR B (PROMO)","preco":2550.0,"sector":"B","mod":"Promo 15%"},{"nome":"SECTOR A (PROMO)","preco":3825.0,"sector":"A","mod":"Promo 15%"},{"nome":"SECTOR B (PACK 10 PESSOAS)","preco":27000.0,"sector":"B","mod":"Pack 10 pessoas"},{"nome":"SETOR B","preco":0.0,"sector":"B","mod":"Incluído no pack"},{"nome":"SECTOR B (BLACKFRIDAY)","preco":1500.0,"sector":"B","mod":"Black Friday"},{"nome":"SECTOR A (BLACKFRIDAY)","preco":2250.0,"sector":"A","mod":"Black Friday"}],"colunas":["quando","tipo","pedido","comprador","operadora","chegou"],"linhas":[["2026-08-13T22:36",0,0,0,"V",0],["2026-08-16T15:07",1,1,1,"V",0],["2026-08-16T15:07",1,1,2,"M",0],["2026-08-16T15:08",0,2,3,"V",0],["2026-08-16T15:09",0,3,4,"T",0],["2026-08-16T15:09",2,4,5,"V",0],["2026-08-16T15:09",2,4,6,"V",0],["2026-08-16T15:11",1,5,7,"V",0],["2026-08-16T15:11",1,6,8,"T",0],["2026-08-16T15:11",0,7,9,"V",0],["2026-08-16T15:12",0,8,10,"T",0],["2026-08-16T15:12",0,8,10,"T",0],["2026-08-16T15:12",0,9,11,"V",0],["2026-08-16T15:12",0,9,11,"T",0],["2026-08-16T15:12",0,9,11,"T",0],["2026-08-16T15:12",1,10,12,"T",0],["2026-08-16T15:14",0,11,13,"T",0],["2026-08-16T15:14",0,11,13,"V",0],["2026-08-16T15:19",0,12,11,"V",0],["2026-08-16T15:19",0,12,11,"T",0],["2026-08-16T15:19",0,13,14,"V",0],["2026-08-16T15:22",1,14,15,"T",0],["2026-08-16T15:22",0,15,16,"M",0],["2026-08-16T15:22",0,15,17,"T",0],["2026-08-16T15:23",0,16,18,"V",0],["2026-08-16T15:23",0,17,19,"V",0],["2026-08-16T15:27",1,18,20,"M",0],["2026-08-16T15:29",2,19,21,"V",0],["2026-08-16T15:29",2,19,21,"T",0],["2026-08-16T15:30",0,20,22,"V",0],["2026-08-16T15:33",1,21,23,"V",0],["2026-08-16T15:33",1,21,24,"V",0],["2026-08-16T15:34",1,22,25,"M",0],["2026-08-16T15:38",1,23,26,"V",0],["2026-08-16T15:38",1,23,26,"V",0],["2026-08-16T15:42",1,24,27,"V",0],["2026-08-16T15:44",1,25,28,"T",0],["2026-08-16T15:44",1,25,28,"T",0],["2026-08-16T15:46",0,26,29,"V",0],["2026-08-16T15:46",0,26,29,"V",0],["2026-08-16T15:46",0,27,30,"V",0],["2026-08-16T15:59",0,28,31,"V",0],["2026-08-16T15:59",0,28,32,"M",0],["2026-08-16T16:05",0,29,33,"V",0],["2026-08-16T16:10",0,30,34,"V",0],["2026-08-16T16:30",1,31,35,"V",0],["2026-08-16T16:30",1,31,36,"V",0],["2026-08-16T17:25",0,32,37,"V",0],["2026-08-16T17:25",0,32,37,"V",0],["2026-08-16T17:25",1,33,38,"V",0],["2026-08-16T17:25",1,33,38,"V",0],["2026-08-16T18:05",2,34,39,"V",0],["2026-08-16T18:05",2,34,39,"V",0],["2026-08-16T18:09",0,35,40,"T",0],["2026-08-16T19:48",2,36,41,"V",0],["2026-08-16T19:48",2,36,42,"M",0],["2026-08-16T20:11",0,37,43,"V",0],["2026-08-16T20:48",0,38,44,"V",0],["2026-08-16T20:49",1,39,45,"V",0],["2026-08-16T21:22",0,40,46,"V",0],["2026-08-16T21:53",2,41,47,"V",0],["2026-08-16T21:53",2,41,47,"V",0],["2026-08-16T22:16",0,42,48,"V",0],["2026-08-16T22:29",0,43,49,"V",0],["2026-08-16T22:51",0,44,50,"V",0],["2026-08-16T23:21",0,45,51,"V",0],["2026-08-16T23:21",0,45,51,"V",0],["2026-08-16T23:21",0,45,51,"V",0],["2026-08-16T23:21",0,45,51,"V",0],["2026-08-16T23:21",0,45,51,"V",0],["2026-08-16T23:35",0,46,52,"V",0],["2026-08-16T23:35",0,46,53,"V",0],["2026-08-16T23:35",0,46,54,"V",0],["2026-08-16T23:35",0,46,55,"V",0],["2026-08-17T00:56",0,47,56,"M",0],["2026-08-17T01:30",1,48,57,"M",0],["2026-08-17T01:30",1,48,58,"T",0],["2026-08-17T08:28",0,49,59,"V",0],["2026-08-17T08:52",0,50,60,"T",0],["2026-08-17T08:53",0,51,61,"V",0],["2026-08-17T08:56",0,52,61,"V",0],["2026-08-17T09:15",0,53,62,"M",0],["2026-08-17T09:42",1,54,63,"V",0],["2026-08-17T09:42",1,54,63,"X",0],["2026-08-17T09:58",0,55,64,"V",0],["2026-08-17T10:03",2,56,65,"V",0],["2026-08-17T10:03",2,56,66,"V",0],["2026-08-17T10:05",0,57,67,"X",0],["2026-08-17T10:29",1,58,68,"M",0],["2026-08-17T10:41",0,59,69,"V",0],["2026-08-17T10:41",0,59,69,"V",0],["2026-08-17T10:46",0,60,70,"V",0],["2026-08-17T10:46",0,60,71,"M",0],["2026-08-17T10:46",0,60,72,"T",0],["2026-08-17T10:56",0,61,73,"V",0],["2026-08-17T10:57",0,62,74,"V",0],["2026-08-17T11:31",0,63,69,"V",0],["2026-08-17T12:14",0,64,75,"V",0],["2026-08-17T12:14",0,64,76,"V",0],["2026-08-17T12:23",0,65,77,"V",0],["2026-08-17T12:27",0,66,78,"T",0],["2026-08-17T12:27",0,66,79,"V",0],["2026-08-17T12:40",0,67,80,"V",0],["2026-08-17T12:40",0,67,80,"V",0],["2026-08-17T12:40",0,67,80,"V",0],["2026-08-17T12:49",0,68,80,"V",0],["2026-08-17T14:38",0,69,81,"X",0],["2026-08-17T15:21",0,70,82,"V",0],["2026-08-17T15:21",0,70,83,"T",0],["2026-08-17T15:43",0,71,84,"M",0],["2026-08-17T15:50",0,72,85,"V",0],["2026-08-17T15:51",0,73,86,"T",0],["2026-08-17T15:51",0,73,87,"T",0],["2026-08-17T15:51",0,74,88,"V",0],["2026-08-17T15:51",0,74,88,"V",0],["2026-08-17T15:51",0,74,88,"V",0],["2026-08-17T15:57",0,75,89,"V",0],["2026-08-17T16:20",0,76,90,"V",0],["2026-08-17T17:11",1,77,91,"V",0],["2026-08-17T17:11",1,77,92,"V",0],["2026-08-17T17:11",1,77,93,"V",0],["2026-08-17T17:11",1,77,93,"V",0],["2026-08-17T17:11",1,77,93,"V",0],["2026-08-17T17:11",1,77,91,"V",0],["2026-08-17T17:31",1,78,94,"M",0],["2026-08-17T17:42",0,79,95,"V",0],["2026-08-17T17:44",0,80,96,"V",0],["2026-08-17T17:53",0,81,96,"V",0],["2026-08-17T18:27",0,82,14,"M",0],["2026-08-17T18:27",0,82,14,"M",0],["2026-08-17T18:33",0,83,97,"V",0],["2026-08-17T22:01",2,84,98,"T",0],["2026-08-17T22:08",1,85,99,"V",0],["2026-08-17T22:57",1,86,100,"V",0],["2026-08-17T23:53",0,87,101,"V",0],["2026-08-18T07:47",2,88,102,"V",0],["2026-08-18T07:56",0,89,103,"V",0],["2026-08-18T07:56",0,89,103,"V",0],["2026-08-18T08:56",0,90,104,"V",0],["2026-08-18T08:56",0,90,105,"V",0],["2026-08-18T09:12",0,91,106,"V",0],["2026-08-18T09:17",0,92,107,"V",0],["2026-08-18T09:55",0,93,108,"V",0],["2026-08-18T09:55",0,93,109,"V",0],["2026-08-18T09:55",0,93,110,"V",0],["2026-08-18T10:16",0,94,111,"T",0],["2026-08-18T10:16",0,94,112,"V",0],["2026-08-18T10:56",0,95,113,"T",0],["2026-08-18T12:55",1,96,114,"V",0],["2026-08-18T13:29",0,97,115,"T",0],["2026-08-18T13:29",0,97,115,"T",0],["2026-08-18T14:56",1,98,116,"T",0],["2026-08-18T17:03",1,99,117,"X",0],["2026-08-18T17:03",1,99,118,"V",0],["2026-08-18T18:51",1,100,119,"V",0],["2026-08-18T18:51",1,100,119,"V",0],["2026-08-18T20:22",2,101,120,"V",0],["2026-08-18T21:44",0,102,121,"M",0],["2026-08-19T13:34",1,103,122,"V",0],["2026-08-19T13:34",1,103,122,"V",0],["2026-08-19T13:39",0,104,123,"T",0],["2026-08-19T14:37",2,105,124,"V",0],["2026-08-19T14:38",1,106,125,"V",0],["2026-08-19T14:38",1,106,125,"V",0],["2026-08-19T15:51",2,107,126,"V",0],["2026-08-19T19:49",0,108,127,"V",0],["2026-08-19T21:18",2,109,128,"V",0],["2026-08-19T21:18",2,109,129,"V",0],["2026-08-19T21:28",2,110,130,"T",0],["2026-08-20T06:05",0,111,131,"V",0],["2026-08-20T08:46",2,112,132,"V",0],["2026-08-20T10:09",0,113,133,"T",0],["2026-08-20T11:18",1,114,134,"V",0],["2026-08-20T11:23",1,115,135,"M",0],["2026-08-20T11:23",1,115,136,"M",0],["2026-08-20T11:26",1,116,134,"M",0],["2026-08-20T11:26",1,116,134,"V",0],["2026-08-20T15:37",2,117,137,"V",0],["2026-08-20T20:33",0,118,138,"V",0],["2026-08-20T20:33",0,118,138,"V",0],["2026-08-21T07:40",0,119,139,"V",0],["2026-08-21T10:55",0,120,140,"T",0],["2026-08-21T10:55",0,120,140,"T",0],["2026-08-21T12:26",0,121,141,"V",0],["2026-08-21T12:26",0,121,141,"V",0],["2026-08-21T14:47",0,122,142,"V",0],["2026-08-21T14:47",0,122,142,"V",0],["2026-08-21T17:34",0,123,143,"M",0],["2026-08-21T18:27",0,124,60,"T",0],["2026-08-21T20:32",2,125,144,"V",0],["2026-08-21T20:32",2,125,145,"V",0],["2026-08-21T21:42",0,126,146,"M",0],["2026-08-21T22:40",0,127,139,"V",0],["2026-08-22T09:46",1,128,57,"V",0],["2026-08-22T17:56",0,129,147,"T",0],["2026-08-22T17:56",0,129,148,"M",0],["2026-08-22T23:32",0,130,149,"V",0],["2026-08-22T23:32",0,130,149,"V",0],["2026-08-23T15:44",1,131,150,"V",0],["2026-08-23T16:56",1,132,151,"V",0],["2026-08-24T12:27",1,133,152,"T",0],["2026-08-24T17:32",0,134,153,"V",0],["2026-08-24T17:32",0,134,153,"V",0],["2026-08-25T20:17",0,135,154,"V",0],["2026-08-25T20:17",0,135,154,"V",0],["2026-08-25T21:39",0,136,155,"V",0],["2026-08-25T21:39",0,136,155,"V",0],["2026-08-26T10:29",1,137,156,"M",0],["2026-08-26T10:29",1,137,156,"V",0],["2026-08-27T14:58",0,138,157,"T",0],["2026-08-27T14:58",0,138,157,"T",0],["2026-08-27T15:49",1,139,158,"V",0],["2026-08-29T15:55",2,140,159,"V",0],["2026-08-30T21:37",2,141,160,"T",0],["2026-08-30T21:37",2,141,160,"T",0],["2026-08-30T21:37",2,141,160,"T",0],["2026-08-30T22:58",1,142,161,"V",0],["2026-08-30T22:58",1,142,161,"T",0],["2026-08-31T18:11",0,143,162,"V",0],["2026-08-31T18:26",0,144,163,"V",0],["2026-08-31T19:58",0,145,164,"V",0],["2026-08-31T19:58",0,145,165,"V",0],["2026-08-31T20:07",0,146,166,"T",0],["2026-08-31T20:24",0,147,167,"T",0],["2026-08-31T21:06",0,148,168,"V",0],["2026-08-31T22:27",0,149,169,"V",0],["2026-08-31T22:27",0,149,170,"T",0],["2026-09-01T05:38",0,150,171,"M",0],["2026-09-01T08:31",1,151,172,"T",0],["2026-09-01T08:31",1,151,172,"T",0],["2026-09-01T09:25",2,152,173,"V",0],["2026-09-01T09:25",2,152,174,"V",0],["2026-09-01T10:21",0,153,175,"V",0],["2026-09-01T10:21",0,153,175,"V",0],["2026-09-01T10:50",1,154,176,"V",0],["2026-09-01T13:06",0,155,177,"T",0],["2026-09-01T13:06",0,155,177,"M",0],["2026-09-01T17:07",0,156,178,"V",0],["2026-09-01T18:30",0,157,179,"V",0],["2026-09-01T20:25",0,158,180,"V",0],["2026-09-01T21:29",0,159,181,"V",0],["2026-09-01T21:36",0,160,182,"T",0],["2026-09-01T22:26",0,161,183,"V",0],["2026-09-01T23:07",0,162,184,"V",0],["2026-09-02T00:17",0,163,185,"M",0],["2026-09-02T00:17",0,163,186,"V",0],["2026-09-02T07:53",1,164,187,"V",0],["2026-09-02T07:53",1,164,187,"V",0],["2026-09-02T09:04",0,165,188,"V",0],["2026-09-02T10:04",0,166,189,"M",0],["2026-09-02T10:40",0,167,190,"V",0],["2026-09-02T11:49",0,168,191,"V",0],["2026-09-02T12:08",2,169,192,"X",0],["2026-09-02T12:08",2,169,192,"X",0],["2026-09-02T12:24",0,170,193,"M",0],["2026-09-02T13:03",0,171,194,"V",0],["2026-09-02T13:03",0,171,195,"V",0],["2026-09-02T14:12",2,172,196,"M",0],["2026-09-02T14:45",0,173,197,"M",0],["2026-09-02T14:50",2,174,198,"V",0],["2026-09-02T14:50",2,174,199,"V",0],["2026-09-02T14:57",0,175,200,"T",0],["2026-09-02T14:57",0,175,200,"T",0],["2026-09-02T15:14",1,176,201,"V",0],["2026-09-02T15:52",1,177,202,"T",0],["2026-09-02T15:52",1,177,203,"V",0],["2026-09-02T15:52",1,177,202,"T",0],["2026-09-02T15:52",1,177,204,"V",0],["2026-09-02T15:59",0,178,205,"V",0],["2026-09-02T15:59",0,178,205,"M",0],["2026-09-02T16:58",0,179,206,"V",0],["2026-09-02T17:05",0,180,207,"M",0],["2026-09-02T17:23",0,181,208,"V",0],["2026-09-02T19:03",0,182,209,"T",0],["2026-09-02T19:18",0,183,210,"V",0],["2026-09-02T21:12",0,184,211,"V",0],["2026-09-02T21:13",0,185,212,"V",0],["2026-09-02T21:13",0,185,212,"V",0],["2026-09-02T21:25",0,186,213,"V",0],["2026-09-02T23:16",0,187,214,"T",0],["2026-09-02T23:51",0,188,215,"V",0],["2026-09-03T03:32",0,189,216,"M",0],["2026-09-03T06:50",0,190,217,"V",0],["2026-09-03T06:50",0,190,217,"V",0],["2026-09-03T08:27",0,191,218,"V",0],["2026-09-03T10:55",0,192,219,"V",0],["2026-09-03T11:12",0,193,220,"T",0],["2026-09-03T11:25",0,194,221,"V",0],["2026-09-03T11:25",0,194,222,"V",0],["2026-09-03T11:25",0,194,223,"T",0],["2026-09-03T11:32",0,195,224,"V",0],["2026-09-03T12:48",0,196,225,"M",0],["2026-09-03T15:09",0,197,226,"V",0],["2026-09-03T15:09",0,197,227,"V",0],["2026-09-03T16:01",0,198,228,"M",0],["2026-09-03T16:01",0,198,229,"M",0],["2026-09-03T19:03",0,199,230,"V",0],["2026-09-03T19:03",0,199,230,"V",0],["2026-09-03T20:24",0,200,231,"M",0],["2026-09-03T20:49",1,201,232,"T",0],["2026-09-04T08:01",0,202,233,"M",0],["2026-09-04T08:31",0,203,234,"V",0],["2026-09-04T10:19",1,204,235,"V",0],["2026-09-04T12:37",0,205,236,"V",0],["2026-09-04T12:37",0,205,237,"V",0],["2026-09-04T12:37",0,205,238,"V",0],["2026-09-04T13:49",0,206,239,"V",0],["2026-09-04T13:49",0,206,239,"V",0],["2026-09-04T15:18",0,207,240,"V",0],["2026-09-05T00:51",0,208,241,"V",0],["2026-09-05T09:00",0,209,242,"X",0],["2026-09-05T12:53",0,210,243,"V",0],["2026-09-05T13:57",0,211,207,"M",0],["2026-09-05T16:59",0,212,244,"V",0],["2026-09-05T16:59",0,212,245,"T",0],["2026-09-05T17:56",0,213,246,"V",0],["2026-09-05T18:19",2,214,247,"V",0],["2026-09-05T18:19",2,214,248,"V",0],["2026-09-05T18:24",2,215,249,"V",0],["2026-09-05T19:43",0,216,250,"M",0],["2026-09-05T20:01",0,217,251,"T",0],["2026-09-05T20:01",0,217,252,"V",0],["2026-09-05T20:01",0,217,253,"V",0],["2026-09-05T22:36",0,218,254,"V",0],["2026-09-06T14:48",0,219,255,"M",0],["2026-09-07T06:00",2,220,256,"M",0],["2026-09-07T06:00",2,220,256,"T",0],["2026-09-07T06:00",2,220,256,"V",0],["2026-09-07T09:34",1,221,257,"V",0],["2026-09-07T18:00",0,222,258,"T",0],["2026-09-07T18:01",0,223,259,"V",0],["2026-09-07T18:01",0,223,259,"V",0],["2026-09-07T18:01",0,223,259,"M",0],["2026-09-07T18:16",0,224,259,"T",0],["2026-09-08T21:33",0,225,260,"M",0],["2026-09-09T10:34",0,226,261,"V",0],["2026-09-09T19:06",0,227,262,"V",0],["2026-09-09T19:06",0,227,263,"M",0],["2026-09-09T21:03",0,228,264,"M",0],["2026-09-09T22:00",0,229,265,"V",0],["2026-09-09T22:00",0,229,265,"V",0],["2026-09-10T09:38",0,230,266,"T",0],["2026-09-10T09:38",0,230,267,"V",0],["2026-09-10T10:14",0,231,268,"V",0],["2026-09-10T10:14",0,231,268,"V",0],["2026-09-10T13:03",0,232,269,"T",0],["2026-09-10T13:03",0,232,270,"T",0],["2026-09-10T14:06",0,233,271,"V",0],["2026-09-10T17:50",0,234,272,"V",0],["2026-09-10T17:50",0,234,272,"V",0],["2026-09-10T20:33",0,235,273,"V",0],["2026-09-10T22:35",0,236,274,"V",0],["2026-09-11T08:38",0,237,275,"V",0],["2026-09-11T22:34",0,238,276,"M",0],["2026-09-12T18:13",0,239,277,"T",0],["2026-09-12T18:13",0,239,278,"V",0],["2026-09-12T18:45",0,240,279,"M",0],["2026-09-12T18:45",0,240,280,"V",0],["2026-09-13T13:58",0,241,281,"V",0],["2026-09-13T13:58",0,241,282,"V",0],["2026-09-14T07:39",0,242,283,"M",0],["2026-09-14T09:41",0,243,284,"V",0],["2026-09-14T13:33",0,244,285,"M",0],["2026-09-14T13:33",0,244,286,"V",0],["2026-09-14T14:21",0,245,287,"V",0],["2026-09-14T15:44",1,246,288,"M",0],["2026-09-14T21:43",0,247,289,"V",0],["2026-09-14T23:43",1,248,290,"X",0],["2026-09-15T07:40",0,249,291,"T",0],["2026-09-15T11:05",1,250,292,"X",0],["2026-09-15T12:04",0,251,293,"T",0],["2026-09-15T16:24",0,252,294,"T",0],["2026-09-16T11:31",2,253,295,"V",0],["2026-09-16T11:31",2,253,295,"V",0],["2026-09-17T06:58",0,254,296,"V",0],["2026-09-17T06:58",0,254,297,"V",0],["2026-09-17T15:26",0,255,298,"M",0],["2026-09-17T15:26",0,255,298,"M",0],["2026-09-17T18:39",0,256,299,"V",0],["2026-09-19T07:58",0,257,300,"V",0],["2026-09-19T07:58",0,257,300,"V",0],["2026-09-19T13:49",0,258,258,"V",0],["2026-09-19T16:56",0,259,301,"M",0],["2026-09-19T18:41",1,260,302,"V",0],["2026-09-20T12:14",1,261,303,"V",0],["2026-09-20T12:14",1,261,303,"V",0],["2026-09-21T16:14",2,262,304,"V",0],["2026-09-21T16:14",2,262,304,"T",0],["2026-09-21T16:14",2,262,304,"M",0],["2026-09-21T18:24",0,263,305,"V",0],["2026-09-21T18:24",0,263,305,"V",0],["2026-09-21T18:25",2,264,306,"V",0],["2026-09-21T18:27",2,265,307,"V",0],["2026-09-21T18:28",0,266,308,"T",0],["2026-09-21T18:28",0,266,309,"T",0],["2026-09-21T18:31",0,267,310,"V",0],["2026-09-21T18:31",0,268,311,"T",0],["2026-09-21T18:31",0,269,312,"V",0],["2026-09-21T18:31",0,269,312,"V",0],["2026-09-21T18:31",0,269,312,"V",0],["2026-09-21T18:31",0,269,312,"V",0],["2026-09-21T18:33",2,270,313,"V",0],["2026-09-21T18:33",2,270,313,"V",0],["2026-09-21T18:34",0,271,314,"M",0],["2026-09-21T18:35",0,272,315,"T",0],["2026-09-21T18:35",0,272,315,"T",0],["2026-09-21T18:36",0,273,316,"V",0],["2026-09-21T18:36",0,273,316,"V",0],["2026-09-21T18:38",0,274,317,"V",0],["2026-09-21T18:38",0,274,317,"V",0],["2026-09-21T18:39",0,275,318,"V",0],["2026-09-21T18:40",0,276,319,"V",0],["2026-09-21T18:41",0,277,320,"V",0],["2026-09-21T18:41",0,278,321,"V",0],["2026-09-21T18:41",0,279,322,"T",0],["2026-09-21T18:41",0,279,322,"V",0],["2026-09-21T18:46",0,280,323,"M",0],["2026-09-21T18:50",0,281,324,"V",0],["2026-09-21T18:50",0,282,325,"V",0],["2026-09-21T19:00",0,283,326,"V",0],["2026-09-21T19:02",0,284,327,"M",0],["2026-09-21T19:02",0,284,327,"V",0],["2026-09-21T19:12",0,285,328,"V",0],["2026-09-21T19:12",0,285,328,"V",0],["2026-09-21T19:12",0,285,328,"V",0],["2026-09-21T19:15",1,286,329,"M",0],["2026-09-21T19:18",0,287,330,"V",0],["2026-09-21T19:18",0,287,330,"V",0],["2026-09-21T19:25",0,288,331,"M",0],["2026-09-21T19:40",0,289,332,"V",0],["2026-09-21T19:40",0,289,332,"V",0],["2026-09-21T20:12",0,290,333,"V",0],["2026-09-21T20:12",0,290,333,"M",0],["2026-09-21T20:17",1,291,334,"V",0],["2026-09-21T20:17",1,291,334,"V",0],["2026-09-21T20:26",0,292,335,"V",0],["2026-09-21T20:26",0,292,336,"V",0],["2026-09-21T20:26",0,292,337,"T",0],["2026-09-21T20:26",0,292,338,"T",0],["2026-09-21T20:26",0,292,339,"V",0],["2026-09-21T20:26",0,292,340,"V",0],["2026-09-21T20:26",0,292,341,"V",0],["2026-09-21T20:26",0,292,342,"V",0],["2026-09-21T20:26",0,292,343,"V",0],["2026-09-21T20:26",0,292,344,"V",0],["2026-09-21T20:35",0,293,342,"V",0],["2026-09-21T20:54",0,294,345,"V",0],["2026-09-21T20:54",0,294,345,"V",0],["2026-09-21T20:56",0,295,346,"V",0],["2026-09-21T20:56",0,295,347,"V",0],["2026-09-21T20:58",0,296,348,"V",0],["2026-09-21T21:00",0,297,349,"V",0],["2026-09-21T21:13",0,298,350,"V",0],["2026-09-21T21:17",0,299,351,"T",0],["2026-09-21T21:19",2,300,352,"V",0],["2026-09-21T22:04",0,301,353,"V",0],["2026-09-21T22:09",0,302,354,"V",0],["2026-09-21T22:09",0,302,355,"V",0],["2026-09-21T23:53",0,303,356,"V",0],["2026-09-22T09:10",0,304,357,"T",0],["2026-09-22T09:10",0,304,357,"T",0],["2026-09-22T11:25",1,305,358,"V",0],["2026-09-22T11:25",1,305,358,"V",0],["2026-09-22T11:50",0,306,359,"V",0],["2026-09-22T12:15",0,307,360,"V",0],["2026-09-22T12:30",0,308,361,"T",0],["2026-09-22T12:30",0,308,362,"T",0],["2026-09-22T14:37",0,309,363,"M",0],["2026-09-22T14:37",0,309,364,"M",0],["2026-09-22T15:58",0,310,365,"V",0],["2026-09-22T16:27",1,311,334,"V",0],["2026-09-22T16:40",0,312,366,"T",0],["2026-09-22T16:40",0,312,367,"T",0],["2026-09-22T20:00",0,313,368,"V",0],["2026-09-22T20:51",2,314,369,"V",0],["2026-09-22T21:39",0,315,370,"V",0],["2026-09-22T21:39",0,315,370,"V",0],["2026-09-22T22:09",0,316,371,"T",0],["2026-09-22T22:10",0,317,372,"M",0],["2026-09-22T22:10",0,317,373,"T",0],["2026-09-22T22:27",0,318,374,"T",0],["2026-09-23T06:54",0,319,375,"V",0],["2026-09-23T07:49",0,320,376,"V",0],["2026-09-23T09:05",0,321,377,"V",0],["2026-09-23T09:12",0,322,378,"V",0],["2026-09-23T09:30",0,323,379,"M",0],["2026-09-23T09:38",0,324,380,"T",0],["2026-09-23T09:38",0,324,380,"T",0],["2026-09-23T10:57",0,325,381,"M",0],["2026-09-23T11:01",2,326,382,"V",0],["2026-09-23T11:01",2,326,383,"V",0],["2026-09-23T11:51",2,327,384,"V",0],["2026-09-23T11:51",2,327,384,"V",0],["2026-09-23T21:09",0,328,385,"V",0],["2026-09-23T21:16",0,329,386,"V",0],["2026-09-23T21:53",0,330,387,"T",0],["2026-09-24T00:05",0,331,388,"V",0],["2026-09-24T01:51",0,332,389,"V",0],["2026-09-24T11:15",0,333,390,"V",0],["2026-09-24T11:56",0,334,391,"T",0],["2026-09-24T11:56",0,334,392,"T",0],["2026-09-24T14:43",0,335,393,"V",0],["2026-09-24T15:28",2,336,394,"V",0],["2026-09-24T21:43",0,337,395,"T",0],["2026-09-24T21:43",0,337,395,"T",0],["2026-09-24T22:22",0,338,396,"V",0],["2026-09-24T22:22",0,338,396,"T",0],["2026-09-25T10:40",0,339,397,"V",0],["2026-09-25T12:22",2,340,398,"V",0],["2026-09-25T12:22",2,340,399,"V",0],["2026-09-28T08:50",0,341,400,"T",0],["2026-09-28T08:50",0,341,400,"T",0],["2026-09-28T15:31",0,342,401,"M",0],["2026-09-28T15:52",0,343,402,"V",0],["2026-09-28T15:52",0,343,402,"V",0],["2026-09-28T15:52",0,343,402,"V",0],["2026-09-28T15:52",0,343,402,"V",0],["2026-09-28T20:25",0,344,403,"V",0],["2026-09-28T20:25",0,344,403,"V",0],["2026-09-28T21:30",2,345,404,"V",0],["2026-09-28T21:30",2,345,405,"V",0],["2026-09-28T22:14",0,346,406,"V",0],["2026-09-29T08:50",1,347,407,"M",0],["2026-09-29T13:49",0,348,408,"V",0],["2026-09-29T14:21",1,349,409,"M",0],["2026-09-29T16:16",0,350,410,"V",0],["2026-09-29T16:16",0,350,411,"V",0],["2026-09-29T16:16",0,350,412,"V",0],["2026-09-30T10:24",0,351,413,"V",0],["2026-09-30T10:27",0,352,414,"V",0],["2026-09-30T10:27",0,352,415,"T",0],["2026-09-30T10:27",0,352,416,"V",0],["2026-09-30T12:10",0,353,417,"V",0],["2026-09-30T18:38",0,354,418,"T",0],["2026-09-30T21:38",1,355,419,"V",0],["2026-10-01T08:48",1,356,420,"M",0],["2026-10-01T14:50",0,357,421,"V",0],["2026-10-01T14:50",0,357,421,"V",0],["2026-10-01T19:20",0,358,422,"V",0],["2026-10-02T05:30",0,359,423,"T",0],["2026-10-02T05:35",0,360,423,"T",0],["2026-10-02T08:36",2,361,424,"V",0],["2026-10-02T08:36",2,361,425,"V",0],["2026-10-02T09:43",0,362,426,"M",0],["2026-10-02T09:43",0,362,427,"T",0],["2026-10-03T08:37",0,363,428,"V",0],["2026-10-03T08:37",0,363,428,"M",0],["2026-10-03T13:10",0,364,429,"T",0],["2026-10-03T21:53",2,365,430,"V",0],["2026-10-04T12:30",0,366,431,"V",0],["2026-10-04T12:30",0,366,432,"V",0],["2026-10-04T13:49",2,367,433,"V",0],["2026-10-04T13:49",2,367,434,"V",0],["2026-10-05T11:20",0,368,435,"X",0],["2026-10-05T13:36",2,369,436,"T",0],["2026-10-05T17:20",1,370,437,"V",0],["2026-10-05T20:29",2,371,438,"V",0],["2026-10-05T20:29",2,371,439,"M",0],["2026-10-06T09:42",0,372,440,"T",0],["2026-10-06T10:21",0,373,441,"V",0],["2026-10-06T13:44",0,374,442,"V",0],["2026-10-06T17:03",1,375,443,"M",0],["2026-10-06T18:56",0,376,444,"T",0],["2026-10-06T20:24",2,377,445,"V",0],["2026-10-06T20:24",2,377,445,"V",0],["2026-10-06T23:22",0,378,446,"V",0],["2026-10-07T01:02",0,379,447,"X",0],["2026-10-07T01:02",0,379,448,"V",0],["2026-10-07T01:02",0,379,447,"V",0],["2026-10-07T01:21",0,380,449,"T",0],["2026-10-07T01:29",0,381,447,"T",0],["2026-10-07T10:54",0,382,450,"V",0],["2026-10-08T09:30",0,383,451,"M",0],["2026-10-08T09:30",0,383,452,"M",0],["2026-10-08T17:02",0,384,453,"V",0],["2026-10-08T21:10",1,385,454,"M",0],["2026-10-09T05:42",1,386,455,"V",0],["2026-10-09T05:42",1,386,455,"V",0],["2026-10-09T05:42",1,386,455,"V",0],["2026-10-10T21:46",0,387,456,"V",0],["2026-10-11T17:23",0,388,457,"M",0],["2026-10-12T09:08",1,389,458,"T",0],["2026-10-12T19:47",0,390,459,"T",0],["2026-10-12T19:47",0,390,459,"T",0],["2026-10-13T17:18",2,391,460,"T",0],["2026-10-13T17:18",2,391,460,"V",0],["2026-10-13T20:18",1,392,461,"M",0],["2026-10-13T20:18",1,392,461,"M",0],["2026-10-14T12:07",0,393,462,"V",0],["2026-10-14T15:01",1,394,463,"X",0],["2026-10-14T20:07",0,395,464,"V",0],["2026-10-15T16:23",0,396,465,"V",0],["2026-10-15T19:05",0,397,466,"V",0],["2026-10-16T22:50",2,398,467,"T",0],["2026-10-16T23:21",0,399,468,"V",0],["2026-10-17T11:24",0,400,469,"V",0],["2026-10-17T15:37",0,401,470,"M",0],["2026-10-17T15:37",0,401,471,"T",0],["2026-10-18T11:46",1,402,472,"M",0],["2026-10-18T16:20",0,403,473,"M",0],["2026-10-18T20:20",0,404,474,"M",0],["2026-10-18T21:25",2,405,475,"T",0],["2026-10-18T21:25",2,405,476,"V",0],["2026-10-19T08:32",0,406,464,"V",0],["2026-10-19T13:54",0,407,477,"T",0],["2026-10-19T13:54",0,407,477,"T",0],["2026-10-19T15:30",1,408,478,"V",0],["2026-10-19T16:25",1,409,479,"V",0],["2026-10-20T15:30",1,410,480,"V",0],["2026-10-20T15:30",1,410,480,"M",0],["2026-10-20T15:36",0,411,481,"M",0],["2026-10-20T16:41",1,412,482,"V",0],["2026-10-21T07:30",1,413,483,"X",0],["2026-10-21T11:59",0,414,484,"M",0],["2026-10-21T11:59",0,414,484,"M",0],["2026-10-21T14:25",0,415,485,"V",0],["2026-10-21T18:01",0,416,486,"V",0],["2026-10-21T18:02",0,417,487,"V",0],["2026-10-21T20:38",0,418,488,"T",0],["2026-10-21T20:38",0,418,488,"V",0],["2026-10-21T23:11",0,419,489,"X",0],["2026-10-21T23:11",0,419,489,"V",0],["2026-10-22T06:10",0,420,490,"M",0],["2026-10-22T06:10",0,420,490,"V",0],["2026-10-22T07:30",0,421,491,"V",0],["2026-10-22T07:48",0,422,492,"V",0],["2026-10-22T08:42",0,423,469,"V",0],["2026-10-22T08:47",0,424,493,"T",0],["2026-10-22T08:55",1,425,493,"T",0],["2026-10-22T08:55",1,425,493,"T",0],["2026-10-22T10:08",0,426,494,"T",0],["2026-10-22T11:28",0,427,495,"V",0],["2026-10-22T17:17",1,428,496,"T",0],["2026-10-22T18:07",0,429,497,"V",0],["2026-10-22T18:07",0,429,498,"V",0],["2026-10-22T21:30",0,430,499,"V",0],["2026-10-22T21:30",0,430,500,"V",0],["2026-10-23T09:41",0,431,501,"M",0],["2026-10-23T09:41",0,431,501,"M",0],["2026-10-23T10:50",0,432,502,"M",0],["2026-10-23T10:50",0,432,502,"M",0],["2026-10-23T23:58",1,433,503,"V",0],["2026-10-24T19:16",1,434,504,"V",0],["2026-10-24T19:16",1,434,504,"V",0],["2026-10-24T23:02",1,435,505,"V",0],["2026-10-25T08:41",0,436,506,"V",0],["2026-10-25T08:41",0,436,506,"V",0],["2026-10-25T09:49",0,437,507,"V",0],["2026-10-25T09:49",0,437,507,"V",0],["2026-10-25T22:07",2,438,508,"V",0],["2026-10-25T22:07",2,438,509,"V",0],["2026-10-25T22:07",2,438,510,"V",0],["2026-10-26T10:26",0,439,511,"V",0],["2026-10-26T10:34",1,440,512,"M",0],["2026-10-26T10:34",1,440,513,"M",0],["2026-10-26T11:27",1,441,514,"T",0],["2026-10-26T11:27",1,441,514,"V",0],["2026-10-26T11:53",0,442,515,"T",0],["2026-10-26T11:53",0,442,515,"V",0],["2026-10-26T12:05",1,443,516,"V",0],["2026-10-26T15:31",0,444,517,"V",0],["2026-10-26T16:02",0,445,518,"V",0],["2026-10-26T16:22",0,446,519,"M",0],["2026-10-26T17:02",0,447,520,"T",0],["2026-10-26T17:04",0,448,521,"M",0],["2026-10-26T17:55",0,449,522,"V",0],["2026-10-26T21:06",2,450,523,"T",0],["2026-10-26T21:06",2,450,524,"V",0],["2026-10-26T21:38",0,451,525,"V",0],["2026-10-26T23:51",0,452,526,"T",0],["2026-10-26T23:54",0,453,526,"T",0],["2026-10-26T23:54",0,453,526,"T",0],["2026-10-26T23:54",0,453,526,"T",0],["2026-10-27T00:33",0,454,527,"T",0],["2026-10-27T07:18",2,455,528,"X",0],["2026-10-27T08:32",0,456,529,"M",0],["2026-10-27T08:32",0,456,530,"V",0],["2026-10-27T09:00",0,457,531,"X",0],["2026-10-27T10:51",0,458,532,"M",0],["2026-10-27T10:51",0,458,532,"V",0],["2026-10-27T11:43",0,459,533,"V",0],["2026-10-27T12:36",1,460,534,"V",0],["2026-10-27T13:26",1,461,535,"V",0],["2026-10-27T13:26",1,461,536,"M",0],["2026-10-27T14:38",0,462,537,"V",0],["2026-10-27T20:16",2,463,538,"M",0],["2026-10-27T20:24",1,464,539,"V",0],["2026-10-27T20:50",2,465,540,"M",0],["2026-10-28T09:42",0,466,541,"M",0],["2026-10-28T09:42",0,466,541,"M",0],["2026-10-28T09:48",0,467,542,"V",0],["2026-10-28T09:48",0,467,543,"T",0],["2026-10-28T10:25",0,468,544,"V",0],["2026-10-28T12:21",0,469,69,"V",0],["2026-10-28T12:42",0,470,545,"V",0],["2026-10-28T16:58",0,471,546,"V",0],["2026-10-28T16:58",0,471,546,"M",0],["2026-10-28T17:36",0,472,547,"V",0],["2026-10-28T17:36",0,472,548,"V",0],["2026-10-28T20:01",0,473,549,"V",0],["2026-10-28T20:05",0,474,550,"V",0],["2026-10-28T20:05",0,474,551,"V",0],["2026-10-28T21:10",0,475,552,"V",0],["2026-10-28T21:18",1,476,553,"V",0],["2026-10-28T21:18",1,476,554,"M",0],["2026-10-29T09:36",0,477,555,"V",0],["2026-10-29T11:59",2,478,556,"V",0],["2026-10-29T12:26",2,479,557,"V",0],["2026-10-29T12:26",2,479,558,"V",0],["2026-10-29T12:26",2,479,559,"V",0],["2026-10-29T12:26",2,479,560,"V",0],["2026-10-29T12:26",2,479,561,"V",0],["2026-10-29T22:08",1,480,562,"V",0],["2026-10-30T13:34",2,481,563,"V",0],["2026-10-30T13:34",2,481,564,"V",0],["2026-10-30T15:37",2,482,565,"T",0],["2026-10-30T15:37",2,482,565,"V",0],["2026-10-30T18:35",1,483,566,"T",0],["2026-10-30T20:01",2,484,567,"V",0],["2026-10-30T22:40",2,485,568,"V",0],["2026-10-30T23:13",1,486,569,"V",0],["2026-10-31T13:06",1,487,570,"V",0],["2026-11-01T15:00",1,488,571,"V",0],["2026-11-02T09:29",2,489,572,"V",0],["2026-11-02T15:21",1,490,573,"V",0],["2026-11-02T19:22",2,491,574,"T",0],["2026-11-02T20:39",1,492,575,"V",0],["2026-11-02T20:39",1,492,575,"V",0],["2026-11-02T20:39",1,492,575,"V",0],["2026-11-02T20:39",1,492,575,"V",0],["2026-11-02T22:01",2,493,576,"M",0],["2026-11-02T22:01",2,493,576,"M",0],["2026-11-03T11:07",1,494,577,"T",0],["2026-11-03T18:41",3,495,578,"M",0],["2026-11-03T18:41",3,495,578,"V",0],["2026-11-03T19:08",2,496,579,"T",0],["2026-11-03T19:08",2,496,579,"T",0],["2026-11-03T22:40",2,497,580,"V",0],["2026-11-03T22:40",2,497,580,"V",0],["2026-11-04T06:46",1,498,581,"V",0],["2026-11-04T06:46",1,498,581,"T",0],["2026-11-04T07:48",1,499,582,"M",0],["2026-11-04T10:04",2,500,583,"V",0],["2026-11-04T15:45",2,501,584,"T",0],["2026-11-04T18:57",2,502,585,"V",0],["2026-11-05T09:24",2,503,586,"M",0],["2026-11-05T09:24",2,503,586,"M",0],["2026-11-05T11:36",2,504,587,"V",0],["2026-11-05T12:17",2,505,588,"V",0],["2026-11-05T12:22",1,506,589,"V",0],["2026-11-05T12:28",2,507,590,"V",0],["2026-11-05T20:47",3,508,591,"V",0],["2026-11-06T08:43",3,509,592,"M",0],["2026-11-06T08:43",3,509,593,"V",0],["2026-11-06T08:43",3,509,594,"T",0],["2026-11-06T09:45",4,510,595,"V",0],["2026-11-06T09:45",4,510,596,"M",0],["2026-11-08T08:59",2,511,528,"X",0],["2026-11-08T19:35",2,512,597,"M",0],["2026-11-09T10:47",3,513,598,"V",0],["2026-11-09T10:47",3,513,599,"V",0],["2026-11-09T10:47",3,513,599,"V",0],["2026-11-09T10:51",1,514,600,"T",0],["2026-11-09T14:39",2,515,601,"M",0],["2026-11-09T15:49",3,516,602,"V",0],["2026-11-09T18:55",2,517,603,"V",0],["2026-11-09T18:55",2,517,604,"V",0],["2026-11-09T21:12",1,518,605,"T",0],["2026-11-09T21:12",1,518,605,"T",0],["2026-11-09T23:02",4,519,606,"V",0],["2026-11-10T08:49",2,520,607,"T",0],["2026-11-10T19:41",1,521,608,"V",0],["2026-11-10T19:44",2,522,609,"M",0],["2026-11-10T20:03",4,523,610,"V",0],["2026-11-10T20:03",4,523,611,"V",0],["2026-11-10T20:03",4,523,612,"V",0],["2026-11-10T20:03",4,523,613,"V",0],["2026-11-10T20:16",4,524,614,"V",0],["2026-11-10T20:16",4,524,615,"V",0],["2026-11-10T21:45",1,525,616,"V",0],["2026-11-10T21:45",1,525,617,"V",0],["2026-11-10T23:28",2,526,618,"T",0],["2026-11-10T23:28",2,526,219,"V",0],["2026-11-11T09:28",2,527,619,"V",0],["2026-11-11T11:40",2,528,620,"V",0],["2026-11-11T14:28",2,529,621,"V",0],["2026-11-11T21:54",2,530,622,"M",0],["2026-11-11T23:09",2,531,623,"V",0],["2026-11-12T12:31",1,532,624,"V",0],["2026-11-12T14:35",1,533,625,"V",0],["2026-11-13T15:52",1,534,626,"T",0],["2026-11-14T21:33",2,535,627,"V",0],["2026-11-14T21:33",2,535,628,"V",0],["2026-11-15T08:44",2,536,629,"V",0],["2026-11-15T13:15",2,537,630,"T",0],["2026-11-15T14:23",5,538,631,"M",0],["2026-11-15T14:23",4,538,631,"M",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-15T14:23",4,538,631,"M",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-15T14:23",4,538,631,"V",0],["2026-11-16T18:23",4,539,632,"V",0],["2026-11-16T18:32",2,540,633,"X",0],["2026-11-16T18:32",2,540,633,"X",0],["2026-11-16T22:07",3,541,634,"V",0],["2026-11-16T22:30",3,542,635,"T",0],["2026-11-16T22:30",3,542,636,"T",0],["2026-11-16T23:13",3,543,637,"V",0],["2026-11-16T23:13",3,543,638,"V",0],["2026-11-16T23:29",3,544,639,"V",0],["2026-11-17T05:46",3,545,640,"V",0],["2026-11-17T09:09",2,546,641,"T",0],["2026-11-17T09:13",1,547,642,"M",0],["2026-11-17T10:23",4,548,643,"T",0],["2026-11-17T11:17",3,549,644,"V",0],["2026-11-17T11:51",1,550,645,"V",0],["2026-11-17T11:51",1,550,645,"V",0],["2026-11-17T13:04",2,551,646,"T",0],["2026-11-17T17:10",2,552,647,"T",0],["2026-11-17T17:14",3,553,648,"V",0],["2026-11-17T17:14",3,553,648,"V",0],["2026-11-17T20:11",3,554,649,"T",0],["2026-11-17T20:11",3,554,650,"T",0],["2026-11-18T04:16",1,555,651,"V",0],["2026-11-18T04:16",1,555,652,"V",0],["2026-11-18T10:18",3,556,653,"V",0],["2026-11-18T11:57",2,557,654,"V",0],["2026-11-18T11:57",2,557,654,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T15:09",1,558,655,"M",0],["2026-11-18T19:36",2,559,656,"X",0],["2026-11-18T22:55",3,560,657,"V",0],["2026-11-18T23:48",2,561,658,"T",0],["2026-11-19T11:10",2,562,659,"V",0],["2026-11-19T11:46",2,563,660,"V",0],["2026-11-19T13:00",3,564,661,"V",0],["2026-11-19T15:08",1,565,662,"V",0],["2026-11-19T18:26",1,566,663,"V",0],["2026-11-19T19:31",2,567,664,"V",0],["2026-11-19T19:31",2,567,665,"V",0],["2026-11-19T21:43",3,568,666,"V",0],["2026-11-19T21:50",3,569,666,"V",0],["2026-11-19T23:07",2,570,667,"V",0],["2026-11-19T23:07",2,570,667,"M",0],["2026-11-20T10:45",2,571,668,"M",0],["2026-11-20T10:45",2,571,669,"V",0],["2026-11-20T16:38",1,572,670,"V",0],["2026-11-20T16:38",1,572,670,"V",0],["2026-11-20T20:19",1,573,671,"V",0],["2026-11-21T00:44",2,574,672,"V",0],["2026-11-21T01:11",2,575,673,"V",0],["2026-11-21T05:29",1,576,674,"V",0],["2026-11-21T16:22",3,577,675,"V",0],["2026-11-21T16:23",3,578,676,"V",0],["2026-11-21T21:04",2,579,677,"M",0],["2026-11-22T11:56",3,580,678,"M",0],["2026-11-22T23:25",1,581,679,"V",0],["2026-11-23T10:39",1,582,680,"V",0],["2026-11-23T10:39",1,582,680,"V",0],["2026-11-23T10:39",1,582,680,"V",0],["2026-11-23T10:39",1,582,680,"V",0],["2026-11-23T10:39",1,582,680,"V",0],["2026-11-23T16:11",2,583,681,"V",0],["2026-11-23T16:11",2,583,681,"V",0],["2026-11-23T20:23",5,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-23T20:23",6,584,682,"V",0],["2026-11-24T08:50",2,585,683,"V",0],["2026-11-24T09:56",1,586,454,"M",0],["2026-11-24T09:56",1,586,454,"M",0],["2026-11-24T10:17",2,587,684,"V",0],["2026-11-24T16:04",2,588,685,"V",0],["2026-11-24T18:54",2,589,686,"T",0],["2026-11-24T18:54",2,589,687,"V",0],["2026-11-24T21:49",1,590,94,"M",0],["2026-11-25T10:14",3,591,688,"V",0],["2026-11-25T10:14",3,591,688,"V",0],["2026-11-25T17:23",3,592,689,"V",0],["2026-11-26T07:17",1,593,690,"V",0],["2026-11-26T07:17",1,593,690,"V",0],["2026-11-26T07:41",4,594,691,"M",0],["2026-11-26T07:41",4,594,691,"M",0],["2026-11-26T18:59",2,595,692,"V",0],["2026-11-26T18:59",2,595,692,"V",0],["2026-11-27T07:52",1,596,693,"V",0],["2026-11-27T14:26",2,597,694,"V",0],["2026-11-27T14:26",2,597,694,"V",0],["2026-11-27T17:44",4,598,695,"M",0],["2026-11-27T17:44",4,598,695,"M",0],["2026-11-27T18:07",7,599,696,"V",0],["2026-11-27T18:10",7,600,697,"T",0],["2026-11-27T18:10",7,601,698,"M",0],["2026-11-27T18:10",7,601,698,"M",0],["2026-11-27T18:12",7,602,699,"V",0],["2026-11-27T18:17",7,603,700,"V",0],["2026-11-27T18:17",7,604,701,"T",0],["2026-11-27T18:20",7,605,702,"V",0],["2026-11-27T18:20",7,605,702,"V",0],["2026-11-27T18:21",7,606,703,"M",0],["2026-11-27T18:26",7,607,704,"T",0],["2026-11-27T18:26",7,607,705,"T",0],["2026-11-27T18:28",8,608,706,"V",0],["2026-11-27T18:28",8,608,706,"X",0],["2026-11-27T18:29",7,609,707,"V",0],["2026-11-27T18:29",8,610,708,"V",0],["2026-11-27T18:29",8,610,708,"V",0],["2026-11-27T18:29",8,610,708,"V",0],["2026-11-27T18:29",8,610,708,"V",0],["2026-11-27T18:34",7,611,709,"M",0],["2026-11-27T18:34",7,611,710,"M",0],["2026-11-27T18:35",7,612,711,"V",0],["2026-11-27T18:35",7,612,712,"V",0],["2026-11-27T18:35",7,612,713,"V",0],["2026-11-27T18:38",2,613,714,"M",0],["2026-11-27T18:45",7,614,715,"T",0],["2026-11-27T18:45",7,614,715,"T",0],["2026-11-27T19:00",7,615,225,"M",0],["2026-11-27T19:00",7,615,225,"M",0],["2026-11-27T19:12",7,616,716,"V",0],["2026-11-27T19:16",7,617,717,"T",0],["2026-11-27T20:04",7,618,718,"T",0],["2026-11-27T20:04",7,618,719,"X",0],["2026-11-27T20:24",7,619,720,"M",0],["2026-11-27T20:49",8,620,721,"T",0],["2026-11-27T21:06",7,621,722,"V",0],["2026-11-27T21:07",7,622,723,"V",0],["2026-11-27T21:08",7,623,724,"V",0],["2026-11-27T21:28",7,624,725,"T",0],["2026-11-27T22:01",7,625,726,"M",0],["2026-11-27T22:27",7,626,727,"V",0],["2026-11-27T22:31",8,627,728,"V",0],["2026-11-27T22:31",8,627,728,"V",0],["2026-11-27T22:36",8,628,729,"M",0],["2026-11-27T22:45",8,629,730,"M",0],["2026-11-27T23:07",7,630,731,"V",0],["2026-11-27T23:51",7,631,732,"V",0],["2026-11-27T23:55",7,632,733,"V",0],["2026-11-28T01:00",1,633,329,"M",0],["2026-11-28T13:21",2,634,734,"T",0],["2026-11-28T16:24",2,635,735,"V",0],["2026-11-28T20:33",2,636,736,"M",0],["2026-11-28T23:36",1,637,737,"T",0],["2026-11-29T13:42",2,638,738,"T",0],["2026-11-29T17:49",2,639,544,"V",0],["2026-11-29T17:50",2,640,739,"V",0],["2026-11-29T19:44",2,641,740,"T",0],["2026-11-29T19:44",2,641,741,"M",0],["2026-11-29T19:44",2,641,742,"V",0],["2026-11-30T01:18",1,642,743,"M",0],["2026-11-30T08:32",1,643,744,"V",0]]};
+  var EVENTO = { nome: 'O Despertar', subtitulo: 'Tour Mundial', artista: 'Deive Leonardo', producao: 'Laços Eternos', data: '2026-12-05', hora: '16h00', local: 'CIC Joaquim Chissano', cidade: 'Maputo' };
+  var COR = { A: 'var(--sec-a)', B: 'var(--sec-b)', C: 'var(--sec-c)' };
+  var HEX = { A: '#123a85', B: '#2f7be5', C: '#93c0f6' };
+
+  // ---------- formatação ----------
+  var nf = new Intl.NumberFormat('pt-PT', { useGrouping: 'always' });
+  var N = function (x) { return nf.format(Math.round(Number(x) || 0)); };
+  var N1 = function (x) { return (Number(x) || 0).toLocaleString('pt-PT', { maximumFractionDigits: 1, minimumFractionDigits: 0 }); };
+  var P = function (x) { x = Number(x) || 0; return (x * 100).toLocaleString('pt-PT', { maximumFractionDigits: x > 0 && x < 0.1 ? 1 : 0 }) + '%'; };
+  var M = function (x) { return N(x) + ' MT'; };
+  var Mk = function (x) { x = Number(x) || 0; return x >= 1e6 ? (x / 1e6).toLocaleString('pt-PT', { maximumFractionDigits: 2 }) + ' M' : x >= 1e4 ? Math.round(x / 1e3) + ' mil' : N(x); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var dt = function (iso) { return new Date(iso.slice(0, 10) + 'T12:00:00Z'); };
+  var iso = function (d) { return d.toISOString().slice(0, 10); };
+  var soma = function (iso0, n) { var d = dt(iso0); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+  var difDias = function (a, b) { return Math.round((dt(b) - dt(a)) / 864e5); };
+  var fmt = function (s, o) { return dt(s).toLocaleDateString('pt-PT', Object.assign({ timeZone: 'UTC' }, o)); };
+  var curto = function (s) { return fmt(s, { day: '2-digit', month: '2-digit' }); };
+  var longo = function (s) { return fmt(s, { weekday: 'long', day: 'numeric', month: 'long' }); };
+  var dm = function (s) { return fmt(s, { day: 'numeric', month: 'short' }).replace('.', ''); };
+  var ico = function (id, cls) { return '<svg class="' + (cls || '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
+  var WD = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+  var WDc = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+  var hh = function (h) { return (h < 10 ? '0' : '') + h + 'h'; };
+
+  // ---------- dados ----------
+  var TIPOS = RAW.tipos;
+  var nomeTipo = function (t) { return t.mod === 'Incluído no pack' ? 'Sector ' + t.sector + ' (no pack)' : t.nome.replace(/^SE?C?TOR/i, 'Sector').replace(/\((.+)\)/, function (a, b) { return '(' + (/BLACK/i.test(b) ? 'Black Friday' : b.charAt(0) + b.slice(1).toLowerCase()) + ')'; }); };
+  var TODAS = RAW.linhas.map(function (l) {
+    var t = TIPOS[l[1]], dia = l[0].slice(0, 10);
+    return { quando: l[0], dia: dia, hora: +l[0].slice(11, 13), wd: (dt(dia).getUTCDay() + 6) % 7, tipo: l[1], sector: t.sector, mod: t.mod, preco: t.preco, pedido: l[2], comprador: l[3], op: l[4], chegou: l[5] };
+  });
+  var EXPORT = RAW.exportadoEm || (TODAS.length ? TODAS[TODAS.length - 1].quando : '');
+  var HOJE = EXPORT.slice(0, 10);
+  var INICIO = TODAS.length ? TODAS[0].dia : HOJE;
+  var DIAS = []; for (var d0 = INICIO; d0 <= HOJE; d0 = soma(d0, 1)) DIAS.push(d0);
+  // preço normal de cada sector (o tipo "Preço normal" mais vendido)
+  var PRECO_NORMAL = {};
+  TIPOS.forEach(function (t) { if (t.mod === 'Preço normal' && !PRECO_NORMAL[t.sector]) PRECO_NORMAL[t.sector] = t.preco; });
+
+  var filtro = 'todos', medida = 'ingressos', grao = 'dia', semPicos = true, sel = null;
+  var R = TODAS;
+  function aplicar() { R = filtro === 'todos' ? TODAS : TODAS.filter(function (r) { return r.sector === filtro; }); }
+
+  function porDia(rows) {
+    var m = {}; DIAS.forEach(function (d) { m[d] = { dia: d, ingressos: 0, receita: 0, pedidos: {}, rows: [] }; });
+    rows.forEach(function (r) { var x = m[r.dia]; if (!x) return; x.ingressos++; x.receita += r.preco; x.pedidos[r.pedido] = 1; x.rows.push(r); });
+    return DIAS.map(function (d) { var x = m[d]; x.nPedidos = Object.keys(x.pedidos).length; return x; });
+  }
+  function media(arr) { return arr.length ? arr.reduce(function (a, b) { return a + b; }, 0) / arr.length : 0; }
+  function mediana(arr) { if (!arr.length) return 0; var s = arr.slice().sort(function (a, b) { return a - b; }), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; }
+  function picos(serie) {
+    var med = media(serie.map(function (x) { return x.ingressos; }));
+    return serie.slice().filter(function (x) { return x.ingressos > 0 && x.ingressos >= 2 * med; })
+      .sort(function (a, b) { return b.ingressos - a.ingressos || b.receita - a.receita; }).slice(0, 6);
+  }
+  // marcos da campanha, deduzidos dos dados
+  function marcos() {
+    var out = [], prim = {}, ult = {};
+    TODAS.forEach(function (r) { if (!prim[r.mod]) prim[r.mod] = r.dia; ult[r.mod] = r.dia; ult['S' + r.sector] = r.dia; });
+    var abertura = porDia(TODAS).filter(function (x) { return x.ingressos >= 10; })[0];
+    if (abertura) out.push({ dia: abertura.dia, rot: 'Abertura' });
+    ['A', 'B', 'C'].forEach(function (s) {
+      var n = TODAS.filter(function (r) { return r.sector === s; }).length;
+      if (n >= 100 && ult['S' + s] && difDias(ult['S' + s], HOJE) > 14) out.push({ dia: ult['S' + s], rot: 'Fim do Sector ' + s, sector: s, n: n });
+    });
+    if (prim['Promo 15%']) out.push({ dia: prim['Promo 15%'], rot: 'Promo 15%' });
+    if (prim['Black Friday']) out.push({ dia: prim['Black Friday'], rot: 'Black Friday' });
+    return out.sort(function (a, b) { return a.dia < b.dia ? -1 : 1; });
+  }
+  var MARCOS = marcos();
+  var ABERTURA = (MARCOS.filter(function (m) { return m.rot === 'Abertura'; })[0] || {}).dia || INICIO;
+
+  // Leitura automática de um dia: o que o fez diferente
+  function leitura(x, medDia) {
+    var rs = x.rows, n = rs.length, out = [];
+    if (!n) return out;
+    var ped = {}; rs.forEach(function (r) { ped[r.pedido] = (ped[r.pedido] || 0) + 1; });
+    var maior = Math.max.apply(null, Object.keys(ped).map(function (k) { return ped[k]; }));
+    var mods = {}, secs = {}; rs.forEach(function (r) { mods[r.mod] = (mods[r.mod] || 0) + 1; secs[r.sector] = (secs[r.sector] || 0) + 1; });
+    var dAb = difDias(ABERTURA, x.dia);
+    if (dAb >= 0 && dAb <= 2) out.push(dAb === 0 ? 'Abertura das vendas: primeiro dia com procura forte.' : dAb === 1 ? 'Segundo dia da abertura das vendas.' : 'Ainda na semana de abertura das vendas.');
+    if (mods['Black Friday']) out.push(N(mods['Black Friday']) + ' ingressos com o cupão Black Friday (50%), válido só das 18h às 24h.');
+    if (mods['Promo 15%'] && mods['Promo 15%'] / n >= 0.3) out.push(N(mods['Promo 15%']) + ' ingressos com a promo de 15%.');
+    if (mods['Pack 10 pessoas']) out.push('Inclui ' + (mods['Pack 10 pessoas'] > 1 ? N(mods['Pack 10 pessoas']) + ' packs' : 'um pack') + ' de 10 pessoas.');
+    else if (maior >= 6) out.push('Inclui um pedido de grupo com ' + N(maior) + ' ingressos.');
+    var topS = Object.keys(secs).sort(function (a, b) { return secs[b] - secs[a]; })[0];
+    if (n >= 8 && secs[topS] / n >= 0.7 && filtro === 'todos') out.push(P(secs[topS] / n) + ' foram do Sector ' + topS + (PRECO_NORMAL[topS] ? ' (' + M(PRECO_NORMAL[topS]) + ')' : '') + '.');
+    var hs = new Array(24).fill(0); rs.forEach(function (r) { hs[r.hora]++; });
+    var bh = 0, bv = 0; for (var h = 0; h < 22; h++) { var v = hs[h] + hs[h + 1] + hs[h + 2]; if (v > bv) { bv = v; bh = h; } }
+    if (n >= 10 && bv / n >= 0.5 && !mods['Black Friday']) out.push(P(bv / n) + ' das vendas entre as ' + hh(bh) + ' e as ' + hh(bh + 3) + ': sinal de uma ação de comunicação nessa hora.');
+    var dd = +x.dia.slice(8);
+    if (!out.length && (dd >= 25 || dd <= 5)) out.push('Coincide com o ' + (dd <= 5 ? 'início' : 'fim') + ' do mês, quando entram os salários.');
+    if (medDia && n >= 2 * medDia) out.push('Vendeu ' + N1(n / medDia) + '× a média diária.');
+    return out;
+  }
+
+  // ---------- tooltip ----------
+  var tip = $('tip');
+  function mostrar(el, x, y) {
+    var t = el.getAttribute('data-tip'); if (!t) return;
+    tip.innerHTML = t; tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14)) + 'px';
+    tip.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + 'px';
+  }
+  document.addEventListener('pointermove', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) mostrar(el, e.clientX, e.clientY); else tip.hidden = true; });
+  document.addEventListener('focusin', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (!el) { tip.hidden = true; return; } var r = el.getBoundingClientRect(); mostrar(el, r.left + r.width / 2, r.top); });
+  document.addEventListener('focusout', function () { tip.hidden = true; });
+  window.addEventListener('scroll', function () { tip.hidden = true; }, { passive: true });
+
+  // ---------- utilitários de gráfico ----------
+  function largura(el, def) { return Math.max(300, Math.min(1400, el.clientWidth || def)); }
+  function niceMax(v) { var raw = Math.max(v, 4) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 5 ? 5 : 10) * mag * 4; }
+  function barPath(x, base, w, h, r) { r = Math.min(r, w / 2, h); return 'M' + x + ',' + base + 'V' + (base - h + r) + 'q0,-' + r + ' ' + r + ',-' + r + 'H' + (x + w - r) + 'q' + r + ',0 ' + r + ',' + r + 'V' + base + 'Z'; }
+  function grelha(pl, pr, pt, ih, W, max, fmtY) {
+    var s = '';
+    for (var k = 0; k <= 4; k++) { var v = max * k / 4, y = pt + ih - v / max * ih; s += '<line class="grid-l" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (pl - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + (fmtY || Mk)(v) + '</text>'; }
+    return s;
+  }
+  // Linhas verticais dos marcos com rótulos que não se tocam: à direita da linha, ou à esquerda se o próximo marco está perto
+  function rotMarcos(xDe, x0, x1, yTop, yBase) {
+    var s = '', ms = MARCOS.map(function (m) { return { m: m, x: xDe(m.dia) }; }).filter(function (o) { return o.x != null; });
+    ms.forEach(function (o, i) {
+      var w = o.m.rot.length * 6.2 + 8, prox = ms[i + 1], ant = ms[i - 1];
+      var esq = (prox && prox.x - o.x < w + 8) || o.x + w > x1;
+      if (esq && (o.x - w < x0 || (ant && o.x - ant.x < w + 8 && !ant.esq))) esq = false;
+      o.esq = esq;
+      o.linha = (ant && Math.abs(o.x - ant.x) < w + 8 && ant.linha === 0) ? 1 : 0;
+      var ty = yTop + o.linha * 13;
+      s += '<line class="mk" x1="' + o.x + '" x2="' + o.x + '" y1="' + (ty + 3) + '" y2="' + yBase + '"/><text class="mk-t" x="' + (o.x + (esq ? -5 : 5)) + '" y="' + (ty + 8) + '" text-anchor="' + (esq ? 'end' : 'start') + '">' + esc(o.m.rot) + '</text>';
+    });
+    return s;
+  }
+  var GRAD = '<defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c5cc4"/><stop offset="1" stop-color="#5c9cf0"/></linearGradient><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7be5"/><stop offset="1" stop-color="#8fc0f3"/></linearGradient></defs>';
+
+  // ---------- topo ----------
+  function renderTopo() {
+    var h = Number(new Date().toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Maputo' }));
+    $('hello').innerHTML = (h < 12 ? 'Bom dia' : h < 19 ? 'Boa tarde' : 'Boa noite') + ', <span>' + esc(EVENTO.producao) + '!</span>';
+    $('lead').textContent = 'Vendas de ingressos de ' + EVENTO.nome + ' · ' + EVENTO.subtitulo + ' com ' + EVENTO.artista + ', segundo a exportação da bilheteira online. Toda a campanha, desde a primeira venda a ' + dm(INICIO) + '.';
+    var falta = difDias(HOJE, EVENTO.data);
+    $('chips').innerHTML =
+      '<span class="chip">' + ico('cal') + esc(fmt(EVENTO.data, { day: 'numeric', month: 'long' })) + ' · ' + esc(EVENTO.hora) + '</span>' +
+      '<span class="chip count-chip">' + ico('star', 'star') + (falta > 1 ? '<b class="num">' + falta + '</b> dias para o evento' : falta === 1 ? 'Amanhã é o evento' : falta === 0 ? 'É hoje' : 'Evento realizado') + '</span>' +
+      '<span class="chip">' + ico('pin') + esc(EVENTO.local + ', ' + EVENTO.cidade) + '</span>';
+    var ex = EXPORT.length > 10 ? curto(EXPORT) + ', ' + EXPORT.slice(11, 16) : curto(EXPORT);
+    $('src-txt').textContent = 'Bilheteira · ' + ex;
+    $('foot-src').textContent = 'Fonte: exportação de participantes da bilheteira a ' + ex.replace(',', ' às') + ' (' + N(TODAS.length) + ' ingressos). Hora de Maputo.';
+    var secs = [['todos', 'Todos'], ['A', 'Sector A'], ['B', 'Sector B'], ['C', 'Sector C']];
+    $('f-sector').innerHTML = secs.map(function (s) { return '<button type="button" data-v="' + s[0] + '" aria-pressed="' + (filtro === s[0]) + '">' + (s[0] !== 'todos' ? '<i style="background:' + COR[s[0]] + '"></i>' : '') + s[1] + '</button>'; }).join('');
+  }
+
+  // ---------- resumo ----------
+  function renderResumo() {
+    var tot = R.length, rec = R.reduce(function (a, r) { return a + r.preco; }, 0);
+    $('hero-v').textContent = N(tot);
+    $('hero-u').textContent = tot === 1 ? 'ingresso' : 'ingressos' + (filtro !== 'todos' ? ' no Sector ' + filtro : '');
+    var secs = ['A', 'B', 'C'].map(function (s) { var rs = R.filter(function (r) { return r.sector === s; }); return { s: s, n: rs.length, rec: rs.reduce(function (a, r) { return a + r.preco; }, 0) }; }).filter(function (x) { return x.n; });
+    $('hero-bar').innerHTML = '<div class="split" role="img" aria-label="Ingressos por sector">' + secs.map(function (x) {
+      return '<span style="flex:' + x.n + ';background:' + COR[x.s] + '" data-tip="' + esc('<b>Sector ' + x.s + '</b>' + N(x.n) + ' ingressos · ' + M(x.rec)) + '"></span>';
+    }).join('') + '</div>';
+    $('hero-legend').innerHTML = secs.map(function (x) {
+      return '<span><i style="background:' + COR[x.s] + '"></i>Sector ' + x.s + (PRECO_NORMAL[x.s] ? ' <span class="muted">(' + M(PRECO_NORMAL[x.s]) + ')</span>' : '') + ' <b class="num">' + N(x.n) + '</b> <span class="muted">' + P(x.n / Math.max(1, tot)) + '</span></span>';
+    }).join('');
+    var mods = {}; R.forEach(function (r) { mods[r.mod] = (mods[r.mod] || 0) + 1; });
+    $('hero-mods').innerHTML = ['Preço normal', 'Promo 15%', 'Black Friday', 'Pack 10 pessoas', 'Incluído no pack'].filter(function (m) { return mods[m]; }).map(function (m) {
+      return '<span>' + esc(m) + ' <b class="num">' + N(mods[m]) + '</b></span>';
+    }).join('');
+    var ped = {}; R.forEach(function (r) { ped[r.pedido] = 1; });
+    var nPed = Object.keys(ped).length;
+    var desc = R.reduce(function (a, r) { return a + ((r.mod === 'Promo 15%' || r.mod === 'Black Friday') && PRECO_NORMAL[r.sector] ? PRECO_NORMAL[r.sector] - r.preco : 0); }, 0);
+    $('m-v').innerHTML = N(rec) + '<small>MT</small>';
+    $('m-dl').innerHTML =
+      '<dt>Pedidos</dt><dd class="num">' + N(nPed) + '</dd>' +
+      '<dt>Preço médio por ingresso</dt><dd class="num">' + M(rec / Math.max(1, tot)) + '</dd>' +
+      '<dt>Valor médio por pedido</dt><dd class="num">' + M(rec / Math.max(1, nPed)) + '</dd>' +
+      '<dt>Descontos dados (Promo e Black Friday)</dt><dd class="num">' + M(desc) + '</dd>';
+  }
+
+  function renderTiles(serie) {
+    var vals = serie.map(function (x) { return x.ingressos; });
+    var med = media(vals);
+    var ult7 = vals.slice(-7).reduce(function (a, b) { return a + b; }, 0), ant7 = vals.slice(-14, -7).reduce(function (a, b) { return a + b; }, 0);
+    var melhor = serie.slice().sort(function (a, b) { return b.ingressos - a.ingressos || b.receita - a.receita; })[0];
+    var prev = previsao(serie);
+    var cheg = R.filter(function (r) { return r.chegou; }).length;
+    var delta = ant7 ? (ult7 - ant7) / ant7 : 0;
+    $('tiles').innerHTML =
+      tile('Média por dia', N1(med), 'ingressos em ' + N(serie.length) + ' dias de vendas') +
+      tile('Últimos 7 dias', N(ult7), (ant7 ? '<span class="pill ' + (delta >= 0 ? 'good' : 'crit') + '">' + (delta >= 0 ? '+' : '') + P(delta) + '</span> vs. 7 dias antes (' + N(ant7) + ')' : 'sem vendas nos 7 dias antes')) +
+      tile('Melhor dia', melhor && melhor.ingressos ? N(melhor.ingressos) : '—', melhor && melhor.ingressos ? esc(cap(longo(melhor.dia))) : '') +
+      tile('Previsão até ao evento', '+' + N(prev.baixo) + '–' + N(prev.alto), 'ao ritmo de ' + N1(prev.rMed) + '–' + N1(prev.rMedia) + ' por dia nos últimos 14 dias') +
+      tile('Check-in', N(cheg) + '<small>de ' + N(R.length) + '</small>', cheg ? P(cheg / Math.max(1, R.length)) + ' já entraram' : 'Começa no dia do evento');
+  }
+  function tile(l, v, d) { return '<div class="tile"><div class="l">' + l + '</div><div class="v num">' + v + '</div><div class="d">' + d + '</div></div>'; }
+  var cap = function (t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+  function previsao(serie) {
+    var ult = serie.slice(-15, -1); // 14 dias completos antes da exportação
+    var v = ult.map(function (x) { return x.ingressos; });
+    var restante = Math.max(0, (new Date(EVENTO.data + 'T16:00:00Z') - new Date(EXPORT + ':00Z')) / 864e5);
+    var rMed = mediana(v), rMedia = media(v);
+    var a = Math.round(Math.min(rMed, rMedia) * restante), b = Math.round(Math.max(rMed, rMedia) * restante);
+    return { baixo: a, alto: b, rMed: Math.min(rMed, rMedia), rMedia: Math.max(rMed, rMedia), restante: restante };
+  }
+
+  // ---------- picos ----------
+  function semanas(serie) {
+    var m = {}, out = [];
+    serie.forEach(function (x) {
+      var d = dt(x.dia); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); var k = iso(d);
+      if (!m[k]) { m[k] = { dia: k, ingressos: 0, receita: 0, nPedidos: 0, rows: [], semana: true }; out.push(m[k]); }
+      m[k].ingressos += x.ingressos; m[k].receita += x.receita; m[k].nPedidos += x.nPedidos; m[k].rows = m[k].rows.concat(x.rows);
+    });
+    return out;
+  }
+  function renderPicos(serie) {
+    var el = $('ch-picos');
+    var itens = grao === 'dia' ? serie : semanas(serie);
+    var pk = picos(serie);
+    var rankDia = {}; pk.forEach(function (x, i) { rankDia[x.dia] = i + 1; });
+    var rankSem = {};
+    if (grao === 'semana') itens.slice().filter(function (x) { return x.ingressos; }).sort(function (a, b) { return b[medida] - a[medida]; }).slice(0, 5).forEach(function (x, i) { rankSem[x.dia] = i + 1; });
+    var W = largura(el, 1200), H = 300, pl = 44, pr = 10, pt = 34, pb = 30, iw = W - pl - pr, ih = H - pt - pb, n = itens.length;
+    var max = niceMax(Math.max.apply(null, [1].concat(itens.map(function (x) { return x[medida]; }))));
+    var band = iw / n, bw = Math.max(2, Math.min(grao === 'dia' ? 14 : 40, band * 0.72));
+    var y = function (v) { return pt + ih - v / max * ih; };
+    var fY = medida === 'receita' ? Mk : N;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc((medida === 'receita' ? 'Receita' : 'Ingressos') + ' por ' + grao) + '">' + GRAD + grelha(pl, pr, pt, ih, W, max, fY);
+    // marcos
+    if (grao === 'dia') s += rotMarcos(function (d) { var i = DIAS.indexOf(d); return i < 0 ? null : pl + band * i + band / 2; }, pl, W - pr, pt - 24, pt + ih);
+    var meses = {};
+    itens.forEach(function (x, i) {
+      var cx = pl + band * i + band / 2, v = x[medida], h = v ? Math.max(3, v / max * ih) : 0, rk = grao === 'dia' ? rankDia[x.dia] : rankSem[x.dia];
+      var rot = grao === 'dia' ? cap(longo(x.dia)) : 'Semana de ' + dm(x.dia);
+      var t = '<b>' + esc(rot) + '</b>' + N(x.ingressos) + ' ingressos · ' + M(x.receita) + '<br>' + N(x.nPedidos) + ' pedidos' + (rk ? '<br>Pico n.º ' + rk : '');
+      if (x.dia === sel && grao === 'dia') s += '<rect class="sel-r" x="' + (pl + band * i) + '" y="' + pt + '" width="' + band + '" height="' + ih + '" rx="3"/>';
+      if (h) s += '<path d="' + barPath(cx - bw / 2, pt + ih, bw, h, 4) + '" fill="' + (rk ? 'url(#gB)' : '#cfe0f8') + '"/>';
+      if (rk) {
+        var yy = y(v) - 14;
+        s += '<circle class="pin" cx="' + cx + '" cy="' + yy + '" r="10"/><text class="pin-t" x="' + cx + '" y="' + (yy + 4) + '" text-anchor="middle">' + rk + '</text>';
+      }
+      s += '<rect class="hit" tabindex="0" role="button" aria-label="' + esc(rot + ': ' + N(x.ingressos) + ' ingressos') + '" data-dia="' + x.dia + '" x="' + (pl + band * i) + '" y="' + pt + '" width="' + band + '" height="' + ih + '" data-tip="' + esc(t) + '"/>';
+      var mk = x.dia.slice(0, 7);
+      if (!meses[mk] && (grao === 'semana' || +x.dia.slice(8) <= 7 || i === 0)) { meses[mk] = 1; s += '<text x="' + (pl + band * i) + '" y="' + (H - 8) + '">' + esc(fmt(x.dia, { month: 'short' }).replace('.', '')) + '</text>'; }
+    });
+    var mv = media(itens.map(function (x) { return x[medida]; }));
+    if (mv > 0) { var ym = y(mv); s += '<line class="guide" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ym + '" y2="' + ym + '"/><text x="' + (W - pr) + '" y="' + (ym - 6) + '" text-anchor="end" style="fill:var(--blue-600)">média ' + fY(mv) + '</text>'; }
+    el.innerHTML = s + '</svg>';
+
+    // KPIs
+    var vals = serie.map(function (x) { return x.ingressos; }), tot = vals.reduce(function (a, b) { return a + b; }, 0), med = media(vals);
+    var top5 = vals.slice().sort(function (a, b) { return b - a; }).slice(0, 5).reduce(function (a, b) { return a + b; }, 0);
+    var zero = vals.filter(function (v) { return !v; }).length;
+    $('pk-kpis').innerHTML =
+      '<div><div class="l">5 melhores dias</div><div class="v num">' + P(top5 / Math.max(1, tot)) + '<small>dos ingressos</small></div></div>' +
+      '<div><div class="l">Maior pico</div><div class="v num">' + N(pk[0] ? pk[0].ingressos : 0) + '<small>' + (med ? N1((pk[0] ? pk[0].ingressos : 0) / med) + '× a média' : '') + '</small></div></div>' +
+      '<div><div class="l">Dia típico (mediana)</div><div class="v num">' + N1(mediana(vals)) + '<small>ingressos</small></div></div>' +
+      '<div><div class="l">Dias sem vendas</div><div class="v num">' + N(zero) + '<small>de ' + N(vals.length) + '</small></div></div>';
+
+    // tabela dos picos
+    if (!pk.length) { $('pk-tabela').innerHTML = '<p class="empty">Sem dias acima do dobro da média.</p>'; return; }
+    $('pk-tabela').innerHTML = '<table><thead><tr><th class="l">Pico</th><th class="l">Dia</th><th>Ingressos</th><th>vs. média</th><th>Receita</th><th>Pedidos</th><th class="l">Hora mais forte</th><th class="l">Leitura</th></tr></thead><tbody>' +
+      pk.map(function (x, i) {
+        var hs = new Array(24).fill(0); x.rows.forEach(function (r) { hs[r.hora]++; });
+        var bh = hs.indexOf(Math.max.apply(null, hs));
+        var lt = leitura(x, med).filter(function (t) { return !/média diária/.test(t); });
+        return '<tr class="click" data-dia="' + x.dia + '" tabindex="0"><td><span class="rank">' + (i + 1) + '</span></td><td class="l"><b>' + esc(curto(x.dia)) + '</b> <span style="color:var(--ink-3)">' + esc(WDc[(dt(x.dia).getUTCDay() + 6) % 7]) + '</span></td><td><b>' + N(x.ingressos) + '</b></td><td>' + N1(x.ingressos / med) + '×</td><td>' + M(x.receita) + '</td><td>' + N(x.nPedidos) + '</td><td class="l">' + hh(bh) + ' <span style="color:var(--ink-3)">(' + N(hs[bh]) + ')</span></td><td class="wrap">' + esc(lt.join(' ') || 'Sem padrão claro nos dados.') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  // ---------- calendário ----------
+  function nivel(v) { return !v ? 0 : v < 5 ? 1 : v < 10 ? 2 : v < 20 ? 3 : 4; }
+  function renderCalendario(serie) {
+    var m = {}; serie.forEach(function (x) { m[x.dia] = x; });
+    var ini = dt(INICIO); ini.setUTCDate(ini.getUTCDate() - (ini.getUTCDay() + 6) % 7);
+    var fim = dt(EVENTO.data); fim.setUTCDate(fim.getUTCDate() + (7 - fim.getUTCDay()) % 7);
+    var nSem = Math.round((fim - ini) / 864e5 / 7) + 1;
+    var el = $('cal');
+    el.style.gridTemplateColumns = '34px repeat(' + nSem + ', minmax(14px, 1fr))';
+    el.style.gridTemplateRows = '14px repeat(7, auto)';
+    var html = '<span></span>' + WDc.map(function (w, i) { return '<span class="wd">' + (i % 2 ? '' : w) + '</span>'; }).join('');
+    var mesVisto = {};
+    for (var c = new Date(ini), w = 0; c <= fim; w++) {
+      var seg = iso(c), mk = seg.slice(0, 7), last = soma(seg, 6);
+      var mLabel = '';
+      if (!mesVisto[last.slice(0, 7)] && +last.slice(8) <= 7) { mesVisto[last.slice(0, 7)] = 1; mLabel = fmt(last, { month: 'short' }).replace('.', ''); }
+      if (w === 0) { mesVisto[mk] = 1; mLabel = fmt(seg, { month: 'short' }).replace('.', ''); }
+      html += '<span class="mo">' + esc(mLabel) + '</span>';
+      for (var k = 0; k < 7; k++) {
+        var d = iso(c), x = m[d];
+        if (d === EVENTO.data) html += '<span class="cell ev" data-tip="' + esc('<b>' + cap(longo(d)) + '</b>Dia do evento, ' + EVENTO.hora) + '">' + ico('star') + '</span>';
+        else if (d > HOJE && d < EVENTO.data) html += '<span class="cell fut" data-tip="' + esc('<b>' + cap(longo(d)) + '</b>Ainda por acontecer') + '"></span>';
+        else if (!x) html += '<span class="cell out" aria-hidden="true"></span>';
+        else html += '<button type="button" class="cell l' + nivel(x.ingressos) + (d === sel ? ' sel' : '') + (d === HOJE ? ' today' : '') + '" data-dia="' + d + '" aria-pressed="' + (d === sel) + '" aria-label="' + esc(cap(longo(d)) + ': ' + N(x.ingressos) + ' ingressos') + '" data-tip="' + esc('<b>' + cap(longo(d)) + '</b>' + N(x.ingressos) + ' ingressos · ' + M(x.receita)) + '"></button>';
+        c.setUTCDate(c.getUTCDate() + 1);
+      }
+    }
+    el.innerHTML = html;
+    $('cal-n').textContent = 'Dia ' + N(DIAS.length) + ' · faltam ' + N(Math.max(0, difDias(HOJE, EVENTO.data))) + ' dias';
+    $('cal-leg').innerHTML = 'Ingressos por dia: <i class="l0"></i>0 <i class="l1"></i>1–4 <i class="l2"></i>5–9 <i class="l3"></i>10–19 <i class="l4"></i>20 ou mais <span style="margin-left:8px;display:inline-flex;align-items:center;gap:6px"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Evento</span>';
+    var vals = serie.map(function (x) { return x.ingressos; });
+    var fds = serie.filter(function (x) { var w = (dt(x.dia).getUTCDay() + 6) % 7; return w >= 5; }), uteis = serie.filter(function (x) { var w = (dt(x.dia).getUTCDay() + 6) % 7; return w < 5; });
+    var comV = vals.filter(function (v) { return v; }).length;
+    var seq = 0, sq = 0; vals.forEach(function (v) { sq = v ? sq + 1 : 0; seq = Math.max(seq, sq); });
+    $('camp').innerHTML =
+      '<div><div class="l">Dias com vendas</div><div class="v num">' + N(comV) + '<small>de ' + N(vals.length) + '</small></div></div>' +
+      '<div><div class="l">Maior série seguida</div><div class="v num">' + N(seq) + '<small>dias com vendas</small></div></div>' +
+      '<div><div class="l">Dias úteis</div><div class="v num">' + N1(media(uteis.map(function (x) { return x.ingressos; }))) + '<small>por dia</small></div></div>' +
+      '<div><div class="l">Fins de semana</div><div class="v num">' + N1(media(fds.map(function (x) { return x.ingressos; }))) + '<small>por dia</small></div></div>';
+  }
+  function stat(l, v, hl) { return '<div class="stat' + (hl ? ' hl' : '') + '"><div class="l">' + esc(l) + '</div><div class="v num">' + v + '</div></div>'; }
+  function renderRaio(serie) {
+    var x = serie.filter(function (s) { return s.dia === sel; })[0]; if (!x) return;
+    var med = media(serie.map(function (s) { return s.ingressos; }));
+    var pk = picos(serie), rk = pk.map(function (p) { return p.dia; }).indexOf(x.dia) + 1;
+    $('r-dia').textContent = longo(x.dia);
+    var tags = [];
+    if (rk) tags.push('<span class="tag hot">Pico n.º ' + rk + '</span>');
+    if (x.dia === HOJE) tags.push('<span class="tag solid">Dia da exportação</span>');
+    MARCOS.forEach(function (mk) { if (mk.dia === x.dia) tags.push('<span class="tag">' + esc(mk.rot) + '</span>'); });
+    $('r-tags').innerHTML = tags.join('');
+    $('r-stats').innerHTML = stat('Ingressos', N(x.ingressos), true) + stat('Receita (MT)', N(x.receita)) + stat('Pedidos', N(x.nPedidos)) +
+      stat('Ingressos por pedido', x.nPedidos ? N1(x.ingressos / x.nPedidos) : '—') + stat('vs. média diária', med ? N1(x.ingressos / med) + '×' : '—') + stat('Preço médio (MT)', x.ingressos ? N(x.receita / x.ingressos) : '—');
+    // por hora
+    var hs = new Array(24).fill(0); x.rows.forEach(function (r) { hs[r.hora]++; });
+    var el = $('ch-hora'), W = largura(el, 420), H = 170, pl = 26, pr = 4, pt = 16, pb = 22, iw = W - pl - pr, ih = H - pt - pb, band = iw / 24, bw = Math.max(3, band * 0.7);
+    var max = niceMax(Math.max.apply(null, hs.concat([1]))), topH = Math.max.apply(null, hs);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ingressos por hora neste dia">' + GRAD + grelha(pl, pr, pt, ih, W, max, N);
+    hs.forEach(function (v, h) {
+      var cx = pl + band * h + band / 2, hgt = v ? Math.max(3, v / max * ih) : 0;
+      if (hgt) s += '<path d="' + barPath(cx - bw / 2, pt + ih, bw, hgt, 3) + '" fill="' + (v === topH ? 'url(#gB)' : '#cfe0f8') + '"/>';
+      if (v === topH && v) s += '<text class="cap" x="' + cx + '" y="' + (pt + ih - hgt - 5) + '" text-anchor="middle">' + v + '</text>';
+      s += '<rect class="hit" x="' + (pl + band * h) + '" y="' + pt + '" width="' + band + '" height="' + ih + '" data-tip="' + esc('<b>' + hh(h) + '–' + hh(h + 1) + '</b>' + N(v) + ' ingressos') + '"/>';
+      if (h % 3 === 0) s += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + hh(h) + '</text>';
+    });
+    el.innerHTML = x.ingressos ? s + '</svg>' : '<p class="empty">Sem vendas neste dia.</p>';
+    // mistura
+    var tp = {}; x.rows.forEach(function (r) { tp[r.tipo] = (tp[r.tipo] || 0) + 1; });
+    var itens = Object.keys(tp).map(function (k) { var t = TIPOS[k]; return { nome: nomeTipo(t), n: tp[k], sector: t.sector }; });
+    hbars($('r-mix'), itens, 'ingressos', 'Sem vendas neste dia.');
+    var lt = leitura(x, med);
+    $('r-why').innerHTML = lt.map(function (t) { return '<li>' + ico('bolt') + '<span>' + esc(t) + '</span></li>'; }).join('');
+  }
+  function escolher(d, rolar) {
+    sel = d; var serie = porDia(R);
+    renderCalendario(serie); renderRaio(serie); renderPicos(serie);
+    if (rolar) $('raio').scrollIntoView({ block: 'nearest' });
+  }
+
+  function hbars(el, itens, unidade, vazio, corFn) {
+    var v = itens.filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    if (!v.length) { el.innerHTML = '<p class="empty">' + esc(vazio) + '</p>'; return; }
+    var tot = v.reduce(function (a, x) { return a + x.n; }, 0), max = v[0].n;
+    el.innerHTML = '<div class="hb">' + v.map(function (x) {
+      var cor = x.sector ? COR[x.sector] : (corFn ? corFn(x) : 'var(--blue-500)');
+      return '<div class="hb-row" tabindex="0" data-tip="' + esc('<b>' + esc(x.nome) + '</b>' + N(x.n) + ' ' + unidade + ' · ' + P(x.n / tot) + (x.extra ? '<br>' + x.extra : '')) + '"><span class="n">' + esc(x.nome) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span><span class="track"><span class="b" style="background:' + cor + ';width:calc(' + (x.n / max * 100).toFixed(1) + '% - 72px)"></span><span class="val num">' + N(x.n) + '<small>' + P(x.n / tot) + '</small></span></span></div>';
+    }).join('') + '</div>';
+  }
+
+  // ---------- quando compram ----------
+  function linhasBase() {
+    if (!semPicos) return R;
+    var pk = {}; picos(porDia(R)).forEach(function (x) { pk[x.dia] = 1; });
+    return R.filter(function (r) { return !pk[r.dia]; });
+  }
+  function renderQuando() {
+    var rows = linhasBase();
+    var g = []; for (var w = 0; w < 7; w++) g.push(new Array(24).fill(0));
+    rows.forEach(function (r) { g[r.wd][r.hora]++; });
+    var max = Math.max(1, Math.max.apply(null, g.map(function (l) { return Math.max.apply(null, l); })));
+    var html = '<span></span>'; for (var h = 0; h < 24; h++) html += '<span class="h">' + (h % 3 === 0 ? h : '') + '</span>';
+    g.forEach(function (l, w) {
+      html += '<span class="w">' + WDc[w] + '</span>';
+      l.forEach(function (v, h) {
+        var a = v / max, bg = v ? 'rgba(28, 92, 196,' + (0.12 + a * 0.88).toFixed(2) + ')' : 'var(--shell)';
+        html += '<span class="c" style="background:' + bg + '" data-tip="' + esc('<b>' + cap(WD[w]) + ', ' + hh(h) + '–' + hh(h + 1) + '</b>' + N(v) + ' ingressos') + '"></span>';
+      });
+    });
+    $('hm-wh').innerHTML = html;
+    // por hora (total)
+    var hs = new Array(24).fill(0); rows.forEach(function (r) { hs[r.hora]++; });
+    var el = $('ch-horas'), W = largura(el, 700), H = 170, pl = 34, pr = 4, pt = 16, pb = 22, iw = W - pl - pr, ih = H - pt - pb, band = iw / 24, bw = Math.max(3, band * 0.66);
+    var mx = niceMax(Math.max.apply(null, hs.concat([1])));
+    var top3 = hs.slice().sort(function (a, b) { return b - a; })[2];
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ingressos por hora do dia">' + GRAD + grelha(pl, pr, pt, ih, W, mx, N);
+    hs.forEach(function (v, h) {
+      var cx = pl + band * h + band / 2, hgt = v ? Math.max(3, v / mx * ih) : 0, hl = v >= top3 && v > 0;
+      if (hgt) s += '<path d="' + barPath(cx - bw / 2, pt + ih, bw, hgt, 3) + '" fill="' + (hl ? 'url(#gB)' : '#cfe0f8') + '"/>';
+      if (hl) s += '<text class="cap" x="' + cx + '" y="' + (pt + ih - hgt - 5) + '" text-anchor="middle">' + N(v) + '</text>';
+      s += '<rect class="hit" x="' + (pl + band * h) + '" y="' + pt + '" width="' + band + '" height="' + ih + '" data-tip="' + esc('<b>' + hh(h) + '–' + hh(h + 1) + '</b>' + N(v) + ' ingressos · ' + P(v / Math.max(1, rows.length))) + '"/>';
+      if (h % 2 === 0) s += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + h + 'h</text>';
+    });
+    el.innerHTML = s + '</svg>';
+    // por dia da semana (média por ocorrência)
+    var oc = new Array(7).fill(0), tot = new Array(7).fill(0);
+    var pkD = {}; if (semPicos) picos(porDia(R)).forEach(function (x) { pkD[x.dia] = 1; });
+    DIAS.forEach(function (d) { if (!pkD[d]) oc[(dt(d).getUTCDay() + 6) % 7]++; });
+    rows.forEach(function (r) { tot[r.wd]++; });
+    var av = tot.map(function (t, i) { return oc[i] ? t / oc[i] : 0; });
+    var mxW = Math.max.apply(null, av), mnW = Math.min.apply(null, av);
+    var el2 = $('ch-semana'), W2 = largura(el2, 420), H2 = 190, pl2 = 30, pr2 = 4, pt2 = 18, pb2 = 24, iw2 = W2 - pl2 - pr2, ih2 = H2 - pt2 - pb2, band2 = iw2 / 7, bw2 = Math.min(44, band2 * 0.62);
+    var mx2 = niceMax(Math.max(1, mxW));
+    var s2 = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '" role="img" aria-label="Média de ingressos por dia da semana">' + GRAD + grelha(pl2, pr2, pt2, ih2, W2, mx2, N1);
+    av.forEach(function (v, i) {
+      var cx = pl2 + band2 * i + band2 / 2, hgt = v ? Math.max(3, v / mx2 * ih2) : 0;
+      if (hgt) s2 += '<path d="' + barPath(cx - bw2 / 2, pt2 + ih2, bw2, hgt, 10) + '" fill="' + (v === mxW ? 'url(#gB)' : '#cfe0f8') + '"' + (v === mxW ? '' : ' stroke="#b9d2f5"') + '/>';
+      s2 += '<text class="cap" x="' + cx + '" y="' + (pt2 + ih2 - hgt - 6) + '" text-anchor="middle">' + N1(v) + '</text>';
+      s2 += '<rect class="hit" x="' + (pl2 + band2 * i) + '" y="' + pt2 + '" width="' + band2 + '" height="' + ih2 + '" data-tip="' + esc('<b>' + cap(WD[i]) + '</b>' + N1(v) + ' ingressos em média<br>' + N(tot[i]) + ' no total em ' + N(oc[i]) + ' ' + WD[i] + (oc[i] === 1 ? '' : 's')) + '"/>';
+      s2 += '<text x="' + cx + '" y="' + (H2 - 6) + '" text-anchor="middle">' + WDc[i] + '</text>';
+    });
+    el2.innerHTML = s2 + '</svg>';
+    $('best-sub').textContent = 'Média de ingressos por dia da semana' + (semPicos ? ', sem os dias de pico' : '');
+    // melhores janelas de 3 horas
+    var jan = []; for (var h0 = 0; h0 < 22; h0++) jan.push({ h: h0, v: hs[h0] + hs[h0 + 1] + hs[h0 + 2] });
+    jan.sort(function (a, b) { return b.v - a.v; });
+    var esc2 = []; jan.forEach(function (j) { if (esc2.length < 2 && esc2.every(function (e) { return Math.abs(e.h - j.h) >= 3; })) esc2.push(j); });
+    var iMax = av.indexOf(mxW), iMin = av.indexOf(mnW);
+    $('best').innerHTML = esc2.map(function (j, i) {
+      return '<div><b>' + (i ? 'Segunda melhor janela' : 'Melhor janela') + ': ' + hh(j.h) + '–' + hh(j.h + 3) + '</b><span>' + P(j.v / Math.max(1, rows.length)) + ' dos ingressos em 3 horas</span><strong class="num">' + N(j.v) + '</strong></div>';
+    }).join('') +
+      '<div><b>Dia mais forte: ' + esc(WD[iMax]) + '</b><span>Dia mais fraco: ' + esc(WD[iMin]) + ' (' + N1(mnW) + ' por dia)</span><strong class="num">' + N1(mxW) + '</strong></div>';
+  }
+
+  // ---------- ritmo ----------
+  function renderRitmo(serie) {
+    var el = $('ch-ritmo');
+    var secs = filtro === 'todos' ? ['C', 'B', 'A'] : [filtro];
+    var acc = {}, cum = secs.map(function () { return []; });
+    secs.forEach(function (s) { acc[s] = 0; });
+    var porS = {}; serie.forEach(function (x) { porS[x.dia] = { A: 0, B: 0, C: 0 }; x.rows.forEach(function (r) { porS[x.dia][r.sector]++; }); });
+    DIAS.forEach(function (d, i) { secs.forEach(function (s, k) { acc[s] += porS[d][s]; cum[k].push(acc[s]); }); });
+    var total = DIAS.map(function (d, i) { return secs.reduce(function (a, s, k) { return a + cum[k][i]; }, 0); });
+    var prev = previsao(serie);
+    var diasT = difDias(INICIO, EVENTO.data) + 1;
+    var finalA = total[total.length - 1] + prev.alto;
+    var W = largura(el, 1200), H = 300, pl = 44, pr = 96, pt = 18, pb = 30, iw = W - pl - pr, ih = H - pt - pb;
+    var max = niceMax(finalA);
+    var x = function (i) { return pl + i / (diasT - 1) * iw; }, y = function (v) { return pt + ih - v / max * ih; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ingressos acumulados por sector">' + grelha(pl, pr, pt, ih, W, max, N);
+    // áreas empilhadas
+    var base = DIAS.map(function () { return 0; });
+    secs.forEach(function (sct, k) {
+      var top = base.map(function (b, i) { return b + cum[k][i]; });
+      var d = 'M' + x(0) + ',' + y(top[0]);
+      top.forEach(function (v, i) { d += 'L' + x(i) + ',' + y(v); });
+      for (var i = base.length - 1; i >= 0; i--) d += 'L' + x(i) + ',' + y(base[i]);
+      s += '<path d="' + d + 'Z" fill="' + HEX[sct] + '" fill-opacity="' + (sct === 'C' ? .9 : .85) + '"/>';
+      base = top;
+    });
+    // marcos
+    s += rotMarcos(function (d) { var i = DIAS.indexOf(d); return i < 0 ? null : x(i); }, pl, W - pr, pt + 2, pt + ih);
+    // projeção
+    var li = DIAS.length - 1, xe = x(diasT - 1), v0 = total[li];
+    s += '<path d="M' + x(li) + ',' + y(v0) + 'L' + xe + ',' + y(v0 + prev.alto) + 'L' + xe + ',' + y(v0 + prev.baixo) + 'Z" fill="#2f7be5" fill-opacity=".12"/>';
+    s += '<line x1="' + x(li) + '" y1="' + y(v0) + '" x2="' + xe + '" y2="' + y(v0 + (prev.alto + prev.baixo) / 2) + '" stroke="#1c5cc4" stroke-width="2" stroke-dasharray="5 4"/>';
+    s += '<circle cx="' + x(li) + '" cy="' + y(v0) + '" r="5" fill="#fff" stroke="#123a85" stroke-width="2.5"/>';
+    s += '<text class="cap" x="' + (x(li) - 8) + '" y="' + (y(v0) - 10) + '" text-anchor="end">' + N(v0) + ' hoje</text>';
+    s += '<g transform="translate(' + xe + ',' + y(v0 + prev.alto) + ')"><path d="M0,-9C.5,-4 4,-.5 9,0C4,.5 .5,4 0,9C-.5,4 -4,.5 -9,0C-4,-.5 -.5,-4 0,-9Z" fill="#e2312f"/></g>';
+    s += '<text class="cap" x="' + (xe + 14) + '" y="' + (y(v0 + prev.alto) - 4) + '">' + N(v0 + prev.baixo) + '–' + N(v0 + prev.alto) + '</text><text x="' + (xe + 14) + '" y="' + (y(v0 + prev.alto) + 12) + '">a ' + esc(dm(EVENTO.data)) + '</text>';
+    // eixo
+    var vistos = {};
+    for (var i2 = 0; i2 < diasT; i2++) { var d2 = soma(INICIO, i2); if (+d2.slice(8) === 1 || i2 === 0) { if (vistos[d2.slice(0, 7)]) continue; vistos[d2.slice(0, 7)] = 1; s += '<text x="' + x(i2) + '" y="' + (H - 8) + '">' + esc(fmt(d2, { month: 'short' }).replace('.', '')) + '</text>'; } }
+    // alvos de hover (semanais para leveza)
+    for (var j = 0; j < DIAS.length; j++) {
+      var lbl = '<b>' + cap(longo(DIAS[j])) + '</b>' + secs.slice().reverse().map(function (sc) { var k = secs.indexOf(sc); return 'Sector ' + sc + ': ' + N(cum[k][j]); }).join('<br>') + '<br>Total: ' + N(total[j]);
+      s += '<rect class="hit" x="' + (x(j) - iw / diasT / 2) + '" y="' + pt + '" width="' + (iw / diasT) + '" height="' + ih + '" data-tip="' + esc(lbl) + '"/>';
+    }
+    el.innerHTML = s + '</svg>';
+    $('rt-leg').innerHTML = secs.slice().reverse().map(function (sc) { return '<span><i style="background:' + COR[sc] + ';border-radius:3px"></i>Sector ' + sc + '</span>'; }).join('') + '<span><i style="background:transparent;border:2px dashed var(--blue-600);border-radius:3px"></i>Previsão</span>';
+    // ritmo por fase
+    var r14 = prev.rMedia;
+    var r30 = media(serie.slice(-31, -1).map(function (z) { return z.ingressos; }));
+    var r1 = media(serie.slice(0, 30).map(function (z) { return z.ingressos; }));
+    $('rt-kpis').innerHTML =
+      '<div><div class="l">Primeiros 30 dias</div><div class="v num">' + N1(r1) + '<small>por dia</small></div></div>' +
+      '<div><div class="l">Últimos 30 dias</div><div class="v num">' + N1(r30) + '<small>por dia</small></div></div>' +
+      '<div><div class="l">Últimos 14 dias</div><div class="v num">' + N1(r14) + '<small>por dia</small></div></div>';
+  }
+
+  // ---------- preços ----------
+  function renderPrecos() {
+    var tp = {}; R.forEach(function (r) { var t = tp[r.tipo] || (tp[r.tipo] = { n: 0, rec: 0, prim: r.dia, ult: r.dia }); t.n++; t.rec += r.preco; if (r.dia < t.prim) t.prim = r.dia; if (r.dia > t.ult) t.ult = r.dia; });
+    var tot = R.length, totR = R.reduce(function (a, r) { return a + r.preco; }, 0);
+    var ks = Object.keys(tp).sort(function (a, b) { return TIPOS[a].sector < TIPOS[b].sector ? -1 : TIPOS[a].sector > TIPOS[b].sector ? 1 : tp[b].n - tp[a].n; });
+    $('tipos').innerHTML = '<table><thead><tr><th class="l">Tipo</th><th>Preço</th><th>Ingressos</th><th>Receita</th><th class="l">Período de venda</th><th class="l">Estado</th></tr></thead><tbody>' +
+      ks.map(function (k) {
+        var t = TIPOS[k], x = tp[k], parado = difDias(x.ult, HOJE);
+        var est = t.mod === 'Black Friday' ? '<span class="pill">Terminou</span>' : t.mod === 'Incluído no pack' || t.mod === 'Pack 10 pessoas' ? '<span class="pill">Por pedido</span>' : parado <= 3 ? '<span class="pill good">A vender</span>' : parado <= 14 ? '<span class="pill warn">Parado · ' + parado + ' dias</span>' : '<span class="pill crit">Parou a ' + curto(x.ult) + '</span>';
+        return '<tr><td class="l"><span class="sw" style="background:' + COR[t.sector] + '"></span>' + esc(nomeTipo(t)) + '</td><td>' + (t.preco ? M(t.preco) : '—') + '</td><td><b>' + N(x.n) + '</b> <span style="color:var(--ink-3)">' + P(x.n / Math.max(1, tot)) + '</span></td><td>' + M(x.rec) + ' <span style="color:var(--ink-3)">' + P(x.rec / Math.max(1, totR)) + '</span></td><td class="l">' + (x.prim === x.ult ? curto(x.prim) : curto(x.prim) + ' – ' + curto(x.ult)) + '</td><td class="l">' + est + '</td></tr>';
+      }).join('') + '</tbody><tfoot><tr><td class="l">Total</td><td></td><td>' + N(tot) + '</td><td>' + M(totR) + '</td><td></td><td></td></tr></tfoot></table>';
+    // qualidade: pedidos com pack e outros ingressos pagos
+    var ped = {}; TODAS.forEach(function (r) { (ped[r.pedido] = ped[r.pedido] || []).push(r); });
+    var notas = [];
+    Object.keys(ped).forEach(function (k) {
+      var rs = ped[k]; if (!rs.some(function (r) { return r.mod === 'Pack 10 pessoas'; })) return;
+      var extra = rs.filter(function (r) { return r.mod !== 'Pack 10 pessoas' && r.preco > 0; });
+      if (extra.length) notas.push('O pedido de ' + curto(rs[0].dia) + ' com um pack de 10 pessoas tem também <b>' + N(extra.length) + ' ingressos ' + esc(nomeTipo(TIPOS[extra[0].tipo])) + ' cobrados à parte (' + M(extra.reduce(function (a, r) { return a + r.preco; }, 0)) + ')</b>. No outro pack, os 9 lugares extra vêm a 0 MT. Vale confirmar com a bilheteira se este valor é real ou duplicado.');
+    });
+    $('qualidade').innerHTML = notas.map(function (n) { return '<div class="note">' + n + '</div>'; }).join('');
+
+    // efeito das promoções (Sectores A e B)
+    var ab = porDia(TODAS.filter(function (r) { return r.sector !== 'C'; }));
+    var promo = MARCOS.filter(function (m) { return m.rot === 'Promo 15%'; })[0], bf = MARCOS.filter(function (m) { return m.rot === 'Black Friday'; })[0];
+    var fase = function (a, b) { var v = ab.filter(function (x) { return x.dia >= a && x.dia <= b; }); return { m: media(v.map(function (x) { return x.ingressos; })), n: v.reduce(function (t, x) { return t + x.ingressos; }, 0), d: v.length, rec: v.reduce(function (t, x) { return t + x.receita; }, 0) }; };
+    var fases = [];
+    if (promo) {
+      var antes = fase(soma(promo.dia, -30), soma(promo.dia, -1));
+      fases.push({ nome: '30 dias antes da promo', sub: dm(soma(promo.dia, -30)) + ' – ' + dm(soma(promo.dia, -1)), f: antes });
+      fases.push({ nome: 'Com a promo 15%', sub: dm(promo.dia) + ' – ' + dm(soma(bf ? bf.dia : HOJE, -1)), f: fase(promo.dia, soma(bf ? bf.dia : HOJE, -1)) });
+    }
+    if (bf) { fases.push({ nome: 'Black Friday', sub: dm(bf.dia) + ', 18h–24h', f: fase(bf.dia, bf.dia), hl: true }); fases.push({ nome: 'Depois', sub: dm(soma(bf.dia, 1)) + ' – ' + dm(HOJE), f: fase(soma(bf.dia, 1), HOJE) }); }
+    var el = $('ch-promo'), W = largura(el, 440), H = 250, pl = 30, pr = 4, pt = 20, pb = 40, iw = W - pl - pr, ih = H - pt - pb, n = fases.length || 1, band = iw / n, bw = Math.min(56, band * 0.6);
+    var mx = niceMax(Math.max.apply(null, fases.map(function (f) { return f.f.m; }).concat([1])));
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ingressos por dia nos Sectores A e B, por fase">' + GRAD + grelha(pl, pr, pt, ih, W, mx, N1);
+    fases.forEach(function (f, i) {
+      var cx = pl + band * i + band / 2, h = f.f.m ? Math.max(3, f.f.m / mx * ih) : 0;
+      if (h) s += '<path d="' + barPath(cx - bw / 2, pt + ih, bw, h, 10) + '" fill="' + (f.hl ? 'url(#gB)' : i === 1 ? 'url(#gP)' : '#cfe0f8') + '"/>';
+      s += '<text class="cap" x="' + cx + '" y="' + (pt + ih - h - 6) + '" text-anchor="middle">' + N1(f.f.m) + '</text>';
+      s += '<text x="' + cx + '" y="' + (H - 22) + '" text-anchor="middle" style="fill:var(--ink)">' + esc(f.nome.replace('30 dias antes da promo', 'Antes')) + '</text><text x="' + cx + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(f.sub.split(',')[0]) + '</text>';
+      s += '<rect class="hit" x="' + (pl + band * i) + '" y="' + pt + '" width="' + band + '" height="' + ih + '" data-tip="' + esc('<b>' + f.nome + '</b>' + f.sub + '<br>' + N1(f.f.m) + ' ingressos por dia (' + N(f.f.n) + ' em ' + N(f.f.d) + ' dias)<br>' + M(f.f.rec)) + '"/>';
+    });
+    el.innerHTML = s + '</svg>';
+    var bfRows = TODAS.filter(function (r) { return r.mod === 'Black Friday'; });
+    var bfDesc = bfRows.reduce(function (a, r) { return a + (PRECO_NORMAL[r.sector] - r.preco); }, 0);
+    var prRows = TODAS.filter(function (r) { return r.mod === 'Promo 15%'; });
+    var cs = TODAS.filter(function (r) { return r.sector === 'C'; }), csR = cs.reduce(function (a, r) { return a + r.preco; }, 0), totAll = TODAS.reduce(function (a, r) { return a + r.preco; }, 0);
+    $('promo-dl').innerHTML =
+      (fases.length >= 2 ? '<dt>Promo 15% vs. 30 dias antes</dt><dd class="num">' + (fases[0].f.m ? (fases[1].f.m >= fases[0].f.m ? '+' : '') + P(fases[1].f.m / fases[0].f.m - 1) : '—') + ' por dia</dd>' : '') +
+      '<dt>Ingressos com promo 15%</dt><dd class="num">' + N(prRows.length) + '</dd>' +
+      (bf ? '<dt>Black Friday em 6 horas</dt><dd class="num">' + N(bfRows.length) + ' ingressos</dd><dt>Desconto dado na Black Friday</dt><dd class="num">' + M(bfDesc) + '</dd>' : '') +
+      '<dd class="sep"></dd>' +
+      '<dt>Sector C (' + M(PRECO_NORMAL.C || 0) + ')</dt><dd class="num">' + P(cs.length / Math.max(1, TODAS.length)) + ' dos ingressos · ' + P(csR / Math.max(1, totAll)) + ' da receita</dd>';
+  }
+
+  // ---------- compradores ----------
+  function renderCompradores() {
+    var ped = {}; R.forEach(function (r) { ped[r.pedido] = (ped[r.pedido] || 0) + 1; });
+    var tamanhos = Object.keys(ped).map(function (k) { return ped[k]; });
+    var nP = tamanhos.length;
+    var faixas = [['1 ingresso', function (n) { return n === 1; }], ['2 ingressos', function (n) { return n === 2; }], ['3 a 4', function (n) { return n >= 3 && n <= 4; }], ['5 a 9', function (n) { return n >= 5 && n <= 9; }], ['10 ou mais', function (n) { return n >= 10; }]];
+    $('tam').innerHTML = '';
+    var itens = faixas.map(function (f) { var v = tamanhos.filter(f[1]); return { nome: f[0], n: v.length, extra: N(v.reduce(function (a, b) { return a + b; }, 0)) + ' ingressos' }; });
+    hbars($('tam'), itens, 'pedidos', 'Sem pedidos.');
+    // ordenar por faixa e não por tamanho: hbars ordena; manter
+    var comp = {}; R.forEach(function (r) { (comp[r.comprador] = comp[r.comprador] || {})[r.pedido] = 1; });
+    var nC = Object.keys(comp).length, rep = Object.keys(comp).filter(function (k) { return Object.keys(comp[k]).length > 1; }).length;
+    var pares = tamanhos.filter(function (n) { return n === 2; }).length;
+    $('cmp-v').innerHTML = N(nC) + '<small>compradores</small>';
+    $('cmp-dl').innerHTML =
+      '<dt>Compraram mais de uma vez</dt><dd class="num">' + N(rep) + ' <span style="color:var(--ink-3);font-weight:500">' + P(rep / Math.max(1, nC)) + '</span></dd>' +
+      '<dt>Ingressos por comprador</dt><dd class="num">' + N1(R.length / Math.max(1, nC)) + '</dd>' +
+      '<dt>Pedidos em par (2 ingressos)</dt><dd class="num">' + P(pares / Math.max(1, nP)) + '</dd>' +
+      '<dt>Ingressos por pedido</dt><dd class="num">' + N1(R.length / Math.max(1, nP)) + '</dd>';
+    // operadora por comprador (primeira linha de cada)
+    var opC = {}; R.forEach(function (r) { if (!(r.comprador in opC)) opC[r.comprador] = r.op; });
+    var cont = { V: 0, M: 0, T: 0, X: 0 }; Object.keys(opC).forEach(function (k) { cont[opC[k]]++; });
+    var nomes = { V: ['Vodacom', '84 / 85 · M-Pesa'], M: ['Movitel', '86 / 87 · e-Mola'], T: ['Tmcel', '82 / 83 · mKesh'], X: ['Outro', 'estrangeiro ou inválido'] };
+    var cores = { V: 'var(--blue-700)', M: 'var(--blue-500)', T: 'var(--blue-300)', X: 'var(--line-2)' };
+    hbars($('ops'), ['V', 'M', 'T', 'X'].map(function (k) { return { nome: nomes[k][0], sub: nomes[k][1], n: cont[k], k: k }; }), 'compradores', 'Sem números.', function (x) { return cores[x.k]; });
+  }
+
+  // ---------- estratégia ----------
+  function renderEstrategia(serie) {
+    var vals = serie.map(function (x) { return x.ingressos; }), tot = vals.reduce(function (a, b) { return a + b; }, 0), med = media(vals), md = mediana(vals);
+    var pk = picos(serie), top5 = vals.slice().sort(function (a, b) { return b - a; }).slice(0, 5).reduce(function (a, b) { return a + b; }, 0);
+    var oc = new Array(7).fill(0), totW = new Array(7).fill(0); var pkD = {}; pk.forEach(function (x) { pkD[x.dia] = 1; });
+    var base = R.filter(function (r) { return !pkD[r.dia]; });
+    var hs = new Array(24).fill(0); base.forEach(function (r) { hs[r.hora]++; });
+    var jan = []; for (var h0 = 0; h0 < 22; h0++) jan.push({ h: h0, v: hs[h0] + hs[h0 + 1] + hs[h0 + 2] });
+    jan.sort(function (a, b) { return b.v - a.v; });
+    var js = []; jan.forEach(function (j) { if (js.length < 2 && js.every(function (e) { return Math.abs(e.h - j.h) >= 3; })) js.push(j); });
+    js.sort(function (a, b) { return a.h - b.h; });
+    var antes = function (h) { return (h - 1 < 10 ? '0' : '') + (h - 1) + 'h30'; };
+    var noite = hs.slice(18, 24).reduce(function (a, b) { return a + b; }, 0);
+    DIAS.forEach(function (d) { if (!pkD[d]) oc[(dt(d).getUTCDay() + 6) % 7]++; });
+    R.forEach(function (r) { if (!pkD[r.dia]) totW[r.wd]++; });
+    var av = totW.map(function (t, i) { return oc[i] ? t / oc[i] : 0; }), iMax = av.indexOf(Math.max.apply(null, av)), iMin = av.indexOf(Math.min.apply(null, av));
+    var ped = {}; R.forEach(function (r) { ped[r.pedido] = (ped[r.pedido] || 0) + 1; });
+    var tam = Object.keys(ped).map(function (k) { return ped[k]; }), pares = tam.filter(function (n) { return n === 2; }).length, grandes = tam.filter(function (n) { return n >= 5; }).length;
+    var comp = {}; R.forEach(function (r) { (comp[r.comprador] = comp[r.comprador] || {})[r.pedido] = 1; });
+    var nC = Object.keys(comp).length, rep = Object.keys(comp).filter(function (k) { return Object.keys(comp[k]).length > 1; }).length;
+    var bfRows = R.filter(function (r) { return r.mod === 'Black Friday'; }), bfDesc = bfRows.reduce(function (a, r) { return a + (PRECO_NORMAL[r.sector] - r.preco); }, 0);
+    var prev = previsao(serie);
+    // efeito fim/início do mês (dia 25 a 5), sem os dias da abertura
+    var fm = [], resto = [];
+    serie.forEach(function (x) { if (difDias(ABERTURA, x.dia) >= 0 && difDias(ABERTURA, x.dia) <= 1) return; var dd = +x.dia.slice(8); (dd >= 25 || dd <= 5 ? fm : resto).push(x.ingressos); });
+    var rFm = media(fm) / Math.max(0.01, media(resto));
+    var opC = {}; R.forEach(function (r) { if (!(r.comprador in opC)) opC[r.comprador] = r.op; });
+    var nV = Object.keys(opC).filter(function (k) { return opC[k] === 'V'; }).length, nM = Object.keys(opC).filter(function (k) { return opC[k] === 'M'; }).length;
+    var cMk = MARCOS.filter(function (m) { return m.sector === 'C'; })[0];
+
+    var recs = [];
+    recs.push({ t: 'As vendas acontecem em picos, não em fluxo', f: 'Os 5 melhores dias somam <b>' + P(top5 / Math.max(1, tot)) + '</b> dos ingressos. Num dia típico vendem-se <b>' + N1(md) + '</b>; no maior pico, <b>' + N(pk[0] ? pk[0].ingressos : 0) + '</b>. Cada pico coincide com um gatilho: abertura, uma ação ao fim da tarde, um cupão com prazo.', a: '<b>Um gatilho por dia até ' + dm(EVENTO.data) + '</b>: vídeo do Deive, contagem decrescente, "últimos lugares", oferta com hora para acabar. Comunicação sem prazo não move vendas.' });
+    if (bfRows.length) recs.push({ t: 'Ofertas curtas e com hora marcada funcionam', f: 'A Black Friday vendeu <b>' + N(bfRows.length) + ' ingressos em 6 horas</b> (' + N1(bfRows.length / Math.max(0.1, med)) + '× a média de um dia inteiro), mas custou <b>' + M(bfDesc) + '</b> em desconto (50%).', a: '<b>Repetir uma oferta relâmpago</b> de 3 a 6 horas, com desconto menor (20–25%) e anunciada às 17h30. O prazo cria a urgência; não é preciso dar metade do preço.' });
+    recs.push({ t: 'Publique quando as pessoas compram', f: 'Fora dos dias de pico, as duas melhores janelas são <b>' + js.map(function (j) { return hh(j.h) + '–' + hh(j.h + 3) + ' (' + P(j.v / Math.max(1, base.length)) + ')'; }).join('</b> e <b>') + '</b>. <b>' + P(noite / Math.max(1, base.length)) + '</b> das compras acontecem depois das 18h.', a: '<b>Publicar e enviar mensagens às ' + js.map(function (j) { return antes(j.h); }).join(' e às ') + '</b>, meia hora antes de cada janela, e manter o WhatsApp com resposta rápida até à meia-noite.' });
+    recs.push({ t: 'Escolha o dia da semana', f: 'Sem contar os picos, <b>' + esc(WD[iMax]) + '</b> é o dia mais forte (' + N1(av[iMax]) + ' ingressos por dia) e <b>' + esc(WD[iMin]) + '</b> o mais fraco (' + N1(av[iMin]) + ').', a: '<b>Lançar as ações fortes à ' + esc(WD[iMax]) + '</b> e deixar o ' + esc(WD[iMin]) + ' para lembretes leves. Na semana do evento, cada dia útil conta.' });
+    recs.push({ t: 'O público compra a dois', f: '<b>' + P(pares / Math.max(1, tam.length)) + '</b> dos pedidos são de exatamente 2 ingressos, e há <b>' + N(grandes) + '</b> pedidos de 5 ou mais (grupos, igrejas, packs).', a: '<b>Oferta "leve 2"</b> (casal, amigo, mãe e filha) no Sector A e B, e uma lista curta de igrejas e grupos para contactar com o pack de 10 pessoas.' });
+    if (cMk) recs.push({ t: 'Há procura por preço baixo', f: 'O Sector C (' + M(PRECO_NORMAL.C || 0) + ') vendeu <b>' + N(cMk.n) + ' ingressos</b> e não vende desde <b>' + curto(cMk.dia) + '</b>: foi o motor de volume da campanha.', a: '<b>Confirmar com a bilheteira se o Sector C esgotou.</b> Se sim, apresentar o Sector B com cupão como a alternativa acessível; se há lugares, voltar a anunciá-los.' });
+    recs.push({ t: 'Quem já comprou é o público mais quente', f: '<b>' + N(nC) + '</b> compradores; <b>' + N(rep) + '</b> já voltaram para comprar outra vez.', a: '<b>Mensagem a quem já comprou</b> com um link para partilhar: "traz alguém contigo". A Kingdom pode usar a lista de emails e WhatsApp desta exportação.' });
+    if (rFm >= 1.3) recs.push({ t: 'O fim do mês ajuda', f: 'Entre o dia 25 e o dia 5 vende-se <b>' + N1(rFm) + '×</b> mais por dia do que no resto do mês (sem contar a abertura).', a: '<b>Os últimos dias da campanha caem no início de dezembro</b>, logo depois dos salários: é a janela certa para a última grande ação.' });
+    recs.push({ t: 'Pagamentos e mensagens pela rede certa', f: '<b>' + P(nV / Math.max(1, nC)) + '</b> dos compradores têm número Vodacom e <b>' + P(nM / Math.max(1, nC)) + '</b> Movitel.', a: '<b>Instruções de pagamento com M-Pesa em primeiro lugar</b>, depois e-Mola. Campanhas de SMS pagas rendem mais na Vodacom.' });
+    var vPico = media(pk.slice(0, 5).map(function (x) { return x.ingressos; }));
+    recs.push({ t: 'Meta realista para o dia do evento', f: 'Ao ritmo dos últimos 14 dias (' + N1(prev.rMed) + '–' + N1(prev.rMedia) + ' por dia) chegam-se a <b>' + N(R.length + prev.baixo) + '–' + N(R.length + prev.alto) + ' ingressos</b> a ' + dm(EVENTO.data) + '. Um pico desta campanha vende em média <b>' + N(vPico) + '</b> ingressos num só dia.', a: '<b>Um único pico bem feito vale mais do que toda a previsão</b>: com dois gatilhos nesta semana, a meta passa a ser ' + N(R.length + prev.alto + Math.round(vPico)) + ' ou mais.' });
+    $('recs').innerHTML = recs.map(function (r, i) {
+      return '<article class="rec' + (i === recs.length - 1 && recs.length % 2 ? ' full' : '') + '"><div class="top"><span class="nr">' + (i + 1) + '</span><h3>' + esc(r.t) + '</h3></div><p class="facto">' + r.f + '</p><p class="accao">' + r.a + '</p></article>';
+    }).join('');
+  }
+
+  // ---------- render geral ----------
+  function render() {
+    aplicar();
+    var serie = porDia(R);
+    if (!sel || !serie.some(function (x) { return x.dia === sel; })) {
+      var pk = picos(serie); sel = pk.length ? pk.slice().sort(function (a, b) { return a.dia < b.dia ? 1 : -1; })[0].dia : HOJE;
+    }
+    renderTopo(); renderResumo(); renderTiles(serie); renderPicos(serie); renderCalendario(serie); renderRaio(serie);
+    renderQuando(); renderRitmo(serie); renderPrecos(); renderCompradores(); renderEstrategia(serie);
+  }
+
+  // ---------- eventos ----------
+  function segClick(id, fn) {
+    $(id).addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-v]'); if (!b) return;
+      [].forEach.call($(id).querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      fn(b.getAttribute('data-v'));
+    });
+  }
+  $('f-sector').addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; filtro = b.getAttribute('data-v'); sel = null; render(); });
+  segClick('pk-medida', function (v) { medida = v; renderPicos(porDia(R)); });
+  segClick('pk-grao', function (v) { grao = v; renderPicos(porDia(R)); });
+  $('sem-picos').addEventListener('change', function (e) { semPicos = e.target.checked; renderQuando(); });
+  function abrirDia(e) {
+    var t = e.target.closest('[data-dia]'); if (!t) return;
+    if (grao === 'semana' && t.closest('#ch-picos')) return;
+    escolher(t.getAttribute('data-dia'), !t.closest('#cal'));
+  }
+  ['ch-picos', 'cal', 'pk-tabela'].forEach(function (id) {
+    $(id).addEventListener('click', abrirDia);
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirDia(e); } });
+  });
+  // navegação ativa
+  var links = [].slice.call(document.querySelectorAll('.nav a'));
+  var alvos = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function ativa() {
+    var y = window.scrollY + 120, idx = 0;
+    alvos.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    links.forEach(function (a, i) { a.setAttribute('aria-current', String(i === idx)); });
+  }
+  window.addEventListener('scroll', ativa, { passive: true });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var s = porDia(R); renderPicos(s); renderRaio(s); renderQuando(); renderRitmo(s); renderPrecos(); }, 150); });
+
+  render();
+})();
+</script>
