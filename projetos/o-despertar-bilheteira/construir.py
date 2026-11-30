@@ -1,10 +1,14 @@
 """Gera o dashboard de vendas da bilheteira de O Despertar a partir da exportação "attendees" (.xlsx).
 
-Uso:  python3 construir.py caminho/para/attendees.xlsx [saida.html]
+Uso:  python3 construir.py caminho/para/attendees.xlsx [saida.html] [--compradores]
 
-O HTML final leva só dados sem identificação pessoal: data e hora de cada ingresso, tipo, preço,
+O HTML leva só dados sem identificação pessoal: data e hora de cada ingresso, tipo, preço,
 um número de pedido, um número de comprador (a partir do email, sem o guardar) e a operadora do
-número de WhatsApp. Nomes, emails e telefones nunca saem da planilha.
+número de WhatsApp.
+
+Com --compradores, escreve também compradores.json ao lado do HTML, com nome, email, WhatsApp,
+bilhete e check-in de cada ingresso, para a secção "Buscar compradores". Este ficheiro tem dados
+pessoais: publique-o só no artefacto privado e nunca o coloque no repositório.
 """
 import base64
 import datetime as dt
@@ -48,14 +52,18 @@ def operadora(numero):
 
 
 def main():
-    origem = pathlib.Path(sys.argv[1])
-    saida = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else AQUI / "index.html"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    com_compradores = "--compradores" in sys.argv
+    origem = pathlib.Path(args[0])
+    saida = pathlib.Path(args[1]) if len(args) > 1 else AQUI / "index.html"
     ws = openpyxl.load_workbook(origem, data_only=True, read_only=True).active
     linhas = list(ws.iter_rows(values_only=True))
     cab = [str(c or "").strip() for c in linhas[0]]
     col = {n: cab.index(n) for n in ["Email", "Whatsapp", "Referencia", "Tipo de Ingresso", "Preco", "Data da Enc.", "Chegou"]}
+    opcional = {n: (cab.index(n) if n in cab else None) for n in ["Nome", "Apelido", "Ticket ID", "Hora de Chegada"]}
+    val = lambda r, n: ("" if opcional[n] is None or r[opcional[n]] is None else str(r[opcional[n]]).strip())
 
-    tipos, pedidos, compradores, registos = [], {}, {}, []
+    tipos, pedidos, compradores, registos, pessoas = [], {}, {}, [], []
     for r in linhas[1:]:
         if not r or not any(r):
             continue
@@ -70,13 +78,27 @@ def main():
             quando = dt.datetime.strptime(str(quando).strip()[:19], "%Y-%m-%d %H:%M:%S")
         ref = str(r[col["Referencia"]] or "").strip()
         email = str(r[col["Email"]] or "").strip().lower()
+        chegou = str(r[col["Chegou"]] or "").strip().upper() in ("SIM", "S", "YES", "1", "TRUE")
+        tel = r[col["Whatsapp"]]
+        tel = str(int(tel)) if isinstance(tel, float) else str(tel or "").strip()
+        pessoas.append([
+            " ".join(x for x in (val(r, "Nome"), val(r, "Apelido")) if x),
+            str(r[col["Email"]] or "").strip(),
+            tel,
+            val(r, "Ticket ID"),
+            ref,
+            tipos.index(chave),
+            quando.strftime("%Y-%m-%dT%H:%M"),
+            1 if chegou else 0,
+            val(r, "Hora de Chegada")[:16],
+        ])
         registos.append([
             quando.strftime("%Y-%m-%dT%H:%M"),
             tipos.index(chave),
             pedidos.setdefault(ref, len(pedidos)),
             compradores.setdefault(email or ref, len(compradores)),
             operadora(r[col["Whatsapp"]]),
-            1 if str(r[col["Chegou"]] or "").strip().upper() in ("SIM", "S", "YES", "1", "TRUE") else 0,
+            1 if chegou else 0,
         ])
     registos.sort(key=lambda x: x[0])
 
@@ -103,6 +125,11 @@ def main():
     html = html.replace("__LOGO__", "data:image/png;base64," + logo)
     saida.write_text(html, encoding="utf-8")
     print(f"{len(registos)} ingressos, {len(pedidos)} pedidos, {len(compradores)} compradores -> {saida}")
+    if com_compradores:
+        pessoas.sort(key=lambda x: x[6], reverse=True)
+        lista = saida.parent / "compradores.json"
+        lista.write_text(json.dumps({"exportadoEm": exportado, "linhas": pessoas}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"lista de compradores com dados pessoais -> {lista}")
 
 
 if __name__ == "__main__":
