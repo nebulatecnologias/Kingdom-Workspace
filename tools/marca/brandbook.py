@@ -11,7 +11,7 @@ PECAS = json.load(open(os.path.join(M, 'globo/pecas.json')))
 MED = json.load(open(os.path.join(M, 'globo/medidas.json')))
 arg = lambda k: os.path.abspath(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else None
 saida, FONTES, pasta_png = os.path.abspath(sys.argv[1]), arg('--fontes'), arg('--png')
-VERSAO = 'Versão 2.0 · Novembro de 2026'
+VERSAO = 'Versão 2.1 · Dezembro de 2026'
 SITE = 'www.kingdomcompany.co.za'
 
 IND, LAR, LARF, MAR, TIN, CIN, LIN = '#2B2850', '#FF521A', '#D63E12', '#FAF9F5', '#1C1A30', '#6A6682', '#E8E4DC'
@@ -204,24 +204,23 @@ arq = f'''<svg viewBox="-20 0 440 250" width="132mm">
 <text font-family="Google Sans" fill="{IND}"><tspan x="55" y="182" text-anchor="middle" font-size="13" font-weight="500">Kingdom Company</tspan><tspan x="200" y="182" text-anchor="middle" font-size="13" font-weight="500">Kingdom Training</tspan><tspan x="345" y="182" text-anchor="middle" font-size="13" font-weight="500">Kingdom Academy</tspan></text>
 <text font-family="Google Sans" fill="{CIN}" font-size="9.5"><tspan x="55" y="200" text-anchor="middle">Desenvolvimento empresarial,</tspan><tspan x="55" y="213" text-anchor="middle">educação e tecnologia</tspan><tspan x="200" y="200" text-anchor="middle">O braço educacional</tspan><tspan x="345" y="200" text-anchor="middle">Plataforma de</tspan><tspan x="345" y="213" text-anchor="middle">educação online</tspan></text></svg>'''
 pag(f'''<div class="cols"><div>{cab('01 · A marca', 'Um único lugar.', 'Tudo o que precisa para desenvolver o seu negócio.')}
-<p class="txt">A Kingdom Company é uma empresa de <b>desenvolvimento empresarial, educação e tecnologia</b>. Trabalhamos com empresas que querem crescer com estratégia, crescimento e gestão: dos documentos que as apresentam à tecnologia que lhes tira trabalho manual, passando pela estratégia, pelo marketing e pelas equipas.</p>
+<p class="txt">A Kingdom Company é uma empresa de <b>desenvolvimento empresarial, educação e tecnologia</b>. Trabalhamos com empresas que querem crescer com estratégia, crescimento e gestão: dos documentos que as apresentam à tecnologia que lhes tira trabalho manual, passando pela estratégia e pelo marketing.</p>
 <p class="txt">Temos sede em Maputo, Moçambique.</p></div>
 <div class="centro"><div class="eb">Arquitetura da marca</div>{arq}<p class="nota">As três marcas usam o mesmo globo e a mesma letra. O que muda é o nome do braço, numa só linha ao lado do «Kingdom».</p></div></div>''', 'branca', 'A marca')
 
 SOMOS = [('Clareza', 'Dizemos o que fazemos e o que o cliente ganha, sem jargão.'), ('Estrutura', 'Tudo assenta num plano com metas, prazos e responsáveis.'),
          ('Método', 'O mesmo caminho em cada projeto: diagnóstico, estratégia, implementação, autonomia.'), ('Proximidade', 'Trabalhamos ao lado da equipa, não a partir de longe.'),
-         ('Ambição', 'Crescer com propósito, em Moçambique e na região.')]
+         ('Ambição', 'Crescer com propósito, em Moçambique.')]
 NAO = ['Consultora genérica de banco de imagens: apertos de mão, edifícios espelhados, sorrisos posados.', 'Gráficos dourados, setas a subir e promessas de enriquecimento rápido.',
        'Linguagem de guru, maiúsculas e pontos de exclamação.', 'Cores novas para cada serviço ou campanha.']
 pag(f'''{cab('01 · A marca', 'Personalidade', 'Cinco atributos guiam cada decisão de design e de texto. Do outro lado, aquilo que a marca não quer parecer.')}
 <div class="atr">{''.join(f'<div><b>{n}</b><span>{d}</span></div>' for n, d in SOMOS)}</div>
 <div class="anti"><div class="eb">Anti-referência: o que não queremos parecer</div><ul>{''.join(f'<li>{t}</li>' for t in NAO)}</ul></div>''', 'branca', 'A marca')
 
-AREAS = [('Consultoria Estratégica', 'Decisões com base em dados, não em palpites', 'Diagnóstico empresarial, planeamento estratégico, business plans e Business Advising.'),
-         ('Desenvolvimento Editorial', 'Documentos que apresentam a sua empresa ao nível do que ela já entrega', 'Perfis corporativos, propostas comerciais e de concursos, identidades visuais e playbooks.'),
-         ('Marketing & Vendas', 'Um motor comercial que trabalha todos os meses', 'Posicionamento, canais e processo de vendas: Expert Led Growth, Brand 121 e MediaTrack.'),
-         ('Desenvolvimento Tecnológico', 'Tecnologia ao serviço da operação', 'Sites e landing pages, sistemas e automação de processos, inteligência artificial e painéis de gestão.'),
-         ('Assessoria Corporativa', 'Equipas preparadas para vender e gerir', 'Treinamento de vendas e atendimento, formação em gestão comercial e marketing.')]
+AREAS = [('Desenvolvimento Editorial', 'Documentos que apresentam a sua empresa ao nível do que ela já entrega', 'Identidade visual, modelos de propostas técnicas e perfis corporativos.'),
+         ('Consultoria Estratégica', 'Decisões com base em dados, não em palpites', 'Plano de negócios, planeamento estratégico e Advisory (aconselhamento empresarial).'),
+         ('Assessoria Estratégica', 'A sua marca à frente de quem decide', 'Produção audiovisual, gestão de redes sociais e campanhas publicitárias.'),
+         ('Desenvolvimento Tecnológico', 'Tecnologia ao serviço da gestão e da operação', 'Websites, dashboards e aplicativos, CRM e sistemas de vendas.')]
 METODO = [('Diagnóstico', 'O que trava o crescimento, dito com clareza e com números.'), ('Estratégia', 'Prioridades, metas, prazos e responsáveis num plano executável.'),
           ('Implementação', 'Fazemos com a equipa, não por ela.'), ('Autonomia', 'O resultado fica na empresa muito depois de entregarmos o trabalho.')]
 pag(f'''{cab('01 · A marca', 'O que fazemos')}
@@ -343,7 +342,7 @@ pag(f'''{cab('04 · A cor', 'Gradientes', 'Os gradientes nascem do índigo e ser
 PARES = [('#FFFFFF', IND, 'Branco sobre índigo'), (TIN, MAR, 'Tinta sobre marfim'), (CIN, MAR, 'Cinza Índigo sobre marfim'), (LARF, MAR, 'Laranja Fundo sobre marfim'), ('#FFFFFF', LAR, 'Branco sobre laranja')]
 pag(f'''<div class="cols"><div>{cab('04 · A cor', 'Proporção e contraste', 'O marfim domina, o índigo dá peso e o laranja aparece pouco, onde importa: botões, preços e destaques.')}
 <div class="prop"><div style="flex:60;background:{MAR};color:{TIN}">60%<small>Marfim e branco</small></div><div style="flex:30;background:{IND}">30%<small>Índigo</small></div><div style="flex:10;background:{LAR}">10%<small>Laranja</small></div></div>
-<p class="txt">Texto branco sobre laranja só em letra grande ou a negrito, como nos botões. As cinco áreas não têm cores próprias: distinguem-se por ícones e etiquetas.</p></div>
+<p class="txt">Texto branco sobre laranja só em letra grande ou a negrito, como nos botões. As quatro áreas não têm cores próprias: distinguem-se por ícones e etiquetas.</p></div>
 <div class="pares">{''.join(f'<div style="background:{f};color:{t}"><b>Aa</b><div><span>{n}</span><small>{n2(contraste(t, f))}:1 · {"qualquer tamanho" if contraste(t, f) >= 4.5 else "só texto grande ou a negrito"}</small></div></div>' for t, f, n in PARES)}</div></div>''', 'branca', 'A cor')
 
 # ---- 05 a tipografia
@@ -358,7 +357,7 @@ HIER = [('Título principal', '500 · 64–84 px · −4%', '<span style="font-s
         ('Subtítulo', '500 · 22–28 px · −2%', '<span style="font-size:15pt;font-weight:500;letter-spacing:-.02em">Do diagnóstico à autonomia, com um plano à vista</span>'),
         ('Texto corrido', '400 · 17–19 px · entrelinha 1,6', '<span style="font-size:11pt;line-height:1.6">Analisamos o mercado, o modelo de negócio e os números da sua empresa, e acompanhamos a execução de perto.</span>'),
         ('Números e preços', '500 · 40–64 px · algarismos tabulares', f'<span style="font-size:30pt;font-weight:500;letter-spacing:-.04em">13 000+ <small style="font-size:11pt;color:{CIN};letter-spacing:0">alunos na Kingdom Academy</small></span>'),
-        ('Botões e etiquetas', '700 · 15–19 px', '<span class="btn">Marcar diagnóstico</span> <span class="etq">Consultoria Estratégica</span>')]
+        ('Botões e etiquetas', '700 · 15–19 px', '<span class="btn">Pedir cotação</span> <span class="etq">Consultoria Estratégica</span>')]
 pag(f'''{cab('05 · A tipografia', 'Hierarquia')}<div class="hier">{''.join(f'<div><div><b>{n}</b><small>{e}</small></div><div>{x_}</div></div>' for n, e, x_ in HIER)}</div>''', 'branca', 'A tipografia')
 
 # ---- 06 o padrão
@@ -394,7 +393,7 @@ pag(f'''{cab('07 · O tom de voz', 'Como escrevemos', 'Como um consultor experie
 <div class="frm"><small>Parágrafo-modelo</small>A Kingdom Company [faz o quê] para [que empresas], com [que método], para que [resultado concreto].</div>''', 'branca', 'O tom de voz')
 
 pag(f'''<div class="cols"><div>{cab('07 · Contactos', 'Contactos oficiais', 'Usar sempre estes contactos em documentos, assinaturas, cartões e redes.')}<div class="ct-g">{globo(LIN, '62mm')}</div></div>
-<div class="cts"><div><small>Email</small>contact@kingdomcompany.co.za</div><div><small>Telefones</small>+258 87 664 1836<br>+258 85 1800 920</div>
+<div class="cts"><div><small>Email</small>contact@kingdomcompany.co.za</div><div><small>Telefones</small>+258 87 664 1836<br>+258 85 1877 115</div>
 <div><small>Morada</small>Edifício Millennium Park<br>Av. Vladimir Lenine, n.º 174<br>Maputo 1106, Moçambique</div><div><small>Site</small>{SITE}</div>
 <p class="nota">Para receber os ficheiros originais da marca, pedir à equipa Kingdom Company.</p></div></div>''', 'branca', 'Contactos')
 
@@ -457,7 +456,7 @@ h2{font-size:30pt;font-weight:500;letter-spacing:-.035em;line-height:1.05;color:
 .atr b{display:block;font-size:17pt;font-weight:500;letter-spacing:-.025em;color:var(--ind)} .atr span{display:block;font-size:9pt;line-height:1.5;color:var(--cin);margin-top:2mm}
 .anti{margin-top:14mm;background:var(--mar);border-radius:5mm;padding:7mm 8mm} .anti ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3mm 10mm}
 .anti li{font-size:9.5pt;line-height:1.45;color:var(--tin);padding-left:6mm;position:relative} .anti li::before{content:"×";position:absolute;left:0;color:var(--larf);font-weight:700}
-.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:7mm;margin-top:9mm} .areas div{display:flex;flex-direction:column;gap:2.5mm;border-top:.25mm solid var(--lin);padding-top:4mm}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:9mm;margin-top:9mm} .areas div{display:flex;flex-direction:column;gap:2.5mm;border-top:.25mm solid var(--lin);padding-top:4mm}
 .areas small{font-size:7pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--larf)} .areas b{font-size:11.5pt;font-weight:500;letter-spacing:-.015em;line-height:1.2;color:var(--ind)} .areas span{font-size:8.5pt;line-height:1.5;color:var(--cin)}
 .e-met{margin-top:11mm} .metodo{display:grid;grid-template-columns:repeat(4,1fr);position:relative} .metodo::before{content:"";position:absolute;left:0;right:0;top:1.6mm;height:.3mm;background:var(--ind)}
 .metodo div{position:relative;padding-right:8mm} .metodo i{display:block;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--lar);margin-bottom:4mm;position:relative}
