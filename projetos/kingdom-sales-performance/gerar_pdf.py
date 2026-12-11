@@ -43,24 +43,28 @@ PILARES = [
     ("02", "Sistema de Vendas", "Um sistema para registar e medir cada contacto.",
      ["CRM de vendas em Excel", "Dashboard ao vivo", "Relatório semanal de inteligência comercial"]),
     ("03", "Equipa comercial", "Uma equipa a converter a base em vendas pagas.",
-     ["Equipa de vendas", "Guiões e objeções", "Abordagem por WhatsApp", "Chamadas e follow-up"]),
+     ["Equipa de vendas", "Playbook de vendas", "Abordagem por WhatsApp", "Chamadas e follow-up"]),
     ("04", "Inteligência comercial", "Os números lidos todos os dias para melhorar.",
      ["Consolidação diária de indicadores", "Análise dos indicadores", "Relatório semanal de melhorias"]),
 ]
 
 FASES = [  # nome, quando, o que acontece
-    ("Arranque", "Antes de começar",
-     "Reunião para definir a oferta, a meta, os contactos e o prazo. Assinatura do acordo."),
     ("Preparação", "1 semana",
-     "Diagnóstico do processo de vendas. Definição de metas, calendário e preços. Montagem do CRM e do dashboard. Compra de teste."),
+     "A Kingdom analisa o processo de vendas atual: de onde vêm os contactos, por que canais se vende e onde se perdem vendas. "
+     "Com base nesse diagnóstico, define as metas, a projeção de vendas, o calendário e a estratégia de preços. "
+     "Monta o CRM e o dashboard e faz uma compra de teste para confirmar que o pagamento funciona."),
     ("Lançamento", "Semana 1",
-     "Treino da equipa na oferta e nos guiões. Mensagens por WhatsApp. Primeiras chamadas aos contactos prioritários."),
-    ("Execução", "Ao longo da campanha",
-     "Chamadas e follow-up todos os dias. Registo de cada contacto no CRM. Análise diária dos números e ajustes semanais."),
+     "A equipa comercial é treinada na oferta do cliente e no playbook de vendas. Os contactos são separados por prioridade: "
+     "os mais quentes recebem uma chamada; os restantes recebem uma mensagem por WhatsApp com o link de compra."),
+    ("Execução", "Ciclos semanais",
+     "Cada vendedora faz 50 a 75 contactos por dia útil, com follow-up no próprio dia. Cada contacto fica registado no CRM "
+     "e as vendas aparecem no dashboard em tempo real. Os indicadores são consolidados e analisados todos os dias. "
+     "Todas as semanas, o cliente recebe o relatório de inteligência comercial e reúne 30 minutos com a Kingdom para rever resultados e melhorias."),
     ("Fecho", "Última semana",
-     "Últimos fechos antes do prazo. Follow-up final a quem disse que ia comprar e ainda não pagou."),
+     "A equipa volta a contactar quem mostrou interesse e ainda não comprou, para fechar as vendas pendentes antes do fim do prazo."),
     ("Encerramento", "Até 5 dias úteis depois",
-     "Entrega dos relatórios finais e reunião de balanço."),
+     "A Kingdom entrega os números finais no dashboard e o último relatório de inteligência comercial, "
+     "e apresenta os resultados ao cliente numa reunião de balanço."),
 ]
 
 CRONOGRAMA = [  # linha, colunas ativas (0=preparação, 1=semana 1, 2=ciclos, 3=última semana, 4=encerramento)
@@ -84,7 +88,7 @@ ENTREGAVEIS = [  # pilar, [(entregável, o que é, quando)]
     ]),
     ("Equipa comercial", [
         ("Equipa de vendas", "2 vendedoras treinadas, coordenadas pela Kingdom.", "Toda a campanha"),
-        ("Guiões e objeções", "Guião de chamada, guião de mensagens e respostas às objeções mais comuns.", "Semana 1"),
+        ("Playbook de vendas", "Guia da equipa: abordagem, guiões de chamada e de mensagens, respostas às objeções e regras de follow-up.", "Semana 1"),
         ("Abordagem por WhatsApp", "Mensagens com o link de compra aos contactos de menor prioridade.", "Semana 1"),
         ("Chamadas e follow-up", "Chamadas de venda aos contactos qualificados e follow-up no próprio dia.", "Toda a campanha"),
     ]),
@@ -95,25 +99,11 @@ ENTREGAVEIS = [  # pilar, [(entregável, o que é, quando)]
     ]),
 ]
 
-PRECISAMOS = [
-    ("Contactos:", "base de pessoas que aceitaram ser contactadas, ou leads de anúncios."),
-    ("Link de pagamento:", "M-Pesa ou e-Mola, a funcionar."),
-    ("Preços e cupões:", "aprovados, com datas de início e de fim."),
-    ("Material da oferta:", "cartaz, descrição, benefícios e perguntas frequentes."),
-    ("Ponto focal:", "uma pessoa que decide e responde em 24 horas."),
-]
-
-COMPROMISSOS = [
-    ("Ritmo:", "50 a 75 contactos por vendedora, por dia útil."),
-    ("Follow-up:", "no próprio dia; nunca mais de 24 horas."),
-    ("Números:", "indicadores do dia analisados até às 20h."),
-    ("Reunião semanal:", "30 minutos com resultados e melhorias."),
-]
-
 PASSOS = [
-    ("Reunião de arranque", "30 minutos para definir a oferta, a meta e o prazo."),
-    ("Acordo", "Confirmamos as condições e assinamos."),
-    ("Preparação", "1 semana. Na semana seguinte, a equipa começa a vender."),
+    ("Reunião inicial", "Percebemos o tamanho do projeto, a oferta, a meta e as necessidades do cliente."),
+    ("Proposta financeira", "Enviamos a proposta financeira ajustada ao projeto, para aprovação do cliente."),
+    ("Onboarding do cliente", "Recebemos os contactos, o material da oferta, os preços e os meios de pagamento, e definimos o ponto focal."),
+    ("Início da implementação", "Começa a preparação. Na semana seguinte, a equipa está a vender."),
 ]
 
 # ---------------------------------------------------------------- estilo
@@ -164,7 +154,7 @@ h2 + .sub { margin-top: 1.2mm; font-size: 9pt; color: var(--cinza); line-height:
 .pilar li::before { content: ""; position: absolute; left: 0; top: 2.3mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--laranja); }
 
 .fases { margin-top: 3.5mm; }
-.fase { display: grid; grid-template-columns: 9mm 38mm 1fr; gap: 0 3mm; padding: 2.6mm 0; border-top: .25mm solid var(--linha); }
+.fase { display: grid; grid-template-columns: 9mm 36mm 1fr; gap: 0 3mm; padding: 2.6mm 0; border-top: .25mm solid var(--linha); }
 .fase:first-child { border-top: .3mm solid var(--tinta); }
 .fase .n { font-size: 9pt; font-weight: 500; color: var(--laranja-texto); }
 .fase b { display: block; font-size: 10.4pt; font-weight: 500; color: var(--indigo); }
@@ -205,7 +195,7 @@ table.ent { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 
 .avancar { margin-top: 10mm; background: var(--indigo); color: #fff; border-radius: 2.6mm; padding: 5mm 6mm 5.4mm; }
 .avancar h2 { color: #fff; font-size: 13pt; }
 .avancar .sub { margin-top: 1mm; font-size: 8.8pt; color: #D8D5E8; }
-.passos { margin-top: 3.6mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.passos { margin-top: 3.6mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; }
 .passos div { border-top: .3mm solid rgba(255,255,255,.25); padding-top: 2.4mm; }
 .passos .n { font-size: 7.4pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja); }
 .passos b { display: block; margin-top: .8mm; font-size: 10pt; font-weight: 500; }
@@ -261,16 +251,14 @@ linhas_g = "".join(
     + "".join(f'<td class="c{" on" if i in ativas and i < 4 else (" fim" if i in ativas else "")}"></td>' for i in range(5))
     + "</tr>"
     for nome, ativas in CRONOGRAMA)
-precisamos = "".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in PRECISAMOS)
-compromissos = "".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in COMPROMISSOS)
 
 p2 = f"""
 <h2>Como funciona</h2>
-<p class="sub">A campanha tem 6 fases. Nenhuma chamada é feita antes de o processo, o sistema e o pagamento estarem prontos.</p>
+<p class="sub">Depois do onboarding, a implementação decorre em 5 fases.</p>
 <div class="fases">{fases}</div>
 <div class="sec"><h2>Prazo de execução</h2>
 <div class="prazo">
-  <div class="total"><small>Duração da campanha</small><b>4 semanas a 6 meses</b><span>Mais 1 semana de preparação antes e até 5 dias úteis de encerramento depois. A duração é fixada na reunião de arranque.</span></div>
+  <div class="total"><small>Duração da campanha</small><b>4 semanas a 6 meses</b><span>Mais 1 semana de preparação antes e até 5 dias úteis de encerramento depois. A duração é definida na proposta.</span></div>
   <table class="gantt"><colgroup><col style="width:34mm">{"".join("<col>" for _ in COLUNAS)}</colgroup><thead><tr><th></th>{cab}</tr></thead><tbody>{linhas_g}</tbody></table>
 </div>
 <p class="nota"><b>Início:</b> projetos de vendas arrancam quando o cliente decidir. Ofertas com data (eventos, cursos) começam pelo menos 4 semanas antes.</p></div>
@@ -296,14 +284,9 @@ p3 = f"""
 
 p4 = f"""
 <h2>Resultado para o cliente</h2><div class="res">{resultados}</div>
-<div class="sec"><h2>Responsabilidades</h2></div>
-<div class="duas" style="margin-top:4mm">
-  <div><h2>O cliente fornece</h2><ul class="lista">{precisamos}</ul></div>
-  <div><h2>A Kingdom garante</h2><ul class="lista">{compromissos}</ul></div>
-</div>
 <div class="avancar">
   <h2>Como avançar</h2>
-  <p class="sub">Três passos até a equipa estar a vender.</p>
+  <p class="sub">Quatro passos até ao início da implementação.</p>
   <div class="passos">{passos}</div>
   <p class="contacto">Contacto: <span>+258 87 664 1836</span> &nbsp;·&nbsp; <span>contact@kingdomcompany.co.za</span></p>
 </div>
