@@ -2,7 +2,8 @@
 
 Standard = os 4 pilares do serviço. Plus = Standard + gestão de tráfego pago. 360 = Plus + produção de conteúdo.
 Fonte: Claude Doc «Campanhas de Vendas Kingdom · Pacotes» e a descrição do serviço (gerar_pdf.py).
-Sem preços: o investimento de cada pacote vai na proposta financeira, depois da reunião inicial.
+Preços (mensais, a partir de): Standard 30.000 MT com 2 vendedoras fixas; Plus +15.000 MT (tráfego pago) = 45.000 MT;
+360 +18.000 MT (conteúdo orgânico) = 63.000 MT. Cada vendedora adicional: 15% do valor de cada venda que fizer.
 
 Uso: python3 gerar_pacotes.py && node ../o-despertar/relatorio/imprimir_pdf.js "$PWD/Kingdom-Sales-Performance-Pacotes.pdf" pacotes.html
 """
@@ -12,7 +13,7 @@ import re
 
 AQUI = pathlib.Path(__file__).resolve().parent
 MARCA = AQUI / "marca"
-PAGINAS = 3
+PAGINAS = 4
 
 
 def svg_logo(largura_mm):
@@ -30,27 +31,33 @@ def e(s):
 
 
 # ---------------------------------------------------------------- conteúdo
-PACOTES = [  # nome, frase, para quem, pilares incluídos, n.º entregáveis, classe
+PACOTES = [  # nome, frase, para quem, pilares incluídos, n.º entregáveis, classe, preço mensal
     ("Standard", "Vendas com os contactos do cliente.",
      "Para quem já tem contactos para trabalhar: uma base própria ou leads que já chegam.",
-     ["Consultoria comercial", "Sistema de Vendas", "Equipa comercial", "Inteligência comercial"], 13, ""),
+     ["Consultoria comercial", "Sistema de Vendas", "Equipa comercial", "Inteligência comercial"], 13, "", "30.000"),
     ("Plus", "Standard + gestão de tráfego pago.",
      "Para quem precisa de gerar novos leads com anúncios, além de os converter em vendas.",
-     ["Tudo o que inclui o Standard", "Gestão de tráfego pago"], 17, "plus"),
-    ("360", "Plus + produção de conteúdo.",
-     "Para quem precisa de leads e também dos criativos e do conteúdo que os atraem.",
-     ["Tudo o que inclui o Plus", "Produção de conteúdo"], 21, "p360"),
+     ["Tudo o que inclui o Standard", "Gestão de tráfego pago"], 17, "plus", "45.000"),
+    ("360", "Plus + produção de conteúdo orgânico.",
+     "Para quem precisa de leads e também de conteúdo regular nas suas redes sociais.",
+     ["Tudo o que inclui o Plus", "Produção de conteúdo orgânico"], 21, "p360", "63.000"),
+]
+
+PRECOS = [  # pacote, valor, como se compõe
+    ("Standard", "30.000 MT", "Os 4 pilares, com a equipa fixa de 2 vendedoras."),
+    ("Plus", "45.000 MT", "Standard (30.000 MT) + gestão de tráfego pago (15.000 MT)."),
+    ("360", "63.000 MT", "Plus (45.000 MT) + produção de conteúdo orgânico (18.000 MT)."),
 ]
 
 ESCOLHA = [
     ("Já tem uma base de contactos ou leads a chegar, e precisa de quem os converta em vendas.", "Standard"),
     ("Precisa de gerar leads com anúncios e de quem os converta em vendas.", "Plus"),
-    ("Precisa de leads, de criativos e de conteúdo, e de quem converta tudo em vendas.", "360"),
+    ("Precisa de leads e de conteúdo orgânico nas redes, e de quem converta tudo em vendas.", "360"),
 ]
 
 COMUM = [
     ("Duração:", "4 semanas a 6 meses, mais 1 semana de preparação."),
-    ("Equipa comercial:", "50 a 75 contactos por vendedora, por dia útil, com follow-up no próprio dia."),
+    ("Equipa comercial:", "2 vendedoras fixas, com 50 a 75 contactos cada por dia útil e follow-up no próprio dia."),
     ("Sistema de Vendas:", "CRM e dashboard ao vivo, com cada contacto e cada venda registados."),
     ("Acompanhamento:", "indicadores analisados todos os dias e reunião semanal de 30 minutos com o cliente."),
 ]
@@ -62,7 +69,7 @@ MATRIZ = [
     ("Equipa comercial", ["Equipa de vendas", "Playbook de vendas", "Abordagem por WhatsApp", "Chamadas e follow-up"], 0),
     ("Inteligência comercial", ["Consolidação diária de indicadores", "Análise dos indicadores", "Relatório semanal de melhorias"], 0),
     ("Gestão de tráfego pago", ["Estratégia de anúncios", "Configuração das campanhas", "Gestão e otimização dos anúncios", "Relatório de tráfego pago"], 1),
-    ("Produção de conteúdo", ["Plano de conteúdo", "Criativos para anúncios", "Conteúdo para redes sociais", "Material da oferta"], 2),
+    ("Produção de conteúdo orgânico", ["Plano de conteúdo", "Publicações para redes sociais", "Vídeos curtos", "Material da oferta"], 2),
 ]
 
 EXTRAS = [  # pilar, pacotes, [(entregável, o que é, quando)]
@@ -72,10 +79,10 @@ EXTRAS = [  # pilar, pacotes, [(entregável, o que é, quando)]
         ("Gestão e otimização dos anúncios", "Acompanhamento diário dos anúncios e ajuste de públicos, orçamento e criativos.", "Toda a campanha"),
         ("Relatório de tráfego pago", "Alcance, leads, custo por lead e custo por venda, no relatório semanal.", "Todas as semanas"),
     ]),
-    ("Produção de conteúdo", "360", [
+    ("Produção de conteúdo orgânico", "360", [
         ("Plano de conteúdo", "Mensagens, formatos e calendário de publicações alinhados com a campanha.", "Preparação"),
-        ("Criativos para anúncios", "Imagens e vídeos curtos para os anúncios, com o texto de cada anúncio.", "Preparação e ao longo da campanha"),
-        ("Conteúdo para redes sociais", "Publicações nas páginas do cliente que sustentam a campanha.", "Todas as semanas"),
+        ("Publicações para redes sociais", "Imagens e textos publicados nas páginas do cliente, que sustentam a campanha.", "Todas as semanas"),
+        ("Vídeos curtos", "Vídeos curtos (reels) sobre a oferta, para as páginas do cliente.", "Ao longo da campanha"),
         ("Material da oferta", "Cartaz, descrição, benefícios e respostas às perguntas frequentes, usados pela equipa e nos anúncios.", "Preparação"),
     ]),
 ]
@@ -116,7 +123,7 @@ h2 + .sub { margin-top: 1.2mm; font-size: 9pt; color: var(--cinza); line-height:
 .nota { margin-top: 2.6mm; font-size: 8.2pt; color: var(--cinza); line-height: 1.45; }
 .nota b { color: var(--tinta); font-weight: 500; }
 
-.pacotes { margin-top: 5mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.pacotes { margin-top: 4.6mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
 .pac { border: .25mm solid var(--linha); border-radius: 2.6mm; padding: 4.4mm 4.6mm 4.2mm; background: rgba(255,255,255,.92); display: flex; flex-direction: column; }
 .pac.plus { background: var(--realce); border-color: #DCD8F2; }
 .pac.p360 { background: var(--indigo); border-color: var(--indigo); color: #fff; }
@@ -130,13 +137,16 @@ h2 + .sub { margin-top: 1.2mm; font-size: 9pt; color: var(--cinza); line-height:
 .pac.p360 .quem { color: #D8D5E8; }
 .pac ul { margin-top: 2.6mm; list-style: none; border-top: .25mm solid var(--linha); padding-top: 2mm; flex: 1; }
 .pac.plus ul { border-color: #DCD8F2; } .pac.p360 ul { border-color: rgba(255,255,255,.22); }
-.pac li { font-size: 8.8pt; line-height: 1.35; padding: .8mm 0 .8mm 4.2mm; position: relative; color: var(--texto); }
+.pac li { font-size: 8.8pt; line-height: 1.35; padding: .55mm 0 .55mm 4.2mm; position: relative; color: var(--texto); }
 .pac.p360 li { color: #fff; }
-.pac li::before { content: ""; position: absolute; left: 0; top: 2.3mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--laranja); }
+.pac li::before { content: ""; position: absolute; left: 0; top: 2.05mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--laranja); }
 .pac .conta { margin-top: 3mm; padding-top: 2.2mm; border-top: .25mm solid var(--linha); font-size: 8pt; color: var(--cinza); }
+.pac .conta small { display: block; font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; }
+.pac .conta .v { display: block; margin: .4mm 0 .2mm; font-size: 15pt; font-weight: 500; letter-spacing: -.02em; color: var(--indigo); }
+.pac.p360 .conta .v { color: #fff; }
 .pac.plus .conta { border-color: #DCD8F2; }
 .pac.p360 .conta { border-color: rgba(255,255,255,.22); color: #D8D5E8; }
-.pac .conta b { font-size: 11pt; font-weight: 500; color: var(--indigo); }
+.pac .conta b { font-weight: 500; color: var(--indigo); }
 .pac.p360 .conta b { color: #fff; }
 
 table.esc { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 9pt; }
@@ -144,6 +154,12 @@ table.esc { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 
 .esc tr:first-child td { border-top: .3mm solid var(--tinta); }
 .esc td.p { width: 30mm; text-align: right; font-weight: 500; color: var(--indigo); font-size: 10.4pt; }
 .esc td.p span { color: var(--laranja-texto); margin-right: 2mm; font-size: 9pt; }
+.esc.preco td.n { width: 38mm; font-weight: 500; color: var(--indigo); font-size: 10.4pt; }
+.esc.preco td.v { width: 44mm; font-size: 13pt; font-weight: 500; color: var(--tinta); letter-spacing: -.01em; white-space: nowrap; }
+.esc.preco td.v small { font-size: 8pt; font-weight: 400; color: var(--cinza); letter-spacing: 0; }
+.esc.preco tr.adic td { border-top: .3mm solid #CFCAD9; background: #FBF4F0; }
+.esc.preco tr.adic td.n { padding-left: 2mm; } .esc.preco tr.adic td:last-child { padding-right: 2mm; }
+.esc.preco tr.adic td.v { color: var(--laranja-texto); }
 
 .lista { margin-top: 3mm; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
 .lista li { font-size: 8.9pt; line-height: 1.45; color: var(--texto); padding: 1.7mm 0; border-top: .25mm solid var(--linha); }
@@ -198,8 +214,8 @@ def pagina(conteudo, n_pag):
 cartoes = "".join(
     f'<div class="pac {cls}"><div class="tag">Pacote</div><h3>{e(nome)}</h3><p class="frase">{e(frase)}</p>'
     f'<p class="quem">{e(quem)}</p><ul>{"".join(f"<li>{e(i)}</li>" for i in itens)}</ul>'
-    f'<div class="conta"><b>{n}</b> entregáveis</div></div>'
-    for nome, frase, quem, itens, n, cls in PACOTES)
+    f'<div class="conta"><small>A partir de</small><span class="v">{preco} MT</span>por mês · <b>{n}</b> entregáveis</div></div>'
+    for nome, frase, quem, itens, n, cls, preco in PACOTES)
 escolha = "".join(f'<tr><td>{e(s)}</td><td class="p"><span>→</span>{e(p)}</td></tr>' for s, p in ESCOLHA)
 comum = "".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in COMUM)
 
@@ -207,7 +223,7 @@ p1 = f"""
 <div class="kicker">Pacotes do serviço</div>
 <h1>Kingdom Sales Performance</h1>
 <p class="lead">O <b>Kingdom Sales Performance</b> tem três pacotes. O <b>Standard</b> estrutura e mede o processo de vendas
-e põe uma equipa comercial a vender. O <b>Plus</b> junta a gestão de tráfego pago. O <b>360</b> junta também a produção de conteúdo.</p>
+e põe uma equipa comercial a vender. O <b>Plus</b> junta a gestão de tráfego pago. O <b>360</b> junta também a produção de conteúdo orgânico.</p>
 <div class="pacotes">{cartoes}</div>
 <div class="sec"><h2>Qual escolher</h2>
 <table class="esc"><tbody>{escolha}</tbody></table></div>
@@ -225,7 +241,9 @@ for i, (pilar, itens, desde) in enumerate(MATRIZ, 1):
             for k in range(3))
         cls = ' class="grupo"' if j == 0 else ""
         linhas.append(f"<tr{cls}>{cel}<td>{e(item)}</td>{marcas}</tr>")
-totais = "".join(f'<td class="k{" c360" if k == 2 else ""}">{n}</td>' for k, (_, _, _, _, n, _) in enumerate(PACOTES))
+totais = "".join(f'<td class="k{" c360" if k == 2 else ""}">{n}</td>' for k, (_, _, _, _, n, _, _) in enumerate(PACOTES))
+
+precos = "".join(f'<tr><td class="n">{e(n)}</td><td class="v">{e(v)} <small>/mês</small></td><td>{e(d)}</td></tr>' for n, v, d in PRECOS)
 
 p2 = f"""
 <h2>O que inclui cada pacote</h2>
@@ -238,7 +256,7 @@ p2 = f"""
 <p class="nota">A descrição completa dos 4 pilares do Standard está na descrição do serviço Kingdom Sales Performance.</p>
 """
 
-# ---------------------------------------------------------------- página 3: tráfego pago, conteúdo e como avançar
+# ---------------------------------------------------------------- página 3: tráfego pago e conteúdo; página 4: investimento e como avançar
 blocos = []
 for pilar, pacotes, itens in EXTRAS:
     rows = "".join(f'<tr><td class="t">{e(t)}</td><td>{e(d)}</td><td class="q">{e(q)}</td></tr>' for t, d, q in itens)
@@ -249,8 +267,17 @@ passos = "".join(f'<div><span class="n">Passo {k}</span><b>{e(t)}</b><span>{e(d)
 p3 = f"""
 {blocos[0].replace('<div class="sec">', '<div>', 1)}
 {blocos[1]}
-<p class="nota">A verba dos anúncios é paga pelo cliente diretamente às plataformas e não faz parte do pacote.
-As quantidades de criativos e de publicações são definidas na proposta financeira.</p>
+<p class="nota">As quantidades de publicações e de vídeos são definidas na proposta financeira.</p>
+"""
+
+p4 = f"""
+<div><h2>Investimento</h2>
+<p class="sub">Valores mensais, a partir de. Todos os projetos começam com a equipa fixa de 2 vendedoras.</p>
+<table class="esc preco"><tbody>{precos}
+<tr class="adic"><td class="n">Vendedora adicional</td><td class="v">15% <small>de cada venda</small></td><td>Acima das 2 vendedoras fixas, em qualquer pacote: 15% do valor de cada venda que a vendedora fizer.</td></tr>
+</tbody></table>
+<p class="nota">A verba dos anúncios do Plus e do 360 é paga pelo cliente diretamente às plataformas e não está incluída.
+O valor final de cada projeto é confirmado na proposta financeira.</p></div>
 <div class="avancar">
   <h2>Como avançar</h2>
   <p class="sub">Quatro passos até ao início da implementação.</p>
@@ -265,6 +292,7 @@ doc = f"""<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>K
 {pagina(p1, 1)}
 {pagina(p2, 2)}
 {pagina(p3, 3)}
+{pagina(p4, 4)}
 </body></html>"""
 
 (AQUI / "pacotes.html").write_text(doc, encoding="utf-8")
