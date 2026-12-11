@@ -31,10 +31,10 @@ def e(s):
 
 # ---------------------------------------------------------------- conteúdo
 RESULTADOS = [
-    ("Um processo de vendas claro", "com metas realistas, calendário e preços definidos antes da primeira chamada."),
-    ("Um sistema que mede tudo", "um CRM com cada contacto registado e um dashboard que mostra as vendas em tempo real."),
-    ("Uma equipa a vender por si", "vendedoras treinadas na sua oferta, a ligar e a fazer follow-up todos os dias."),
-    ("Decisões com base em números", "indicadores analisados todos os dias e um relatório de melhorias em cada semana."),
+    ("Processo definido", "Metas, calendário e preços fixados antes da primeira chamada."),
+    ("Vendas medidas", "Cada contacto registado no CRM; vendas visíveis no dashboard em tempo real."),
+    ("Equipa a vender", "Chamadas, follow-up e fecho de vendas todos os dias úteis."),
+    ("Melhoria contínua", "Indicadores analisados todos os dias; relatório de melhorias todas as semanas."),
 ]
 
 PILARES = [
@@ -50,17 +50,17 @@ PILARES = [
 
 FASES = [  # nome, quando, o que acontece
     ("Arranque", "Antes de começar",
-     "Conversa para conhecer a oferta, a meta, os contactos disponíveis e a data. Confirmamos que a campanha tem condições para resultar e assinamos o acordo."),
+     "Reunião para definir a oferta, a meta, os contactos e a data. Assinatura do acordo."),
     ("Preparação", "1 semana",
-     "Diagnóstico do processo de vendas, metas e calendário, estratégia de preços e cupões. Montamos o CRM e o dashboard e fazemos uma compra de teste."),
+     "Diagnóstico do processo de vendas. Definição de metas, calendário e preços. Montagem do CRM e do dashboard. Compra de teste."),
     ("Lançamento", "Semana 1",
-     "Treinamos a equipa na oferta, nos guiões e nas objeções. Começam as mensagens por WhatsApp e as primeiras chamadas aos contactos prioritários."),
+     "Treino da equipa na oferta e nos guiões. Mensagens por WhatsApp. Primeiras chamadas aos contactos prioritários."),
     ("Execução", "Ao longo da campanha",
-     "Ciclos semanais: chamadas e follow-up todos os dias, cada contacto registado no CRM, análise diária dos números e ajustes à abordagem no fim de cada semana."),
+     "Chamadas e follow-up todos os dias. Registo de cada contacto no CRM. Análise diária dos números e ajustes semanais."),
     ("Fecho", "Última semana",
-     "Últimos prazos da oferta e follow-up a todos os que disseram que iam comprar e ainda não pagaram."),
+     "Fim da oferta. Follow-up final a quem disse que ia comprar e ainda não pagou."),
     ("Encerramento", "Até 5 dias úteis depois",
-     "Entrega dos últimos relatórios e reunião de balanço, com as lições para a campanha seguinte."),
+     "Entrega dos relatórios finais e reunião de balanço."),
 ]
 
 CRONOGRAMA = [  # linha, colunas ativas (0=preparação, 1=semana 1, 2=ciclos, 3=última semana, 4=encerramento)
@@ -73,47 +73,47 @@ COLUNAS = ["Preparação", "Semana 1", "Ciclos semanais", "Última semana", "Enc
 
 ENTREGAVEIS = [  # pilar, [(entregável, o que é, quando)]
     ("Processo de vendas", [
-        ("Diagnóstico do processo de vendas", "Mapa do processo atual: de onde vêm os contactos, por que canais se vende e onde se perdem vendas.", "Preparação"),
+        ("Diagnóstico do processo de vendas", "Mapa do processo atual: origem dos contactos, canais de venda e pontos onde se perdem vendas.", "Preparação"),
         ("Consultoria de melhorias", "Metas realistas, projeção de vendas (quantos contactos para cada venda) e calendário da campanha.", "Preparação"),
-        ("Estratégia de pricing", "Apoio na definição de preços, pacotes e cupões de desconto, com datas de início e de fim.", "Preparação"),
+        ("Estratégia de pricing", "Preços, pacotes e cupões de desconto, com datas de início e de fim.", "Preparação"),
     ]),
     ("Sistema de Vendas", [
         ("CRM de vendas em Excel", "Uma linha por contacto: estado, responsável, canal, follow-up e dados da compra.", "Preparação"),
-        ("Dashboard ao vivo", "Página com vendas, funil, calendário, equipa e lista de clientes, atualizada em tempo real.", "Da preparação ao fim"),
-        ("Relatório de inteligência comercial", "Ficheiro clicável com os principais resultados da semana e as ações sugeridas para a seguinte.", "Todas as semanas"),
+        ("Dashboard ao vivo", "Vendas, funil, equipa e lista de clientes, em tempo real.", "Da preparação ao fim"),
+        ("Relatório de inteligência comercial", "Resultados da semana e ações para a semana seguinte, num ficheiro clicável.", "Todas as semanas"),
     ]),
     ("Equipa comercial", [
-        ("Equipa de vendas", "2 vendedoras treinadas na oferta e nos guiões, coordenadas pela Kingdom.", "Toda a campanha"),
+        ("Equipa de vendas", "2 vendedoras treinadas, coordenadas pela Kingdom.", "Toda a campanha"),
         ("Guiões e objeções", "Guião de chamada, guião de mensagens e respostas às objeções mais comuns.", "Semana 1"),
-        ("Abordagem por WhatsApp", "Mensagens aos contactos de menor prioridade, com o link de compra.", "Semana 1"),
+        ("Abordagem por WhatsApp", "Mensagens com o link de compra aos contactos de menor prioridade.", "Semana 1"),
         ("Chamadas e follow-up", "Chamadas de venda aos contactos qualificados e follow-up no próprio dia.", "Toda a campanha"),
     ]),
     ("Inteligência comercial", [
-        ("Consolidação diária de indicadores", "Contactos, atendimento, interessados, vendas e receita, fechados no fim de cada dia.", "Todos os dias úteis"),
+        ("Consolidação diária de indicadores", "Contactos, atendimento, interessados, vendas e receita do dia.", "Todos os dias úteis"),
         ("Análise dos indicadores", "O que funcionou, o que travou e o plano de ação para o dia seguinte.", "Todos os dias úteis"),
-        ("Relatório semanal de melhorias", "Melhorias ao processo de vendas, apresentadas numa reunião de 30 minutos.", "Todas as semanas"),
+        ("Relatório semanal de melhorias", "Melhorias ao processo, apresentadas na reunião semanal.", "Todas as semanas"),
     ]),
 ]
 
 PRECISAMOS = [
-    ("Contactos", "de pessoas que aceitaram ser contactadas, ou os leads dos seus anúncios."),
-    ("Link de pagamento", "a funcionar (M-Pesa ou e-Mola), testado antes da primeira chamada."),
-    ("Preços e cupões", "aprovados, com datas de início e de fim."),
-    ("Material da oferta", "cartaz, descrição, benefícios e respostas às perguntas frequentes."),
-    ("Um ponto focal", "que decida e responda em 24 horas."),
+    ("Contactos:", "base de pessoas que aceitaram ser contactadas, ou leads de anúncios."),
+    ("Link de pagamento:", "M-Pesa ou e-Mola, a funcionar."),
+    ("Preços e cupões:", "aprovados, com datas de início e de fim."),
+    ("Material da oferta:", "cartaz, descrição, benefícios e perguntas frequentes."),
+    ("Ponto focal:", "uma pessoa que decide e responde em 24 horas."),
 ]
 
 COMPROMISSOS = [
-    ("50 a 75 contactos", "por vendedora, por dia útil"),
-    ("Follow-up em 24 horas", "a quem diz que vai comprar, de preferência no próprio dia"),
-    ("Números até às 20h", "indicadores do dia consolidados e analisados"),
-    ("Reunião semanal", "30 minutos com os resultados e as melhorias"),
+    ("Ritmo:", "50 a 75 contactos por vendedora, por dia útil."),
+    ("Follow-up:", "no próprio dia; nunca mais de 24 horas."),
+    ("Números:", "indicadores do dia analisados até às 20h."),
+    ("Reunião semanal:", "30 minutos com resultados e melhorias."),
 ]
 
 PASSOS = [
-    ("Conversa de arranque", "30 minutos para conhecermos a sua oferta, a meta e a data."),
-    ("Confirmação", "Validamos as condições da campanha e formalizamos o acordo."),
-    ("Preparação", "Uma semana para montar tudo; na semana seguinte, a equipa já está a vender."),
+    ("Reunião de arranque", "30 minutos para definir a oferta, a meta e a data."),
+    ("Acordo", "Confirmamos as condições e assinamos."),
+    ("Preparação", "1 semana. Na semana seguinte, a equipa começa a vender."),
 ]
 
 # ---------------------------------------------------------------- estilo
@@ -232,19 +232,19 @@ pilares = "".join(
     for n, t, d, itens in PILARES)
 
 p1 = f"""
-<div class="kicker">Proposta de serviço · Campanhas de vendas</div>
+<div class="kicker">Proposta de serviço</div>
 <h1>Kingdom Sales Performance</h1>
-<p class="lead">Tem uma oferta com data e meta: um evento, uma conferência, um curso ou um lançamento. Tem contactos para trabalhar,
-numa base ou a chegar dos seus anúncios. O que falta é <b>uma equipa e um método para os transformar em vendas pagas</b>.
-É isso que entregamos, numa campanha de 4 semanas a 6 meses, ajustada à sua oferta e com resultados que acompanha todos os dias.</p>
+<p class="lead">O <b>Kingdom Sales Performance</b> é um serviço de vendas da Kingdom Company. Estruturamos o seu processo de vendas,
+montamos um sistema para o medir e colocamos uma equipa comercial a vender a sua oferta, durante 4 semanas a 6 meses.</p>
 <div class="factos">
-  <div><b>4 sem. a 6 meses</b><span>de campanha, conforme a meta e a data</span></div>
-  <div><b>4 pilares</b><span>do processo de vendas ao pagamento</span></div>
-  <div><b>13 entregáveis</b><span>concretos e com data marcada</span></div>
+  <div><b>4 sem. a 6 meses</b><span>duração da campanha</span></div>
+  <div><b>4 pilares</b><span>processo, sistema, equipa e inteligência</span></div>
+  <div><b>13 entregáveis</b><span>com data de entrega definida</span></div>
 </div>
-<div class="sec"><h2>O que ganha</h2><div class="res">{resultados}</div></div>
-<div class="sec"><h2>Como está organizado</h2>
-<p class="sub">O serviço assenta em 4 pilares que trabalham em conjunto.</p>
+<div class="sec"><h2>Para quem é</h2>
+<p class="sub">Empresas e organizadores com uma oferta com data e meta (eventos, conferências, cursos, lançamentos)
+e com contactos para trabalhar: uma base própria ou leads de anúncios.</p></div>
+<div class="sec"><h2>O que inclui</h2>
 <div class="pilares">{pilares}</div></div>
 """
 
@@ -262,15 +262,15 @@ precisamos = "".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in PRECISAMOS)
 compromissos = "".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in COMPROMISSOS)
 
 p2 = f"""
-<h2>Metodologia</h2>
-<p class="sub">Seis fases, sempre pela mesma ordem. Nenhuma chamada sai antes de o processo, o sistema e o pagamento estarem prontos.</p>
+<h2>Como funciona</h2>
+<p class="sub">A campanha tem 6 fases. Nenhuma chamada é feita antes de o processo, o sistema e o pagamento estarem prontos.</p>
 <div class="fases">{fases}</div>
 <div class="sec"><h2>Prazo de execução</h2>
 <div class="prazo">
-  <div class="total"><small>Duração da campanha</small><b>4 semanas a 6 meses</b><span>Mais 1 semana de preparação antes e até 5 dias úteis de encerramento depois. A duração é definida na conversa de arranque.</span></div>
+  <div class="total"><small>Duração da campanha</small><b>4 semanas a 6 meses</b><span>Mais 1 semana de preparação antes e até 5 dias úteis de encerramento depois. A duração é fixada na reunião de arranque.</span></div>
   <table class="gantt"><colgroup><col style="width:34mm">{"".join("<col>" for _ in COLUNAS)}</colgroup><thead><tr><th></th>{cab}</tr></thead><tbody>{linhas_g}</tbody></table>
 </div>
-<p class="nota"><b>Quando começar:</b> pelo menos 4 semanas antes da data do evento ou do fim da oferta, para dar tempo à equipa de chegar a todos os contactos.</p></div>
+<p class="nota"><b>Início:</b> pelo menos 4 semanas antes da data do evento ou do fim da oferta.</p></div>
 """
 
 # ---------------------------------------------------------------- página 3: entregáveis e próximo passo
@@ -284,7 +284,7 @@ passos = "".join(f'<div><span class="n">Passo {k}</span><b>{e(t)}</b><span>{e(d)
 
 p3 = f"""
 <h2>Entregáveis</h2>
-<p class="sub">O que recebe, pilar a pilar, e quando.</p>
+<p class="sub">O que o cliente recebe e quando.</p>
 <table class="ent">
   <thead><tr><th>Pilar</th><th>Entregável</th><th>O que é</th><th>Quando</th></tr></thead>
   <tbody>{''.join(linhas)}</tbody>
@@ -292,17 +292,17 @@ p3 = f"""
 """
 
 p4 = f"""
-<h2>Antes de começar</h2>
-<p class="sub">Para que a campanha resulte, cada lado tem a sua parte.</p>
+<h2>Resultado para o cliente</h2><div class="res">{resultados}</div>
+<div class="sec"><h2>Responsabilidades</h2></div>
 <div class="duas" style="margin-top:4mm">
-  <div><h2>O que precisamos de si</h2><ul class="lista">{precisamos}</ul></div>
-  <div><h2>O que garantimos</h2><ul class="lista">{compromissos}</ul></div>
+  <div><h2>O cliente fornece</h2><ul class="lista">{precisamos}</ul></div>
+  <div><h2>A Kingdom garante</h2><ul class="lista">{compromissos}</ul></div>
 </div>
 <div class="avancar">
   <h2>Como avançar</h2>
-  <p class="sub">Da primeira conversa à equipa a vender, em cerca de duas semanas.</p>
+  <p class="sub">Três passos até a equipa estar a vender.</p>
   <div class="passos">{passos}</div>
-  <p class="contacto">Fale connosco: <span>+258 87 664 1836</span> &nbsp;·&nbsp; <span>contact@kingdomcompany.co.za</span></p>
+  <p class="contacto">Contacto: <span>+258 87 664 1836</span> &nbsp;·&nbsp; <span>contact@kingdomcompany.co.za</span></p>
 </div>
 """
 
