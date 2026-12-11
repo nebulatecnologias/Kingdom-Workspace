@@ -175,7 +175,7 @@ table.mat { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 
 .mat td.k.c360 { background: #F5F4FC; }
 .mat tr.grupo td { border-top: .3mm solid #CFCAD9; }
 .mat tbody tr:first-child td { border-top: 0; }
-.sim { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--indigo); }
+.sim { display: inline-block; width: 3.4mm; height: 3.4mm; vertical-align: middle; }
 .nao { display: inline-block; width: 3mm; height: .3mm; background: #C9C5D6; vertical-align: middle; }
 .mat tfoot td { border-bottom: 0; border-top: .3mm solid var(--tinta); padding-top: 2.2mm; font-weight: 500; color: var(--tinta); }
 .mat tfoot td.k { color: var(--indigo); font-size: 10pt; }
@@ -232,12 +232,14 @@ e põe uma equipa comercial a vender. O <b>Plus</b> junta a gestão de tráfego 
 """
 
 # ---------------------------------------------------------------- página 2: o que inclui cada pacote
+CERTO = ('<svg class="sim" viewBox="0 0 16 16" aria-label="incluído"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" '
+         'stroke="#2B2850" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 linhas = []
 for i, (pilar, itens, desde) in enumerate(MATRIZ, 1):
     for j, item in enumerate(itens):
         cel = f'<td class="p" rowspan="{len(itens)}"><small>PILAR 0{i}</small>{e(pilar)}</td>' if j == 0 else ""
         marcas = "".join(
-            f'<td class="k{" c360" if k == 2 else ""}"><span class="{"sim" if k >= desde else "nao"}"></span></td>'
+            f'<td class="k{" c360" if k == 2 else ""}">{CERTO if k >= desde else '<span class="nao"></span>'}</td>'
             for k in range(3))
         cls = ' class="grupo"' if j == 0 else ""
         linhas.append(f"<tr{cls}>{cel}<td>{e(item)}</td>{marcas}</tr>")
