@@ -1,4 +1,4 @@
-"""Proposta de serviço Kingdom Sales Performance (plano Standard): proposta, metodologia, entregáveis e prazo.
+"""Descrição do serviço Kingdom Sales Performance (plano Standard): o que é, como funciona, entregáveis e prazo.
 
 Sem preços nem condições de pagamento: este documento serve para o cliente perceber o serviço e decidir avançar.
 Fonte: Claude Doc «Campanhas de Vendas Kingdom · Pacotes», aba Sales Performance Standard.
@@ -224,7 +224,7 @@ def pagina(conteudo, n_pag):
 </div>"""
 
 
-# ---------------------------------------------------------------- página 1: a proposta
+# ---------------------------------------------------------------- página 1: o serviço
 resultados = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in RESULTADOS)
 pilares = "".join(
     f'<div class="pilar"><div class="n">PILAR {n}</div><h3>{e(t)}</h3><ul>'
@@ -232,7 +232,7 @@ pilares = "".join(
     for n, t, d, itens in PILARES)
 
 p1 = f"""
-<div class="kicker">Proposta de serviço</div>
+<div class="kicker">Descrição do serviço</div>
 <h1>Kingdom Sales Performance</h1>
 <p class="lead">O <b>Kingdom Sales Performance</b> é um serviço de vendas da Kingdom Company. Estruturamos o seu processo de vendas,
 montamos um sistema para o medir e colocamos uma equipa comercial a vender a sua oferta, durante 4 semanas a 6 meses.</p>
@@ -306,7 +306,7 @@ p4 = f"""
 </div>
 """
 
-doc = f"""<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Kingdom Sales Performance · Proposta de serviço</title>
+doc = f"""<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Kingdom Sales Performance · Descrição do serviço</title>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 {pagina(p1, 1)}
