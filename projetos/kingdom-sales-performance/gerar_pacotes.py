@@ -214,7 +214,7 @@ def pagina(conteudo, n_pag):
 cartoes = "".join(
     f'<div class="pac {cls}"><div class="tag">Pacote</div><h3>{e(nome)}</h3><p class="frase">{e(frase)}</p>'
     f'<p class="quem">{e(quem)}</p><ul>{"".join(f"<li>{e(i)}</li>" for i in itens)}</ul>'
-    f'<div class="conta"><small>A partir de</small><span class="v">{preco} MT</span>por mês · <b>{n}</b> entregáveis</div></div>'
+    f'<div class="conta"><small>A partir de</small><span class="v">{preco} MT</span>por mês</div></div>'
     for nome, frase, quem, itens, n, cls, preco in PACOTES)
 escolha = "".join(f'<tr><td>{e(s)}</td><td class="p"><span>→</span>{e(p)}</td></tr>' for s, p in ESCOLHA)
 comum = "".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in COMUM)
