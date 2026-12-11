@@ -1,0 +1,305 @@
+"""Descrição do serviço Kingdom Sales Performance (plano Standard): o que é, como funciona, entregáveis e prazo.
+
+Sem preços nem condições de pagamento: este documento serve para o cliente perceber o serviço e decidir avançar.
+Fonte: Claude Doc «Campanhas de Vendas Kingdom · Pacotes», aba Sales Performance Standard.
+Identidade: manual de marca v2 da Kingdom Company sobre o papel timbrado oficial. Google Sans. Português de Portugal.
+
+Uso: python3 gerar_pdf.py && node ../o-despertar/relatorio/imprimir_pdf.js "$PWD/Kingdom-Sales-Performance.pdf" servico.html
+"""
+import html
+import pathlib
+import re
+
+AQUI = pathlib.Path(__file__).resolve().parent
+MARCA = AQUI / "marca"
+PAGINAS = 4
+
+
+def svg_logo(largura_mm):
+    s = (MARCA / "kingdom-company-horizontal-indigo.svg").read_text(encoding="utf-8").strip()
+    return re.sub(r'width="\d+" height="\d+"', f'width="{largura_mm}mm"', s, count=1)
+
+
+GLOBO = (MARCA / "globo-path.txt").read_text(encoding="utf-8").strip()
+MORADA = "Edifício Millennium Park, Av. Vladimir Lenine, n.º 174<br>Maputo 1106, Moçambique"
+CONTACTOS = "+258 87 880 3178 &nbsp;·&nbsp; +258 85 187 7115<br>contact@kingdomcompany.co.za<br>www.kingdomcompany.co.za"
+
+
+def e(s):
+    return html.escape(str(s))
+
+
+# ---------------------------------------------------------------- conteúdo
+RESULTADOS = [
+    ("Processo definido", "Metas, calendário e preços fixados antes da primeira chamada."),
+    ("Vendas medidas", "Cada contacto registado no CRM; vendas visíveis no dashboard em tempo real."),
+    ("Equipa a vender", "Chamadas, follow-up e fecho de vendas todos os dias úteis."),
+    ("Melhoria contínua", "Indicadores analisados todos os dias; relatório de melhorias todas as semanas."),
+]
+
+PILARES = [
+    ("01", "Consultoria comercial", "Diagnóstico e estruturação do processo de vendas.",
+     ["Diagnóstico do processo", "Consultoria de melhorias", "Estratégia de pricing"]),
+    ("02", "Sistema de Vendas", "Um sistema para registar e medir cada contacto.",
+     ["CRM de vendas em Excel", "Dashboard ao vivo", "Relatório semanal de inteligência comercial"]),
+    ("03", "Equipa comercial", "Uma equipa a converter a base em vendas pagas.",
+     ["Equipa de vendas", "Playbook de vendas", "Abordagem por WhatsApp", "Chamadas e follow-up"]),
+    ("04", "Inteligência comercial", "Os números lidos todos os dias para melhorar.",
+     ["Consolidação diária de indicadores", "Análise dos indicadores", "Relatório semanal de melhorias"]),
+]
+
+FASES = [  # nome, quando, o que acontece
+    ("Preparação", "1 semana",
+     "A Kingdom analisa o processo de vendas atual: de onde vêm os contactos, por que canais se vende e onde se perdem vendas. "
+     "Com base nesse diagnóstico, define as metas, a projeção de vendas, o calendário e a estratégia de preços. "
+     "Monta o CRM e o dashboard e faz uma compra de teste para confirmar que o pagamento funciona."),
+    ("Lançamento", "Semana 1",
+     "A equipa comercial é treinada na oferta do cliente e no playbook de vendas. Os contactos são separados por prioridade: "
+     "os mais quentes recebem uma chamada; os restantes recebem uma mensagem por WhatsApp com o link de compra."),
+    ("Execução", "Ciclos semanais",
+     "Cada vendedora faz 50 a 75 contactos por dia útil, com follow-up no próprio dia. Cada contacto fica registado no CRM "
+     "e as vendas aparecem no dashboard em tempo real. Os indicadores são consolidados e analisados todos os dias. "
+     "Todas as semanas, o cliente recebe o relatório de inteligência comercial e reúne 30 minutos com a Kingdom para rever resultados e melhorias."),
+    ("Fecho", "Última semana",
+     "A equipa volta a contactar quem mostrou interesse e ainda não comprou, para fechar as vendas pendentes antes do fim do prazo."),
+    ("Encerramento", "Até 5 dias úteis depois",
+     "A Kingdom entrega os números finais no dashboard e o último relatório de inteligência comercial, "
+     "e apresenta os resultados ao cliente numa reunião de balanço."),
+]
+
+CRONOGRAMA = [  # linha, colunas ativas (0=preparação, 1=semana 1, 2=ciclos, 3=última semana, 4=encerramento)
+    ("Consultoria comercial", {0}),
+    ("Sistema de Vendas", {0, 1, 2, 3, 4}),
+    ("Equipa comercial", {1, 2, 3}),
+    ("Inteligência comercial", {1, 2, 3, 4}),
+]
+COLUNAS = ["Preparação", "Semana 1", "Ciclos semanais", "Última semana", "Encerramento"]
+
+ENTREGAVEIS = [  # pilar, [(entregável, o que é, quando)]
+    ("Consultoria comercial", [
+        ("Diagnóstico do processo de vendas", "Mapa do processo atual: origem dos contactos, canais de venda e pontos onde se perdem vendas.", "Preparação"),
+        ("Consultoria de melhorias", "Metas realistas, projeção de vendas (quantos contactos para cada venda) e calendário da campanha.", "Preparação"),
+        ("Estratégia de pricing", "Preços, pacotes e cupões de desconto, com datas de início e de fim.", "Preparação"),
+    ]),
+    ("Sistema de Vendas", [
+        ("CRM de vendas em Excel", "Uma linha por contacto: estado, responsável, canal, follow-up e dados da compra.", "Preparação"),
+        ("Dashboard ao vivo", "Vendas, funil, equipa e lista de clientes, em tempo real.", "Da preparação ao fim"),
+        ("Relatório de inteligência comercial", "Resultados da semana e ações para a semana seguinte, num ficheiro clicável.", "Todas as semanas"),
+    ]),
+    ("Equipa comercial", [
+        ("Equipa de vendas", "2 vendedoras treinadas, coordenadas pela Kingdom.", "Toda a campanha"),
+        ("Playbook de vendas", "Guia da equipa: abordagem, guiões de chamada e de mensagens, respostas às objeções e regras de follow-up.", "Semana 1"),
+        ("Abordagem por WhatsApp", "Mensagens com o link de compra aos contactos de menor prioridade.", "Semana 1"),
+        ("Chamadas e follow-up", "Chamadas de venda aos contactos qualificados e follow-up no próprio dia.", "Toda a campanha"),
+    ]),
+    ("Inteligência comercial", [
+        ("Consolidação diária de indicadores", "Contactos, atendimento, interessados, vendas e receita do dia.", "Todos os dias úteis"),
+        ("Análise dos indicadores", "O que funcionou, o que travou e o plano de ação para o dia seguinte.", "Todos os dias úteis"),
+        ("Relatório semanal de melhorias", "Melhorias ao processo, apresentadas na reunião semanal.", "Todas as semanas"),
+    ]),
+]
+
+PASSOS = [
+    ("Reunião inicial", "Percebemos o tamanho do projeto, a oferta, a meta e as necessidades do cliente."),
+    ("Proposta financeira", "Enviamos a proposta financeira ajustada ao projeto, para aprovação do cliente."),
+    ("Onboarding do cliente", "Recebemos os contactos, o material da oferta, os preços e os meios de pagamento, e definimos o ponto focal."),
+    ("Início da implementação", "Começa a preparação. Na semana seguinte, a equipa está a vender."),
+]
+
+# ---------------------------------------------------------------- estilo
+CSS = """
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --indigo:#2B2850; --tinta:#1C1A30; --texto:#2C2E4A; --cinza:#6A6682; --linha:#E8E4DC; --marfim:#FAF9F5;
+  --laranja:#FF521A; --laranja-texto:#D63E12; --realce:#EFEDFB; }
+body { font-family: 'Google Sans', 'Segoe UI', system-ui, sans-serif; color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pag { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; page-break-after: always; }
+.pag:last-child { page-break-after: auto; }
+.globo { position: absolute; right: -48mm; bottom: -40mm; width: 150mm; height: 150mm; }
+.globo path { fill: #F4F2ED; }
+.topo { position: absolute; left: 20mm; top: 18mm; }
+.marca-dir { position: absolute; right: 20mm; top: 22mm; font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); }
+.linha { position: absolute; left: 20mm; top: 42mm; width: 14mm; height: 1.1mm; background: var(--laranja); border-radius: .6mm; }
+.rodape { position: absolute; left: 20mm; right: 20mm; bottom: 14mm; display: flex; justify-content: space-between; align-items: flex-start;
+  font-size: 7.6pt; line-height: 1.5; color: var(--cinza); border-top: .3mm solid var(--linha); padding-top: 3.4mm; white-space: nowrap; }
+.rodape .dir { text-align: right; } .rodape b { color: var(--indigo); font-weight: 500; }
+.corpo { position: absolute; left: 20mm; right: 20mm; top: 49mm; }
+
+.kicker { font-size: 7.4pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--laranja-texto); }
+h1 { margin-top: 2.4mm; font-size: 30pt; font-weight: 500; letter-spacing: -.035em; line-height: 1; color: var(--indigo); }
+h2 { font-size: 15pt; font-weight: 500; letter-spacing: -.02em; color: var(--indigo); }
+h2 + .sub { margin-top: 1.2mm; font-size: 9pt; color: var(--cinza); line-height: 1.45; }
+.lead { margin-top: 4mm; font-size: 10.3pt; line-height: 1.5; color: var(--texto); }
+.lead b { font-weight: 500; color: var(--tinta); }
+.sec { margin-top: 5.5mm; }
+
+.factos { margin-top: 5mm; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .3mm solid var(--tinta); border-bottom: .25mm solid var(--linha); }
+.factos div { padding: 2.6mm 3mm 2.6mm 0; }
+.factos div + div { padding-left: 4mm; border-left: .25mm solid var(--linha); }
+.factos b { display: block; font-size: 17pt; font-weight: 500; letter-spacing: -.02em; color: var(--indigo); line-height: 1; }
+.factos span { display: block; margin-top: 1.4mm; font-size: 8.4pt; color: var(--cinza); }
+
+.res { margin-top: 3mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
+.res div { padding-left: 5mm; position: relative; font-size: 8.8pt; line-height: 1.45; color: var(--texto); }
+.res div::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--laranja); }
+.res b { display: block; font-weight: 500; color: var(--tinta); font-size: 9.6pt; }
+
+.pilares { margin-top: 3.5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.pilar { border: .25mm solid var(--linha); border-radius: 2.4mm; padding: 2.8mm 4.5mm 2.6mm; background: rgba(255,255,255,.9); }
+.pilar .n { font-size: 8pt; font-weight: 500; color: var(--laranja-texto); letter-spacing: .08em; }
+.pilar h3 { margin-top: 1mm; font-size: 11.5pt; font-weight: 500; color: var(--indigo); letter-spacing: -.01em; }
+.pilar p { margin-top: 1.2mm; font-size: 8.6pt; line-height: 1.45; color: var(--cinza); }
+.pilar ul { margin-top: 2mm; list-style: none; border-top: .25mm solid var(--linha); padding-top: 1.6mm; }
+.pilar li { font-size: 8.8pt; line-height: 1.35; padding: .7mm 0 .7mm 4mm; position: relative; color: var(--texto); }
+.pilar li::before { content: ""; position: absolute; left: 0; top: 2.3mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--laranja); }
+
+.fases { margin-top: 3.5mm; }
+.fase { display: grid; grid-template-columns: 9mm 36mm 1fr; gap: 0 3mm; padding: 2.6mm 0; border-top: .25mm solid var(--linha); }
+.fase:first-child { border-top: .3mm solid var(--tinta); }
+.fase .n { font-size: 9pt; font-weight: 500; color: var(--laranja-texto); }
+.fase b { display: block; font-size: 10.4pt; font-weight: 500; color: var(--indigo); }
+.fase small { display: block; margin-top: .6mm; font-size: 7.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--cinza); }
+.fase p { font-size: 8.9pt; line-height: 1.48; color: var(--texto); }
+
+.prazo { margin-top: 3.5mm; display: flex; gap: 6mm; align-items: stretch; }
+.prazo .total { flex: 0 0 56mm; background: var(--indigo); color: #fff; border-radius: 2.4mm; padding: 4.4mm 5mm; }
+.prazo .total small { display: block; font-size: 7.8pt; color: #D8D5E8; letter-spacing: .04em; }
+.prazo .total b { display: block; margin-top: 1.4mm; font-size: 15pt; font-weight: 500; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.prazo .total span { display: block; margin-top: 2mm; font-size: 8.2pt; line-height: 1.45; color: #D8D5E8; }
+.gantt { flex: 1; table-layout: fixed; border-collapse: separate; border-spacing: 1.2mm 1.6mm; font-size: 8.2pt; margin: -1.6mm -1.2mm; }
+.gantt th { font-size: 6.9pt; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--cinza); text-align: center; padding-bottom: .4mm; }
+.gantt td.r, .gantt th:first-child { width: 34mm; }
+.gantt td.r { color: var(--tinta); font-weight: 500; white-space: nowrap; padding-right: 2mm; text-align: left; }
+.gantt td.c { height: 5.2mm; border-radius: 1.2mm; background: #F1EFEA; }
+.gantt td.c.on { background: var(--indigo); }
+.gantt td.c.fim { background: #8D89B3; }
+.nota { margin-top: 2.6mm; font-size: 8.2pt; color: var(--cinza); line-height: 1.45; }
+.nota b { color: var(--tinta); font-weight: 500; }
+
+.duas { margin-top: 6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.duas h2 { font-size: 12pt; }
+.lista { margin-top: 2.4mm; list-style: none; }
+.lista li { font-size: 9pt; line-height: 1.45; color: var(--texto); padding: 2mm 0; border-top: .25mm solid var(--linha); }
+.lista li b { font-weight: 500; color: var(--tinta); }
+
+table.ent { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 8.6pt; }
+.ent th { text-align: left; padding: 0 0 1.8mm; font-size: 6.9pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); border-bottom: .3mm solid var(--tinta); }
+.ent td { padding: 1.7mm 3mm 1.7mm 0; border-bottom: .25mm solid var(--linha); vertical-align: top; color: var(--texto); line-height: 1.4; }
+.ent td.p { width: 30mm; font-weight: 500; color: var(--indigo); }
+.ent td.p small { display: block; font-size: 7.4pt; font-weight: 500; color: var(--laranja-texto); letter-spacing: .08em; }
+.ent td.t { width: 44mm; font-weight: 500; color: var(--tinta); }
+.ent td.q { width: 27mm; padding-right: 0; color: var(--cinza); }
+.ent tr.grupo td { border-top: .3mm solid #CFCAD9; }
+.ent tbody tr:first-child td { border-top: 0; }
+
+.avancar { margin-top: 10mm; background: var(--indigo); color: #fff; border-radius: 2.6mm; padding: 5mm 6mm 5.4mm; }
+.avancar h2 { color: #fff; font-size: 13pt; }
+.avancar .sub { margin-top: 1mm; font-size: 8.8pt; color: #D8D5E8; }
+.passos { margin-top: 3.6mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; }
+.passos div { border-top: .3mm solid rgba(255,255,255,.25); padding-top: 2.4mm; }
+.passos .n { font-size: 7.4pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja); }
+.passos b { display: block; margin-top: .8mm; font-size: 10pt; font-weight: 500; }
+.passos span { display: block; margin-top: .8mm; font-size: 8.3pt; line-height: 1.45; color: #D8D5E8; }
+.contacto { margin-top: 4mm; font-size: 9pt; color: #fff; }
+.contacto span { color: var(--laranja); font-weight: 500; }
+"""
+
+
+def pagina(conteudo, n_pag):
+    return f"""<div class="pag">
+  <svg class="globo" viewBox="0 0 480 480" aria-hidden="true"><path fill-rule="evenodd" d="{GLOBO}"/></svg>
+  <div class="topo">{svg_logo(74)}</div><div class="marca-dir">Kingdom Sales Performance · {n_pag}/{PAGINAS}</div><div class="linha"></div>
+  <div class="corpo">{conteudo}</div>
+  <div class="rodape"><span><b>Kingdom Company</b><br>{MORADA}</span><span class="dir">{CONTACTOS}</span></div>
+</div>"""
+
+
+# ---------------------------------------------------------------- página 1: o serviço
+resultados = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in RESULTADOS)
+pilares = "".join(
+    f'<div class="pilar"><div class="n">PILAR {n}</div><h3>{e(t)}</h3><ul>'
+    + "".join(f"<li>{e(i)}</li>" for i in itens) + "</ul></div>"
+    for n, t, d, itens in PILARES)
+
+p1 = f"""
+<div class="kicker">Descrição do serviço</div>
+<h1>Kingdom Sales Performance</h1>
+<p class="lead">O <b>Kingdom Sales Performance</b> é um serviço de vendas da Kingdom Company. Estruturamos o seu processo de vendas,
+montamos um sistema para o medir e colocamos uma equipa comercial a vender a sua oferta, durante 4 semanas a 6 meses.</p>
+<div class="factos">
+  <div><b>4 sem. a 6 meses</b><span>duração da campanha</span></div>
+  <div><b>4 pilares</b><span>consultoria, sistema, equipa e inteligência</span></div>
+  <div><b>13 entregáveis</b><span>com data de entrega definida</span></div>
+</div>
+<div class="sec"><h2>Para quem é</h2>
+<ul class="lista">
+  <li><b>Empresas com um projeto de vendas de curto a médio prazo:</b> lançar um produto ou serviço, entrar num novo mercado, escoar stock ou atingir uma meta do trimestre ou do semestre.</li>
+  <li><b>Empresas e organizadores com uma oferta com data:</b> eventos, conferências, cursos e lançamentos.</li>
+</ul>
+<p class="nota">Em ambos os casos, o cliente tem uma meta, um prazo e contactos para trabalhar: uma base própria ou leads de anúncios.</p></div>
+<div class="sec"><h2>O que inclui</h2>
+<div class="pilares">{pilares}</div></div>
+"""
+
+# ---------------------------------------------------------------- página 2: metodologia e prazo
+fases = "".join(
+    f'<div class="fase"><div class="n">0{k}</div><div><b>{e(t)}</b><small>{e(q)}</small></div><p>{e(d)}</p></div>'
+    for k, (t, q, d) in enumerate(FASES, 1))
+cab = "".join(f"<th>{c}</th>" for c in COLUNAS)
+linhas_g = "".join(
+    f'<tr><td class="r">{e(nome)}</td>'
+    + "".join(f'<td class="c{" on" if i in ativas and i < 4 else (" fim" if i in ativas else "")}"></td>' for i in range(5))
+    + "</tr>"
+    for nome, ativas in CRONOGRAMA)
+
+p2 = f"""
+<h2>Como funciona</h2>
+<p class="sub">Depois do onboarding, a implementação decorre em 5 fases.</p>
+<div class="fases">{fases}</div>
+<div class="sec"><h2>Prazo de execução</h2>
+<div class="prazo">
+  <div class="total"><small>Duração da campanha</small><b>4 semanas a 6 meses</b><span>Mais 1 semana de preparação antes e até 5 dias úteis de encerramento depois. A duração é definida na proposta.</span></div>
+  <table class="gantt"><colgroup><col style="width:34mm">{"".join("<col>" for _ in COLUNAS)}</colgroup><thead><tr><th></th>{cab}</tr></thead><tbody>{linhas_g}</tbody></table>
+</div>
+<p class="nota"><b>Início:</b> projetos de vendas arrancam quando o cliente decidir. Ofertas com data (eventos, cursos) começam pelo menos 4 semanas antes.</p></div>
+"""
+
+# ---------------------------------------------------------------- página 3: entregáveis e próximo passo
+linhas = []
+for i, (pilar, itens) in enumerate(ENTREGAVEIS, 1):
+    for j, (t, d, q) in enumerate(itens):
+        cel = f'<td class="p" rowspan="{len(itens)}"><small>PILAR 0{i}</small>{e(pilar)}</td>' if j == 0 else ""
+        cls = ' class="grupo"' if j == 0 else ""
+        linhas.append(f'<tr{cls}>{cel}<td class="t">{e(t)}</td><td>{e(d)}</td><td class="q">{e(q)}</td></tr>')
+passos = "".join(f'<div><span class="n">Passo {k}</span><b>{e(t)}</b><span>{e(d)}</span></div>' for k, (t, d) in enumerate(PASSOS, 1))
+
+p3 = f"""
+<h2>Entregáveis</h2>
+<p class="sub">O que o cliente recebe e quando.</p>
+<table class="ent">
+  <thead><tr><th>Pilar</th><th>Entregável</th><th>O que é</th><th>Quando</th></tr></thead>
+  <tbody>{''.join(linhas)}</tbody>
+</table>
+"""
+
+p4 = f"""
+<h2>Resultado para o cliente</h2><div class="res">{resultados}</div>
+<div class="avancar">
+  <h2>Como avançar</h2>
+  <p class="sub">Quatro passos até ao início da implementação.</p>
+  <div class="passos">{passos}</div>
+  <p class="contacto">Contacto: <span>+258 87 880 3178</span> &nbsp;ou&nbsp; <span>+258 85 187 7115</span> &nbsp;·&nbsp; <span>contact@kingdomcompany.co.za</span></p>
+</div>
+"""
+
+doc = f"""<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Kingdom Sales Performance · Descrição do serviço</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>
+{pagina(p1, 1)}
+{pagina(p2, 2)}
+{pagina(p3, 3)}
+{pagina(p4, 4)}
+</body></html>"""
+
+(AQUI / "servico.html").write_text(doc, encoding="utf-8")
+print("ok")
