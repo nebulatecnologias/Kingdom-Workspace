@@ -50,7 +50,7 @@ PILARES = [
 
 FASES = [  # nome, quando, o que acontece
     ("Arranque", "Antes de começar",
-     "Reunião para definir a oferta, a meta, os contactos e a data. Assinatura do acordo."),
+     "Reunião para definir a oferta, a meta, os contactos e o prazo. Assinatura do acordo."),
     ("Preparação", "1 semana",
      "Diagnóstico do processo de vendas. Definição de metas, calendário e preços. Montagem do CRM e do dashboard. Compra de teste."),
     ("Lançamento", "Semana 1",
@@ -58,7 +58,7 @@ FASES = [  # nome, quando, o que acontece
     ("Execução", "Ao longo da campanha",
      "Chamadas e follow-up todos os dias. Registo de cada contacto no CRM. Análise diária dos números e ajustes semanais."),
     ("Fecho", "Última semana",
-     "Fim da oferta. Follow-up final a quem disse que ia comprar e ainda não pagou."),
+     "Últimos fechos antes do prazo. Follow-up final a quem disse que ia comprar e ainda não pagou."),
     ("Encerramento", "Até 5 dias úteis depois",
      "Entrega dos relatórios finais e reunião de balanço."),
 ]
@@ -111,7 +111,7 @@ COMPROMISSOS = [
 ]
 
 PASSOS = [
-    ("Reunião de arranque", "30 minutos para definir a oferta, a meta e a data."),
+    ("Reunião de arranque", "30 minutos para definir a oferta, a meta e o prazo."),
     ("Acordo", "Confirmamos as condições e assinamos."),
     ("Preparação", "1 semana. Na semana seguinte, a equipa começa a vender."),
 ]
@@ -242,8 +242,11 @@ montamos um sistema para o medir e colocamos uma equipa comercial a vender a sua
   <div><b>13 entregáveis</b><span>com data de entrega definida</span></div>
 </div>
 <div class="sec"><h2>Para quem é</h2>
-<p class="sub">Empresas e organizadores com uma oferta com data e meta (eventos, conferências, cursos, lançamentos)
-e com contactos para trabalhar: uma base própria ou leads de anúncios.</p></div>
+<ul class="lista">
+  <li><b>Empresas com um projeto de vendas de curto a médio prazo:</b> lançar um produto ou serviço, entrar num novo mercado, escoar stock ou atingir uma meta do trimestre ou do semestre.</li>
+  <li><b>Empresas e organizadores com uma oferta com data:</b> eventos, conferências, cursos e lançamentos.</li>
+</ul>
+<p class="nota">Em ambos os casos, o cliente tem uma meta, um prazo e contactos para trabalhar: uma base própria ou leads de anúncios.</p></div>
 <div class="sec"><h2>O que inclui</h2>
 <div class="pilares">{pilares}</div></div>
 """
@@ -270,7 +273,7 @@ p2 = f"""
   <div class="total"><small>Duração da campanha</small><b>4 semanas a 6 meses</b><span>Mais 1 semana de preparação antes e até 5 dias úteis de encerramento depois. A duração é fixada na reunião de arranque.</span></div>
   <table class="gantt"><colgroup><col style="width:34mm">{"".join("<col>" for _ in COLUNAS)}</colgroup><thead><tr><th></th>{cab}</tr></thead><tbody>{linhas_g}</tbody></table>
 </div>
-<p class="nota"><b>Início:</b> pelo menos 4 semanas antes da data do evento ou do fim da oferta.</p></div>
+<p class="nota"><b>Início:</b> projetos de vendas arrancam quando o cliente decidir. Ofertas com data (eventos, cursos) começam pelo menos 4 semanas antes.</p></div>
 """
 
 # ---------------------------------------------------------------- página 3: entregáveis e próximo passo
