@@ -38,7 +38,7 @@ RESULTADOS = [
 ]
 
 PILARES = [
-    ("01", "Processo de vendas", "Diagnóstico e estruturação do processo de vendas.",
+    ("01", "Consultoria comercial", "Diagnóstico e estruturação do processo de vendas.",
      ["Diagnóstico do processo", "Consultoria de melhorias", "Estratégia de pricing"]),
     ("02", "Sistema de Vendas", "Um sistema para registar e medir cada contacto.",
      ["CRM de vendas em Excel", "Dashboard ao vivo", "Relatório semanal de inteligência comercial"]),
@@ -64,7 +64,7 @@ FASES = [  # nome, quando, o que acontece
 ]
 
 CRONOGRAMA = [  # linha, colunas ativas (0=preparação, 1=semana 1, 2=ciclos, 3=última semana, 4=encerramento)
-    ("Processo de vendas", {0}),
+    ("Consultoria comercial", {0}),
     ("Sistema de Vendas", {0, 1, 2, 3, 4}),
     ("Equipa comercial", {1, 2, 3}),
     ("Inteligência comercial", {1, 2, 3, 4}),
@@ -72,7 +72,7 @@ CRONOGRAMA = [  # linha, colunas ativas (0=preparação, 1=semana 1, 2=ciclos, 3
 COLUNAS = ["Preparação", "Semana 1", "Ciclos semanais", "Última semana", "Encerramento"]
 
 ENTREGAVEIS = [  # pilar, [(entregável, o que é, quando)]
-    ("Processo de vendas", [
+    ("Consultoria comercial", [
         ("Diagnóstico do processo de vendas", "Mapa do processo atual: origem dos contactos, canais de venda e pontos onde se perdem vendas.", "Preparação"),
         ("Consultoria de melhorias", "Metas realistas, projeção de vendas (quantos contactos para cada venda) e calendário da campanha.", "Preparação"),
         ("Estratégia de pricing", "Preços, pacotes e cupões de desconto, com datas de início e de fim.", "Preparação"),
@@ -238,7 +238,7 @@ p1 = f"""
 montamos um sistema para o medir e colocamos uma equipa comercial a vender a sua oferta, durante 4 semanas a 6 meses.</p>
 <div class="factos">
   <div><b>4 sem. a 6 meses</b><span>duração da campanha</span></div>
-  <div><b>4 pilares</b><span>processo, sistema, equipa e inteligência</span></div>
+  <div><b>4 pilares</b><span>consultoria, sistema, equipa e inteligência</span></div>
   <div><b>13 entregáveis</b><span>com data de entrega definida</span></div>
 </div>
 <div class="sec"><h2>Para quem é</h2>
