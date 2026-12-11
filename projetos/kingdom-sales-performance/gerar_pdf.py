@@ -22,7 +22,7 @@ def svg_logo(largura_mm):
 
 GLOBO = (MARCA / "globo-path.txt").read_text(encoding="utf-8").strip()
 MORADA = "Edifício Millennium Park, Av. Vladimir Lenine, n.º 174<br>Maputo 1106, Moçambique"
-CONTACTOS = "+258 87 664 1836 &nbsp;·&nbsp; +258 85 1800 920<br>contact@kingdomcompany.co.za<br>www.kingdomcompany.co.za"
+CONTACTOS = "+258 87 880 3178 &nbsp;·&nbsp; +258 85 187 7115<br>contact@kingdomcompany.co.za<br>www.kingdomcompany.co.za"
 
 
 def e(s):
@@ -288,7 +288,7 @@ p4 = f"""
   <h2>Como avançar</h2>
   <p class="sub">Quatro passos até ao início da implementação.</p>
   <div class="passos">{passos}</div>
-  <p class="contacto">Contacto: <span>+258 87 664 1836</span> &nbsp;·&nbsp; <span>contact@kingdomcompany.co.za</span></p>
+  <p class="contacto">Contacto: <span>+258 87 880 3178</span> &nbsp;ou&nbsp; <span>+258 85 187 7115</span> &nbsp;·&nbsp; <span>contact@kingdomcompany.co.za</span></p>
 </div>
 """
 
