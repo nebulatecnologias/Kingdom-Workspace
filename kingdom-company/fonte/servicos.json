@@ -378,6 +378,76 @@
    ]
   },
   {
+   "area": "Assessoria Estratégica",
+   "area_slug": "assessoria",
+   "nome": "Kingdom Sales Performance",
+   "slug": "sales-performance",
+   "oque": "É um serviço de vendas: estruturamos o seu processo comercial, montamos um sistema para o medir e colocamos uma equipa comercial a vender a sua oferta, durante 4 semanas a 6 meses.",
+   "problema": "Resolve a dificuldade de empresas que têm uma meta, um prazo e contactos para trabalhar, mas não têm processo, equipa dedicada nem forma de medir as vendas.",
+   "dores": [
+    "Tem uma meta de vendas e um prazo, mas ninguém dedicado a cumpri-la.",
+    "Tem uma base de contactos ou leads de anúncios que ninguém trabalha.",
+    "Os contactos ficam sem resposta ou sem follow-up.",
+    "Não sabe quantos contactos se fazem por dia nem quantos se transformam em vendas.",
+    "Lança um produto, um evento ou um curso e as vendas ficam aquém do previsto."
+   ],
+   "quem": [
+    "Empresas que vão lançar um produto ou serviço, ou entrar num mercado novo.",
+    "Empresas que precisam de escoar stock ou cumprir a meta do trimestre ou do semestre.",
+    "Empresas e organizadores com uma oferta com data: eventos, conferências, cursos e lançamentos.",
+    "Empresas com uma base de contactos própria ou leads de anúncios por trabalhar."
+   ],
+   "antes": "Uma meta e uma lista de contactos, sem processo, sem equipa dedicada e sem números.",
+   "depois": "Um processo de vendas definido, uma equipa a vender a sua oferta e os resultados medidos todos os dias.",
+   "entrega": [
+    "Diagnóstico do processo de vendas e consultoria de melhorias.",
+    "Estratégia de pricing.",
+    "CRM de vendas e dashboard ao vivo.",
+    "Equipa de vendas com duas vendedoras treinadas.",
+    "Playbook de vendas.",
+    "Abordagem por WhatsApp, chamadas e follow-up.",
+    "Consolidação e análise diária dos indicadores.",
+    "Relatório semanal de inteligência comercial e de melhorias."
+   ],
+   "validar": false,
+   "pitch": "Ajudamos empresas a cumprir metas de vendas com prazo. Estruturamos o processo, montamos o sistema que o mede e colocamos uma equipa comercial treinada a contactar os seus clientes, com relatórios todas as semanas.",
+   "urgencia": [
+    "Cada contacto sem resposta é uma venda que vai para a concorrência.",
+    "Com uma meta e um prazo, cada semana sem uma equipa a vender é receita que não volta."
+   ],
+   "rotulo": "Processo, sistema e equipa de vendas",
+   "fases": [
+    [
+     "Preparação",
+     "Na primeira semana: diagnóstico, metas, projeção, calendário, pricing, CRM e dashboard, e uma compra de teste."
+    ],
+    [
+     "Lançamento",
+     "Treinamos a equipa e priorizamos os contactos: os mais quentes recebem uma chamada, os outros uma mensagem por WhatsApp com o link."
+    ],
+    [
+     "Execução",
+     "Ciclos semanais de 50 a 75 contactos por dia útil por vendedora, follow-up no mesmo dia, relatório semanal e uma reunião de 30 minutos."
+    ],
+    [
+     "Fecho",
+     "Na última semana, a equipa concentra-se em fechar as vendas em aberto."
+    ],
+    [
+     "Encerramento",
+     "Até 5 dias úteis depois, os números finais e uma reunião de balanço."
+    ]
+   ],
+   "seo": [
+    "Kingdom Sales Performance: Equipa de Vendas em Maputo",
+    "Serviço de vendas para empresas em Moçambique: processo comercial, CRM, dashboard e uma equipa a vender a sua oferta durante 4 semanas a 6 meses. Peça uma cotação."
+   ],
+   "relacionados": [
+    "campanhas-publicitarias",
+    "crm-e-sistemas-de-vendas"
+   ]
+  },
+  {
    "area": "Desenvolvimento Tecnológico",
    "area_slug": "desenvolvimento-tecnologico",
    "nome": "Dashboards de Gestão",

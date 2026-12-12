@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as 12 páginas de serviço (/<área>/<serviço>), as 4 páginas de área (/<área>)
+"""Gera as páginas de serviço (/<área>/<serviço>), as 4 páginas de área (/<área>)
 a página /pedido-de-cotacao e as páginas legais (/privacidade, /termos), a partir de fonte/servicos.json,
 fonte/areas.json e fonte/<página>.html.
 
@@ -8,6 +8,7 @@ Uso (na pasta kingdom-company):  python3 fonte/servicos.py
 O cabeçalho, o rodapé e o <head> vêm de contactos.html, para ficarem iguais ao resto do site.
 O conteúdo vem das fichas do Playbook de vendas: a proposta de valor (pitch) logo a seguir à abertura
 e o texto de urgência (urgencia: [título, texto]) no fecho. O site não mostra preços (R36).
+Um serviço com fases próprias (fases: [[nome, texto]]) mostra-as em vez das seis fases gerais.
 Os entregáveis ainda por validar só aparecem na pré-visualização (classe so-previa).
 O caso de cada serviço vem de fonte/casos.json (fonte/casos.py): com caso autorizado, aparece o banner;
 sem caso, o lugar reservado só se vê na pré-visualização.
@@ -34,6 +35,7 @@ FASES = [
     ('Treinamento', 'Preparamos a sua equipa para usar o que entregámos.'),
     ('Acompanhamento', 'Acompanhamos a aplicação e os próximos passos.'),
 ]
+NUMERO = {4: 'Quatro', 5: 'Cinco', 6: 'Seis', 7: 'Sete'}
 SETA = '<svg aria-hidden="true"><use href="#i-seta"/></svg>'
 
 
@@ -46,12 +48,21 @@ def partes_base():
 
 def pagina(s, todos):
     rel = [x for x in todos if x['area_slug'] == s['area_slug'] and x['slug'] != s['slug']]
+    if 'relacionados' in s:
+        rel = [x for r in s['relacionados'] for x in todos if x['slug'] == r]
     url = f'/{s["area_slug"]}/{s["slug"]}'
     urg_t, urg_x = s['urgencia']
     dores = ''.join(f'<li>{E(d)}</li>' for d in s['dores'])
     quem = ''.join(f'<li><p>{E(q)}</p></li>' for q in s['quem'])
     entrega = ''.join(f'<li>{E(e.rstrip("."))}</li>' for e in s['entrega'])
-    fases = ''.join(f'<li><span>{k:02d}</span><h3>{E(n)}</h3><p>{E(t)}</p></li>' for k, (n, t) in enumerate(FASES, 1))
+    lista_fases = s.get('fases', FASES)
+    fases = ''.join(f'<li><span>{k:02d}</span><h3>{E(n)}</h3><p>{E(t)}</p></li>' for k, (n, t) in enumerate(lista_fases, 1))
+    if 'fases' in s:
+        fases_t = f'{NUMERO[len(lista_fases)]} fases, da {lista_fases[0][0].lower()} ao {lista_fases[-1][0].lower()}'
+        fases_x = 'Do arranque ao balanço final, com uma só equipa e indicadores para medir o progresso todas as semanas.'
+    else:
+        fases_t = 'Seis fases, do diagnóstico ao acompanhamento'
+        fases_x = 'O mesmo método em todos os serviços, com uma só equipa e indicadores para medir o progresso.'
     rels = ''.join(f'''<li><a href="/{r["area_slug"]}/{r["slug"]}"><span class="serv-rel-ico" aria-hidden="true"><svg><use href="#{ICONE[r["area_slug"]]}"/></svg></span><b>{E(r["nome"])}</b><span>{E(r["depois"])}</span><i>Ver o serviço {SETA}</i></a></li>''' for r in rel[:2])
     entrega_cls = 'seccao serv-entrega' + (' so-previa' if s['validar'] else '')
     entrega_nota = '<p class="nota-previa">Entregáveis propostos, a confirmar pela direção antes de publicar.</p>' if s['validar'] else ''
@@ -129,8 +140,8 @@ def pagina(s, todos):
   <div class="moldura">
     <div class="cabeca">
       <p class="contexto">Como trabalhamos</p>
-      <h2 id="t-fases">Seis fases, do diagnóstico ao acompanhamento</h2>
-      <p class="entrada">O mesmo método em todos os serviços, com uma só equipa e indicadores para medir o progresso.</p>
+      <h2 id="t-fases">{fases_t}</h2>
+      <p class="entrada">{fases_x}</p>
     </div>
     <ol class="serv-fases-lista">{fases}</ol>
   </div>

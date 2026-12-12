@@ -963,3 +963,49 @@ a.pcol-t:hover { color: var(--violeta); }
   .serv-fases-lista li, .serv-fases-lista li + li { padding: 22px 0 6px; border-left: 0; border-top: 1px solid var(--linha-fria); }
   .caso { padding: 32px 24px; }
 }
+
+/* Principais serviços (página inicial) */
+.destaques-cabeca { max-width: 44rem; }
+.destaques-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.destaque { position: relative; display: flex; flex-direction: column; padding: 32px 28px 28px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--branco); transition: border-color .25s var(--sai), box-shadow .3s var(--sai), transform .3s var(--sai); }
+.destaque::before { content: ""; position: absolute; top: -1px; left: 28px; width: 40px; height: 2px; background: linear-gradient(90deg, var(--luz), var(--laranja)); transition: width .35s var(--sai); }
+.destaque:hover { border-color: var(--claro-1); box-shadow: var(--sombra); transform: translateY(-2px); }
+.destaque:hover::before { width: 88px; }
+.destaque-topo { display: flex; align-items: center; justify-content: space-between; }
+.destaque-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--realce); color: var(--indigo); }
+.destaque-ico svg { width: 24px; height: 24px; }
+.destaque-novo { padding: 4px 12px; border-radius: 999px; background: #FFE9E0; color: var(--laranja-texto); font-size: .8125rem; font-weight: 500; }
+.destaque-area { margin-top: 24px; font-size: .875rem; font-weight: 500; color: var(--luz); }
+.destaque h3 { margin-top: 6px; font-size: 1.5rem; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; color: var(--indigo); }
+.destaque h3 a { text-decoration: none; }
+.destaque h3 a:hover { text-decoration: underline; }
+.destaque-desc { margin-top: 12px; color: var(--cinza); line-height: 1.55; }
+.destaque-inclui { margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--linha-fria); flex: 1; }
+.destaque-inclui li { position: relative; padding-left: 20px; font-size: 1rem; line-height: 1.45; color: var(--tinta); }
+.destaque-inclui li + li { margin-top: 8px; }
+.destaque-inclui li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 2px; background: var(--laranja); }
+.destaque-acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 28px; }
+.destaque-ver { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; color: var(--violeta); text-decoration: none; }
+.destaque-ver svg { width: 18px; height: 18px; transition: transform .25s var(--sai); }
+.destaque-ver:hover svg { transform: translateX(3px); }
+.destaque-cot { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; color: var(--laranja-texto); text-underline-offset: .25em; }
+@media (prefers-reduced-motion: reduce) { .destaque, .destaque::before { transition: none; } .destaque:hover { transform: none; } }
+
+/* Áreas com 4 serviços e serviços com 5 fases */
+.area-servs:has(> li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.serv-fases-lista:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1080px) {
+  .destaques-lista { grid-template-columns: 1fr; max-width: 40rem; }
+  .area-servs:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area-servs:has(> li:nth-child(4)) > li:nth-child(3) { border-left: 0; }
+  .area-servs:has(> li:nth-child(4)) > li:nth-child(3) a { padding-left: 0; }
+  .area-servs:has(> li:nth-child(4)) > li:nth-child(n+3) { border-top: 1px solid var(--linha-fria); }
+  .serv-fases-lista:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .area-servs:has(> li:nth-child(4)) { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .destaque { padding: 28px 20px 22px; }
+  .destaque::before { left: 20px; }
+}
