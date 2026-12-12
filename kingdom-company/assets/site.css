@@ -980,6 +980,7 @@ a.pcol-t:hover { color: var(--violeta); }
 .destaque h3 a { text-decoration: none; }
 .destaque h3 a:hover { text-decoration: underline; }
 .destaque-desc { margin-top: 12px; color: var(--cinza); line-height: 1.55; }
+.destaque-lado { flex: 1; display: flex; flex-direction: column; }
 .destaque-inclui { margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--linha-fria); flex: 1; }
 .destaque-inclui li { position: relative; padding-left: 20px; font-size: 1rem; line-height: 1.45; color: var(--tinta); }
 .destaque-inclui li + li { margin-top: 8px; }
@@ -989,6 +990,17 @@ a.pcol-t:hover { color: var(--violeta); }
 .destaque-ver svg { width: 18px; height: 18px; transition: transform .25s var(--sai); }
 .destaque-ver:hover svg { transform: translateX(3px); }
 .destaque-cot { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; color: var(--laranja-texto); text-underline-offset: .25em; }
+/* No computador, cada cartão é uma faixa horizontal: nome, descrição, o que inclui */
+@media (min-width: 1081px) {
+  .destaques-lista { grid-template-columns: 1fr; gap: 16px; }
+  .destaque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; column-gap: 48px; padding: 36px 40px; }
+  .destaque::before { left: 40px; }
+  .destaque-topo { justify-content: flex-start; gap: 12px; }
+  .destaque-area { margin-top: 20px; }
+  .destaque-desc { margin-top: 0; }
+  .destaque-inclui { margin: 0; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid var(--linha-fria); flex: none; }
+  .destaque-acoes { margin-top: 20px; padding-left: 32px; justify-content: flex-start; gap: 12px 28px; }
+}
 @media (prefers-reduced-motion: reduce) { .destaque, .destaque::before { transition: none; } .destaque:hover { transform: none; } }
 
 /* Áreas com 4 serviços e serviços com 5 fases */
