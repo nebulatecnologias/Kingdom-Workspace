@@ -323,7 +323,10 @@ a.pcol-t:hover { color: var(--violeta); }
 .logos .por-receber::after { content: none; }
 
 /* Como nos contratar */
-.contratar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.contratar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-areas: "cab passos" "botao passos"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+.contratar-cab { grid-area: cab; }
+.contratar .passos { grid-area: passos; margin: 0; }
+.contratar-botao { grid-area: botao; justify-self: start; margin-top: 32px; }
 .passos { margin: 40px 0; counter-reset: passo; }
 .passos li { position: relative; padding: 0 0 32px 64px; counter-increment: passo; }
 .passos li::before { content: counter(passo); position: absolute; left: 0; top: -4px; width: 42px; height: 42px; display: grid; place-items: center; border: 1.5px solid var(--indigo); border-radius: 50%; font-weight: 500; color: var(--indigo); font-variant-numeric: tabular-nums; background: var(--branco); }
@@ -332,19 +335,7 @@ a.pcol-t:hover { color: var(--violeta); }
 .passos li:last-child::after { content: none; }
 .passos h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -.015em; color: var(--tinta); }
 .passos p { margin-top: 6px; color: var(--cinza); max-width: 52ch; }
-.advising { overflow: hidden; border-radius: 20px; background: var(--branco); box-shadow: 0 0 0 1px var(--linha), var(--sombra); }
-.advising img { width: 100%; height: 220px; object-fit: cover; object-position: 50% 22%; }
-.advising-corpo { padding: clamp(24px, 3vw, 36px); }
-.advising h3 { font-size: 1.625rem; line-height: 1.15; letter-spacing: -.025em; font-weight: 500; color: var(--indigo); }
-.advising p { margin-top: 14px; }
-.advising-nota { color: var(--cinza); }
 
-.advising .botao { margin-top: 24px; }
-.pedido-lista { display: grid; gap: 0; margin-top: 20px; border-top: 1px solid var(--linha); }
-.pedido-lista li { display: grid; gap: 2px; padding: 14px 0 14px 32px; border-bottom: 1px solid var(--linha); position: relative; }
-.pedido-lista li::before { content: ""; position: absolute; left: 4px; top: 20px; width: 12px; height: 7px; border-left: 2px solid var(--violeta); border-bottom: 2px solid var(--violeta); transform: rotate(-45deg); }
-.pedido-lista b { font-weight: 500; color: var(--indigo); }
-.pedido-lista span { color: var(--cinza); }
 .contratar .entrada { margin-bottom: 8px; }
 
 /* Notícias */
@@ -586,6 +577,8 @@ a.pcol-t:hover { color: var(--violeta); }
   .numeros li { color: var(--indigo); }
   .area { grid-template-columns: minmax(0, 1fr); }
   .porque, .perguntas, .contratar { grid-template-columns: minmax(0, 1fr); }
+  .contratar { grid-template-areas: "cab" "passos" "botao"; grid-template-rows: none; }
+  .contratar .passos { margin-top: 32px; }
   .porque h2 { position: static; }
   .bento { grid-template-columns: minmax(0, 1fr); }
   .contactos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
