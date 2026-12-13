@@ -149,7 +149,7 @@ function cenaProblema(palco) {
     return { w, p, ic, brilho, atualizar };
   });
 
-  const vira = texto(root, { texto: 'Mas não tem de continuar assim.', tamanho: 56, stagger: 0.07, y: 480 });
+  const vira = texto(root, { texto: 'Mas não tem de continuar assim.', tamanho: 56, stagger: 0.07, y: 540 - 31 });
   const choque = camada(root);
 
   return (T) => {
@@ -159,7 +159,7 @@ function cenaProblema(palco) {
     const sobe = ease.inOutQuint(prog(T, SOBE - 0.35, SOBE + 0.35));
     const caos = ease.inOutCubic(prog(T, CAOS, CAOS + 1.2));
     const cai = ease.inCubic(prog(T, VIRA - 0.15, VIRA + 0.5));
-    cab.style.top = `${mix(440, 140, sobe)}px`;
+    cab.style.top = `${mix(540 - 37, 140, sobe)}px`;
     cab.style.transform = `scale(${mix(1, 0.68, sobe)})`;
     cab.style.opacity = 1 - prog(T, CAOS + 0.8, CAOS + 1.2);
     pergunta.set(T, PERG + 0.1);
@@ -223,7 +223,7 @@ function cenaSolucao(palco) {
     root.style.opacity = sai > 0 ? 1 - sai : '';
     root.style.transform = `translateX(${(-sai * 160).toFixed(1)}px)`;
     desfocar(root, sai * 12);
-    cab.style.top = `${mix(430, 280, sobe)}px`;
+    cab.style.top = `${mix(540 - 36, 280, sobe)}px`;
     cab.style.transform = `scale(${mix(1, 0.85, sobe)})`;
     entrada.set(T, ENTRA + 0.35);
     pilulas.forEach((c, i) => {

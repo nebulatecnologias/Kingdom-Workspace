@@ -130,7 +130,7 @@ function cenaServicos(palco) {
   const poseGrelha = (k) => ({ x: GRELHA[k][0] - CX, y: GRELHA[k][1] - CY, s: GS, o: 1, blur: 0 });
 
   const root = camada(palco);
-  const cab = el('div', { position: 'absolute', left: '0', top: '104px', width: '1920px' }, root);
+  const cab = el('div', { position: 'absolute', left: '0', width: '1920px' }, root);
   const titulo = texto(cab, { texto: 'Como podemos [ajudar]?', tamanho: 52, cor: COR.indigo, stagger: 0.07 });
 
   const palcoC = camada(root);
@@ -205,6 +205,8 @@ function cenaServicos(palco) {
     if (!ativo) return;
     const molas = ENTRADAS.map((em) => mola(T, em - 0.1, 17, 110));
     const colagem = ease.inOutQuint(prog(T, COLAGEM - 0.2, COLAGEM + 1.0));
+    // o título fica ao centro enquanto está sozinho e sobe quando chega o primeiro cartão
+    cab.style.top = `${mix(540 - 29, 104, ease.inOutQuint(prog(T, ENTRADAS[0] - 0.35, ENTRADAS[0] + 0.25)))}px`;
     titulo.set(T, TITULO + 0.1);
 
     palcoC.style.transform = `scale(${mix(1, 1.04, ease.outCubic(prog(T, COLAGEM + 0.8, FIM))).toFixed(4)})`;
@@ -307,7 +309,7 @@ function cenaMetodo(palco) {
     root.style.opacity = sai > 0 ? 1 - sai : '';
     desfocar(root, sai * 18);
 
-    cab.style.top = `${mix(300, 140, sobe)}px`;
+    cab.style.top = `${mix(540 - 34, 140, sobe)}px`;
     cab.style.transform = `scale(${mix(1, 0.8, sobe)})`;
     frase.set(T, PAUSA + 0.25);
 
@@ -368,7 +370,7 @@ function cenaFecho(palco) {
   const LISTA = [['telefone', MARCA.telefones[0]], ['telefone', MARCA.telefones[1]], ['email', MARCA.email], ['globo', MARCA.website]];
   const root = camada(palco);
 
-  const pergunta = texto(root, { texto: 'Qual é o próximo passo da sua empresa?', tamanho: 58, stagger: 0.06, y: 425 });
+  const pergunta = texto(root, { texto: 'Qual é o próximo passo da sua empresa?', tamanho: 58, stagger: 0.06, y: 540 - 32 });
 
   const cabF = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
   const futuro = texto(cabF, { texto: 'Vamos construir o [futuro] do seu negócio.', tamanho: 66, stagger: 0.07 });
@@ -422,7 +424,7 @@ function cenaFecho(palco) {
 
     pergunta.set(T, PERGUNTA + 0.1, FRASE - 0.4);
 
-    cabF.style.top = `${mix(400, 220, sobe)}px`;
+    cabF.style.top = `${mix(540 - 37, 220, sobe)}px`;
     cabF.style.transform = `scale(${mix(1, 0.72, sobe)})`;
     cabF.style.opacity = 1 - limpa;
     cabF.style.textShadow = bf > 0 ? `0 0 ${40 * bf}px rgba(255,82,26,${0.8 * bf})` : 'none';
