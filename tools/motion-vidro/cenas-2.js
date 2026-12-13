@@ -41,8 +41,8 @@ function visServico(pai, icone, k) {
     const pn = painelVidro(pai, { w: 400, h: 330, raio: 26, tema: 'claro', x: 30, y: 50 });
     const s = sv('svg', { width: 400, height: 330, style: 'position:absolute;inset:0;overflow:visible' }, pn.conteudo);
     [0, 1, 2, 3].forEach((l) => sv('line', { x1: 30, x2: 370, y1: 70 + l * 62, y2: 70 + l * 62, stroke: COR.indigo, 'stroke-opacity': 0.14, 'stroke-dasharray': '4 6' }, s));
-    const a = tubo(s, { id: `sve${k}`, d: 'M30 270 C 120 260, 150 200, 210 180 S 300 90, 370 70', largura: 14, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [30, 0, 370, 0] });
-    const b = tubo(s, { id: `svf${k}`, d: 'M30 290 C 140 300, 190 250, 250 240 S 330 170, 370 150', largura: 10, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [30, 0, 370, 0] });
+    const a = traco(s, { id: `sve${k}`, d: 'M30 270 C 120 260, 150 200, 210 180 S 300 90, 370 70', largura: 4, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [30, 0, 370, 0] });
+    const b = traco(s, { id: `svf${k}`, d: 'M30 290 C 140 300, 190 250, 250 240 S 330 170, 370 150', largura: 3, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [30, 0, 370, 0] });
     return (t, em) => { a.set(p(t, em, 0.4, 1.1)); b.set(p(t, em, 0.7, 1.1), 0, null, 0.9); };
   }
   if (icone === 'assessoria') {
@@ -76,7 +76,7 @@ function visServico(pai, icone, k) {
       return { l, sw, bola };
     });
     const s = sv('svg', { width: 420, height: 380, style: 'position:absolute;inset:0;overflow:visible' }, pn.conteudo);
-    const tb = tubo(s, { id: `svt${k}`, d: 'M110 340 C 170 330, 200 260, 260 280 S 350 250, 395 236', largura: 12, cores: ['#FF8A57', COR.laranja, COR.luz], gradiente: [110, 0, 395, 0] });
+    const tb = traco(s, { id: `svt${k}`, d: 'M110 340 C 170 330, 200 260, 260 280 S 350 250, 395 236', largura: 3, cores: ['#FF8A57', COR.laranja, COR.luz], gradiente: [110, 0, 395, 0] });
     return (t, em) => {
       const liga = p(t, em, 1.0, 0.4);
       linhas.forEach(({ l, sw, bola }, i) => {
@@ -127,9 +127,6 @@ function cenaServicos(palco) {
   const cab = el('div', { position: 'absolute', left: '0', top: '96px', width: '1920px' }, root);
   const titulo = texto(cab, { texto: 'Como podemos [ajudar]?', tamanho: 52, cor: COR.indigo, stagger: 0.07 });
 
-  const tela = svgTela(root);
-  const f1 = tubo(tela, { id: 'svf1', largura: 30, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [0, 0, 1920, 0] });
-  const f2 = tubo(tela, { id: 'svf2', largura: 22, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [1920, 0, 0, 0] });
 
   const persp = camada(root, { perspective: '2200px' });
   const cartoes = SERVICOS.map((s, k) => {
@@ -214,8 +211,6 @@ function cenaServicos(palco) {
     cab.style.opacity = 1 - colagem;
     desfocar(cab, colagem * 10);
     titulo.set(T, TITULO + 0.1);
-    f1.set(ease.outCubic(prog(T, ENTRADAS[0] - 0.4, ENTRADAS[0] + 1.6)), 0, onda(-100, 900, 2020, 420, 200, T * 0.6), 0.85);
-    f2.set(ease.outCubic(prog(T, ENTRADAS[2] - 0.4, ENTRADAS[2] + 1.6)), 0, onda(2020, 980, -100, 520, 160, T * 0.5 + 1), 0.9);
 
     persp.style.transform = `scale(${camara.toFixed(4)})`;
     cartoes.forEach((c, k) => {
@@ -265,8 +260,8 @@ function cenaMetodo(palco) {
   const s = sv('svg', { width: P.w, height: P.h, style: 'position:absolute;inset:0;overflow:visible' }, painel.conteudo);
   [0, 1, 2, 3, 4].forEach((l) => sv('line', { x1: 520, x2: 1030, y1: 110 + l * 90, y2: 110 + l * 90, stroke: '#fff', 'stroke-opacity': 0.1, 'stroke-dasharray': '4 8' }, s));
   sv('line', { x1: 490, x2: 490, y1: 60, y2: 500, stroke: '#fff', 'stroke-opacity': 0.12 }, s);
-  const t1 = tubo(s, { id: 'me1', d: 'M530 470 C 640 460, 690 380, 770 360 S 900 230, 1030 130', largura: 18, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [530, 0, 1030, 0] });
-  const t2 = tubo(s, { id: 'me2', d: 'M530 430 C 650 440, 720 400, 800 410 S 930 330, 1030 300', largura: 12, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [530, 0, 1030, 0] });
+  const t1 = traco(s, { id: 'me1', d: 'M530 470 C 640 460, 690 380, 770 360 S 900 230, 1030 130', largura: 4, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [530, 0, 1030, 0] });
+  const t2 = traco(s, { id: 'me2', d: 'M530 430 C 650 440, 720 400, 800 410 S 930 330, 1030 300', largura: 3, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [530, 0, 1030, 0] });
 
   const passos = PASSOS.map((txt) => {
     const w = el('div', { position: 'absolute' }, root);
@@ -356,9 +351,6 @@ function cenaFecho(palco) {
 
   const pergunta = texto(root, { texto: 'Qual é o próximo passo\nda sua empresa?', tamanho: 58, stagger: 0.06, y: 390 });
 
-  const tela = svgTela(root);
-  const t1 = tubo(tela, { id: 'fe1', largura: 28, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [0, 0, 1920, 0] });
-  const t2 = tubo(tela, { id: 'fe2', largura: 22, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [1920, 0, 0, 0] });
 
   const cabF = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
   const futuro = texto(cabF, { texto: 'Vamos construir o [futuro]\ndo seu negócio.', tamanho: 66, stagger: 0.07 });
@@ -407,9 +399,6 @@ function cenaFecho(palco) {
     const rodape = ease.inOutQuint(prog(T, LIMPA - 0.1, LIMPA + 0.6));
 
     pergunta.set(T, PERGUNTA + 0.1, FRASE - 0.4);
-    tela.style.opacity = 1 - limpa;
-    t1.set(ease.outCubic(prog(T, GOLPE - 0.2, GOLPE + 1.2)), ease.inCubic(prog(T, GOLPE + 0.9, CHAMADA + 0.6)), onda(-100, 900, 2020, 660, 120, T * 0.8));
-    t2.set(ease.outCubic(prog(T, GOLPE, GOLPE + 1.4)), ease.inCubic(prog(T, GOLPE + 1.1, CHAMADA + 0.9)), onda(2020, 60, -100, 150, 90, T * 0.6 + 1.5));
 
     cabF.style.top = `${mix(360, 150, sobe)}px`;
     cabF.style.transform = `scale(${mix(1, 0.72, sobe)})`;

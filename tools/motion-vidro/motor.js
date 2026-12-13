@@ -110,43 +110,20 @@ function painelVidro(pai, { w, h, raio = 36, tema = 'escuro', desfoque = 26, x =
   };
 }
 
-/** Caminho em S que ondula com o tempo (os tubos de luz). */
-const onda = (x0, y0, x1, y1, amp, fase) => {
-  const dx = x1 - x0, a = Math.sin(fase) * amp, b = Math.cos(fase * 0.8) * amp;
-  return `M${x0} ${y0} C${x0 + dx * 0.33} ${y0 - amp - a} ${x0 + dx * 0.38} ${y1 + amp + b} ${x0 + dx * 0.5} ${(y0 + y1) / 2} S${x0 + dx * 0.76} ${y1 - amp + a} ${x1} ${y1}`;
-};
-
-/** Tubo de luz (como os traços 3D da referência): halo, corpo em gradiente, sombra interior e reflexo. */
-function tubo(svg, { id, d = 'M0 0', largura, cores, gradiente }) {
+/** Linha de gráfico plana (sem brilho nem volume), desenhada com stroke-dasharray. */
+function traco(svg, { id, d = 'M0 0', largura, cores, gradiente }) {
   const [x1, y1, x2, y2] = gradiente;
-  const defs = sv('defs', {}, svg);
-  const g = sv('linearGradient', { id: `${id}-g`, gradientUnits: 'userSpaceOnUse', x1, y1, x2, y2 }, defs);
-  sv('stop', { offset: 0, 'stop-color': cores[0] }, g);
-  sv('stop', { offset: 0.55, 'stop-color': cores[1] }, g);
-  sv('stop', { offset: 1, 'stop-color': cores[2] || cores[1] }, g);
-  const fh = sv('filter', { id: `${id}-h`, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-  sv('feGaussianBlur', { stdDeviation: largura * 0.7 }, fh);
-  const fs = sv('filter', { id: `${id}-s`, x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
-  sv('feGaussianBlur', { stdDeviation: largura * 0.06 }, fs);
-  const grupo = sv('g', {}, svg);
-  const comum = { d, fill: 'none', 'stroke-linecap': 'round', pathLength: 1 };
-  const halo = sv('path', { ...comum, stroke: `url(#${id}-g)`, 'stroke-width': largura * 1.5, filter: `url(#${id}-h)`, opacity: 0.6 }, grupo);
-  const corpo = sv('path', { ...comum, stroke: `url(#${id}-g)`, 'stroke-width': largura }, grupo);
-  const sombra = sv('path', { ...comum, stroke: 'rgba(10,8,30,0.28)', 'stroke-width': largura * 0.55, transform: `translate(${largura * 0.1} ${largura * 0.22})`, filter: `url(#${id}-s)` }, grupo);
-  const reflexo = sv('path', { ...comum, stroke: 'rgba(255,255,255,0.75)', 'stroke-width': largura * 0.18, transform: `translate(${-largura * 0.08} ${-largura * 0.22})`, filter: `url(#${id}-s)` }, grupo);
-  const partes = [halo, corpo, sombra, reflexo];
+  const g = sv('linearGradient', { id: `${id}-g`, gradientUnits: 'userSpaceOnUse', x1, y1, x2, y2 }, sv('defs', {}, svg));
+  cores.forEach((c, i) => sv('stop', { offset: i / (cores.length - 1), 'stop-color': c }, g));
+  const linha = sv('path', { d, fill: 'none', stroke: `url(#${id}-g)`, 'stroke-width': largura, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1 }, svg);
   return {
     set(progresso, inicio = 0, novoD = null, opacidade = 1) {
       const p = clamp(progresso);
-      const visivel = p > inicio + 0.001;
-      grupo.style.display = visivel ? '' : 'none';
-      if (!visivel) return;
-      grupo.setAttribute('opacity', opacidade);
-      for (const e of partes) {
-        if (novoD) e.setAttribute('d', novoD);
-        e.setAttribute('stroke-dasharray', `${p - inicio} 2`);
-        e.setAttribute('stroke-dashoffset', -inicio);
-      }
+      mostrar(linha, p > inicio + 0.001);
+      linha.setAttribute('opacity', opacidade);
+      if (novoD) linha.setAttribute('d', novoD);
+      linha.setAttribute('stroke-dasharray', `${p - inicio} 2`);
+      linha.setAttribute('stroke-dashoffset', -inicio);
     },
   };
 }

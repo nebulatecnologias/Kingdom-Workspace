@@ -9,7 +9,7 @@ Chromium do Playwright fotografa cada quadro. Não usa Remotion.
 | Ficheiro | O que tem |
 |---|---|
 | `index.html` | palco 1920×1080, letra, fundo, grão e `window.render` / `window.pronto` / `DUR` |
-| `motor.js` | ritmo (`batida`, `compasso`), easing, mola, e os componentes: `painelVidro`, `tubo`, `iconeVidro`, `logoVidro`, `texto`, `criarFundo` |
+| `motor.js` | ritmo (`batida`, `compasso`), easing, mola, e os componentes: `painelVidro`, `traco` (linhas de gráfico), `iconeVidro`, `logoVidro`, `texto`, `criarFundo` |
 | `cenas-1.js` | abertura (logótipo), problema, solução |
 | `cenas-2.js` | serviços (carrossel e colagem), método, fecho |
 | `dados.js` | caminhos do logótipo e dos ícones de vidro (gerado; não editar) |

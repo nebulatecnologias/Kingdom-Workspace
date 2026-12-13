@@ -20,9 +20,6 @@ function cenaAbertura(palco) {
   const luzA = el('div', { position: 'absolute', width: '1040px', height: '760px', borderRadius: '50%', background: `radial-gradient(circle, ${COR.laranja} 0%, rgba(255,82,26,0.25) 35%, transparent 65%)`, opacity: 0.55 }, nucleo);
   const luzB = el('div', { position: 'absolute', width: '1120px', height: '840px', borderRadius: '50%', background: `radial-gradient(circle, ${COR.luz} 0%, rgba(111,103,214,0.3) 40%, transparent 68%)`, opacity: 0.8 }, nucleo);
 
-  const tela = svgTela(root);
-  const t1 = tubo(tela, { id: 'ab1', largura: 26, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [0, 0, 1920, 0] });
-  const t2 = tubo(tela, { id: 'ab2', largura: 22, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [1920, 0, 0, 0] });
 
   const cena3d = camada(root, { perspective: '1400px' });
   const suporte = el('div', { position: 'absolute', top: '200px', left: `${960 - LARG / 2}px`, transformOrigin: '50% 100%', transformStyle: 'preserve-3d' }, cena3d);
@@ -60,9 +57,6 @@ function cenaAbertura(palco) {
     luzA.style.left = `${440 + Math.cos(orb) * 120}px`; luzA.style.top = `${90 + Math.sin(orb) * 60}px`;
     luzB.style.left = `${400 - Math.cos(orb) * 160}px`; luzB.style.top = `${50 - Math.sin(orb) * 80}px`;
 
-    tela.style.opacity = 1 - sai;
-    t1.set(ease.outCubic(prog(T, ASSENTA - 0.4, LUZ + 0.2)), ease.inCubic(prog(T, ASSENTA + 0.5, LUZ + 1.0)), onda(-80, 1000, 2000, 640, 150, T * 0.9), 0.9);
-    t2.set(ease.outCubic(prog(T, ASSENTA, LUZ + 0.5)), ease.inCubic(prog(T, ASSENTA + 0.8, LUZ + 1.3)), onda(2000, 80, -80, 330, 110, T * 0.7 + 2), 0.95);
 
     const sq = achatar(T);
     const giro = T < ASSENTA ? mix(-900, 0, ease.outCubic(prog(T, CAI, ASSENTA))) : deriva(T - ASSENTA, 3) * 9 * (1 - prog(T, LUZ, LUZ + 0.6));
@@ -117,7 +111,7 @@ function cenaProblema(palco) {
     let atualizar;
     if (i === 0) {
       const s = sv('svg', { width: 220, height: 70, style: 'overflow:visible' }, met);
-      const tb = tubo(s, { id: `pm0`, largura: 7, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [0, 0, 220, 0] });
+      const tb = traco(s, { id: `pm0`, largura: 3, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [0, 0, 220, 0] });
       atualizar = (t, q) => tb.set(q, 0, 'M' + Array.from({ length: 9 }, (_, k) => `${(k / 8) * 220} ${35 + deriva(t * 2.2 + k * 1.7, k) * 30}`).join(' L'));
     } else if (i === 1) {
       const barras = [0, 1, 2].map((k) => el('div', { position: 'absolute', left: '0', top: `${10 + k * 22}px`, height: '9px', borderRadius: '5px', background: '#fff' }, met));
@@ -129,7 +123,7 @@ function cenaProblema(palco) {
     } else {
       const s = sv('svg', { width: 220, height: 70, style: 'overflow:visible' }, met);
       sv('line', { x1: 0, y1: 16, x2: 220, y2: 16, stroke: COR.laranja, 'stroke-dasharray': '6 6', 'stroke-width': 2, opacity: 0.9 }, s);
-      const tb = tubo(s, { id: 'pm3', d: 'M0 70 C55 60 77 22 121 22 L220 22', largura: 7, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [0, 0, 220, 0] });
+      const tb = traco(s, { id: 'pm3', d: 'M0 70 C55 60 77 22 121 22 L220 22', largura: 3, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [0, 0, 220, 0] });
       atualizar = (t, q) => tb.set(q, 0, 'M0 70 C55 60 77 22 121 22 L220 22');
     }
     return { w, p, ic, brilho, atualizar };
@@ -178,7 +172,7 @@ function cenaProblema(palco) {
 
 /* ================================================================== 3 · solução (compassos 14–17) */
 // A luz entra em diagonal; «É aqui que entramos.»; Direção, Estrutura e Método, um por compasso,
-// ligados por um tubo de luz; a proposta de valor.
+// e a proposta de valor.
 function cenaSolucao(palco) {
   const ENTRA = compasso(14), PAL = [15, 16, 17].map(compasso), PROPOSTA = compasso(17) + 2 * BATIDA, FIM = compasso(18);
   const PALAVRAS = ['Direção.', 'Estrutura.', 'Método.'], ICS = ['bussola', 'engrenagem', 'grafico'], X = [470, 960, 1450];
@@ -186,8 +180,6 @@ function cenaSolucao(palco) {
   const root = camada(palco);
   const cab = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
   const entrada = texto(cab, { texto: 'É aqui que entramos.', tamanho: 64, cor: COR.indigo, stagger: 0.07 });
-  const tela = svgTela(root);
-  const lig = tubo(tela, { id: 'so', d: 'M120 640 C 300 520, 380 700, 470 600 S 760 460, 960 600 S 1300 720, 1450 600 S 1700 520, 1820 560', largura: 20, cores: ['#FF8A57', COR.laranja, COR.luz], gradiente: [120, 0, 1820, 0] });
   const pilulas = PALAVRAS.map((pal, i) => {
     const w = el('div', { position: 'absolute', left: `${X[i] - PW / 2}px`, top: `${600 - PH / 2}px` }, root);
     const p = painelVidro(w, { w: PW, h: PH, raio: PH / 2, tema: 'claro' });
@@ -211,7 +203,6 @@ function cenaSolucao(palco) {
     cab.style.top = `${mix(430, 190, sobe)}px`;
     cab.style.transform = `scale(${mix(1, 0.85, sobe)})`;
     entrada.set(T, ENTRA + 0.35);
-    lig.set(PAL.reduce((a, em, i) => a + ease.outCubic(prog(T, em, em + 0.8)) * (i === 0 ? 0.36 : 0.32), 0));
     pilulas.forEach((c, i) => {
       const em = PAL[i];
       mostrar(c.w, T >= em - 0.1);
