@@ -9,10 +9,11 @@ Chromium do Playwright fotografa cada quadro. Não usa Remotion.
 | Ficheiro | O que tem |
 |---|---|
 | `index.html` | palco 1920×1080, letra, fundo, grão e `window.render` / `window.pronto` / `DUR` |
-| `motor.js` | ritmo (`batida`, `compasso`), easing, mola, e os componentes: `painelVidro`, `traco` (linhas de gráfico), `iconeVidro`, `logoVidro`, `texto`, `criarFundo` |
+| `motor.js` | ritmo (`batida`, `compasso`), easing, mola, e os componentes: `painelVidro`, `subCartao`, `traco` (linhas de gráfico), ícones de linha e controlos (`iconeLinha`, `botaoRedondo`, `quadradoVidro`, `rotulo`), `iconeVidro`, `logoGlobo`, `texto`, `criarFundo` |
 | `cenas-1.js` | abertura (logótipo), problema, solução |
 | `cenas-2.js` | serviços (carrossel e colagem), método, fecho |
 | `dados.js` | caminhos do logótipo e dos ícones de vidro (gerado; não editar) |
+| `img/grao.png` | grão do site (kingdom-company/assets) |
 | `fontes/` | Google Sans Flex variável 300–700 (Google Fonts, licença OFL) |
 | `audio/` | trilha sonora |
 | `render.cjs` | fotografias e vídeo |
@@ -42,6 +43,10 @@ Abertura nos compassos 0–6, problema 7–13, solução 14–17 (o fundo passa 
 serviços 18–29, método 30–36 (volta ao escuro na pausa da trilha) e fecho do 37 ao fim.
 
 ## Notas
+
+- O fundo escuro é o da abertura do site (`kingdom-company/assets/site.css`, `.abertura`), sem o globo de marca de água.
+- Os elementos assentam nos eixos X e Y: sem planos inclinados nem rotações. Só o globo do logótipo gira, sobre o seu eixo.
+- Sem tubos de luz.
 
 - Opacidade abaixo de 1 num elemento ou num pai corta o desfoque do vidro (`backdrop-filter`).
   Os cartões ativos ficam a 1.

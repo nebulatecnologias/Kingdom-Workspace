@@ -29,18 +29,10 @@
   const fundo = criarFundo(palco);
   const cenas = [cenaAbertura, cenaProblema, cenaSolucao, cenaServicos, cenaMetodo, cenaFecho].map((c) => c(palco));
 
-  // grão fino por cima de tudo, como o vidro fosco da referência
-  const grao = svgTela(palco, { 'pointer-events': 'none', opacity: 0.05, 'mix-blend-mode': 'overlay' });
-  const fg = sv('filter', { id: 'grao' }, grao);
-  const turb = sv('feTurbulence', { type: 'fractalNoise', baseFrequency: 0.9, numOctaves: 2, seed: 0, stitchTiles: 'stitch' }, fg);
-  sv('feColorMatrix', { type: 'saturate', values: 0 }, fg);
-  sv('rect', { width: 1920, height: 1080, filter: 'url(#grao)' }, grao);
-
   window.DUR = DUR;
   window.render = (T) => {
     fundo(T, T < CLARO.sai ? prog(T, CLARO.entra, CLARO.entra + 0.9) : 0);
     cenas.forEach((c) => c(T));
-    turb.setAttribute('seed', Math.round(T * FPS) % 97);
   };
   window.pronto = fontes.then(() => document.fonts.ready).then(() => { window.render(0); });
 

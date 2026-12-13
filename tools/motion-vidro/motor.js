@@ -76,29 +76,37 @@ const mostrar = (e, sim) => { e.style.display = sim ? '' : 'none'; };
 const desfocar = (e, px) => { e.style.filter = px > 0.2 ? `blur(${px.toFixed(2)}px)` : ''; };
 
 /* ------------------------------------------------------------------ vidro */
-/** Painel de vidro fosco: desfoca o que está por trás, aresta de luz em gradiente, sombra suave. */
-function painelVidro(pai, { w, h, raio = 36, tema = 'escuro', desfoque = 26, x = 0, y = 0 }) {
+/**
+ * Painel de vidro fosco como na referência: desfoca o que está por trás, aresta fina de luz em
+ * gradiente (mais forte no canto superior esquerdo), brilho interior no topo e, no escuro, uma
+ * luz suave na aresta de baixo.
+ */
+function painelVidro(pai, { w, h, raio = 32, tema = 'escuro', desfoque = 24, x = 0, y = 0, base = true }) {
   const escuro = tema === 'escuro';
   const root = el('div', {
     position: 'absolute', left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, borderRadius: `${raio}px`, overflow: 'hidden',
     background: escuro
-      ? 'linear-gradient(140deg, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.05) 55%, rgba(185,179,242,0.08) 100%)'
-      : 'linear-gradient(140deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.46) 60%, rgba(239,237,251,0.55) 100%)',
-    backdropFilter: `blur(${desfoque}px) saturate(${escuro ? 170 : 140}%)`,
+      ? 'linear-gradient(160deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.035) 100%)'
+      : 'linear-gradient(160deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.64) 100%)',
+    backdropFilter: `blur(${desfoque}px) saturate(${escuro ? 160 : 140}%)`,
     boxShadow: escuro
-      ? '0 40px 90px rgba(4,3,16,0.55), inset 0 1px 0 rgba(255,255,255,0.35)'
-      : '0 36px 80px rgba(43,40,80,0.16), 0 8px 20px rgba(43,40,80,0.06), inset 0 1px 0 #fff',
+      ? '0 30px 70px rgba(4,3,16,0.5), inset 0 1px 0 rgba(255,255,255,0.28)'
+      : '0 30px 70px rgba(43,40,80,0.13), 0 6px 18px rgba(43,40,80,0.05), inset 0 1px 0 #fff',
   }, pai);
   el('div', {
-    position: 'absolute', inset: '0', borderRadius: `${raio}px`, padding: '1.5px', pointerEvents: 'none',
+    position: 'absolute', inset: '0', borderRadius: `${raio}px`, padding: '1.2px', pointerEvents: 'none',
     background: escuro
-      ? 'linear-gradient(140deg, rgba(255,255,255,0.75), rgba(255,255,255,0.08) 38%, rgba(255,255,255,0.04) 62%, rgba(185,179,242,0.55))'
-      : 'linear-gradient(140deg, #fff, rgba(255,255,255,0.3) 45%, rgba(185,179,242,0.6))',
+      ? 'linear-gradient(160deg, rgba(255,255,255,0.6), rgba(255,255,255,0.14) 40%, rgba(255,255,255,0.07) 70%, rgba(185,179,242,0.6))'
+      : 'linear-gradient(160deg, #fff, rgba(255,255,255,0.55) 50%, rgba(185,179,242,0.5))',
     webkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)', webkitMaskComposite: 'xor', maskComposite: 'exclude',
+  }, root);
+  if (escuro && base) el('div', {
+    position: 'absolute', left: '12%', right: '12%', bottom: '0', height: '1.5px', pointerEvents: 'none',
+    background: 'linear-gradient(90deg, transparent, rgba(205,200,255,0.95), transparent)', boxShadow: '0 0 16px 2px rgba(111,103,214,0.7)',
   }, root);
   const brilho = el('div', {
     position: 'absolute', top: `${-h}px`, width: `${w * 0.35}px`, height: `${h * 3}px`, transform: 'rotate(24deg)', display: 'none', pointerEvents: 'none',
-    background: `linear-gradient(90deg, transparent, rgba(255,255,255,${escuro ? 0.16 : 0.55}), transparent)`,
+    background: `linear-gradient(90deg, transparent, rgba(255,255,255,${escuro ? 0.14 : 0.5}), transparent)`,
   }, root);
   const conteudo = el('div', { position: 'absolute', inset: '0' }, root);
   return {
@@ -108,6 +116,68 @@ function painelVidro(pai, { w, h, raio = 36, tema = 'escuro', desfoque = 26, x =
       brilho.style.left = `${mix(-w * 0.8, w * 1.4, p)}px`;
     },
   };
+}
+
+/** Cartão secundário empilhado (como o do gráfico na referência): uma camada de vidro por trás, desviada. */
+function subCartao(pai, { x, y, w, h, raio = 24, tema = 'claro', desvio = 16, grelha = true }) {
+  const tras = painelVidro(pai, { w, h, raio, tema, x: x + desvio, y: y + desvio, base: false });
+  tras.root.style.opacity = 0.55;
+  const frente = painelVidro(pai, { w, h, raio, tema, x, y, base: false });
+  if (grelha) {
+    const s = sv('svg', { width: w, height: h, style: 'position:absolute;inset:0' }, frente.conteudo);
+    for (let k = 1; k <= 4; k++) sv('line', { x1: 18, x2: w - 18, y1: (h / 5) * k, y2: (h / 5) * k, stroke: tema === 'claro' ? COR.indigo : '#fff', 'stroke-opacity': 0.22, 'stroke-dasharray': '2 6' }, s);
+  }
+  return { tras, frente, root: frente.root, conteudo: frente.conteudo };
+}
+
+/* ------------------------------------------------------------------ interface (ícones de linha e controlos) */
+const LINHAS = {
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  chevD: 'M6 9.5l6 6 6-6',
+  chevR: 'M9.5 6l6 6-6 6',
+  chevE: 'M14.5 6l-6 6 6 6',
+  seta: 'M7 17L17 7 M9 7h8v8',
+  procurar: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13z M15.5 15.5L20 20',
+  grelha: 'M4.5 4.5h6v6h-6z M13.5 4.5h6v6h-6z M4.5 13.5h6v6h-6z M13.5 13.5h6v6h-6z',
+  documento: 'M7 3.5h7l4.5 4.5v12.5H7z M14 3.5V8h4.5 M10 13h5.5 M10 16.5h5.5',
+  telefone: 'M5.5 4h3l1.8 4.6-2.3 1.4a10.5 10.5 0 0 0 6 6l1.4-2.3 4.6 1.8v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3.5 6a2 2 0 0 1 2-2z',
+  email: 'M3.5 6h17v12h-17z M3.5 7l8.5 6 8.5-6',
+  globo: 'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0z M3 12h18 M12 3c3 3.6 3 14.4 0 18 M12 3c-3 3.6-3 14.4 0 18',
+  play: 'M9 6.5l9 5.5-9 5.5z',
+};
+/** Ícone de linha (traço arredondado), como os da navegação na referência. */
+function iconeLinha(pai, { nome, tamanho = 28, cor = '#fff', espessura = 1.8, x = null, y = null }) {
+  const w = el('div', x === null ? { position: 'relative', width: `${tamanho}px`, height: `${tamanho}px`, flex: 'none' } : { position: 'absolute', left: `${x}px`, top: `${y}px`, width: `${tamanho}px`, height: `${tamanho}px` }, pai);
+  w.innerHTML = `<svg width="${tamanho}" height="${tamanho}" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="${espessura}" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="${LINHAS[nome]}"/></svg>`;
+  return w;
+}
+/** Botão redondo brilhante (o botão do coração da referência, nas cores da marca). */
+function botaoRedondo(pai, { tamanho = 96, paleta = 'laranja', icone = null, x = 0, y = 0 }) {
+  const [c0, c1, c2] = PALETAS[paleta];
+  const brilho = paleta === 'laranja' ? '255,82,26' : '91,82,201';
+  const b = el('div', {
+    position: 'absolute', left: `${x}px`, top: `${y}px`, width: `${tamanho}px`, height: `${tamanho}px`, borderRadius: '50%',
+    background: `radial-gradient(circle at 35% 28%, ${c0}, ${c1} 55%, ${c2})`,
+    boxShadow: `0 14px 34px rgba(${brilho},0.45), 0 0 46px rgba(${brilho},0.35), inset 0 2px 2px rgba(255,255,255,0.55), inset 0 -6px 12px rgba(0,0,0,0.18)`,
+  }, pai);
+  el('div', { position: 'absolute', left: '20%', right: '20%', top: '7%', height: '40%', borderRadius: '50%', background: 'linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0))' }, b);
+  if (icone) { const t = tamanho * 0.42; iconeLinha(b, { nome: icone, tamanho: t, espessura: 2, x: (tamanho - t) / 2, y: (tamanho - t) / 2 }); }
+  return b;
+}
+/** Quadrado de seleção arredondado (como os da referência): vidro, ou laranja quando ativo. */
+function quadradoVidro(pai, { tamanho = 56, tema = 'claro', ativo = false, icone = null, x = 0, y = 0 }) {
+  const w = el('div', { position: 'absolute', left: `${x}px`, top: `${y}px`, width: `${tamanho}px`, height: `${tamanho}px` }, pai);
+  if (ativo) {
+    el('div', { position: 'absolute', inset: '0', borderRadius: `${tamanho * 0.28}px`, background: `linear-gradient(150deg, #FF8A57, ${COR.laranja} 55%, ${COR.brasa})`, boxShadow: '0 10px 24px rgba(255,82,26,0.4), inset 0 1px 1px rgba(255,255,255,0.5)' }, w);
+  } else painelVidro(w, { w: tamanho, h: tamanho, raio: tamanho * 0.28, tema, desfoque: 14, base: false });
+  if (icone) { const t = tamanho * 0.46; iconeLinha(w, { nome: icone, tamanho: t, espessura: 2.2, cor: ativo || tema === 'escuro' ? '#fff' : 'rgba(43,40,80,0.35)', x: (tamanho - t) / 2, y: (tamanho - t) / 2 }); }
+  return w;
+}
+/** Rótulo pequeno em maiúsculas, como «SALES REPORT» na referência. */
+function rotulo(pai, { texto: t, x, y, cor = 'rgba(255,255,255,0.55)', tamanho = 18 }) {
+  const r = el('div', { position: 'absolute', left: `${x}px`, top: `${y}px`, fontFamily: LETRA, fontWeight: 400, fontSize: `${tamanho}px`, letterSpacing: '0.12em', textTransform: 'uppercase', color: cor, whiteSpace: 'nowrap' }, pai);
+  r.textContent = t;
+  return r;
 }
 
 /** Linha de gráfico plana (sem brilho nem volume), desenhada com stroke-dasharray. */
@@ -187,66 +257,106 @@ function iconeVidro(pai, { nome, tamanho, paleta = 'laranja', x = 0, y = 0 }) {
   };
 }
 
-/* ------------------------------------------------------------------ logótipo em vidro */
+/* ------------------------------------------------------------------ logótipo: globo real + letras em vidro */
 const LW = LOGO_VIEWBOX.w, LH = LOGO_VIEWBOX.h;
-const GLOBO_XF = `translate(${LOGO_GLOBO.x} ${LOGO_GLOBO.y}) scale(${LOGO_GLOBO.escala})`;
-const formas = (attrs) => `<path d="${PECAS.globo}" transform="${GLOBO_XF}" fill-rule="evenodd" ${attrs}/><path d="${LOGO_NOME}" ${attrs}/><path d="${LOGO_DESCRITOR}" ${attrs}/>`;
-const MASCARA_LOGO = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 ${LW} ${LH}">${formas('fill="#fff"')}</svg>`)}")`;
+const LETRAS_LOGO = (attrs) => `<path d="${LOGO_NOME}" ${attrs}/><path d="${LOGO_DESCRITOR}" ${attrs}/>`;
+const MASCARA_LETRAS = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 ${LW} ${LH}">${LETRAS_LOGO('fill="#fff"')}</svg>`)}")`;
 let contadorLogo = 0;
 /**
- * Logótipo vertical em vidro com espessura (camadas em Z). Uma faixa de luz atravessa-o
- * e, por onde passa, deixa o logótipo original numa só cor (manual de marca).
+ * Logótipo vertical. O símbolo é um globo real: uma esfera de vidro com meridianos e paralelos que
+ * gira sobre o seu eixo (só o globo gira; as letras ficam paradas). As letras entram em vidro.
+ * Uma faixa de luz atravessa tudo e deixa o logótipo original numa só cor (manual de marca).
  */
-function logoVidro(pai, { largura, espessura = 16 }) {
+function logoGlobo(pai, { largura }) {
   const id = `lg${contadorLogo++}`;
-  const altura = (largura * LH) / LW;
-  const e = largura / LW;
-  const root = el('div', { position: 'relative', width: `${largura}px`, height: `${altura}px`, transformStyle: 'preserve-3d' }, pai);
-  const N = 7;
-  const camadas = [];
-  for (let k = 0; k < N; k++) {
-    const c = el('div', { position: 'absolute', inset: '0', transform: `translateZ(${-((k + 1) / N) * espessura}px)` }, root);
-    c.innerHTML = `<svg width="${largura}" height="${altura}" viewBox="0 0 ${LW} ${LH}" style="overflow:visible">${formas(`fill="${k === N - 1 ? 'rgba(111,103,214,0.22)' : 'none'}" stroke="rgba(225,222,255,0.42)" stroke-width="${0.7 / e}"`)}</svg>`;
-    camadas.push(c);
-  }
-  const face = el('div', {
-    position: 'absolute', inset: '0',
-    background: 'linear-gradient(150deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.16) 48%, rgba(185,179,242,0.34) 100%)',
+  const e = largura / LW, altura = LH * e;
+  const root = el('div', { position: 'relative', width: `${largura}px`, height: `${altura}px` }, pai);
+
+  // letras em vidro, com a parte já tocada pela luz em branco
+  const letras = el('div', { position: 'absolute', inset: '0' }, root);
+  const faceL = el('div', {
+    position: 'absolute', inset: '0', background: 'linear-gradient(150deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.16) 50%, rgba(185,179,242,0.36) 100%)',
     backdropFilter: 'blur(10px) saturate(180%) brightness(1.15)',
-    webkitMaskImage: MASCARA_LOGO, webkitMaskSize: '100% 100%', maskImage: MASCARA_LOGO, maskSize: '100% 100%',
-  }, root);
-  const topo = el('div', { position: 'absolute', inset: '0' }, root);
-  topo.innerHTML = `<svg width="${largura}" height="${altura}" viewBox="0 0 ${LW} ${LH}" style="overflow:visible">
+    webkitMaskImage: MASCARA_LETRAS, webkitMaskSize: '100% 100%', maskImage: MASCARA_LETRAS, maskSize: '100% 100%',
+  }, letras);
+  const svgL = el('div', { position: 'absolute', inset: '0' }, letras);
+  svgL.innerHTML = `<svg width="${largura}" height="${altura}" viewBox="0 0 ${LW} ${LH}" style="overflow:visible">
     <defs>
       <linearGradient id="${id}-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="${COR.lavanda}" stop-opacity="0.9"/></linearGradient>
       <linearGradient id="${id}-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <clipPath id="${id}-o"><polygon class="corte" points="0,0 0,0 0,0"/></clipPath>
-      <mask id="${id}-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${LW + 40}" height="${LH + 40}">${formas('fill="#fff"')}</mask>
+      <mask id="${id}-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${LW + 40}" height="${LH + 40}">${LETRAS_LOGO('fill="#fff"')}</mask>
       <filter id="${id}-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     </defs>
-    <g class="arestas">${formas(`fill="none" stroke="url(#${id}-a)" stroke-width="${1.4 / e}"`)}</g>
-    <g clip-path="url(#${id}-o)">${formas('fill="#fff"')}</g>
+    <g class="arestas">${LETRAS_LOGO(`fill="none" stroke="url(#${id}-a)" stroke-width="${1.3 / e}"`)}</g>
+    <g clip-path="url(#${id}-o)">${LETRAS_LOGO('fill="#fff"')}</g>
     <g class="faixa" mask="url(#${id}-m)"><polygon class="banda" fill="url(#${id}-f)"/></g>
     <g class="bloom" filter="url(#${id}-b)"><g mask="url(#${id}-m)"><polygon class="banda2" fill="#fff"/></g></g>
   </svg>`;
-  const corte = topo.querySelector('.corte'), arestas = topo.querySelector('.arestas');
-  const faixa = topo.querySelector('.faixa'), bloom = topo.querySelector('.bloom');
-  const banda = topo.querySelector('.banda'), banda2 = topo.querySelector('.banda2');
+  const q = (c) => svgL.querySelector(c);
+  const corte = q('.corte'), arestas = q('.arestas'), faixa = q('.faixa'), bloom = q('.bloom'), banda = q('.banda'), banda2 = q('.banda2');
+
+  // o globo
+  const G = (GLOBO_VIEWBOX * LOGO_GLOBO.escala) * e, R = G / 2;
+  const gx = LOGO_GLOBO.x * e, gy = LOGO_GLOBO.y * e;
+  const globo = el('div', { position: 'absolute', left: `${gx}px`, top: `${gy}px`, width: `${G}px`, height: `${G}px`, transformOrigin: '50% 100%' }, root);
+  const esfera = el('div', { position: 'absolute', inset: '0' }, globo);
+  el('div', {
+    position: 'absolute', inset: '0', borderRadius: '50%', backdropFilter: 'blur(8px) saturate(170%) brightness(1.1)',
+    background: 'radial-gradient(circle at 34% 28%, rgba(255,255,255,0.5) 0%, rgba(185,179,242,0.22) 32%, rgba(111,103,214,0.16) 66%, rgba(225,222,255,0.42) 100%)',
+    boxShadow: `inset 0 0 ${R * 0.25}px rgba(255,255,255,0.3), inset ${-R * 0.12}px ${-R * 0.16}px ${R * 0.35}px rgba(91,82,201,0.5), 0 0 ${R * 0.7}px rgba(111,103,214,0.45)`,
+  }, esfera);
+  const linhas = sv('svg', { width: G, height: G, viewBox: `${-R} ${-R} ${G} ${G}`, style: 'position:absolute;inset:0;overflow:visible' }, esfera);
+  const tras = sv('g', {}, linhas), frente = sv('g', {}, linhas);
+  const w1 = Math.max(1, R * 0.028), INCL = (14 * Math.PI) / 180;
+  const NM = 12;
+  const meridianos = Array.from({ length: NM }, (_, k) => sv('path', { fill: 'none', 'stroke-linecap': 'round' }, frente));
+  const LAT = [-60, -30, 0, 30, 60].map((g) => (g * Math.PI) / 180);
+  const paralelos = LAT.map((f) => {
+    const cy = -R * Math.sin(f) * Math.cos(INCL), rx = R * Math.cos(f), ry = rx * Math.sin(INCL);
+    sv('path', { d: `M${-rx} ${cy} A${rx} ${ry} 0 0 1 ${rx} ${cy}`, fill: 'none', stroke: 'rgba(205,200,255,0.3)', 'stroke-width': w1 }, tras);
+    sv('path', { d: `M${-rx} ${cy} A${rx} ${ry} 0 0 0 ${rx} ${cy}`, fill: 'none', stroke: 'rgba(255,255,255,0.85)', 'stroke-width': w1 }, frente);
+  });
+  sv('circle', { cx: 0, cy: 0, r: R - w1 / 2, fill: 'none', stroke: 'rgba(255,255,255,0.9)', 'stroke-width': w1 * 1.2 }, frente);
+  el('div', { position: 'absolute', left: '17%', top: '9%', width: '40%', height: '26%', borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%)', transform: 'rotate(-28deg)' }, esfera);
+  const glifo = el('div', { position: 'absolute', inset: '0' }, globo);
+  glifo.innerHTML = `<svg width="${G}" height="${G}" viewBox="0 0 ${GLOBO_VIEWBOX} ${GLOBO_VIEWBOX}" style="display:block"><path d="${PECAS.globo}" fill="#fff" fill-rule="evenodd"/></svg>`;
+  const flashG = el('div', { position: 'absolute', inset: '-30%', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%)' }, globo);
+
   return {
     root,
-    set(luz, rotY = 0, rotX = 0) {
+    /** luz 0..1 (faixa de luz), giro em graus (só o globo), y e escala do globo, entrada das letras 0..1 */
+    set({ luz = 0, giro = 0, globoY = 0, globoEsc = [1, 1], letrasEntrada = 1 }) {
       const p = clamp(luz);
+      // meridianos: cada um é meia elipse; à frente se cos(λ) > 0
+      meridianos.forEach((m, k) => {
+        const lam = ((k * 30 + giro) * Math.PI) / 180;
+        const sx = Math.sin(lam), cz = Math.cos(lam);
+        const rx = Math.abs(R * sx);
+        m.setAttribute('d', `M0 ${-R} A${rx.toFixed(2)} ${R} 0 0 ${sx >= 0 ? 1 : 0} 0 ${R}`);
+        const destaque = k === 0;
+        if (cz > 0) { m.setAttribute('stroke', destaque ? COR.laranja : 'rgba(255,255,255,0.85)'); m.setAttribute('stroke-width', destaque ? w1 * 2 : w1); m.setAttribute('opacity', 0.35 + 0.65 * cz); }
+        else { m.setAttribute('stroke', destaque ? 'rgba(255,82,26,0.5)' : 'rgba(205,200,255,0.3)'); m.setAttribute('stroke-width', w1); m.setAttribute('opacity', 1); }
+      });
+      globo.style.transform = `translateY(${globoY.toFixed(1)}px) scale(${globoEsc[0].toFixed(4)}, ${globoEsc[1].toFixed(4)})`;
+      // a luz: a esfera passa ao símbolo original
+      const tg = ease.inOutCubic(clamp((p - 0.18) / 0.3));
+      esfera.style.opacity = 1 - tg;
+      mostrar(esfera, tg < 1);
+      glifo.style.opacity = tg;
+      flashG.style.opacity = 0.9 * Math.sin(Math.PI * tg);
+      // letras
+      const le = ease.outExpo(clamp(letrasEntrada));
+      letras.style.opacity = clamp(le * 1.4);
+      letras.style.transform = `translateY(${((1 - le) * 24).toFixed(1)}px)`;
+      desfocar(letras, (1 - le) * 12);
       const x = mix(-0.3, 1.3, ease.inOutCubic(p)) * LW;
-      root.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       const vidro = p < 1;
-      camadas.forEach((c) => { mostrar(c, vidro); c.style.opacity = 1 - p; });
-      mostrar(face, vidro);
-      mostrar(arestas, vidro);
+      mostrar(faceL, vidro); mostrar(arestas, vidro);
       arestas.setAttribute('opacity', 1 - p * 0.6);
       corte.setAttribute('points', `-40,-40 ${x - 20},-40 ${x + 20},${LH + 40} -40,${LH + 40}`);
-      const banda_ = p > 0 && p < 1;
-      mostrar(faixa, banda_);
-      mostrar(bloom, banda_);
+      const b = p > 0 && p < 1;
+      mostrar(faixa, b); mostrar(bloom, b);
       banda.setAttribute('points', `${x - 34},-40 ${x + 6},-40 ${x + 46},${LH + 40} ${x + 6},${LH + 40}`);
       banda2.setAttribute('points', `${x - 40},-40 ${x + 10},-40 ${x + 50},${LH + 40} ${x},${LH + 40}`);
       bloom.setAttribute('opacity', 0.75 * Math.sin(p * Math.PI));
@@ -257,12 +367,12 @@ function logoVidro(pai, { largura, espessura = 16 }) {
 /* ------------------------------------------------------------------ tipografia */
 /**
  * Texto cinético leve (Google Sans Flex 300). As palavras entre [ ] ficam em destaque; \n parte a linha.
- * Cada palavra roda no eixo X a sair de um desfoque, com desaceleração exponencial; a saída é mais rápida.
+ * Cada palavra sobe a sair de um desfoque, com desaceleração exponencial; a saída é mais rápida.
  */
 function texto(pai, { texto: txt, tamanho, cor = '#fff', corDestaque = COR.laranja, peso = 300, pesoDestaque = 400, alinhamento = 'center', stagger = 0.05, duracao = 0.75, modo = 'palavras', entrelinha = 1.12, x = 0, y = 0, largura = 1920 }) {
   const root = el('div', {
     position: 'absolute', left: `${x}px`, top: `${y}px`, width: `${largura}px`, fontFamily: LETRA, fontSize: `${tamanho}px`, fontWeight: peso, color: cor,
-    lineHeight: entrelinha, letterSpacing: '-0.02em', textAlign: alinhamento, perspective: '900px', textWrap: 'balance',
+    lineHeight: entrelinha, letterSpacing: '-0.02em', textAlign: alinhamento,
   }, pai);
   const unidades = [];
   txt.split('\n').forEach((linha) => {
@@ -273,7 +383,7 @@ function texto(pai, { texto: txt, tamanho, cor = '#fff', corDestaque = COR.laran
       const palavra = destaque ? b.slice(1, -1) : b;
       const span = el('span', { display: 'inline-block', whiteSpace: 'nowrap' }, l);
       (modo === 'letras' ? Array.from(palavra) : [palavra]).forEach((u) => {
-        const s = el('span', { display: 'inline-block', transformOrigin: '50% 100%', color: destaque ? corDestaque : '', fontWeight: destaque ? pesoDestaque : '' }, span);
+        const s = el('span', { display: 'inline-block', color: destaque ? corDestaque : '', fontWeight: destaque ? pesoDestaque : '' }, span);
         s.textContent = u;
         unidades.push(s);
       });
@@ -291,7 +401,7 @@ function texto(pai, { texto: txt, tamanho, cor = '#fff', corDestaque = COR.laran
       unidades.forEach((s, i) => {
         const p = ease.outExpo(prog(t, entrada + i * passo, entrada + i * passo + duracao));
         const ps = clamp(sai * 1.3 - (i / Math.max(n, 1)) * 0.3);
-        s.style.transform = `translateY(${(mix(0.45, 0, p) - ps * 0.35).toFixed(3)}em) rotateX(${(mix(-70, 0, p) + ps * 50).toFixed(2)}deg)`;
+        s.style.transform = `translateY(${(mix(0.5, 0, p) - ps * 0.35).toFixed(3)}em)`;
         s.style.opacity = clamp(p * 1.6) * (1 - ps);
         desfocar(s, mix(14, 0, p) + ps * 10);
       });
@@ -299,31 +409,44 @@ function texto(pai, { texto: txt, tamanho, cor = '#fff', corDestaque = COR.laran
   };
 }
 
-/* ------------------------------------------------------------------ fundo */
-function mancha(pai, r, cor, opacidade) {
-  return el('div', { position: 'absolute', width: `${r * 2}px`, height: `${r * 2}px`, borderRadius: '50%', background: `radial-gradient(circle, ${cor} 0%, transparent 68%)`, opacity: opacidade }, pai);
+/* ------------------------------------------------------------------ fundo (o da abertura do site) */
+// Igual à secção de abertura de kingdomcompany.co.za (assets/site.css, .abertura), sem o globo
+// de marca de água: gradiente noite → índigo, luz lavanda no canto superior direito, brilho
+// laranja no inferior esquerdo, três feixes de luz na diagonal, as linhas da moldura e grão.
+const MOLDURA = [(1920 - 1264) / 2, (1920 + 1264) / 2];
+function feixes(pai, cor) {
+  return [[0.34, 0.18, 1], [0.58, 0.10, 0.8], [0.78, 0.14, 0.6]].map(([x, w, o]) => el('div', {
+    position: 'absolute', top: '-30%', left: `${MOLDURA[0] + x * 1264}px`, width: `${w * 1920}px`, height: '170%', opacity: o, transform: 'rotate(32deg)',
+    background: `radial-gradient(closest-side, rgba(${cor},0.3), rgba(${cor},0.12) 55%, rgba(${cor},0))`,
+  }, pai));
 }
-const posicionar = (e, x, y, r) => { e.style.left = `${x - r}px`; e.style.top = `${y - r}px`; };
-
-/** Fundo: noite com luzes de cor, e um fundo claro que entra numa diagonal (como a referência). */
+function linhasMoldura(pai, cor) {
+  MOLDURA.forEach((x) => el('div', { position: 'absolute', top: '0', bottom: '0', left: `${x}px`, width: '1px', background: cor }, pai));
+}
 function criarFundo(palco) {
-  const escuro = camada(palco, { background: `radial-gradient(120% 90% at 18% 10%, #1F1B4A 0%, ${COR.noite} 55%, #07060F 100%)` });
-  const me = [mancha(escuro, 620, COR.violeta, 0.55), mancha(escuro, 560, COR.luz, 0.32), mancha(escuro, 360, COR.laranja, 0.12)];
-  const claro = camada(palco, { background: `linear-gradient(135deg, #FFFFFF 0%, ${COR.realce} 45%, #DCD8F7 100%)` });
-  const mc = [mancha(claro, 640, COR.lavanda, 0.7), mancha(claro, 560, '#C9C4F6', 0.75), mancha(claro, 420, '#FFFFFF', 0.8)];
+  const escuro = camada(palco, {
+    background: `radial-gradient(70% 80% at 88% 8%, rgba(185,179,242,0.42) 0, transparent 55%), radial-gradient(55% 60% at 0% 100%, rgba(255,82,26,0.2) 0, transparent 60%), linear-gradient(135deg, ${COR.noite} 0%, ${COR.tinta} 32%, ${COR.indigo} 68%, #3B3478 100%)`,
+  });
+  const fe = feixes(escuro, '185,179,242');
+  linhasMoldura(escuro, 'rgba(255,255,255,0.08)');
+  const claro = camada(palco, {
+    background: `radial-gradient(70% 80% at 88% 8%, rgba(185,179,242,0.55) 0, transparent 55%), radial-gradient(55% 60% at 0% 100%, rgba(255,82,26,0.1) 0, transparent 60%), linear-gradient(135deg, #FFFFFF 0%, ${COR.marfim} 32%, ${COR.realce} 68%, #DCD8F7 100%)`,
+  });
+  const fc = feixes(claro, '111,103,214');
+  fc.forEach((f) => { f.style.opacity = parseFloat(f.style.opacity) * 0.35; });
+  linhasMoldura(claro, 'rgba(43,40,80,0.08)');
+  const grao = camada(palco, { background: 'url(img/grao.png) 0 0 / 128px', opacity: 0.07, mixBlendMode: 'overlay', pointerEvents: 'none' });
   const aresta = svgTela(palco);
   const defs = sv('defs', {}, aresta);
   const f = sv('filter', { id: 'aresta-fundo', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
   sv('feGaussianBlur', { stdDeviation: 10 }, f);
   const l1 = sv('line', { stroke: COR.lavanda, 'stroke-width': 36, filter: 'url(#aresta-fundo)' }, aresta);
   const l2 = sv('line', { stroke: '#fff', 'stroke-width': 2 }, aresta);
+  const BASE = [0.34, 0.58, 0.78];
   return (t, claridade) => {
-    posicionar(me[0], 380 + deriva(t * 0.4, 1) * 160, 260 + deriva(t * 0.4, 2) * 90, 620);
-    posicionar(me[1], 1560 + deriva(t * 0.35, 3) * 140, 820 + deriva(t * 0.35, 4) * 80, 560);
-    posicionar(me[2], 1180 + deriva(t * 0.3, 5) * 200, 160 + deriva(t * 0.3, 6) * 60, 360);
-    posicionar(mc[0], 1500 + deriva(t * 0.4, 7) * 160, 300 + deriva(t * 0.4, 8) * 80, 640);
-    posicionar(mc[1], 360 + deriva(t * 0.35, 9) * 140, 880 + deriva(t * 0.35, 10) * 70, 560);
-    posicionar(mc[2], 900 + deriva(t * 0.3, 11) * 180, 520, 420);
+    // os feixes deslizam devagar, como luz a passar
+    [fe, fc].forEach((lista) => lista.forEach((e, k) => { e.style.left = `${(MOLDURA[0] + BASE[k] * 1264 + Math.sin(t * 0.18 + k * 2.1) * 90).toFixed(1)}px`; }));
+    grao.style.backgroundPosition = `${(Math.round(t * FPS) * 37) % 128}px ${(Math.round(t * FPS) * 53) % 128}px`;
     const p = ease.inOutCubic(clamp(claridade));
     const a = mix(-10, 145, p), b = a - 45;
     mostrar(claro, p > 0);

@@ -1,4 +1,4 @@
-// Cenas 4 a 6: serviços (carrossel de vidro claro), método e fecho.
+// Cenas 4 a 6: serviços (cartões de vidro claro em sequência), método e fecho. Tudo direito nos eixos X e Y.
 
 const SERVICOS = [
   { area: 'Área', titulo: 'Desenvolvimento Editorial', beneficio: 'Apresente-se ao nível do que já entrega.', itens: ['Identidade visual', 'Propostas técnicas', 'Perfis corporativos'], icone: 'editorial' },
@@ -7,6 +7,7 @@ const SERVICOS = [
   { area: 'Área', titulo: 'Desenvolvimento Tecnológico', beneficio: 'Venda e gira com sistemas, não com memória.', itens: ['Dashboards de gestão', 'Websites e aplicativos', 'CRM'], icone: 'tecnologia' },
   { area: 'Em destaque', titulo: 'Kingdom Sales Performance', beneficio: 'Uma equipa a vender os seus produtos e serviços.', itens: ['Processo', 'Sistema', 'Equipa comercial'], icone: 'vendas' },
 ];
+const BENEFICIO_LINHAS = ['Apresente-se ao nível\ndo que já entrega.', 'Decisões com base em dados,\nnão em palpites.', 'Seja visto por quem decide.', 'Venda e gira com sistemas,\nnão com memória.', 'Uma equipa a vender os seus\nprodutos e serviços.'];
 const ICONE_SERVICO = { editorial: 'editar', estrategia: 'bussola', assessoria: 'camara', tecnologia: 'engrenagem', vendas: 'grafico' };
 
 /** Parte títulos longos em duas linhas equilibradas. */
@@ -33,7 +34,6 @@ function visServico(pai, icone, k) {
     return (t, em) => paginas.forEach(({ pg, linhas }, i) => {
       pg.root.style.left = `${90 + i * 70 * p(t, em, 0.3 + i * 0.12)}px`;
       pg.root.style.top = `${80 - i * 18 * p(t, em, 0.3)}px`;
-      pg.root.style.transform = `rotate(${((i - 1) * 8 * p(t, em, 0.3 + i * 0.1)).toFixed(2)}deg)`;
       linhas.forEach((l, j) => { l.style.width = `${(150 - (j % 3) * 30) * p(t, em, 0.5 + j * 0.06)}px`; });
     });
   }
@@ -106,57 +106,65 @@ function visServico(pai, icone, k) {
 }
 
 /* ------------------------------------------------------------------ 4 · serviços (compassos 18–29) */
-// Carrossel 3D de cartões de vidro claro, um a cada dois compassos. No compasso 29 os cinco
-// deitam-se num plano inclinado, como a colagem da imagem de referência.
+// Um cartão de vidro claro por cada dois compassos, a deslizar na horizontal. Cada cartão tem a
+// estrutura da referência: ícone num quadrado de vidro, rótulo em maiúsculas, título, benefício,
+// pílulas com os serviços e, à direita, a imagem do serviço. Por baixo, pontos que marcam o cartão
+// ativo; à volta, peças de interface de vidro. No compasso 29 os cinco arrumam-se numa grelha.
 function cenaServicos(palco) {
   const TITULO = compasso(18), ENTRADAS = [19, 21, 23, 25, 27].map(compasso), COLAGEM = compasso(29), FIM = compasso(30);
-  const CW = 1080, CH = 560;
+  const CW = 1280, CH = 600, CX = 960, CY = 560;
+  // poses do cartão (centro e escala) em função de s: -1 à espera (direita), 0 ativo, 1 atrás à esquerda, 2 fora
   const POSES = [
-    { x: 1500, y: 40, z: -300, rx: 6, ry: -50, rz: 4, s: 1, o: 0, blur: 0 },
-    { x: 0, y: 0, z: 0, rx: 5, ry: -9, rz: 0, s: 1, o: 1, blur: 0 },
-    { x: -760, y: -30, z: -700, rx: 4, ry: 32, rz: -2, s: 1, o: 0.6, blur: 5 },
-    { x: -1500, y: -60, z: -1400, rx: 4, ry: 42, rz: -3, s: 1, o: 0, blur: 9 },
+    { x: 1500, y: 0, s: 0.92, o: 0, blur: 0 },
+    { x: 0, y: 0, s: 1, o: 1, blur: 0 },
+    { x: -1180, y: 0, s: 0.86, o: 0.5, blur: 6 },
+    { x: -2300, y: 0, s: 0.8, o: 0, blur: 10 },
   ];
   const CHAVES = Object.keys(POSES[0]);
   const misturar = (a, b, f) => Object.fromEntries(CHAVES.map((c) => [c, mix(a[c], b[c], f)]));
   const poseCarrossel = (s) => { const v = clamp(s, -1, 2) + 1, i = Math.min(2, Math.floor(v)); return misturar(POSES[i], POSES[i + 1], v - i); };
-  const COLAGEM_XY = [[-560, -250], [330, -300], [-120, 60], [600, 130], [-560, 380]];
-  const poseColagem = (k, t) => ({ x: COLAGEM_XY[k][0] + deriva(t * 0.5, k) * 14, y: COLAGEM_XY[k][1] + 40 + deriva(t * 0.5, k + 4) * 10, z: k === 4 ? 60 : 0, rx: 40, ry: 0, rz: -22, s: 0.56, o: 1, blur: 0 });
+  // grelha final: três em cima, dois em baixo, a 40 %
+  const GS = 0.4, GW = CW * GS, GH = CH * GS, GG = 24;
+  const GRELHA = [0, 1, 2].map((k) => [(1920 - 3 * GW - 2 * GG) / 2 + GW / 2 + k * (GW + GG), 250 + GH / 2])
+    .concat([0, 1].map((k) => [(1920 - 2 * GW - GG) / 2 + GW / 2 + k * (GW + GG), 250 + GH + GG + GH / 2]));
+  const poseGrelha = (k) => ({ x: GRELHA[k][0] - CX, y: GRELHA[k][1] - CY, s: GS, o: 1, blur: 0 });
 
   const root = camada(palco);
-  const cab = el('div', { position: 'absolute', left: '0', top: '96px', width: '1920px' }, root);
+  const cab = el('div', { position: 'absolute', left: '0', top: '104px', width: '1920px' }, root);
   const titulo = texto(cab, { texto: 'Como podemos [ajudar]?', tamanho: 52, cor: COR.indigo, stagger: 0.07 });
 
-
-  const persp = camada(root, { perspective: '2200px' });
+  const palcoC = camada(root);
   const cartoes = SERVICOS.map((s, k) => {
-    const w = el('div', { position: 'absolute', left: `${960 - CW / 2}px`, top: `${590 - CH / 2}px`, width: `${CW}px`, height: `${CH}px` }, persp);
+    const w = el('div', { position: 'absolute', left: `${CX - CW / 2}px`, top: `${CY - CH / 2}px`, width: `${CW}px`, height: `${CH}px` }, palcoC);
     const pn = painelVidro(w, { w: CW, h: CH, raio: 44, tema: 'claro' });
-    const ic = iconeVidro(pn.conteudo, { nome: ICONE_SERVICO[s.icone], tamanho: 140, x: 56, y: 48 });
-    let etiqueta = null;
-    if (s.icone === 'vendas') {
-      etiqueta = pastilha(pn.conteudo, { left: '230px', top: '92px', padding: '10px 22px', borderRadius: '30px', background: 'rgba(255,82,26,0.12)', border: '1px solid rgba(255,82,26,0.35)', fontFamily: LETRA, fontWeight: 400, fontSize: '22px', color: COR.brasa });
-      etiqueta.textContent = s.area;
-    }
+    const caixa = el('div', { position: 'absolute', left: '64px', top: '64px', width: '120px', height: '120px' }, pn.conteudo);
+    painelVidro(caixa, { w: 120, h: 120, raio: 32, tema: 'claro', desfoque: 12 });
+    const ic = iconeVidro(caixa, { nome: ICONE_SERVICO[s.icone], tamanho: 92, x: 14, y: 14 });
+    const destaque = s.icone === 'vendas';
+    rotulo(pn.conteudo, { texto: destaque ? 'Em destaque' : `Serviço ${k + 1} de 5`, x: 64, y: 222, cor: destaque ? COR.brasa : COR.cinza });
     const tit = partirTitulo(s.titulo);
     const linhas = tit.split('\n').length;
-    const tTitulo = texto(pn.conteudo, { texto: tit, tamanho: 46, cor: COR.indigo, alinhamento: 'left', stagger: 0.06, x: 56, y: 212, largura: 560 });
-    const tBen = texto(pn.conteudo, { texto: s.beneficio, tamanho: 26, cor: COR.cinza, alinhamento: 'left', stagger: 0.03, x: 56, y: 212 + linhas * 46 * 1.12 + 14, largura: 560 });
-    const fila = pastilha(pn.conteudo, { left: '56px', bottom: '52px', display: 'flex', gap: '12px' });
+    const tTitulo = texto(pn.conteudo, { texto: tit, tamanho: 52, cor: COR.indigo, alinhamento: 'left', stagger: 0.06, x: 64, y: 254, largura: 620 });
+    const ben = BENEFICIO_LINHAS[k];
+    const tBen = texto(pn.conteudo, { texto: ben, tamanho: 28, cor: COR.cinza, alinhamento: 'left', stagger: 0.03, x: 64, y: 254 + linhas * 52 * 1.12 + 16, largura: 620, entrelinha: 1.25 });
+    const fila = el('div', { position: 'absolute', left: '64px', bottom: '60px', display: 'flex', gap: '12px' }, pn.conteudo);
     const chips = s.itens.map((item) => {
-      const c = el('div', { padding: '12px 22px', borderRadius: '30px', background: 'rgba(255,255,255,0.75)', border: '1px solid #fff', boxShadow: '0 8px 22px rgba(43,40,80,0.10)', fontFamily: LETRA, fontWeight: 400, fontSize: '21px', color: COR.indigo, whiteSpace: 'nowrap' }, fila);
-      c.textContent = item;
+      const c = el('div', { display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 22px 12px 16px', borderRadius: '30px', background: 'rgba(255,255,255,0.8)', border: '1px solid #fff', boxShadow: '0 8px 22px rgba(43,40,80,0.10)', fontFamily: LETRA, fontWeight: 400, fontSize: '21px', color: COR.indigo, whiteSpace: 'nowrap' }, fila);
+      iconeLinha(c, { nome: 'check', tamanho: 22, cor: COR.laranja, espessura: 2.4 });
+      c.appendChild(document.createTextNode(item));
       return c;
     });
-    const caixa = pastilha(pn.conteudo, { left: '620px', top: '40px', width: '440px', height: '460px' });
-    const vis = visServico(caixa, s.icone, k);
+    // a imagem do serviço, à direita, sobre um cartão empilhado
+    const sc = subCartao(pn.conteudo, { x: 720, y: 48, w: 500, h: 410, raio: 30, desvio: 0, grelha: false });
+    sc.tras.root.remove();
+    const caixaV = el('div', { position: 'absolute', left: '30px', top: '-20px', width: '440px', height: '420px' }, sc.conteudo);
+    const vis = visServico(caixaV, s.icone, k);
     const em = ENTRADAS[k];
     return {
       w,
       atualizar(t) {
         pn.reflexo(prog(t, em + 0.1, em + 1.1));
-        ic.paralaxe(deriva(t, k) * 5, 4 + deriva(t, k + 2) * 3);
-        if (etiqueta) etiqueta.style.opacity = clamp(prog(t, em + 0.5, em + 0.9));
+        ic.paralaxe(deriva(t, k) * 4, 3 + deriva(t, k + 2) * 2);
         tTitulo.set(t, em + 0.15);
         tBen.set(t, em + 0.55);
         chips.forEach((c, i) => {
@@ -170,34 +178,25 @@ function cenaServicos(palco) {
     };
   });
 
-  // peças de interface em vidro à volta do carrossel (como na referência): navegação, botão e lista
+  // indicador de pontos (como os botões redondos da referência)
+  const pontos = el('div', { position: 'absolute', left: '0', top: `${CY + CH / 2 + 40}px`, width: '1920px', display: 'flex', justifyContent: 'center', gap: '18px' }, root);
+  const bolas = SERVICOS.map(() => el('div', { width: '18px', height: '18px', borderRadius: '50%', border: '1.5px solid rgba(43,40,80,0.25)', background: 'rgba(255,255,255,0.6)', boxSizing: 'border-box' }, pontos));
+
+  // peças de interface de vidro à volta: navegação em pílula, quadrados de seleção e botão redondo
   const flut = camada(root);
-  const PECAS = [
-    { em: TITULO + BATIDA, x: 110, y: 930, w: 330, h: 104 },
-    { em: TITULO + 2 * BATIDA, x: 1700, y: 200, w: 112, h: 112 },
-    { em: TITULO + 3 * BATIDA, x: 1500, y: 905, w: 330, h: 120 },
-  ];
-  const pecas = PECAS.map((pc, i) => {
-    const w = el('div', { position: 'absolute' }, flut);
-    if (i === 0) {
-      const nav = el('div', { position: 'relative', width: `${pc.w}px`, height: `${pc.h}px`, borderRadius: `${pc.h / 2}px`, background: `linear-gradient(135deg, ${COR.luz}, ${COR.violeta} 60%, ${COR.indigo})`, boxShadow: '0 24px 50px rgba(43,40,80,0.3), inset 0 1px 0 rgba(255,255,255,0.5)' }, w);
-      ['pessoa', 'conversa', 'sino'].forEach((n, j) => {
-        const b = pastilha(nav, { left: `${26 + j * 100}px`, top: '14px', width: '76px', height: '76px', borderRadius: '38px', background: j === 1 ? 'rgba(255,255,255,0.22)' : 'transparent' });
-        iconeVidro(b, { nome: n, tamanho: 60, x: 8, y: 8, paleta: j === 1 ? 'laranja' : 'violeta' });
-      });
-    } else if (i === 1) {
-      const b = painelVidro(w, { w: pc.w, h: pc.h, raio: pc.h / 2, tema: 'claro' });
-      iconeVidro(b.conteudo, { nome: 'localizacao', tamanho: 80, x: 16, y: 16 });
-    } else {
-      const b = painelVidro(w, { w: pc.w, h: pc.h, raio: 28, tema: 'claro' });
-      [0, 1].forEach((r) => {
-        const linha = pastilha(b.conteudo, { left: '24px', top: `${28 + r * 40}px`, display: 'flex', alignItems: 'center', gap: '14px' });
-        el('div', { width: '22px', height: '22px', borderRadius: '11px', background: r === 0 ? COR.laranja : 'rgba(43,40,80,0.14)' }, linha);
-        el('div', { width: `${200 - r * 60}px`, height: '10px', borderRadius: '5px', background: COR.indigo, opacity: 0.18 }, linha);
-      });
-    }
-    return { w, pc };
+  const nav = el('div', { position: 'absolute', left: '120px', top: '930px' }, flut);
+  const navP = el('div', { position: 'relative', width: '300px', height: '96px', borderRadius: '48px', background: `linear-gradient(135deg, ${COR.luz}, ${COR.violeta} 60%, ${COR.indigo})`, boxShadow: '0 24px 50px rgba(43,40,80,0.3), inset 0 1px 0 rgba(255,255,255,0.45)' }, nav);
+  ['grelha', 'documento', 'procurar'].forEach((n, j) => {
+    if (j === 1) el('div', { position: 'absolute', left: `${22 + j * 92}px`, top: '12px', width: '72px', height: '72px', borderRadius: '36px', background: 'rgba(255,255,255,0.2)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4)' }, navP);
+    iconeLinha(navP, { nome: n, tamanho: 32, cor: '#fff', espessura: 1.8, x: 42 + j * 92, y: 32 });
   });
+  const quadros = el('div', { position: 'absolute', left: '1730px', top: '200px' }, flut);
+  quadradoVidro(quadros, { tamanho: 60, ativo: true, icone: 'chevE', x: 0, y: 0 });
+  quadradoVidro(quadros, { tamanho: 60, icone: 'check', x: 0, y: 76 });
+  quadradoVidro(quadros, { tamanho: 60, x: 0, y: 152 });
+  const bot = el('div', { position: 'absolute', left: '1690px', top: '920px' }, flut);
+  botaoRedondo(bot, { tamanho: 104, paleta: 'laranja', icone: 'seta' });
+  const PECAS = [{ e: nav, em: TITULO + BATIDA }, { e: quadros, em: TITULO + 2 * BATIDA }, { e: bot, em: TITULO + 3 * BATIDA }];
   const flash = camada(root, { background: '#fff' });
 
   return (T) => {
@@ -206,36 +205,40 @@ function cenaServicos(palco) {
     if (!ativo) return;
     const molas = ENTRADAS.map((em) => mola(T, em - 0.1, 17, 110));
     const colagem = ease.inOutQuint(prog(T, COLAGEM - 0.2, COLAGEM + 1.0));
-    const camara = mix(1, 0.94, prog(T, TITULO, COLAGEM)) * mix(1, 1.08, ease.outCubic(prog(T, COLAGEM + 0.8, FIM)));
-
-    cab.style.opacity = 1 - colagem;
-    desfocar(cab, colagem * 10);
     titulo.set(T, TITULO + 0.1);
 
-    persp.style.transform = `scale(${camara.toFixed(4)})`;
+    palcoC.style.transform = `scale(${mix(1, 1.04, ease.outCubic(prog(T, COLAGEM + 0.8, FIM))).toFixed(4)})`;
+    let ativoK = -1;
     cartoes.forEach((c, k) => {
       if (T < ENTRADAS[k] - 0.2) { mostrar(c.w, false); return; }
+      ativoK = k;
       const s = -1 + molas[k] + molas.slice(k + 1).reduce((a, b) => a + b, 0);
-      const q = misturar(poseCarrossel(s), poseColagem(k, T), colagem);
+      const q = misturar(poseCarrossel(s), poseGrelha(k), colagem);
       const o = Math.max(q.o, colagem);
       mostrar(c.w, o > 0.01);
       if (o <= 0.01) return;
-      c.w.style.transform = `translate3d(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px, ${q.z.toFixed(1)}px) rotateX(${q.rx.toFixed(2)}deg) rotateY(${q.ry.toFixed(2)}deg) rotateZ(${q.rz.toFixed(2)}deg) scale(${q.s.toFixed(4)})`;
+      c.w.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px) scale(${q.s.toFixed(4)})`;
       // opacidade abaixo de 1 corta o desfoque do vidro (backdrop-filter): o cartão ativo fica a 1
       c.w.style.opacity = o > 0.97 ? 1 : o;
       desfocar(c.w, q.blur);
       c.w.style.zIndex = Math.round(100 - Math.abs(s) * 10 + (colagem > 0.5 ? k : 0));
       c.atualizar(T);
     });
+    pontos.style.opacity = 1 - colagem;
+    bolas.forEach((b, k) => {
+      const on = k === ativoK;
+      b.style.background = on ? COR.laranja : 'rgba(255,255,255,0.6)';
+      b.style.borderColor = on ? COR.laranja : 'rgba(43,40,80,0.25)';
+      b.style.boxShadow = on ? '0 0 18px rgba(255,82,26,0.55)' : 'none';
+    });
+    pontos.style.display = T >= ENTRADAS[0] - 0.2 ? 'flex' : 'none';
 
     flut.style.opacity = 1 - colagem;
-    pecas.forEach(({ w, pc }, i) => {
-      mostrar(w, T >= pc.em - 0.1);
-      const m = mola(T, pc.em - 0.05, 12, 150);
-      w.style.left = `${pc.x + deriva(T * 0.6, i + 20) * 14}px`;
-      w.style.top = `${pc.y + deriva(T * 0.6, i + 30) * 12 + (1 - m) * 160}px`;
-      w.style.transform = `perspective(1000px) rotateX(${((1 - m) * 50 + 8).toFixed(2)}deg) rotateY(${(i - 1) * 12}deg) scale(${mix(0.6, 1, m).toFixed(4)})`;
-      w.style.opacity = clamp(m * 2);
+    PECAS.forEach(({ e, em }, i) => {
+      mostrar(e, T >= em - 0.1);
+      const m = mola(T, em - 0.05, 12, 150);
+      e.style.transform = `translate(${(deriva(T * 0.6, i + 20) * 10).toFixed(1)}px, ${((1 - m) * 120 + deriva(T * 0.6, i + 30) * 8).toFixed(1)}px) scale(${mix(0.6, 1, m).toFixed(4)})`;
+      e.style.opacity = clamp(m * 2);
     });
     flash.style.opacity = 0.35 * clarao(T, COLAGEM, 0.5);
   };
@@ -243,43 +246,52 @@ function cenaServicos(palco) {
 
 /* ------------------------------------------------------------------ 5 · método (compassos 30–36) */
 // Na pausa da trilha, de volta ao escuro, a frase do método; na subida, os quatro passos batida a
-// batida; na queda encaixam num painel de vidro e o resultado aparece um compasso de cada vez.
+// batida em linha; na queda encaixam numa lista de vidro (como a lista da referência), cada um com
+// o seu visto. Ao lado, um cartão com o que muda, uma frase por compasso, e um cartão empilhado
+// com as linhas a subir. Sem números.
 function cenaMetodo(palco) {
   const PAUSA = compasso(30), SUBIDA = compasso(31), QUEDA = compasso(32), DEPOIS = [33, 34, 35].map(compasso), SAI = compasso(36), FIM = compasso(37);
   const PASSOS = ['Diagnosticar', 'Definir soluções', 'Implementar', 'Acompanhar'];
   const RESULTADO = ['Mais clareza.', 'Mais método.', 'Mais espaço para crescer.'];
-  const P = { w: 1080, h: 560, x: 300, y: 300 };
+  const L = { x: 200, y: 290, w: 640, h: 500 };
+  const RC = { x: 880, y: 290, w: 840, h: 500 };
+  const LINHA_H = 88, LINHA_P = 100;
   const root = camada(palco);
 
   const cab = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
   const frase = texto(cab, { texto: 'Do [diagnóstico] à autonomia.', tamanho: 60, modo: 'letras', stagger: 0.09, duracao: 0.9 });
 
-  const persp = camada(root, { perspective: '2000px' });
-  const pw = el('div', { position: 'absolute', left: `${P.x}px`, top: `${P.y}px` }, persp);
-  const painel = painelVidro(pw, { w: P.w, h: P.h, raio: 40 });
-  const s = sv('svg', { width: P.w, height: P.h, style: 'position:absolute;inset:0;overflow:visible' }, painel.conteudo);
-  [0, 1, 2, 3, 4].forEach((l) => sv('line', { x1: 520, x2: 1030, y1: 110 + l * 90, y2: 110 + l * 90, stroke: '#fff', 'stroke-opacity': 0.1, 'stroke-dasharray': '4 8' }, s));
-  sv('line', { x1: 490, x2: 490, y1: 60, y2: 500, stroke: '#fff', 'stroke-opacity': 0.12 }, s);
-  const t1 = traco(s, { id: 'me1', d: 'M530 470 C 640 460, 690 380, 770 360 S 900 230, 1030 130', largura: 4, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [530, 0, 1030, 0] });
-  const t2 = traco(s, { id: 'me2', d: 'M530 430 C 650 440, 720 400, 800 410 S 930 330, 1030 300', largura: 3, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [530, 0, 1030, 0] });
+  const lw = el('div', { position: 'absolute', left: `${L.x}px`, top: `${L.y}px` }, root);
+  const lista = painelVidro(lw, { w: L.w, h: L.h, raio: 36 });
+  rotulo(lista.conteudo, { texto: 'O método', x: 40, y: 34 });
+  iconeLinha(lista.conteudo, { nome: 'chevD', tamanho: 24, cor: 'rgba(255,255,255,0.5)', espessura: 2, x: L.w - 64, y: 32 });
+
+  const rw = el('div', { position: 'absolute', left: `${RC.x}px`, top: `${RC.y}px` }, root);
+  const res = painelVidro(rw, { w: RC.w, h: RC.h, raio: 36 });
+  rotulo(res.conteudo, { texto: 'O que muda', x: 48, y: 34 });
+  const frases = RESULTADO.map((txt, i) => {
+    const f = el('div', { position: 'absolute', left: '48px', top: `${100 + i * 96}px`, display: 'flex', alignItems: 'center', gap: '20px' }, res.conteudo);
+    const b = el('div', { position: 'relative', width: '48px', height: '48px', flex: 'none' }, f);
+    botaoRedondo(b, { tamanho: 48, paleta: 'laranja', icone: 'check' });
+    const t = el('div', { fontFamily: LETRA, fontWeight: 300, fontSize: '40px', color: '#fff', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }, f);
+    t.textContent = txt;
+    return f;
+  });
+  const sc = subCartao(rw, { x: RC.w - 320, y: 350, w: 360, h: 170, raio: 24, tema: 'claro', desvio: 14 });
+  const gs = sv('svg', { width: 360, height: 170, style: 'position:absolute;inset:0;overflow:visible' }, sc.conteudo);
+  const g1 = traco(gs, { id: 'me1', d: 'M28 145 C 100 140, 130 105, 180 96 S 280 45, 332 30', largura: 4, cores: ['#FF8A57', COR.laranja, COR.brasa], gradiente: [28, 0, 332, 0] });
+  const g2 = traco(gs, { id: 'me2', d: 'M28 130 C 110 134, 160 115, 210 115 S 300 85, 332 76', largura: 3, cores: [COR.lavanda, COR.luz, COR.violeta], gradiente: [28, 0, 332, 0] });
 
   const passos = PASSOS.map((txt) => {
     const w = el('div', { position: 'absolute' }, root);
-    const pn = painelVidro(w, { w: 420, h: 88, raio: 44, desfoque: 18 });
-    const visto = pastilha(pn.conteudo, { left: '28px', top: '29px' });
-    visto.innerHTML = `<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="${COR.laranja}"/><path d="M8 15.5 L13 20 L22 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>`;
-    const rotulo = pastilha(pn.conteudo, { left: '76px', top: '0', height: '88px', display: 'flex', alignItems: 'center', fontFamily: LETRA, fontWeight: 300, fontSize: '32px', color: '#fff', whiteSpace: 'nowrap' });
-    rotulo.textContent = txt;
-    return { w, pn, circulo: visto.querySelector('circle'), traco: visto.querySelector('path') };
-  });
-
-  const resultados = RESULTADO.map((txt) => {
-    const w = el('div', { position: 'absolute', left: '1420px' }, root);
-    const pn = painelVidro(w, { w: 440, h: 92, raio: 46, desfoque: 20 });
-    const r = pastilha(pn.conteudo, { inset: '0', display: 'flex', alignItems: 'center', paddingLeft: '32px', fontFamily: LETRA, fontWeight: 300, fontSize: '30px', color: '#fff', whiteSpace: 'nowrap' });
-    r.textContent = txt;
-    const brilho = pastilha(w, { inset: '0', borderRadius: '46px', width: '440px', height: '92px' });
-    return { w, pn, brilho };
+    const pn = painelVidro(w, { w: 560, h: LINHA_H, raio: 24, desfoque: 18, base: false });
+    const anel = el('div', { position: 'absolute', left: '26px', top: `${(LINHA_H - 34) / 2}px`, width: '34px', height: '34px', borderRadius: '10px', border: '1.5px solid rgba(255,255,255,0.4)', boxSizing: 'border-box' }, pn.conteudo);
+    const cheio = el('div', { position: 'absolute', inset: '-1.5px', borderRadius: '10px', background: `linear-gradient(150deg, #FF8A57, ${COR.laranja} 55%, ${COR.brasa})`, boxShadow: '0 6px 16px rgba(255,82,26,0.45)' }, anel);
+    const visto = iconeLinha(cheio, { nome: 'check', tamanho: 22, cor: '#fff', espessura: 2.6, x: 6, y: 6 });
+    const rot = el('div', { position: 'absolute', left: '80px', top: '0', height: `${LINHA_H}px`, display: 'flex', alignItems: 'center', fontFamily: LETRA, fontWeight: 300, fontSize: '32px', color: '#fff', whiteSpace: 'nowrap' }, pn.conteudo);
+    rot.textContent = txt;
+    const seta = iconeLinha(pn.conteudo, { nome: 'chevR', tamanho: 24, cor: 'rgba(255,255,255,0.5)', espessura: 2, x: 560 - 52, y: (LINHA_H - 24) / 2 });
+    return { w, pn, cheio, visto, seta };
   });
   const flash = camada(root, { background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8), transparent 60%)' });
 
@@ -291,50 +303,57 @@ function cenaMetodo(palco) {
     const encaixe = ease.inOutQuint(prog(T, QUEDA - 0.1, QUEDA + 0.5));
     const sai = ease.inCubic(prog(T, SAI, FIM));
     const mp = mola(T, QUEDA - 0.15, 15, 120);
-    root.style.transform = `scale(${mix(1, 2.4, sai).toFixed(4)})`;
-    root.style.opacity = 1 - sai;
+    root.style.transform = `scale(${mix(1, 2.2, sai).toFixed(4)})`;
+    root.style.opacity = sai > 0 ? 1 - sai : '';
     desfocar(root, sai * 18);
 
-    cab.style.top = `${mix(300, 110, sobe)}px`;
-    cab.style.transform = `scale(${mix(1, 0.75, sobe)})`;
+    cab.style.top = `${mix(300, 140, sobe)}px`;
+    cab.style.transform = `scale(${mix(1, 0.8, sobe)})`;
     frase.set(T, PAUSA + 0.25);
 
-    mostrar(pw, mp > 0.001);
-    pw.style.transform = `rotateX(${mix(40, 10, mp).toFixed(2)}deg) rotateY(${mix(-30, -9, mp).toFixed(2)}deg) translateZ(${mix(-400, 0, mp).toFixed(1)}px)`;
-    pw.style.opacity = clamp(mp * 2);
-    painel.reflexo(prog(T, QUEDA, QUEDA + 1));
-    t1.set(ease.inOutCubic(prog(T, QUEDA + 0.2, DEPOIS[2] + 0.6)));
-    t2.set(ease.inOutCubic(prog(T, QUEDA + 0.6, DEPOIS[2] + 1.0)), 0, null, 0.85);
+    [lw, rw].forEach((w, i) => {
+      const m = mola(T, QUEDA - 0.15 + i * 0.12, 15, 120);
+      mostrar(w, m > 0.001);
+      w.style.transform = `translateY(${((1 - m) * 80).toFixed(1)}px) scale(${mix(0.92, 1, m).toFixed(4)})`;
+      w.style.opacity = clamp(m * 2);
+      desfocar(w, clamp(1 - m * 1.5) * 12);
+    });
+    lista.reflexo(prog(T, QUEDA, QUEDA + 1));
+    res.reflexo(prog(T, QUEDA + 0.15, QUEDA + 1.15));
+    g1.set(ease.inOutCubic(prog(T, QUEDA + 0.4, DEPOIS[2] + 0.6)));
+    g2.set(ease.inOutCubic(prog(T, QUEDA + 0.7, DEPOIS[2] + 1.0)), 0, null, 0.9);
 
+    let ultimo = -1;
     passos.forEach((ps, i) => {
       const em = SUBIDA + i * BATIDA;
       mostrar(ps.w, T >= em - 0.05);
       if (T < em - 0.05) return;
       const m = mola(T, em - 0.05, 12, 200);
-      const x = mix(160 + i * 410, P.x + 40, encaixe);
-      const y = mix(560, P.y + 70 + i * 112, encaixe) + (1 - m) * 60;
-      const v = ease.outCubic(prog(T, QUEDA + 0.35 + i * 2 * BATIDA, QUEDA + 0.75 + i * 2 * BATIDA));
+      const largura = mix(380, L.w - 48, encaixe);
+      const x = mix(160 + i * 410, L.x + 24, encaixe);
+      const y = mix(560, L.y + 88 + i * LINHA_P, encaixe) + (1 - m) * 60;
+      const v = ease.outBack(prog(T, QUEDA + 0.35 + i * 2 * BATIDA, QUEDA + 0.7 + i * 2 * BATIDA), 1.8);
+      if (v > 0.5) ultimo = i;
       ps.w.style.left = `${x.toFixed(1)}px`;
       ps.w.style.top = `${y.toFixed(1)}px`;
-      ps.w.style.transform = `perspective(1400px) rotateX(${((1 - m) * 60).toFixed(2)}deg) rotateY(${(encaixe * -9).toFixed(2)}deg) scale(${mix(0.7, 1, m).toFixed(4)})`;
+      ps.w.style.transform = `scale(${mix(0.8, 1, m).toFixed(4)})`;
       ps.w.style.opacity = clamp(m * 2);
-      const largura = mix(370, 420, encaixe);
       ps.pn.root.style.width = `${largura}px`;
-      ps.circulo.setAttribute('opacity', clamp(v * 2));
-      ps.traco.setAttribute('stroke-dasharray', `${v} 1`);
+      ps.seta.style.left = `${largura - 52}px`;
+      ps.seta.style.opacity = encaixe;
+      ps.cheio.style.opacity = clamp(v * 2);
+      ps.visto.style.transform = `scale(${clamp(v, 0, 1.3).toFixed(3)})`;
     });
+    // a linha do último passo concluído fica realçada, como a linha ativa da lista na referência
+    passos.forEach((ps, i) => { ps.pn.root.style.background = i === ultimo ? 'linear-gradient(160deg, rgba(185,179,242,0.32), rgba(111,103,214,0.18))' : ''; });
 
-    resultados.forEach((r, i) => {
+    frases.forEach((f, i) => {
       const em = DEPOIS[i];
-      mostrar(r.w, T >= em - 0.05);
-      if (T < em - 0.05) return;
       const m = mola(T, em - 0.05, 13, 150);
-      r.w.style.top = `${360 + i * 120 + deriva(T * 0.7, i) * 6}px`;
-      r.w.style.transform = `perspective(1400px) translateX(${((1 - m) * 200).toFixed(1)}px) rotateY(${((1 - m) * -40).toFixed(2)}deg)`;
-      r.w.style.opacity = clamp(m * 2);
-      r.pn.reflexo(prog(T, em, em + 0.8));
-      const b = clarao(T, em, 0.6);
-      r.brilho.style.boxShadow = b > 0 ? `0 0 ${50 * b}px rgba(255,82,26,${0.5 * b})` : 'none';
+      f.style.display = T >= em - 0.05 ? 'flex' : 'none';
+      f.style.transform = `translateX(${((1 - m) * 80).toFixed(1)}px)`;
+      f.style.opacity = clamp(m * 2);
+      desfocar(f, clamp(1 - m * 1.5) * 10);
     });
     flash.style.opacity = 0.3 * clarao(T, QUEDA, 0.5);
   };
@@ -342,15 +361,14 @@ function cenaMetodo(palco) {
 
 /* ------------------------------------------------------------------ 6 · fecho (compasso 37 ao fim) */
 // Pergunta na respiração, a frase do futuro no clímax final, o botão e os contactos, e o logótipo:
-// cai em vidro, salta, gira e a luz deixa-o original.
+// o globo cai em vidro, salta e dá uma volta; as letras entram; a luz deixa-o original.
 function cenaFecho(palco) {
   const PERGUNTA = compasso(37), FRASE = compasso(38), GOLPE = compasso(39), CHAMADA = compasso(40), BOTAO = compasso(41);
   const CONTACTOS = compasso(41) + 2 * BATIDA, LIMPA = compasso(43), POUSO = [batida(171), batida(172)], LUZ = compasso(44);
-  const LISTA = [MARCA.telefones[0], MARCA.telefones[1], MARCA.email, MARCA.website];
+  const LISTA = [['telefone', MARCA.telefones[0]], ['telefone', MARCA.telefones[1]], ['email', MARCA.email], ['globo', MARCA.website]];
   const root = camada(palco);
 
   const pergunta = texto(root, { texto: 'Qual é o próximo passo\nda sua empresa?', tamanho: 58, stagger: 0.06, y: 390 });
-
 
   const cabF = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
   const futuro = texto(cabF, { texto: 'Vamos construir o [futuro]\ndo seu negócio.', tamanho: 66, stagger: 0.07 });
@@ -358,33 +376,37 @@ function cenaFecho(palco) {
   const blocoC = el('div', { position: 'absolute', left: '0', top: '455px', width: '1920px' }, root);
   const chamada = texto(blocoC, { texto: 'Fale com os nossos consultores.', tamanho: 40, cor: 'rgba(255,255,255,0.85)', stagger: 0.05 });
 
+  const BW = 440, BH = 104;
   const botao = el('div', {
-    position: 'absolute', left: `${960 - 210}px`, top: '560px', width: '420px', height: '104px', borderRadius: '52px', overflow: 'hidden',
+    position: 'absolute', left: `${960 - BW / 2}px`, top: '560px', width: `${BW}px`, height: `${BH}px`, borderRadius: `${BH / 2}px`, overflow: 'hidden',
     background: `linear-gradient(135deg, #FF8A57 0%, ${COR.laranja} 45%, ${COR.brasa} 100%)`,
-    boxShadow: '0 24px 60px rgba(255,82,26,0.45), inset 0 2px 0 rgba(255,255,255,0.55), inset 0 -6px 14px rgba(120,20,0,0.35)',
+    boxShadow: '0 24px 60px rgba(255,82,26,0.45), 0 0 60px rgba(255,82,26,0.3), inset 0 2px 0 rgba(255,255,255,0.55), inset 0 -6px 14px rgba(120,20,0,0.35)',
   }, root);
-  pastilha(botao, { left: '8px', right: '8px', top: '6px', height: '44px', borderRadius: '40px', background: 'linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.05))' });
-  const brilhoBotao = pastilha(botao, { top: '-40px', width: '90px', height: '200px', transform: 'rotate(22deg)', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent)' });
-  const rotulo = pastilha(botao, { inset: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: LETRA, fontWeight: 400, fontSize: '36px', color: '#fff' });
-  rotulo.textContent = 'Pedir cotação';
+  el('div', { position: 'absolute', left: '10px', right: '10px', top: '6px', height: '44px', borderRadius: '40px', background: 'linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.03))' }, botao);
+  const brilhoBotao = el('div', { position: 'absolute', top: '-40px', width: '90px', height: '200px', transform: 'rotate(22deg)', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent)' }, botao);
+  const rotuloB = el('div', { position: 'absolute', inset: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', fontFamily: LETRA, fontWeight: 400, fontSize: '36px', color: '#fff' }, botao);
+  rotuloB.appendChild(document.createTextNode('Pedir cotação'));
+  iconeLinha(rotuloB, { nome: 'seta', tamanho: 30, cor: '#fff', espessura: 2.2 });
 
-  const fila = el('div', { position: 'absolute', left: '0', width: '1920px', display: 'flex', justifyContent: 'center', gap: '18px' }, root);
-  const contactos = LISTA.map((c) => {
-    const largura = 30 + c.length * 15.5;
+  const fila = el('div', { position: 'absolute', left: '0', width: '1920px', display: 'flex', justifyContent: 'center', gap: '16px' }, root);
+  const contactos = LISTA.map(([ic, c]) => {
+    const largura = 76 + c.length * 15;
     const w = el('div', { position: 'relative', width: `${largura}px`, height: '72px', flex: 'none' }, fila);
     const pn = painelVidro(w, { w: largura, h: 72, raio: 36, desfoque: 18 });
-    const r = pastilha(pn.conteudo, { inset: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: LETRA, fontWeight: 300, fontSize: '27px', color: '#fff', whiteSpace: 'nowrap' });
+    iconeLinha(pn.conteudo, { nome: ic, tamanho: 26, cor: COR.lavanda, espessura: 1.8, x: 26, y: 23 });
+    const r = el('div', { position: 'absolute', left: '64px', top: '0', height: '72px', display: 'flex', alignItems: 'center', fontFamily: LETRA, fontWeight: 300, fontSize: '27px', color: '#fff', whiteSpace: 'nowrap' }, pn.conteudo);
     r.textContent = c;
     return w;
   });
 
-  const final = camada(root, { perspective: '1400px' });
-  const halo = el('div', { position: 'absolute', top: '40px', width: '1000px', height: '720px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,82,26,0.35) 0%, rgba(111,103,214,0.3) 40%, transparent 68%)' }, final);
-  const suporte = el('div', { position: 'absolute', left: `${960 - 260}px`, top: '270px', transformStyle: 'preserve-3d' }, final);
-  const logo = logoVidro(suporte, { largura: 520, espessura: 16 });
-  const blocoS = el('div', { position: 'absolute', left: '0', top: '630px', width: '1920px' }, final);
+  const final = camada(root);
+  const halo = el('div', { position: 'absolute', top: '20px', width: '1000px', height: '720px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,82,26,0.32) 0%, rgba(111,103,214,0.3) 40%, transparent 68%)' }, final);
+  const LARG = 520;
+  const suporte = el('div', { position: 'absolute', left: `${960 - LARG / 2}px`, top: '250px' }, final);
+  const logo = logoGlobo(suporte, { largura: LARG });
+  const blocoS = el('div', { position: 'absolute', left: '0', top: '620px', width: '1920px' }, final);
   const slogan = texto(blocoS, { texto: MARCA.slogan.join(' '), tamanho: 32, cor: 'rgba(255,255,255,0.9)', stagger: 0.04 });
-  const flash = camada(final, { background: 'radial-gradient(circle at 50% 40%, rgba(255,255,255,0.85), transparent 50%)' });
+  const flash = camada(final, { background: 'radial-gradient(circle at 50% 35%, rgba(255,255,255,0.85), transparent 50%)' });
 
   return (T) => {
     const ativo = T >= PERGUNTA - 0.1;
@@ -410,12 +432,12 @@ function cenaFecho(palco) {
     chamada.set(T, CHAMADA + 0.1);
 
     mostrar(botao, T > BOTAO - 0.1 && limpa < 1);
-    botao.style.transform = `perspective(1200px) rotateX(${((1 - mb) * 70).toFixed(2)}deg) scale(${(mix(0.5, 1, mb) * carrega).toFixed(4)})`;
+    botao.style.transform = `translateY(${((1 - mb) * 60).toFixed(1)}px) scale(${(mix(0.6, 1, mb) * carrega).toFixed(4)})`;
     botao.style.opacity = clamp(mb * 2) * (1 - limpa);
-    brilhoBotao.style.left = `${mix(-200, 560, ease.inOutCubic(prog(T, BOTAO + 0.4, BOTAO + 1.3)))}px`;
+    brilhoBotao.style.left = `${mix(-200, 580, ease.inOutCubic(prog(T, BOTAO + 0.4, BOTAO + 1.3)))}px`;
 
-    fila.style.top = `${mix(730, 930, rodape)}px`;
-    fila.style.transform = `scale(${mix(1, 0.82, rodape).toFixed(4)})`;
+    fila.style.top = `${mix(730, 940, rodape)}px`;
+    fila.style.transform = `scale(${mix(1, 0.8, rodape).toFixed(4)})`;
     fila.style.opacity = 1 - fade;
     contactos.forEach((w, i) => {
       const em = CONTACTOS + i * BATIDA;
@@ -427,17 +449,20 @@ function cenaFecho(palco) {
 
     mostrar(final, T > LIMPA);
     if (T <= LIMPA) return;
-    const queda = T < POUSO[0]
-      ? mix(-700, 0, ease.inCubic(prog(T, LIMPA + 0.05, POUSO[0])))
-      : -60 * 4 * prog(T, POUSO[0], POUSO[1]) * (1 - prog(T, POUSO[0], POUSO[1]));
-    const luz = ease.inOutCubic(prog(T, LUZ, LUZ + 0.7));
+    const luz = ease.inOutCubic(prog(T, LUZ, LUZ + 0.8));
     halo.style.left = `${460 + deriva(T, 2) * 80}px`;
     halo.style.opacity = (1 - luz * 0.6) * (1 - fade);
-    suporte.style.transform = `translateY(${queda.toFixed(1)}px)`;
     suporte.style.opacity = (1 - fade) * clamp(prog(T, LIMPA, LIMPA + 0.15));
-    logo.set(luz, mix(-540, 0, ease.outCubic(prog(T, LIMPA + 0.05, LUZ))), mix(14, 0, ease.outCubic(prog(T, LIMPA, LUZ))));
+    const sq = achatamento(T, POUSO, [0.14, 0.06]);
+    logo.set({
+      luz,
+      giro: mix(0, 360, ease.inOutCubic(prog(T, LIMPA + 0.05, LUZ - 0.1))),
+      globoY: quedaComSaltos(T, LIMPA + 0.05, POUSO, 700, [70]),
+      globoEsc: [1 + sq * 0.7, 1 - sq],
+      letrasEntrada: prog(T, POUSO[1] - 0.05, POUSO[1] + 1.0),
+    });
     blocoS.style.opacity = 1 - fade;
-    slogan.set(T, LUZ + 0.7);
+    slogan.set(T, LUZ + 0.8);
     flash.style.opacity = 0.3 * (clarao(T, POUSO[0], 0.4) + clarao(T, LUZ, 0.9));
   };
 }
