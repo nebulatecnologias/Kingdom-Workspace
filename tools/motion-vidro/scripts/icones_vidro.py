@@ -1,8 +1,10 @@
 """Converte os ícones de vidro do ficheiro Sketch («New Glass icon Set v2.0», imhassanali) em camadas SVG.
 
-Uso: python3 scripts/icones_vidro.py <pasta do .sketch descomprimido> src/vidro/icones.ts
+Uso (na pasta tools/motion-vidro):
+  python3 scripts/icones_vidro.py <pasta do .sketch descomprimido> /tmp/icones.ts
+  node scripts/dados.cjs /tmp/icones.ts ../motion-institucional/src/marca/logo.ts
 Cada ícone fica com três tipos de camada: «fundo» (forma de cor por trás), «vidro» (forma fosca à frente)
-e «detalhe» (pormenores brancos). As cores originais não são usadas: o componente IconeVidro aplica as da marca.
+e «detalhe» (pormenores brancos). As cores originais não são usadas: iconeVidro() em motor.js aplica as da marca.
 """
 import json, glob, re, sys, math
 src = sys.argv[1]; out = sys.argv[2]
