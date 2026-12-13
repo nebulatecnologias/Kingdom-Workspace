@@ -110,7 +110,7 @@ function cenaProblema(palco) {
   ];
   const root = camada(palco);
   const cab = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
-  const pergunta = texto(cab, { texto: 'O que impede a sua\nempresa de [crescer]?', tamanho: 66, stagger: 0.06 });
+  const pergunta = texto(cab, { texto: 'O que impede a sua empresa de [crescer]?', tamanho: 66, stagger: 0.06 });
 
   const grelha = camada(root);
   const SW = 196, SH = 150, MW = SW - 36, MH = SH - 40;
@@ -159,7 +159,7 @@ function cenaProblema(palco) {
     const sobe = ease.inOutQuint(prog(T, SOBE - 0.35, SOBE + 0.35));
     const caos = ease.inOutCubic(prog(T, CAOS, CAOS + 1.2));
     const cai = ease.inCubic(prog(T, VIRA - 0.15, VIRA + 0.5));
-    cab.style.top = `${mix(400, 100, sobe)}px`;
+    cab.style.top = `${mix(440, 140, sobe)}px`;
     cab.style.transform = `scale(${mix(1, 0.68, sobe)})`;
     cab.style.opacity = 1 - prog(T, CAOS + 0.8, CAOS + 1.2);
     pergunta.set(T, PERG + 0.1);

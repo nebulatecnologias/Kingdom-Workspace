@@ -368,10 +368,10 @@ function cenaFecho(palco) {
   const LISTA = [['telefone', MARCA.telefones[0]], ['telefone', MARCA.telefones[1]], ['email', MARCA.email], ['globo', MARCA.website]];
   const root = camada(palco);
 
-  const pergunta = texto(root, { texto: 'Qual é o próximo passo\nda sua empresa?', tamanho: 58, stagger: 0.06, y: 390 });
+  const pergunta = texto(root, { texto: 'Qual é o próximo passo da sua empresa?', tamanho: 58, stagger: 0.06, y: 425 });
 
   const cabF = el('div', { position: 'absolute', left: '0', width: '1920px', transformOrigin: '50% 0' }, root);
-  const futuro = texto(cabF, { texto: 'Vamos construir o [futuro]\ndo seu negócio.', tamanho: 66, stagger: 0.07 });
+  const futuro = texto(cabF, { texto: 'Vamos construir o [futuro] do seu negócio.', tamanho: 66, stagger: 0.07 });
 
   const blocoC = el('div', { position: 'absolute', left: '0', top: '455px', width: '1920px' }, root);
   const chamada = texto(blocoC, { texto: 'Fale com os nossos consultores.', tamanho: 40, cor: 'rgba(255,255,255,0.85)', stagger: 0.05 });
@@ -422,7 +422,7 @@ function cenaFecho(palco) {
 
     pergunta.set(T, PERGUNTA + 0.1, FRASE - 0.4);
 
-    cabF.style.top = `${mix(360, 150, sobe)}px`;
+    cabF.style.top = `${mix(400, 220, sobe)}px`;
     cabF.style.transform = `scale(${mix(1, 0.72, sobe)})`;
     cabF.style.opacity = 1 - limpa;
     cabF.style.textShadow = bf > 0 ? `0 0 ${40 * bf}px rgba(255,82,26,${0.8 * bf})` : 'none';
