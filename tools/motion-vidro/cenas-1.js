@@ -63,7 +63,7 @@ function cenaAbertura(palco) {
     const sai = ease.inOutCubic(prog(T, SAI, FIM));
     const pousos = POUSA.reduce((m, em, i) => Math.max(m, clarao(T, em, 0.5) * [1, 0.6, 0.35][i]), 0) + clarao(T, LUZ, 0.9) * 1.2;
     const orb = T * 1.4;
-    nucleo.style.opacity = clamp(prog(T, 0.2, CAI) + pousos * 0.4) * (1 - sai);
+    nucleo.style.opacity = 0.55 * clamp(prog(T, 0.2, CAI) + pousos * 0.4) * (1 - sai);
     luzA.style.left = `${460 + Math.cos(orb) * 110}px`; luzA.style.top = `${40 + Math.sin(orb) * 50}px`;
     luzB.style.left = `${410 - Math.cos(orb) * 150}px`; luzB.style.top = `${0 - Math.sin(orb) * 70}px`;
 

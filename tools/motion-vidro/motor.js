@@ -369,7 +369,7 @@ function logoGlobo(pai, { largura }) {
  * Texto cinético leve (Google Sans Flex 300). As palavras entre [ ] ficam em destaque; \n parte a linha.
  * Cada palavra sobe a sair de um desfoque, com desaceleração exponencial; a saída é mais rápida.
  */
-function texto(pai, { texto: txt, tamanho, cor = '#fff', corDestaque = COR.laranja, peso = 300, pesoDestaque = 400, alinhamento = 'center', stagger = 0.05, duracao = 0.75, modo = 'palavras', entrelinha = 1.12, x = 0, y = 0, largura = 1920 }) {
+function texto(pai, { texto: txt, tamanho, cor = '#fff', corDestaque = COR.laranja, peso = 300, pesoDestaque = 500, alinhamento = 'center', stagger = 0.05, duracao = 0.75, modo = 'palavras', entrelinha = 1.12, x = 0, y = 0, largura = 1920 }) {
   const root = el('div', {
     position: 'absolute', left: `${x}px`, top: `${y}px`, width: `${largura}px`, fontFamily: LETRA, fontSize: `${tamanho}px`, fontWeight: peso, color: cor,
     lineHeight: entrelinha, letterSpacing: '-0.02em', textAlign: alinhamento,
@@ -425,9 +425,11 @@ function linhasMoldura(pai, cor) {
 }
 function criarFundo(palco) {
   const escuro = camada(palco, {
-    background: `radial-gradient(70% 80% at 88% 8%, rgba(185,179,242,0.42) 0, transparent 55%), radial-gradient(55% 60% at 0% 100%, rgba(255,82,26,0.2) 0, transparent 60%), linear-gradient(135deg, ${COR.noite} 0%, ${COR.tinta} 32%, ${COR.indigo} 68%, #3B3478 100%)`,
+    background: `radial-gradient(70% 80% at 88% 8%, rgba(185,179,242,0.16) 0, transparent 55%), radial-gradient(55% 60% at 0% 100%, rgba(255,82,26,0.1) 0, transparent 60%), linear-gradient(135deg, #09081A 0%, ${COR.noite} 30%, ${COR.tinta} 64%, #26234A 100%)`,
   });
   const fe = feixes(escuro, '185,179,242');
+  // no escuro os feixes ficam discretos
+  fe.forEach((f) => { f.style.opacity = parseFloat(f.style.opacity) * 0.35; });
   linhasMoldura(escuro, 'rgba(255,255,255,0.08)');
   const claro = camada(palco, {
     background: `radial-gradient(70% 80% at 88% 8%, rgba(185,179,242,0.55) 0, transparent 55%), radial-gradient(55% 60% at 0% 100%, rgba(255,82,26,0.1) 0, transparent 60%), linear-gradient(135deg, #FFFFFF 0%, ${COR.marfim} 32%, ${COR.realce} 68%, #DCD8F7 100%)`,

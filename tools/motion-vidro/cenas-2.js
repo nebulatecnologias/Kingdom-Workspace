@@ -453,7 +453,7 @@ function cenaFecho(palco) {
     if (T <= LIMPA) return;
     const luz = ease.inOutCubic(prog(T, LUZ, LUZ + 0.8));
     halo.style.left = `${460 + deriva(T, 2) * 80}px`;
-    halo.style.opacity = (1 - luz * 0.6) * (1 - fade);
+    halo.style.opacity = 0.55 * (1 - luz * 0.6) * (1 - fade);
     suporte.style.opacity = (1 - fade) * clamp(prog(T, LIMPA, LIMPA + 0.15));
     const sq = achatamento(T, POUSO, [0.14, 0.06]);
     logo.set({
