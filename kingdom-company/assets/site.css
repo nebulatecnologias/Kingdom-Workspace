@@ -1008,7 +1008,8 @@ a.pcol-t:hover { color: var(--violeta); }
   .destaque-inclui li { padding: 28px 22px 30px 36px; font-size: .875rem; line-height: 1.45; }
   .destaque-inclui li + li { padding-left: 30px; }
   .destaque-inclui svg { width: 28px; height: 28px; margin-bottom: 12px; }
-  .destaque-img { min-height: 0; aspect-ratio: 1; border-radius: 15px; }
+  .destaque { container-type: inline-size; }
+  .destaque-img { min-height: calc(100cqw / 2.1); aspect-ratio: auto; border-radius: 15px; }
   .destaque-area { left: 14px; bottom: 14px; padding: 9px 18px; font-size: .875rem; }
 }
 /* No computador, o cartão do meio troca de lado: imagem à esquerda, texto à direita */
