@@ -69,7 +69,7 @@ def organizacao():
         'slogan': 'Confiança para investir, operar e crescer em Moçambique',
         'address': {'@type': 'PostalAddress', 'streetAddress': 'Edifício Millennium Park, Av. Vladimir Lenine, n.º 174',
                     'addressLocality': 'Maputo', 'postalCode': '1106', 'addressCountry': 'MZ'},
-        'geo': {'@type': 'GeoCoordinates', 'latitude': -25.9719319, 'longitude': 32.5754637},
+        'geo': {'@type': 'GeoCoordinates', 'latitude': -25.9719557, 'longitude': 32.5755053},
         'areaServed': {'@type': 'Country', 'name': 'Moçambique'},
         'knowsAbout': [s['nome'] for s in SERVICOS],
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Serviços', 'itemListElement': [
