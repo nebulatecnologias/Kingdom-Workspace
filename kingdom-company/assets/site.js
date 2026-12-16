@@ -155,7 +155,7 @@
     const vazio = document.querySelector('[data-n-vazio]');
     const setas = document.querySelector('[data-n-setas]');
     const capas = { 'Negócios': 'capa-negocios', 'Tecnologia': 'capa-tecnologia', 'Inteligência artificial': 'capa-ia' };
-    const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
     const dataPt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${+m[3]} ${meses[+m[2] - 1]} ${m[1]}` : ''; };
     const ler = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
     const monta = (itens) => {
@@ -326,7 +326,7 @@
       if (document.querySelector('.cookies')) return;
       const caixa = document.createElement('div');
       caixa.className = 'cookies'; caixa.setAttribute('role', 'region'); caixa.setAttribute('aria-label', 'Cookies de análise');
-      caixa.innerHTML = '<p>Usamos cookies de análise do Google Analytics para perceber como o site é usado. Só os ativamos se aceitar. <a href="/privacidade#dados">Saber mais</a></p><div class="cookies-botoes"><button type="button" class="botao botao-contorno botao-pequeno" data-c="nao">Recusar</button><button type="button" class="botao botao-acao botao-pequeno" data-c="sim">Aceitar</button></div>';
+      caixa.innerHTML = '<p>Usamos cookies de análise do Google Analytics para perceber como o site é usado. Só os activamos se aceitar. <a href="/privacidade#dados">Saber mais</a></p><div class="cookies-botoes"><button type="button" class="botao botao-contorno botao-pequeno" data-c="nao">Recusar</button><button type="button" class="botao botao-acao botao-pequeno" data-c="sim">Aceitar</button></div>';
       caixa.addEventListener('click', (e) => {
         const b = e.target.closest('[data-c]'); if (!b) return;
         guarda(b.dataset.c);
@@ -388,7 +388,7 @@
       const margem = preco - varia;
       if (margem <= 0) { saida.innerHTML = '<p class="ferr-alerta">O preço tem de ser maior do que o custo variável. Hoje, cada venda dá prejuízo: reveja o preço ou o custo antes de vender mais.</p>'; return; }
       const unidades = Math.ceil(fixos / margem);
-      saida.innerHTML = `<dl>${linha('Margem por unidade', `${mt(margem)} (${fmt(margem / preco * 100, 1)}%)`)}${linha('Unidades a vender por mês', fmt(unidades), true)}${linha('Faturação mínima por mês', mt(unidades * preco), true)}${linha('Por dia útil (22 dias)', `${fmt(Math.ceil(unidades / 22))} unidades`)}</dl><p class="ferr-nota">Abaixo destes valores, a empresa perde dinheiro. Para lucrar, venda mais, suba a margem ou baixe os custos fixos.</p>`;
+      saida.innerHTML = `<dl>${linha('Margem por unidade', `${mt(margem)} (${fmt(margem / preco * 100, 1)}%)`)}${linha('Unidades a vender por mês', fmt(unidades), true)}${linha('Facturação mínima por mês', mt(unidades * preco), true)}${linha('Por dia útil (22 dias)', `${fmt(Math.ceil(unidades / 22))} unidades`)}</dl><p class="ferr-nota">Abaixo destes valores, a empresa perde dinheiro. Para lucrar, venda mais, suba a margem ou baixe os custos fixos.</p>`;
     };
     equi.addEventListener('input', calc);
     equi.addEventListener('submit', (e) => e.preventDefault());
@@ -403,7 +403,7 @@
       if ([inv, cpc, conv, fecho, valor].some((n) => Number.isNaN(n) || n <= 0)) { saida.innerHTML = '<p class="ferr-vazio">Preencha os cinco valores para ver o resultado.</p>'; return; }
       if (conv > 100 || fecho > 100) { saida.innerHTML = '<p class="ferr-alerta">As percentagens têm de estar entre 0 e 100.</p>'; return; }
       const cliques = inv / cpc, contactos = cliques * conv / 100, clientes = contactos * fecho / 100, receita = clientes * valor;
-      saida.innerHTML = `<dl>${linha('Visitas ao site', fmt(cliques))}${linha('Contactos', fmt(contactos, 1))}${linha('Clientes', fmt(clientes, 1), true)}${linha('Custo por contacto', contactos ? mt(inv / contactos) : '-')}${linha('Custo por cliente', clientes ? mt(inv / clientes) : '-', true)}${linha('Vendas geradas', mt(receita), true)}</dl><p class="${receita >= inv ? 'ferr-nota' : 'ferr-alerta'}">Por cada 1 MT investido, entram ${fmt(receita / inv, 2)} MT em vendas. ${receita >= inv ? 'Lembre-se de que é faturação, não lucro: desconte o custo de cada venda.' : 'Com estes números, a campanha não paga o investimento: melhore a página, a oferta ou o seguimento dos contactos antes de investir mais.'}</p>`;
+      saida.innerHTML = `<dl>${linha('Visitas ao site', fmt(cliques))}${linha('Contactos', fmt(contactos, 1))}${linha('Clientes', fmt(clientes, 1), true)}${linha('Custo por contacto', contactos ? mt(inv / contactos) : '-')}${linha('Custo por cliente', clientes ? mt(inv / clientes) : '-', true)}${linha('Vendas geradas', mt(receita), true)}</dl><p class="${receita >= inv ? 'ferr-nota' : 'ferr-alerta'}">Por cada 1 MT investido, entram ${fmt(receita / inv, 2)} MT em vendas. ${receita >= inv ? 'Lembre-se de que é facturação, não lucro: desconte o custo de cada venda.' : 'Com estes números, a campanha não paga o investimento: melhore a página, a oferta ou o seguimento dos contactos antes de investir mais.'}</p>`;
     };
     camp.addEventListener('input', calc);
     camp.addEventListener('submit', (e) => e.preventDefault());

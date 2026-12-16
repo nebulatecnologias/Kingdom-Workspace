@@ -3,7 +3,7 @@
 Cópia das regras gravadas no separador **Regras e estratégia** do [Mapa Kingdom](https://claude.ai/artifact/GdnhABbW2DhtKcopjLHz8c).
 A versão de referência é a do mapa (coleção `regras` da base de dados do artefacto). Este ficheiro é atualizado sempre que uma regra muda.
 
-Última atualização: 11/11/2026.
+Última atualização: 16/12/2026.
 
 ## Estrutura
 
@@ -281,6 +281,12 @@ Todas as ofertas de entrada levam anúncios de vendas (livros, livro + mastercla
 *10/10/2026 · Decisão do Shelton*
 
 ## Marca e sites
+
+### R43 · Português de Moçambique no site da Kingdom Company
+
+Todo o site da Kingdom Company está escrito em português europeu, com a ortografia em vigor em Moçambique, que não ratificou o Acordo Ortográfico de 1990: acção, direcção, projecto, objectivo, actual, actividade, sector, facturação, correcto, exacto, óptimo, percepção, redacção, selecção. Os meses escrevem-se com maiúscula (9 de Novembro de 2026), dia-a-dia leva hífen e lêem, vêem, dêem levam acento. Usa-se vocabulário de Portugal e não do Brasil (formação e não treinamento). Os nomes de serviços definidos noutras regras mantêm-se (Dashboards e Aplicativos, R27 e R42). Os endereços das páginas não mudam.
+
+*16/12/2026 · Decisão do Shelton*
 
 ### R36 · O site da Kingdom Company não mostra preços
 
