@@ -1360,6 +1360,15 @@
         ],
         "createdAt": "2026-10-09T08:51:48.880Z",
         "reason": "Falso positivo da leitura estática (não carrega /ic.css, mede 'normal'); a leitura no browser (1280 e 390) dá 0 achados"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "tools/relatorio-advising/modelo.html"
+        ],
+        "createdAt": "2026-12-16T20:14:33.992Z",
+        "reason": "Claude: títulos de destaque (h1 1.0, h2 1.06) seguem docs/oconselheiro/DESIGN.md (H1 1.02, H2 1.05); corpo a 1.55"
       }
     ]
   }

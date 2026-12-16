@@ -36,9 +36,9 @@ h2 { font-size: 23pt; line-height: 1.06; letter-spacing: -.035em; }
 h2 em { font-style: normal; color: var(--texto-3); }
 .entrada { margin-top: 3mm; max-width: 150mm; font-size: 10.5pt; line-height: 1.6; color: var(--texto-2); }
 h3 { font-size: 13pt; line-height: 1.25; letter-spacing: -.02em; }
-h4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
+h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .bloco { margin-top: 7mm; }
-.bloco > h3 { margin-bottom: 4mm; }
+.bloco > h3:not(.t4) { margin-bottom: 4mm; }
 .nota-ilustr { display: inline-block; margin-left: 2mm; padding: .4mm 2.4mm; border: 1px solid var(--linha-forte); border-radius: 99px; font-size: 7pt; font-weight: 400; color: var(--texto-3); letter-spacing: 0; vertical-align: middle; }
 .escuro .nota-ilustr { border-color: rgba(237, 230, 220, .25); color: #b5a291; }
 
@@ -162,7 +162,7 @@ h4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .addon { position: relative; padding: 5.5mm 5.5mm 5mm; border-radius: 4.5mm; background: linear-gradient(135deg, #3f2f26, #30211a); box-shadow: inset 0 0 0 1px rgba(237, 230, 220, .1); }
 .addon.recomendado { background: linear-gradient(135deg, var(--cafe-claro), var(--cafe-escuro)); box-shadow: inset 0 0 0 1px rgba(255, 94, 30, .45); }
 .addon-tipo { font-size: 7.6pt; color: #b5a291; }
-.addon h4 { margin-top: 1.2mm; font-size: 11.5pt; }
+.addon h3 { margin-top: 1.2mm; font-size: 11.5pt; }
 .addon p { margin-top: 1.5mm; font-size: 9pt; line-height: 1.5; color: #d8ccbf; }
 .addon .porque { margin-top: 2.5mm; padding-top: 2.5mm; border-top: 1px solid rgba(237, 230, 220, .12); font-size: 8.5pt; color: var(--off-texto); }
 .addon .porque b { font-weight: 500; }
@@ -293,11 +293,11 @@ h4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     {% endfor %}
   </div>
   <div class="bloco duas">
-    <div class="cartao"><h4>Decisões tomadas na sessão</h4><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
-    <div class="cartao-cafe"><h4>O que deixas de fazer, para já</h4><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="cartao"><h3 class="t4">Decisões tomadas na sessão</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="cartao-cafe"><h3 class="t4">O que deixas de fazer, para já</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
   <div class="bloco cartao">
-    <h4>Expectativas realistas</h4>
+    <h3 class="t4">Expectativas realistas</h3>
     <p style="margin-top: 1.5mm; font-size: 9.8pt; color: var(--texto-2);">{{ advising.expectativas }}</p>
   </div>
   {{ rodape(4) }}
@@ -314,7 +314,7 @@ h4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <div class="prio">
       <div class="prio-lado"><span class="rotulo">Prioridade</span><strong>{{ loop.index }}</strong></div>
       <div class="prio-corpo">
-        <h4>{{ p.titulo }}</h4>
+        <h3 class="t4">{{ p.titulo }}</h3>
         <ul class="accoes">{% for a in p.accoes %}<li><span class="caixa"></span><span>{{ a }}</span></li>{% endfor %}</ul>
         <div class="prio-meta"><span>Responsável: <b>{{ p.responsavel }}</b></span><span>Prazo: <b>{{ p.prazo }}</b></span><span>Concluído quando: <b>{{ p.concluido }}</b></span></div>
       </div>
@@ -365,7 +365,7 @@ h4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <div class="addon {{ 'recomendado' if a.recomendado }}">
       {% if a.recomendado %}<span class="selo-rec">Recomendado para ti</span>{% endif %}
       <p class="addon-tipo">{{ a.tipo }}</p>
-      <h4>{{ a.nome }}</h4>
+      <h3 class="t4">{{ a.nome }}</h3>
       <p>{{ a.descricao }}</p>
       {% if a.porque %}<p class="porque"><b>Porquê para ti:</b> {{ a.porque }}</p>{% endif %}
     </div>
