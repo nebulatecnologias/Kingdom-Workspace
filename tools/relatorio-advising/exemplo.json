@@ -1,0 +1,114 @@
+{
+  "exemplo": true,
+  "cliente": {
+    "nome": "Ana Mabunda",
+    "negocio": "Loja Marés · moda de praia e acessórios, Maputo"
+  },
+  "sessao": {
+    "data": "16 de Dezembro de 2026",
+    "formato": "Presencial, Maputo",
+    "duracao": "2 horas",
+    "revisao": "16 de Janeiro de 2027"
+  },
+  "resumo": {
+    "contexto": "A Loja Marés vende há três anos, com loja física e vendas pelo Instagram. As vendas pararam de crescer há oito meses, a Ana passa o dia a responder a mensagens e não tem tempo para pensar no negócio.",
+    "objectivo": "Perceber porque é que as vendas estagnaram, apesar de mais seguidores e mais mensagens no Instagram.",
+    "decisao": "Se devia abrir uma segunda loja em 2027 ou arrumar primeiro a operação da loja actual.",
+    "conclusao": "O problema não é falta de procura: é a falta de um processo de venda. As mensagens chegam, mas ninguém as acompanha até à compra. A segunda loja fica para depois de três meses de vendas previsíveis."
+  },
+  "conversa": [
+    { "tema": "Vendas pelo Instagram", "ficou_claro": "Chegam cerca de 40 mensagens por dia e menos de uma em dez termina em compra. Não há respostas-tipo, nem seguimento de quem pergunta o preço e desaparece." },
+    { "tema": "O papel da Ana no dia-a-dia", "ficou_claro": "A Ana responde a todas as mensagens, faz as compras e fecha a caixa. Sem ela, a loja não vende online." },
+    { "tema": "A equipa", "ficou_claro": "As duas vendedoras atendem bem na loja, mas nunca foram preparadas para vender por mensagem nem têm metas." },
+    { "tema": "Segunda loja", "ficou_claro": "Abrir agora duplicaria o problema: mais custos fixos com o mesmo processo de venda partido." },
+    { "tema": "Números do negócio", "ficou_claro": "A Ana sabe quanto factura por mês, mas não sabe a margem por produto nem quanto custa cada venda." }
+  ],
+  "raiox": {
+    "leitura": "Dos cinco pontos do Raio-X, as vendas e a delegação são onde está a maior pressão. A direcção está clara, mas a operação depende de uma só pessoa.",
+    "dimensoes": [
+      { "nome": "Vendas", "pressao": 85 },
+      { "nome": "Equipa", "pressao": 55 },
+      { "nome": "Processos", "pressao": 65 },
+      { "nome": "Delegação", "pressao": 80 },
+      { "nome": "Direcção", "pressao": 30 }
+    ],
+    "gargalos": [
+      { "titulo": "Mensagens sem seguimento", "evidencia": "cerca de 40 conversas por dia, sem registo e sem segundo contacto.", "impacto": "a maior parte dos clientes interessados compra noutro lado.", "gravidade": "alta" },
+      { "titulo": "Tudo passa pela Ana", "evidencia": "as vendas online, as compras e a caixa dependem dela.", "impacto": "não há tempo para decidir nem para crescer.", "gravidade": "alta" },
+      { "titulo": "Sem números de margem", "evidencia": "a facturação é conhecida, a margem por produto não.", "impacto": "decisões de preço e de compras feitas às cegas.", "gravidade": "media" }
+    ],
+    "pontos_cegos": [
+      "Mais seguidores não querem dizer mais vendas.",
+      "A equipa sabe vender, mas não foi preparada para o canal online."
+    ],
+    "oportunidades": [
+      "Os clientes que já compraram voltam: falta só avisá-los das novidades.",
+      "A época alta de Dezembro a Março dá margem para testar o processo novo."
+    ]
+  },
+  "advising": {
+    "leitura": "As soluções seguem a ordem dos gargalos: primeiro pôr as mensagens a vender, depois tirar a Ana do atendimento, por fim conhecer as margens.",
+    "solucoes": [
+      { "dor": "Mensagens sem seguimento", "solucao": "Guião de resposta e registo simples de cada conversa, com um segundo contacto em 48 horas.", "objectivo": "Mais conversas a terminar em compra.", "meta": "De menos de 10% para 20% em 60 dias.", "indicador": "Vendas por cada 100 conversas, por semana." },
+      { "dor": "Tudo passa pela Ana", "solucao": "Passar o atendimento online a uma das vendedoras, com guião e metas.", "objectivo": "Libertar a Ana para compras e gestão.", "meta": "Ana fora do atendimento em 45 dias.", "indicador": "Horas por semana da Ana em mensagens." },
+      { "dor": "Sem números de margem", "solucao": "Folha de margem por produto e revisão mensal dos preços.", "objectivo": "Saber o que dá lucro.", "meta": "Margem conhecida dos 20 produtos mais vendidos em 30 dias.", "indicador": "Margem média por venda." }
+    ],
+    "decisoes": [
+      "A segunda loja fica para Abril de 2027, depois da revisão dos números.",
+      "A vendedora Lúcia passa a responder às mensagens a partir de Janeiro."
+    ],
+    "parar": [
+      "Publicar todos os dias sem um objectivo de venda.",
+      "Fazer descontos a quem pede, sem saber a margem."
+    ],
+    "expectativas": "Nos primeiros 30 dias, o mais provável é as vendas ficarem iguais enquanto a equipa aprende o processo novo. Os resultados devem aparecer no segundo mês. A meta de 20% é ambiciosa, mas realista para o volume de mensagens que a loja já recebe."
+  },
+  "plano": {
+    "leitura": "Três prioridades, por esta ordem. Cada uma desbloqueia a seguinte: não vale a pena delegar o atendimento antes de haver um guião, nem rever preços antes de conhecer as margens.",
+    "prioridades": [
+      { "titulo": "Pôr as mensagens a vender", "accoes": ["Escrever o guião de resposta para as 10 perguntas mais comuns.", "Criar o registo de conversas numa folha partilhada.", "Fazer o segundo contacto a quem não comprou em 48 horas."], "responsavel": "Ana", "prazo": "15 de Janeiro", "concluido": "todas as conversas registadas durante 2 semanas" },
+      { "titulo": "Passar o atendimento online à equipa", "accoes": ["Treinar a Lúcia com o guião durante uma semana.", "Definir a meta semanal de vendas online.", "Rever as conversas com ela à sexta-feira."], "responsavel": "Ana e Lúcia", "prazo": "31 de Janeiro", "concluido": "a Ana deixa de responder a mensagens" },
+      { "titulo": "Conhecer as margens", "accoes": ["Calcular a margem dos 20 produtos mais vendidos.", "Rever os preços e a política de descontos."], "responsavel": "Ana", "prazo": "28 de Fevereiro", "concluido": "tabela de margens actualizada todos os meses" }
+    ],
+    "calendario": [
+      { "tarefa": "Guião e registo de conversas", "prioridade": 1, "inicio": 1, "fim": 3 },
+      { "tarefa": "Segundo contacto em 48 horas", "prioridade": 1, "inicio": 2, "fim": 12 },
+      { "tarefa": "Treino e passagem à Lúcia", "prioridade": 2, "inicio": 3, "fim": 6 },
+      { "tarefa": "Revisão semanal das conversas", "prioridade": 2, "inicio": 5, "fim": 12 },
+      { "tarefa": "Margens e preços", "prioridade": 3, "inicio": 6, "fim": 9 }
+    ]
+  },
+  "indicadores": {
+    "leitura": "Poucos números, medidos sempre da mesma forma. Se um deles não mexer em 30 dias, é sinal para voltarmos a falar.",
+    "lista": [
+      { "nome": "Vendas por cada 100 conversas", "hoje": "menos de 10", "meta": "20", "prazo": "60 dias", "frequencia": "Todas as semanas" },
+      { "nome": "Conversas com segundo contacto", "hoje": "0%", "meta": "90%", "prazo": "30 dias", "frequencia": "Todas as semanas" },
+      { "nome": "Horas da Ana em mensagens", "hoje": "cerca de 25 por semana", "meta": "menos de 3", "prazo": "45 dias", "frequencia": "Todas as semanas" },
+      { "nome": "Margem conhecida dos produtos", "hoje": "0 de 20", "meta": "20 de 20", "prazo": "30 dias", "frequencia": "Uma vez por mês" }
+    ]
+  },
+  "recursos": [
+    "Livro O Bloqueio Invisível, de Shelton Douglas.",
+    "Modelo de registo de conversas, enviado com este relatório.",
+    "Guião de respostas: rascunho feito na sessão."
+  ],
+  "trazer": [
+    "O registo de conversas das últimas duas semanas.",
+    "A tabela de margens, mesmo que incompleta.",
+    "As dúvidas que surgirem ao passar o atendimento à Lúcia."
+  ],
+  "addons": {
+    "leitura": "O Advising mostra o caminho. Se quiseres ajuda para o percorrer, estas são as formas de continuarmos a trabalhar juntos. Os valores e as datas seguem numa proposta, se quiseres avançar.",
+    "lista": [
+      { "tipo": "Advising", "nome": "Sessão de revisão aos 30 dias", "descricao": "Uma hora online para rever os indicadores, ajustar o plano e decidir o passo seguinte.", "porque": "a passagem do atendimento à Lúcia é o momento mais sensível do plano.", "recomendado": true },
+      { "tipo": "Kingdom Training · mentoria", "nome": "Kingdom Founders", "descricao": "Mentoria em grupo: 8 encontros em 4 semanas, para estruturar o negócio com outros empresários.", "porque": "", "recomendado": false },
+      { "tipo": "Kingdom Training · mastermind", "nome": "Kingdom Tracktion", "descricao": "Mastermind de 3 meses, por candidatura, com um advising individual por mês, encontros presenciais e o treino da tua equipa.", "porque": "", "recomendado": false },
+      { "tipo": "Kingdom Company", "nome": "Kingdom Sales Performance", "descricao": "Processo comercial estruturado, acompanhamento de resultados e equipa comercial treinada para vender.", "porque": "monta o processo de vendas online contigo e prepara a equipa para o seguir.", "recomendado": true }
+    ]
+  },
+  "fecho": {
+    "proximo_passo": "Revisão a 16 de Janeiro de 2027",
+    "mensagem": "Começa pela prioridade 1 esta semana. Se surgir uma decisão que não estava no plano, fala comigo antes de a tomares.",
+    "contactos": ["comercial@kingdomcompny.com", "oconselheiro.kingdomcompny.com"]
+  }
+}
