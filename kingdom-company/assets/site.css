@@ -993,24 +993,33 @@ a.pcol-t:hover { color: var(--violeta); }
   .destaque:nth-child(2) .destaque-corpo { padding-left: 40px; padding-right: 34px; }
   .destaque:nth-child(2) .destaque-inclui { margin: 0 -40px 0 -40px; }
 }
-/* Tablet e telemóvel: a imagem abre o cartão e o que inclui fica em lista */
+/* Tablet e telemóvel: o texto vem primeiro, depois as células lado a lado e a imagem no fim */
 @media (max-width: 1080px) {
   .destaques-lista { max-width: 40rem; }
   .destaque { grid-template-columns: 1fr; }
-  .destaque-img { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  .destaque-img { min-height: 0; aspect-ratio: 4 / 3; }
   .destaque-corpo { padding: 28px 26px 0; }
-  .destaque-acoes { padding: 32px 0 28px; }
-  .destaque-inclui { grid-template-columns: 1fr; margin: 0 -32px; }
-  .destaque-inclui li, .destaque-inclui li + li { display: flex; align-items: baseline; gap: 12px; padding: 16px 32px; border-left: 0; }
-  .destaque-inclui li + li { border-top: 1px solid var(--linha-fria); }
-  .destaque-inclui li::before { flex: none; margin: 0; transform: translateY(-1px); }
+  .destaque-acoes { gap: 12px 20px; padding: 28px 0 28px; }
+  .destaque-inclui { margin: 0 -32px; }
+  .destaque-inclui li { padding: 20px 16px 24px 32px; }
+  .destaque-inclui li + li { padding-left: 16px; }
+  .destaque-inclui li::before { margin-bottom: 12px; }
 }
 @media (max-width: 560px) {
   .destaque { border-radius: 18px; }
   .destaque-img { border-radius: 13px; }
   .destaque-corpo { padding: 24px 18px 0; }
+  .destaque-topo { gap: 10px; }
+  .destaque-ico { width: 36px; height: 36px; border-radius: 10px; }
+  .destaque h3 { font-size: 1rem; }
+  .destaque-desc { margin-top: 16px; font-size: 1.3125rem; line-height: 1.26; }
+  .destaque-acoes { gap: 10px 16px; padding: 22px 0 22px; }
+  .destaque-ver { gap: 12px; min-height: 48px; padding-left: 18px; }
+  .destaque-seta { width: 36px; height: 36px; }
   .destaque-inclui { margin: 0 -24px; }
-  .destaque-inclui li, .destaque-inclui li + li { padding: 14px 24px; }
+  .destaque-inclui li { padding: 16px 10px 20px 24px; font-size: .8125rem; line-height: 1.4; }
+  .destaque-inclui li + li { padding-left: 12px; }
+  .destaque-inclui li::before { width: 7px; height: 7px; margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .destaque, .destaque-img img, .destaque-seta svg { transition: none; } .destaque:hover .destaque-img img { transform: none; } }
 
