@@ -68,7 +68,7 @@ def organizacao():
             {'@type': 'PostalAddress', 'streetAddress': 'Edifício Millennium Park, Av. Vladimir Lenine, n.º 174',
              'addressLocality': 'Maputo', 'postalCode': '1106', 'addressCountry': 'MZ'},
         ],
-        'geo': {'@type': 'GeoCoordinates', 'latitude': -25.9719319, 'longitude': 32.5754637},
+        'geo': {'@type': 'GeoCoordinates', 'latitude': -25.9719557, 'longitude': 32.5755053},
         'areaServed': [{'@type': 'Country', 'name': 'Moçambique'}],
         'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'contact@kingdomcompany.co.za',
                           'telephone': ['+258876641836', '+258851877115'], 'availableLanguage': ['pt', 'en'],
