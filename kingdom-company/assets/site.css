@@ -1086,3 +1086,16 @@ a.pcol-t:hover { color: var(--violeta); }
   .local-foto { aspect-ratio: 4 / 3; }
   .local-mapa iframe { min-height: 340px; }
 }
+
+/* Avaliação inicial (página inicial): faixa com imagem à esquerda */
+.ajuda-com-img { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: stretch; gap: 0; padding: 6px; }
+.ajuda-img { position: relative; overflow: hidden; margin: 0; min-height: 220px; border-radius: 12px; background: var(--linha); }
+.ajuda-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; }
+.ajuda-corpo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 28px 32px; }
+.ajuda-corpo p { flex: 1 1 22rem; }
+@media (max-width: 760px) {
+  .ajuda-com-img { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+  .ajuda-img { min-height: 0; aspect-ratio: 16 / 10; }
+  .ajuda-corpo { padding: 22px 18px 18px; }
+  .ajuda-corpo p { flex-basis: 100%; }
+}
