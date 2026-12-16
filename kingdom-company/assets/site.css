@@ -988,12 +988,30 @@ a.pcol-t:hover { color: var(--violeta); }
 .destaque:hover .destaque-img img { transform: scale(1.025); }
 .destaque-area { position: absolute; left: 18px; bottom: 18px; padding: 11px 22px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; background: rgba(20, 18, 40, .22); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 6px 20px -8px rgba(14, 12, 31, .45); font-size: 1rem; line-height: 1.2; font-weight: 500; letter-spacing: -.005em; color: var(--branco); text-shadow: 0 1px 2px rgba(14, 12, 31, .35); }
 @media (max-width: 560px) { .destaque-area { left: 14px; bottom: 14px; padding: 9px 18px; font-size: .9375rem; } }
+/* No computador, medidas da referência: cartões até 1400 px, imagem quadrada, 64 px entre cartões */
+@media (min-width: 1081px) {
+  .destaques-lista { width: min(1400px, calc(100vw - 2 * var(--margem))); margin-left: calc(50% - min(700px, 50vw - var(--margem))); gap: 64px; }
+  .destaques-cabeca { margin-left: calc(50% - min(700px, 50vw - var(--margem)) + 45px); }
+  .destaque { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 5px; border-radius: 24px; }
+  .destaque-corpo { padding: 36px 40px 0; }
+  .destaque-topo { min-height: 40px; }
+  .destaque h3 { font-size: 1.25rem; }
+  .destaque-desc { margin-top: 26px; max-width: 32ch; font-size: clamp(1.75rem, 1rem + 1.15vw, 2.125rem); line-height: 1.22; }
+  .destaque-acoes { padding: 36px 0 40px; }
+  .destaque-ver { min-height: 56px; padding: 7px 7px 7px 22px; font-size: 1.0625rem; }
+  .destaque-seta { width: 42px; height: 42px; }
+  .destaque-inclui { margin: 0 -40px 0 -45px; }
+  .destaque-inclui li { padding: 38px 28px 40px 45px; font-size: 1rem; }
+  .destaque-inclui li + li { padding-left: 40px; }
+  .destaque-inclui svg { width: 36px; height: 36px; margin-bottom: 16px; }
+  .destaque-img { min-height: 0; aspect-ratio: 1; border-radius: 19px; }
+}
 /* No computador, o cartão do meio troca de lado: imagem à esquerda, texto à direita */
 @media (min-width: 1081px) {
-  .destaque:nth-child(2) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .destaque:nth-child(2) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .destaque:nth-child(2) .destaque-img { order: -1; }
-  .destaque:nth-child(2) .destaque-corpo { padding-left: 40px; padding-right: 34px; }
-  .destaque:nth-child(2) .destaque-inclui { margin: 0 -40px 0 -40px; }
+  .destaque:nth-child(2) .destaque-corpo { padding-left: 45px; padding-right: 40px; }
+  .destaque:nth-child(2) .destaque-inclui { margin: 0 -45px 0 -45px; }
 }
 /* Tablet e telemóvel: o texto vem primeiro, depois as células lado a lado e a imagem no fim */
 @media (max-width: 1080px) {
