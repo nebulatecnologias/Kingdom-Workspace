@@ -978,10 +978,11 @@ a.pcol-t:hover { color: var(--violeta); }
 .destaque-seta svg { width: 18px; height: 18px; transition: transform .25s var(--sai); }
 .destaque-ver:hover .destaque-seta svg { transform: translateX(2px); }
 .destaque-cot { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; color: var(--laranja-texto); text-underline-offset: .25em; }
-.destaque-inclui { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 -34px 0 -40px; border-top: 1px solid var(--linha-fria); }
+.destaque-inclui { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -34px 0 -40px; border-top: 1px solid var(--linha-fria); }
 .destaque-inclui li { position: relative; padding: 24px 22px 28px 40px; font-size: .9375rem; line-height: 1.45; color: var(--cinza); }
 .destaque-inclui li + li { border-left: 1px solid var(--linha-fria); padding-left: 22px; }
-.destaque-inclui li::before { content: ""; display: block; width: 8px; height: 8px; margin-bottom: 14px; border-radius: 2px; background: var(--laranja); }
+.destaque-inclui svg { display: block; width: 30px; height: 30px; margin-bottom: 14px; color: var(--noite); }
+.destaque-inclui span { display: block; max-width: 22ch; }
 .destaque-img { position: relative; min-height: 480px; overflow: hidden; border-radius: 17px; background: var(--realce); }
 .destaque-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--sai); }
 .destaque:hover .destaque-img img { transform: scale(1.025); }
@@ -1003,7 +1004,7 @@ a.pcol-t:hover { color: var(--violeta); }
   .destaque-inclui { margin: 0 -32px; }
   .destaque-inclui li { padding: 20px 16px 24px 32px; }
   .destaque-inclui li + li { padding-left: 16px; }
-  .destaque-inclui li::before { margin-bottom: 12px; }
+  .destaque-inclui svg { margin-bottom: 12px; }
 }
 @media (max-width: 560px) {
   .destaque { border-radius: 18px; }
@@ -1018,9 +1019,9 @@ a.pcol-t:hover { color: var(--violeta); }
   .destaque-ver { gap: 12px; min-height: 48px; padding-left: 18px; }
   .destaque-seta { width: 36px; height: 36px; }
   .destaque-inclui { margin: 0 -24px; }
-  .destaque-inclui li { padding: 16px 10px 20px 24px; font-size: .8125rem; line-height: 1.4; }
-  .destaque-inclui li + li { padding-left: 12px; }
-  .destaque-inclui li::before { width: 7px; height: 7px; margin-bottom: 10px; }
+  .destaque-inclui li { padding: 18px 12px 22px 24px; font-size: .875rem; line-height: 1.4; }
+  .destaque-inclui li + li { padding-left: 16px; }
+  .destaque-inclui svg { width: 26px; height: 26px; margin-bottom: 10px; }
 }
 @media (max-width: 380px) {
   .destaque-acoes { gap: 12px; }
