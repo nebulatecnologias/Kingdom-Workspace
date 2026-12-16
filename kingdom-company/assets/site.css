@@ -994,7 +994,22 @@ a.pcol-t:hover { color: var(--violeta); }
   .destaque-inclui { margin: 0; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid var(--linha-fria); flex: none; }
   .destaque-acoes { margin-top: 20px; padding-left: 32px; justify-content: flex-start; gap: 12px 28px; }
 }
-@media (prefers-reduced-motion: reduce) { .destaque, .destaque::before { transition: none; } .destaque:hover { transform: none; } }
+/* Cartões com imagem: no telemóvel e no tablet a imagem abre o cartão, de ponta a ponta */
+.destaque-img { margin: -32px -28px 24px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--raio) - 1px) calc(var(--raio) - 1px) 0 0; background: var(--realce); }
+.destaque-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 38%; transition: transform .6s var(--sai); }
+.destaque-com-imagem:hover .destaque-img img { transform: scale(1.03); }
+.destaque-com-imagem::before { z-index: 1; }
+/* No computador a imagem fica à esquerda; o nome e a descrição juntam-se na coluna do meio */
+@media (min-width: 1081px) {
+  .destaque-com-imagem { grid-template-columns: minmax(0, .95fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "img id lado" "img desc lado"; column-gap: 44px; padding: 16px 40px 16px 16px; align-items: stretch; }
+  .destaque-com-imagem::before { left: 16px; }
+  .destaque-com-imagem .destaque-img { grid-area: img; margin: 0; aspect-ratio: auto; min-height: 300px; border-radius: calc(var(--raio) - 6px); }
+  .destaque-com-imagem .destaque-id { grid-area: id; align-self: end; padding-top: 24px; }
+  .destaque-com-imagem .destaque-desc { grid-area: desc; align-self: start; margin-top: 14px; padding-bottom: 24px; }
+  .destaque-com-imagem .destaque-lado { grid-area: lado; align-self: center; }
+}
+@media (max-width: 560px) { .destaque-img { margin: -28px -20px 20px; } }
+@media (prefers-reduced-motion: reduce) { .destaque, .destaque::before, .destaque-img img { transition: none; } .destaque:hover { transform: none; } .destaque-com-imagem:hover .destaque-img img { transform: none; } }
 
 /* Áreas com 4 serviços e serviços com 5 fases */
 .area-servs:has(> li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
