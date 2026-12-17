@@ -64,6 +64,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .capa-cliente span { display: block; margin-top: 1.5mm; font-size: 11.5pt; letter-spacing: 0; color: #d8ccbf; }
 .capa-meta { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(237, 230, 220, .16); }
 .capa-meta div { padding: 5mm 4mm 0 0; }
+.capa-meta div.largo { grid-column: span 2; }
 .capa-meta dt { font-size: 7.5pt; color: #b5a291; }
 .capa-meta dd { margin-top: 1mm; font-size: 10.5pt; font-weight: 500; }
 .capa-autor { margin-top: 11mm; display: flex; align-items: center; gap: 4mm; }
@@ -117,6 +118,31 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .fluxo-linha .meta { display: block; margin-top: 1mm; font-weight: 500; color: var(--texto); }
 .parar { margin-top: 9mm; }
 
+/* Advising: jornada do cliente */
+.jornada { margin-top: 8mm; display: grid; grid-template-columns: 21mm repeat(3, 1fr); gap: 3.5mm 4mm; }
+.j-rot { align-self: center; font-size: 8.3pt; font-weight: 500; line-height: 1.3; color: var(--texto-3); }
+.j-seta { grid-column: 2 / -1; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; align-items: center; height: 9mm; }
+.j-seta::before { content: ''; position: absolute; left: 0; right: 1mm; top: 50%; height: 1.2px; background: var(--escuro); }
+.j-seta::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); border-left: 2.6mm solid var(--escuro); border-top: 1.6mm solid transparent; border-bottom: 1.6mm solid transparent; }
+.j-n { position: relative; justify-self: center; display: grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; background: var(--escuro); color: var(--off-texto); font-size: 9pt; font-weight: 500; box-shadow: 0 0 0 1.6mm var(--off); }
+.j-n.primeiro { background: var(--laranja); color: var(--escuro); }
+.j-oferta { align-self: end; display: flex; flex-direction: column; padding: 4.5mm; border-radius: 4.5mm; }
+.j-oferta .rotulo { font-size: 7.6pt; }
+.j-oferta h3 { margin-top: 1.5mm; font-size: 11.5pt; line-height: 1.25; }
+.j-oferta p { margin-top: auto; padding-top: 3mm; font-size: 8.6pt; line-height: 1.4; }
+.j-oferta.d1 { min-height: 34mm; background: var(--doc); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+.j-oferta.d1 p { color: var(--texto-2); }
+.j-oferta.d2 { min-height: 44mm; background: linear-gradient(135deg, var(--cafe-claro), var(--cafe-escuro)); color: var(--off-texto); }
+.j-oferta.d3 { min-height: 54mm; background: var(--escuro); color: var(--off-texto); }
+.j-oferta.d2 .rotulo, .j-oferta.d3 .rotulo { color: #b5a291; }
+.j-oferta.d2 p, .j-oferta.d3 p { color: #d8ccbf; }
+.j-canal { position: relative; padding: 4mm 4.5mm; border-radius: 4.5mm; border: 1px dashed var(--linha-forte); }
+.j-canal::before { content: ''; position: absolute; left: 50%; top: -3.6mm; height: 3.6mm; border-left: 1px dashed var(--linha-forte); }
+.j-canal ul { list-style: none; display: grid; gap: 1.6mm; }
+.j-canal li { position: relative; padding-left: 4.2mm; font-size: 9.4pt; line-height: 1.35; font-weight: 500; }
+.j-canal li::before { content: ''; position: absolute; left: 0; top: 1.5mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--coffee); }
+.j-legenda { margin-top: 5mm; font-size: 8.6pt; color: var(--texto-3); }
+
 /* Plano */
 .prioridades { margin-top: 6mm; display: grid; gap: 3mm; }
 .prio { display: grid; grid-template-columns: 30mm 1fr; border-radius: 4.5mm; overflow: hidden; box-shadow: inset 0 0 0 1px var(--linha); background: var(--doc); }
@@ -125,7 +151,29 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .prio-lado .rotulo { color: #b5a291; }
 .prio-lado strong { display: block; margin-top: 1mm; font-size: 22pt; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
 .prio:first-child .prio-lado strong { color: var(--laranja); }
+/* Níveis de urgência */
+.prio-lado .urg { margin-top: 2mm; font-size: 15pt; letter-spacing: -.02em; color: var(--off-texto); }
+.nivel { display: flex; gap: .9mm; margin-top: 2.4mm; }
+.nivel i { width: 5mm; height: 1.5mm; border-radius: 99px; background: rgba(237, 230, 220, .18); }
+.nivel i.on { background: var(--off-texto); }
+.prio.urg-urgente .prio-lado { background: linear-gradient(160deg, var(--cafe-claro), var(--escuro)); }
+.prio.urg-urgente .urg { color: var(--laranja); }
+.prio.urg-urgente .nivel i.on { background: var(--laranja); }
+.prio.urg-media .prio-lado, .prio.urg-baixa .prio-lado { background: var(--coffee); }
+.prio.urg-media .urg, .prio.urg-baixa .urg { color: #e8dfd4; }
+.prio-quando { display: block; margin-top: 1.2mm; font-size: 7.8pt; color: #b5a291; }
+/* Revisão (quando não há página de add-ons) */
+.revisao { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1.15fr; gap: 6mm; }
+.revisao strong { display: block; margin-top: 1mm; font-size: 15pt; line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
+.revisao .quando { margin-top: 1mm; font-size: 9.5pt; color: #d8ccbf; }
+.revisao .msg { margin-top: 3mm; font-size: 9.4pt; line-height: 1.5; color: #e8dfd4; }
+.revisao .lista { margin-top: 2mm; }
+.revisao-contactos { margin-top: 3.5mm; padding-top: 3mm; border-top: 1px solid rgba(237, 230, 220, .16); font-size: 8.5pt; color: #d8ccbf; }
 .prio-corpo { padding: 4.2mm 6mm; }
+.urg-urgente .prio-corpo, .urg-alta .prio-corpo, .urg-media .prio-corpo, .urg-baixa .prio-corpo { padding: 3.6mm 6mm; }
+.prio[class*="urg-"] .prio-meta { margin-top: 2mm; padding-top: 1.8mm; gap: .6mm 6mm; }
+.revisao .msg { margin-top: 2mm; }
+.revisao-contactos { margin-top: 2.5mm; padding-top: 2.2mm; }
 .accoes { list-style: none; margin-top: 2mm; display: grid; gap: 1.4mm; }
 .accoes li { display: grid; grid-template-columns: 4.2mm 1fr; gap: 2.5mm; font-size: 9.4pt; color: var(--texto-2); }
 .caixa { width: 3.6mm; height: 3.6mm; margin-top: .9mm; border-radius: 1mm; box-shadow: inset 0 0 0 1.2px var(--linha-forte); }
@@ -179,6 +227,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 </style>
 </head>
 <body>
+{% set ns = namespace(p=1) %}
+{% set urgencias = {'urgente': ('Urgente', 3), 'alta': ('Alta', 2), 'media': ('Média', 1), 'baixa': ('Baixa', 0)} %}
 
 {# ───────────────────────── Capa ───────────────────────── #}
 <section class="pagina escuro capa">
@@ -192,8 +242,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <p class="capa-cliente">{{ cliente.nome }}<span>{{ cliente.negocio }}</span></p>
   </div>
   <dl class="capa-meta">
-    {% for chave, nome in [('data', 'Data da sessão'), ('formato', 'Formato'), ('duracao', 'Duração'), ('revisao', 'Próxima revisão')] if sessao.get(chave) %}
-    <div><dt>{{ nome }}</dt><dd>{{ sessao[chave] }}</dd></div>
+    {% for chave, nome, largo in [('data', 'Data da sessão', true), ('horario', 'Horário', false), ('duracao', 'Duração', false), ('formato', 'Formato', false), ('local', 'Local', true), ('revisao', 'Próxima revisão', false)] if sessao.get(chave) %}
+    <div{% if largo %} class="largo"{% endif %}><dt>{{ nome }}</dt><dd>{{ sessao[chave] }}</dd></div>
     {% endfor %}
   </dl>
   <div class="capa-autor">
@@ -209,12 +259,17 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 </div>
 {%- endmacro %}
 {% macro rodape(p) -%}
-<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{% if sessao.get("data") %}{{ sessao.data }} · {% endif %}página {{ p }}</span></div>
+<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{% if sessao.get("data") %}{{ sessao.get("data_curta", sessao.data) }} · {% endif %}página {{ p }}</span></div>
 {%- endmacro %}
+{% macro fase(n, nome) -%}
+<p class="fase"><span class="fase-n">{{ n }}</span><span class="fase-nome">{{ nome }}</span></p>
+{%- endmacro %}
+{% set jornada = advising.get("jornada") %}
 
-{# ───────────────────────── Resumo e conversa ───────────────────────── #}
+{# ───────────────────────── 01 Resumo ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ fase('01', 'Resumo') }}
   <h2>A sessão <em>em resumo.</em>{% if exemplo %}<span class="nota-ilustr">Exemplo ilustrativo</span>{% endif %}</h2>
   <p class="entrada">{{ resumo.contexto }}</p>
   <div class="objectivo">
@@ -233,13 +288,13 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% endfor %}
     </ol>
   </div>
-  {{ rodape(2) }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
-{# ───────────────────────── Raio-X ───────────────────────── #}
+{# ───────────────────────── 02 Raio-X ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
-  <p class="fase"><span class="fase-n">01</span><span class="fase-nome">Raio-X · Diagnóstico</span></p>
+  {{ fase('02', 'Raio-X · Diagnóstico') }}
   <h2>{{ t.onde }} <em>hoje.</em></h2>
   <p class="entrada">{{ raiox.leitura }}</p>
   <div class="raio">
@@ -271,13 +326,51 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <div class="cartao"><h4>Pontos cegos</h4><ul class="lista">{% for x in raiox.pontos_cegos %}<li>{{ x }}</li>{% endfor %}</ul></div>
     <div class="cartao-cafe"><h4>Oportunidades</h4><ul class="lista">{% for x in raiox.oportunidades %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
-  {{ rodape(3) }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
-{# ───────────────────────── Advising ───────────────────────── #}
+{% macro decisoes_parar() -%}
+<div class="bloco duas">
+  <div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  <div class="cartao-cafe"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
+</div>
+{%- endmacro %}
+{% macro expectativas() -%}
+<div class="bloco cartao">
+  <h3 class="t4">Expectativas realistas</h3>
+  <p style="margin-top: 1.5mm; font-size: 9.8pt; color: var(--texto-2);">{{ advising.expectativas }}</p>
+</div>
+{%- endmacro %}
+
+{# ───────────────────────── 03 Advising: jornada do cliente ───────────────────────── #}
+{% if jornada %}
 <section class="pagina">
   {{ cabeca('claro') }}
-  <p class="fase"><span class="fase-n">02</span><span class="fase-nome">Advising · Aconselhamento</span></p>
+  {{ fase('03', 'Advising · Estrutura comercial') }}
+  <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
+  <p class="entrada">{{ jornada.leitura }}</p>
+  <div class="jornada">
+    <div class="j-rot">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</div>
+    <div class="j-seta">{% for e in jornada.etapas %}<span class="j-n{{ ' primeiro' if loop.first }}">{{ loop.index }}</span>{% endfor %}</div>
+    <div class="j-rot">Ofertas</div>
+    {% for e in jornada.etapas %}
+    <div class="j-oferta d{{ loop.index }}"><span class="rotulo">{{ e.get("fase", "Fase " ~ loop.index) }}</span><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
+    {% endfor %}
+    <div class="j-rot">Canal de vendas</div>
+    {% for e in jornada.etapas %}
+    <div class="j-canal"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    {% endfor %}
+  </div>
+  {% if jornada.get("legenda") %}<p class="j-legenda">{{ jornada.legenda }}</p>{% endif %}
+  {{ decisoes_parar() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+{% endif %}
+
+{# ───────────────────────── 03 Advising: dor → solução ───────────────────────── #}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ fase('03', 'Advising · Aconselhamento') }}
   <h2>O que precisa <em>de ser feito.</em></h2>
   <p class="entrada">{{ advising.leitura }}</p>
   <div class="fluxo">
@@ -291,23 +384,30 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     </div>
     {% endfor %}
   </div>
-  <div class="bloco duas">
-    <div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
-    <div class="cartao-cafe"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
-  </div>
-  {{ rodape(4) }}
+  {% if jornada %}{{ expectativas() }}{% else %}{{ decisoes_parar() }}{% endif %}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
-{# ───────────────────────── Plano ───────────────────────── #}
+{# ───────────────────────── 04 Plano de acção ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
-  <p class="fase"><span class="fase-n">03</span><span class="fase-nome">Plano · Roadmap</span></p>
+  {{ fase('04', 'Plano de acção') }}
   <h2>Por onde começar, <em>e em que ordem.</em></h2>
   <p class="entrada">{{ plano.leitura }}</p>
   <div class="prioridades">
     {% for p in plano.prioridades %}
-    <div class="prio">
-      <div class="prio-lado"><span class="rotulo">Prioridade</span><strong>{{ loop.index }}</strong></div>
+    {% set u = urgencias.get(p.get("urgencia")) %}
+    <div class="prio{% if u %} urg-{{ p.urgencia }}{% endif %}">
+      <div class="prio-lado">
+        {% if u %}
+        <span class="rotulo">Prioridade {{ loop.index }}</span>
+        <strong class="urg">{{ u[0] }}</strong>
+        <span class="nivel" aria-label="Urgência {{ u[0] }}">{% for i in range(3) %}<i class="{{ 'on' if i < u[1] }}"></i>{% endfor %}</span>
+        {% if p.get("quando") %}<span class="prio-quando">{{ p.quando }}</span>{% endif %}
+        {% else %}
+        <span class="rotulo">Prioridade</span><strong>{{ loop.index }}</strong>
+        {% endif %}
+      </div>
       <div class="prio-corpo">
         <h3 class="t4">{{ p.titulo }}</h3>
         <ul class="accoes">{% for a in p.accoes %}<li><span class="caixa"></span><span>{{ a }}</span></li>{% endfor %}</ul>
@@ -316,17 +416,32 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     </div>
     {% endfor %}
   </div>
-  <div class="bloco cartao">
-    <h3 class="t4">Expectativas realistas</h3>
-    <p style="margin-top: 1.5mm; font-size: 9.8pt; color: var(--texto-2);">{{ advising.expectativas }}</p>
+  {% if addons %}
+  {% if not jornada %}{{ expectativas() }}{% endif %}
+  {% else %}
+  <div class="cartao-cafe revisao">
+    <div>
+      <p class="rotulo">Próximo passo</p>
+      <strong>{{ fecho.proximo_passo }}</strong>
+      {% if fecho.get("quando", sessao.get("revisao")) %}<p class="quando">{{ fecho.get("quando", sessao.get("revisao")) }}</p>{% endif %}
+      <p class="msg">{{ fecho.mensagem }}</p>
+      <p class="revisao-contactos">{{ fecho.contactos | join(' · ') }}</p>
+    </div>
+    <div>
+      <p class="rotulo">{{ t.trazer }}</p>
+      <ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
   </div>
-  {{ rodape(5) }}
+  {% endif %}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
-{# ───────────────────────── Indicadores ───────────────────────── #}
+{# ───────────────────────── Os próximos 90 dias (opcional) ───────────────────────── #}
+{% if indicadores or plano.get("calendario") %}
 <section class="pagina">
   {{ cabeca('claro') }}
   <h2>Os próximos 90 dias, <em>e como medir.</em></h2>
+  {% if plano.get("calendario") %}
   <div class="gantt" style="margin-top: 5mm;">
     <div class="gantt-grelha">
       <div class="gantt-cab"><span></span><div class="gantt-meses"><span>Mês 1</span><span>Mês 2</span><span>Mês 3</span></div></div>
@@ -335,6 +450,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% endfor %}
     </div>
   </div>
+  {% endif %}
+  {% if indicadores %}
   <div class="bloco">
     <h3>Como saber se está a funcionar</h3>
     <p class="entrada" style="margin-top: 1.5mm;">{{ indicadores.leitura }}</p>
@@ -347,14 +464,19 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% endfor %}
     </tbody>
   </table>
+  {% endif %}
+  {% if addons %}
   <div class="bloco duas">
-    <div class="cartao"><h4>Recursos recomendados</h4><ul class="lista">{% for x in recursos %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    {% if recursos %}<div class="cartao"><h4>Recursos recomendados</h4><ul class="lista">{% for x in recursos %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
     <div class="cartao-cafe"><h4>{{ t.trazer }}</h4><ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
-  {{ rodape(6) }}
+  {% endif %}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
+{% endif %}
 
-{# ───────────────────────── Para ires mais longe ───────────────────────── #}
+{# ───────────────────────── Para ires mais longe (opcional) ───────────────────────── #}
+{% if addons %}
 <section class="pagina escuro">
   {{ cabeca('escuro') }}
   <h2>{{ t.ir }} <em>mais longe.</em></h2>
@@ -382,8 +504,9 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% for c in fecho.contactos %}<p>{{ c }}</p>{% endfor %}
     </div>
   </div>
-  {{ rodape(7) }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
+{% endif %}
 
 </body>
 </html>

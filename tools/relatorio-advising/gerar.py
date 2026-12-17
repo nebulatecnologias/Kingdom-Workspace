@@ -51,6 +51,9 @@ def main():
     dados_path = Path(sys.argv[1]).resolve()
     dados = json.loads(dados_path.read_text(encoding="utf-8"))
     dados.setdefault("exemplo", False)
+    # Secções opcionais: sem add-ons não há página «mais longe» e a revisão fica no plano.
+    for chave, vazio in (("addons", None), ("indicadores", None), ("recursos", []), ("trazer", [])):
+        dados.setdefault(chave, vazio)
     dados["t"] = TRATAMENTO[dados.get("tratamento", "tu")]
     saida = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else dados_path.with_suffix(".pdf")
 
