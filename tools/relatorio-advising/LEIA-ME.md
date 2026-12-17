@@ -30,6 +30,7 @@ Regras do conteúdo:
   do modelo; os textos do JSON escrevem-se já no tratamento certo).
 - Opcionais: `resumo.pontos_chave` (pontos em destaque no Resumo; `objectivo`, `decisao` e `conclusao`
   podem faltar), `plano.titulo`/`titulo_em`, e `responsavel`/`prazo`/`concluido` em cada prioridade.
+- Sem `addons`, o cartão da revisão no Plano de acção só aparece se houver `trazer`.
 - A contra-capa leva o selo, o nome e os contactos de `fecho.contactos`.
 - `sessao` aceita `data`, `horario`, `duracao`, `formato`, `local` e `revisao`; os que faltarem não
   aparecem na capa. `data_curta` (opcional) é a data do rodapé.
