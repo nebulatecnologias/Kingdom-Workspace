@@ -122,7 +122,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .esboco { position: relative; margin-top: 7mm; width: 176mm; }
 .esboco svg { position: absolute; inset: 0; overflow: visible; }
 .e-cel { position: absolute; padding: 3.6mm 3.6mm; }
-.e-rot { position: absolute; display: flex; align-items: center; font-size: 9pt; font-weight: 500; line-height: 1.3; color: var(--texto-2); }
+.e-rot { position: absolute; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 15pt; font-weight: 500; line-height: 1; color: #3d3632; }
 .e-n { position: absolute; display: grid; place-items: center; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm; font-size: 10.5pt; font-weight: 500; }
 .e-cel .rotulo { font-size: 7.6pt; }
 .e-cel h3 { font-size: 11pt; line-height: 1.25; }
@@ -343,7 +343,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
   <p class="entrada">{{ jornada.leitura }}</p>
   {% set n = jornada.etapas | length %}
-  {% set W, L, X0, YN, LINHA, FIM = 176, 25, 38, 20, 60, 92 %}
+  {% set W, L, X0, YN, LINHA, FIM = 176, 19, 29, 20, 60, 92 %}
   {% set C = (W - X0) / n %}
   <div class="esboco" style="height: {{ FIM + 2 }}mm">
     <svg viewBox="0 0 {{ W }} {{ FIM + 2 }}" width="{{ W }}mm" height="{{ FIM + 2 }}mm" aria-hidden="true">
@@ -352,9 +352,9 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% for i in range(1, n) %}{{ traco(X0 + C * i, YN - 2, X0 + C * i, FIM) }}{% endfor %}
       {{ traco(X0 - 3, LINHA, W, LINHA) }}
       {{ tracejado(X0 - 2, LINHA - 2.2, W - 1) }}
-      {{ pessoa(L + 6, LINHA - 2.4) }}
+      {{ pessoa(L + 4, LINHA - 2.4) }}
     </svg>
-    <p class="e-titulo" style="left: {{ X0 }}mm; width: {{ W - X0 }}mm; top: 0;">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</p>
+    <p class="e-titulo" style="left: 0; width: {{ W }}mm; top: 0;">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</p>
     <div class="e-rot" style="left: 0; top: {{ LINHA - 20 }}mm; width: {{ L - 2 }}mm; height: 14mm;">Ofertas</div>
     <div class="e-rot" style="left: 0; top: {{ LINHA }}mm; width: {{ L - 2 }}mm; height: {{ FIM - LINHA }}mm;">Canal de vendas</div>
     {% for e in jornada.etapas %}
