@@ -15,6 +15,18 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 AQUI = Path(__file__).resolve().parent
 
+# Textos fixos do modelo, para um cliente («tu») ou para vários («voces»)
+TRATAMENTO = {
+    "tu": {"trouxe": "O que trouxeste para a sessão", "decidir": "O que querias decidir", "onde": "Onde estás",
+           "custa": "O que isto te custa:", "parar": "O que deixas de fazer, para já",
+           "trazer": "Antes da próxima revisão, traz", "ir": "Para ires", "rec": "Recomendado para ti",
+           "porque": "Porquê para ti:"},
+    "voces": {"trouxe": "O que trouxeram para a sessão", "decidir": "O que queriam decidir", "onde": "Onde estão",
+              "custa": "O que isto vos custa:", "parar": "O que deixam de fazer, para já",
+              "trazer": "Antes da próxima revisão, tragam", "ir": "Para irem", "rec": "Recomendado para vocês",
+              "porque": "Porquê para vocês:"},
+}
+
 IMPRIMIR = r"""
 const { chromium } = require('playwright');
 (async () => {
@@ -39,6 +51,7 @@ def main():
     dados_path = Path(sys.argv[1]).resolve()
     dados = json.loads(dados_path.read_text(encoding="utf-8"))
     dados.setdefault("exemplo", False)
+    dados["t"] = TRATAMENTO[dados.get("tratamento", "tu")]
     saida = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else dados_path.with_suffix(".pdf")
 
     env = Environment(loader=FileSystemLoader(AQUI), undefined=StrictUndefined, autoescape=True)

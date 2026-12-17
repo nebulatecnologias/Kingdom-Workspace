@@ -79,7 +79,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .conclusao p { margin-top: 2mm; font-size: 14pt; line-height: 1.32; letter-spacing: -.02em; font-weight: 500; }
 .conclusao .ponto { display: inline-block; width: 2.2mm; height: 2.2mm; margin-right: 2mm; border-radius: 50%; background: var(--laranja); vertical-align: middle; }
 .pontos { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--linha); }
-.pontos li { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; padding: 2.7mm 0; border-bottom: 1px solid var(--linha); }
+.pontos li { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; padding: 2.3mm 0; border-bottom: 1px solid var(--linha); }
 .pontos .n { font-size: 9pt; font-weight: 500; color: var(--texto-3); padding-top: .4mm; }
 .pontos h4 + p { margin-top: 1mm; color: var(--texto-2); font-size: 9.8pt; }
 
@@ -118,18 +118,18 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .parar { margin-top: 9mm; }
 
 /* Plano */
-.prioridades { margin-top: 7mm; display: grid; gap: 3.5mm; }
+.prioridades { margin-top: 6mm; display: grid; gap: 3mm; }
 .prio { display: grid; grid-template-columns: 30mm 1fr; border-radius: 4.5mm; overflow: hidden; box-shadow: inset 0 0 0 1px var(--linha); background: var(--doc); }
 .prio-lado { padding: 5mm; background: var(--escuro); color: var(--off-texto); }
 .prio:first-child .prio-lado { background: linear-gradient(160deg, var(--cafe-claro), var(--escuro)); }
 .prio-lado .rotulo { color: #b5a291; }
 .prio-lado strong { display: block; margin-top: 1mm; font-size: 22pt; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
 .prio:first-child .prio-lado strong { color: var(--laranja); }
-.prio-corpo { padding: 5mm 6mm; }
-.accoes { list-style: none; margin-top: 2.5mm; display: grid; gap: 1.8mm; }
+.prio-corpo { padding: 4.2mm 6mm; }
+.accoes { list-style: none; margin-top: 2mm; display: grid; gap: 1.4mm; }
 .accoes li { display: grid; grid-template-columns: 4.2mm 1fr; gap: 2.5mm; font-size: 9.4pt; color: var(--texto-2); }
 .caixa { width: 3.6mm; height: 3.6mm; margin-top: .9mm; border-radius: 1mm; box-shadow: inset 0 0 0 1.2px var(--linha-forte); }
-.prio-meta { display: flex; flex-wrap: wrap; gap: 2mm 6mm; margin-top: 3.5mm; padding-top: 3mm; border-top: 1px solid var(--linha); font-size: 8.3pt; color: var(--texto-3); }
+.prio-meta { display: flex; flex-wrap: wrap; gap: 1.2mm 6mm; margin-top: 2.8mm; padding-top: 2.4mm; border-top: 1px solid var(--linha); font-size: 8.3pt; color: var(--texto-3); }
 .prio-meta b { font-weight: 500; color: var(--texto); }
 .gantt { margin-top: 7mm; }
 .gantt-grelha { position: relative; margin-top: 4mm; }
@@ -192,10 +192,9 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <p class="capa-cliente">{{ cliente.nome }}<span>{{ cliente.negocio }}</span></p>
   </div>
   <dl class="capa-meta">
-    <div><dt>Data da sessão</dt><dd>{{ sessao.data }}</dd></div>
-    <div><dt>Formato</dt><dd>{{ sessao.formato }}</dd></div>
-    <div><dt>Duração</dt><dd>{{ sessao.duracao }}</dd></div>
-    <div><dt>Próxima revisão</dt><dd>{{ sessao.revisao }}</dd></div>
+    {% for chave, nome in [('data', 'Data da sessão'), ('formato', 'Formato'), ('duracao', 'Duração'), ('revisao', 'Próxima revisão')] if sessao.get(chave) %}
+    <div><dt>{{ nome }}</dt><dd>{{ sessao[chave] }}</dd></div>
+    {% endfor %}
   </dl>
   <div class="capa-autor">
     <img src="shelton-rosto.jpg" alt="">
@@ -206,11 +205,11 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {% macro cabeca(n) -%}
 <div class="cabeca">
   <span class="cabeca-marca"><img src="{{ 'logo-offwhite.png' if n == 'escuro' else 'logo-castanho.png' }}" alt="">O Conselheiro</span>
-  <span>Relatório de Advising · {{ cliente.nome }}</span>
+  <span>Relatório de Advising · {{ cliente.get("cabeca", cliente.nome) }}</span>
 </div>
 {%- endmacro %}
 {% macro rodape(p) -%}
-<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{{ sessao.data }} · página {{ p }}</span></div>
+<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{% if sessao.get("data") %}{{ sessao.data }} · {% endif %}página {{ p }}</span></div>
 {%- endmacro %}
 
 {# ───────────────────────── Resumo e conversa ───────────────────────── #}
@@ -219,8 +218,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   <h2>A sessão <em>em resumo.</em>{% if exemplo %}<span class="nota-ilustr">Exemplo ilustrativo</span>{% endif %}</h2>
   <p class="entrada">{{ resumo.contexto }}</p>
   <div class="objectivo">
-    <div class="cartao"><p class="rotulo">O que trouxeste para a sessão</p><p>{{ resumo.objectivo }}</p></div>
-    <div class="cartao"><p class="rotulo">O que querias decidir</p><p>{{ resumo.decisao }}</p></div>
+    <div class="cartao"><p class="rotulo">{{ t.trouxe }}</p><p>{{ resumo.objectivo }}</p></div>
+    <div class="cartao"><p class="rotulo">{{ t.decidir }}</p><p>{{ resumo.decisao }}</p></div>
   </div>
   <div class="cartao-cafe conclusao">
     <p class="rotulo">A conclusão principal</p>
@@ -241,7 +240,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 <section class="pagina">
   {{ cabeca('claro') }}
   <p class="fase"><span class="fase-n">01</span><span class="fase-nome">Raio-X · Diagnóstico</span></p>
-  <h2>Onde estás <em>hoje.</em></h2>
+  <h2>{{ t.onde }} <em>hoje.</em></h2>
   <p class="entrada">{{ raiox.leitura }}</p>
   <div class="raio">
     {% for d in raiox.dimensoes %}
@@ -261,7 +260,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
         <div>
           <h4>{{ g.titulo }}</h4>
           <p><b>O que vimos:</b> {{ g.evidencia }}</p>
-          <p><b>O que isto te custa:</b> {{ g.impacto }}</p>
+          <p><b>{{ t.custa }}</b> {{ g.impacto }}</p>
         </div>
         <span class="grav {{ g.gravidade }}">{{ {'alta': 'Prioridade alta', 'media': 'Prioridade média', 'baixa': 'A vigiar'}[g.gravidade] }}</span>
       </div>
@@ -293,12 +292,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     {% endfor %}
   </div>
   <div class="bloco duas">
-    <div class="cartao"><h3 class="t4">Decisões tomadas na sessão</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
-    <div class="cartao-cafe"><h3 class="t4">O que deixas de fazer, para já</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
-  </div>
-  <div class="bloco cartao">
-    <h3 class="t4">Expectativas realistas</h3>
-    <p style="margin-top: 1.5mm; font-size: 9.8pt; color: var(--texto-2);">{{ advising.expectativas }}</p>
+    <div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="cartao-cafe"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
   {{ rodape(4) }}
 </section>
@@ -320,6 +315,10 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       </div>
     </div>
     {% endfor %}
+  </div>
+  <div class="bloco cartao">
+    <h3 class="t4">Expectativas realistas</h3>
+    <p style="margin-top: 1.5mm; font-size: 9.8pt; color: var(--texto-2);">{{ advising.expectativas }}</p>
   </div>
   {{ rodape(5) }}
 </section>
@@ -350,7 +349,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   </table>
   <div class="bloco duas">
     <div class="cartao"><h4>Recursos recomendados</h4><ul class="lista">{% for x in recursos %}<li>{{ x }}</li>{% endfor %}</ul></div>
-    <div class="cartao-cafe"><h4>Antes da próxima revisão, traz</h4><ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="cartao-cafe"><h4>{{ t.trazer }}</h4><ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
   {{ rodape(6) }}
 </section>
@@ -358,16 +357,16 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {# ───────────────────────── Para ires mais longe ───────────────────────── #}
 <section class="pagina escuro">
   {{ cabeca('escuro') }}
-  <h2>Para ires <em>mais longe.</em></h2>
+  <h2>{{ t.ir }} <em>mais longe.</em></h2>
   <p class="entrada">{{ addons.leitura }}</p>
   <div class="addons">
     {% for a in addons.lista %}
     <div class="addon {{ 'recomendado' if a.recomendado }}">
-      {% if a.recomendado %}<span class="selo-rec">Recomendado para ti</span>{% endif %}
+      {% if a.recomendado %}<span class="selo-rec">{{ t.rec }}</span>{% endif %}
       <p class="addon-tipo">{{ a.tipo }}</p>
       <h3 class="t4">{{ a.nome }}</h3>
       <p>{{ a.descricao }}</p>
-      {% if a.porque %}<p class="porque"><b>Porquê para ti:</b> {{ a.porque }}</p>{% endif %}
+      {% if a.porque %}<p class="porque"><b>{{ t.porque }}</b> {{ a.porque }}</p>{% endif %}
     </div>
     {% endfor %}
   </div>
