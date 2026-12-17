@@ -36,7 +36,7 @@ p, li { text-wrap: pretty; }
 .fase-nome { font-size: 9pt; font-weight: 500; color: var(--texto-3); }
 h2 { font-size: 23pt; line-height: 1.06; letter-spacing: -.035em; }
 h2 em { font-style: normal; color: var(--texto-3); }
-.entrada { margin-top: 3mm; max-width: 150mm; font-size: 10.5pt; line-height: 1.6; color: var(--texto-2); }
+.entrada { margin-top: 3mm; max-width: none; font-size: 10.5pt; line-height: 1.6; color: var(--texto-2); }
 h3 { font-size: 13pt; line-height: 1.25; letter-spacing: -.02em; }
 h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .bloco { margin-top: 7mm; }
@@ -80,7 +80,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 
 /* Contra-capa */
 .contracapa { page-break-after: auto; break-after: auto; margin-bottom: 0; justify-content: center; align-items: center; text-align: center; }
-.contracapa::before { right: auto; left: 50%; bottom: auto; top: 50%; transform: translate(-50%, -62%); }
+.contracapa::before { content: none; }
 .contracapa::after { -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
 .cc-centro img { width: 46mm; height: 46mm; }
 .cc-nome { margin-top: 12mm; font-size: 20pt; font-weight: 500; letter-spacing: -.02em; }
