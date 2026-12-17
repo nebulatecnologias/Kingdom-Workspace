@@ -78,7 +78,21 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .capa-autor b { display: block; font-weight: 500; font-size: 10.5pt; }
 .capa-autor span { font-size: 8.5pt; color: #b5a291; }
 
+/* Contra-capa */
+.contracapa { page-break-after: auto; break-after: auto; margin-bottom: 0; justify-content: center; align-items: center; text-align: center; }
+.contracapa::before { right: auto; left: 50%; bottom: auto; top: 50%; transform: translate(-50%, -62%); }
+.contracapa::after { -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+.cc-centro img { width: 46mm; height: 46mm; }
+.cc-nome { margin-top: 12mm; font-size: 20pt; font-weight: 500; letter-spacing: -.02em; }
+.cc-marca { margin-top: 1.5mm; font-size: 11.5pt; color: #b5a291; }
+.cc-contactos { position: absolute; left: 18mm; right: 18mm; bottom: 22mm; display: flex; justify-content: center; gap: 16mm; padding-top: 6mm; border-top: 1px solid rgba(237, 230, 220, .16); }
+.cc-contactos dt { font-size: 7.5pt; color: #b5a291; }
+.cc-contactos dd { margin-top: 1mm; font-size: 10.5pt; font-weight: 500; }
+
 /* Resumo */
+.pontos-chave { list-style: none; margin-top: 6mm; display: grid; gap: 3mm; }
+.pontos-chave li { display: grid; grid-template-columns: 8mm 1fr; align-items: center; gap: 4mm; padding: 4mm 5mm; background: var(--doc); font-size: 10.5pt; font-weight: 500; }
+.pontos-chave .n { display: grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--escuro); color: var(--off-texto); font-size: 8.5pt; }
 .objectivo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 7mm; }
 .objectivo p { margin-top: 2mm; font-size: 10.5pt; color: var(--texto-2); }
 .cartao-cafe p { color: var(--off-texto); }
@@ -92,12 +106,12 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 
 /* Raio-X */
 .raio { display: grid; grid-template-columns: 1fr; gap: 2.2mm; margin-top: 6mm; }
-.dim { display: grid; grid-template-columns: 26mm 1fr 18mm; align-items: center; gap: 4mm; }
+.dim { display: grid; grid-template-columns: 26mm 1fr 29mm; align-items: center; gap: 4mm; }
 .dim-nome { font-weight: 500; font-size: 10pt; }
 .barra { position: relative; height: 2.2mm; border-radius: 99px; background: rgba(45, 30, 23, .09); overflow: hidden; }
 .barra i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--coffee); }
 .barra i.alta { background: var(--laranja); }
-.dim-nivel { font-size: 8.5pt; color: var(--texto-3); text-align: right; }
+.dim-nivel { font-size: 8.5pt; color: var(--texto-3); text-align: right; white-space: nowrap; }
 .dim-nivel.alta { color: var(--escuro); font-weight: 500; }
 .gargalos { display: grid; gap: 3mm; }
 .gargalo { display: grid; grid-template-columns: 9mm 1fr auto; gap: 3mm 4mm; align-items: start; padding: 3.6mm 5mm; border-radius: 4mm; background: var(--doc); box-shadow: inset 0 0 0 1px var(--linha); }
@@ -270,18 +284,25 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 <section class="pagina">
   {{ cabeca('claro') }}
   {{ fase('01', 'Resumo') }}
-  <h2>A sessão <em>em resumo.</em>{% if exemplo %}<span class="nota-ilustr">Exemplo ilustrativo</span>{% endif %}</h2>
+  <h2>{{ t.resumo }} <em>{{ t.resumo_em }}</em>{% if exemplo %}<span class="nota-ilustr">Exemplo ilustrativo</span>{% endif %}</h2>
   <p class="entrada">{{ resumo.contexto }}</p>
+  {% if resumo.get("objectivo") %}
   <div class="objectivo">
     <div class="cartao"><p class="rotulo">{{ t.trouxe }}</p><p>{{ resumo.objectivo }}</p></div>
     <div class="cartao"><p class="rotulo">{{ t.decidir }}</p><p>{{ resumo.decisao }}</p></div>
   </div>
+  {% endif %}
+  {% if resumo.get("conclusao") %}
   <div class="cartao-cafe conclusao">
     <p class="rotulo">A conclusão principal</p>
     <p><span class="ponto"></span>{{ resumo.conclusao }}</p>
   </div>
+  {% endif %}
+  {% if resumo.get("pontos_chave") %}
+  <ul class="pontos-chave">{% for x in resumo.pontos_chave %}<li><span class="n">{{ loop.index }}</span>{{ x }}</li>{% endfor %}</ul>
+  {% endif %}
   <div class="bloco">
-    <h3>O que conversámos</h3>
+    <h3>{{ t.conversa }}</h3>
     <ol class="pontos">
       {% for p in conversa %}
       <li><span class="n">{{ '%02d' % loop.index }}</span><div><h4>{{ p.tema }}</h4><p>{{ p.ficou_claro }}</p></div></li>
@@ -295,14 +316,14 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 <section class="pagina">
   {{ cabeca('claro') }}
   {{ fase('02', 'Raio-X · Diagnóstico') }}
-  <h2>{{ t.onde }} <em>hoje.</em></h2>
+  <h2>{{ t.onde }} <em>{{ t.onde_em }}</em></h2>
   <p class="entrada">{{ raiox.leitura }}</p>
   <div class="raio">
     {% for d in raiox.dimensoes %}
     <div class="dim">
       <span class="dim-nome">{{ d.nome }}</span>
       <span class="barra"><i class="{{ 'alta' if d.pressao >= 70 }}" style="width: {{ d.pressao }}%"></i></span>
-      <span class="dim-nivel {{ 'alta' if d.pressao >= 70 }}">{{ 'Pressão alta' if d.pressao >= 70 else ('Média' if d.pressao >= 40 else 'Baixa') }}</span>
+      <span class="dim-nivel {{ 'alta' if d.pressao >= 70 }}">{{ 'Requer atenção' if d.pressao >= 70 else ('Atenção moderada' if d.pressao >= 40 else 'Sob controlo') }}</span>
     </div>
     {% endfor %}
   </div>
@@ -314,7 +335,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
         <span class="n">{{ loop.index }}</span>
         <div>
           <h4>{{ g.titulo }}</h4>
-          <p><b>O que vimos:</b> {{ g.evidencia }}</p>
+          <p><b>{{ t.vimos }}</b> {{ g.evidencia }}</p>
           <p><b>{{ t.custa }}</b> {{ g.impacto }}</p>
         </div>
         <span class="grav {{ g.gravidade }}">{{ {'alta': 'Prioridade alta', 'media': 'Prioridade média', 'baixa': 'A vigiar'}[g.gravidade] }}</span>
@@ -402,7 +423,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 <section class="pagina">
   {{ cabeca('claro') }}
   {{ fase('04', 'Plano de acção') }}
-  <h2>Por onde começar, <em>e em que ordem.</em></h2>
+  <h2>{{ plano.get("titulo", "Por onde começar,") }} <em>{{ plano.get("titulo_em", "e em que ordem.") }}</em></h2>
   <p class="entrada">{{ plano.leitura }}</p>
   <div class="prioridades">
     {% for p in plano.prioridades %}
@@ -421,7 +442,9 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       <div class="prio-corpo">
         <h3 class="t4">{{ p.titulo }}</h3>
         <ul class="accoes">{% for a in p.accoes %}<li><span class="caixa"></span><span>{{ a }}</span></li>{% endfor %}</ul>
-        <div class="prio-meta"><span>Responsável: <b>{{ p.responsavel }}</b></span><span>Prazo: <b>{{ p.prazo }}</b></span><span>Concluído quando: <b>{{ p.concluido }}</b></span></div>
+        {% if p.get("responsavel") or p.get("prazo") or p.get("concluido") %}
+        <div class="prio-meta">{% if p.get("responsavel") %}<span>Responsável: <b>{{ p.responsavel }}</b></span>{% endif %}{% if p.get("prazo") %}<span>Prazo: <b>{{ p.prazo }}</b></span>{% endif %}{% if p.get("concluido") %}<span>Concluído quando: <b>{{ p.concluido }}</b></span>{% endif %}</div>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
@@ -431,11 +454,10 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   {% else %}
   <div class="cartao-cafe revisao">
     <div>
-      <p class="rotulo">Próximo passo</p>
+      <p class="rotulo">{{ t.revisao }}</p>
       <strong>{{ fecho.proximo_passo }}</strong>
       {% if fecho.get("quando", sessao.get("revisao")) %}<p class="quando">{{ fecho.get("quando", sessao.get("revisao")) }}</p>{% endif %}
-      <p class="msg">{{ fecho.mensagem }}</p>
-      <p class="revisao-contactos">{{ fecho.contactos | join(' · ') }}</p>
+      {% if fecho.get("mensagem") %}<p class="msg">{{ fecho.mensagem }}</p>{% endif %}
     </div>
     <div>
       <p class="rotulo">{{ t.trazer }}</p>
@@ -519,6 +541,18 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {% endif %}
 
 
+{# ───────────────────────── Contra-capa ───────────────────────── #}
+<section class="pagina escuro capa contracapa">
+  <div class="cc-centro">
+    <img src="logo-offwhite.png" alt="O Conselheiro · Shelton Douglas">
+    <p class="cc-nome">Shelton Douglas</p>
+    <p class="cc-marca">O Conselheiro</p>
+  </div>
+  <dl class="cc-contactos">
+    {% for c in fecho.contactos %}<div><dt>{{ 'Email' if '@' in c else 'Site' }}</dt><dd>{{ c }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
 <svg width="0" height="0" style="position: absolute"><defs><filter id="grafite-cartao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.63" numOctaves="2" seed="3" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="1.7"/></filter></defs></svg>
 <script>
 // Desenha cada cartão como um esboço a lápis: fundo com cantos à mão e contorno em várias passagens.
@@ -527,7 +561,7 @@ window.esbocar = function () {
   let semente = 11;
   const r = () => { semente = (semente * 16807) % 2147483647; return (semente - 1) / 2147483646; };
   const u = (a, b) => a + (b - a) * r();
-  const cartoes = '.cartao, .cartao-cafe, .gargalo, .fluxo-linha, .prio, .prio-lado, .addon, .fecho-caixa';
+  const cartoes = '.cartao, .cartao-cafe, .gargalo, .fluxo-linha, .prio, .prio-lado, .addon, .fecho-caixa, .pontos-chave li';
   const pt = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
   function curva(a, b, bojo) {
     const dx = b[0] - a[0], dy = b[1] - a[1], c = Math.hypot(dx, dy) || 1, nx = -dy / c, ny = dx / c;

@@ -25,8 +25,12 @@ Segue a Tríade da Clareza da página O Conselheiro:
 
 Regras do conteúdo:
 
-- Português de Moçambique (R43). `"tratamento": "tu"` para um cliente, `"voces"` para vários
-  (muda os textos fixos do modelo; os textos do JSON escrevem-se já no tratamento certo).
+- Português de Moçambique (R43). `"tratamento": "tu"` para um cliente, `"voces"` para vários,
+  `"informativo"` para um relatório em tom de documento, sem frases de conversa (muda os textos fixos
+  do modelo; os textos do JSON escrevem-se já no tratamento certo).
+- Opcionais: `resumo.pontos_chave` (pontos em destaque no Resumo; `objectivo`, `decisao` e `conclusao`
+  podem faltar), `plano.titulo`/`titulo_em`, e `responsavel`/`prazo`/`concluido` em cada prioridade.
+- A contra-capa leva o selo, o nome e os contactos de `fecho.contactos`.
 - `sessao` aceita `data`, `horario`, `duracao`, `formato`, `local` e `revisao`; os que faltarem não
   aparecem na capa. `data_curta` (opcional) é a data do rodapé.
 - `advising.jornada` (opcional) desenha a estrutura comercial: `titulo`, `titulo_em`, `leitura` e

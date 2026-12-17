@@ -19,16 +19,23 @@ from markupsafe import Markup
 AQUI = Path(__file__).resolve().parent
 
 # Textos fixos do modelo, para um cliente («tu») ou para vários («voces»)
+COMUM = {"vimos": "O que vimos:", "onde_em": "hoje.", "conversa": "O que conversámos",
+         "resumo": "A sessão", "resumo_em": "em resumo.", "revisao": "Próximo passo"}
 TRATAMENTO = {
-    "tu": {"trouxe": "O que trouxeste para a sessão", "decidir": "O que querias decidir", "onde": "Onde estás",
+    "tu": {**COMUM, "trouxe": "O que trouxeste para a sessão", "decidir": "O que querias decidir", "onde": "Onde estás",
            "custa": "O que isto te custa:", "parar": "O que deixas de fazer, para já",
            "trazer": "Antes da próxima revisão, traz", "ir": "Para ires", "rec": "Recomendado para ti",
            "porque": "Porquê para ti:"},
-    "voces": {"trouxe": "O que trouxeram para a sessão", "decidir": "O que queriam decidir", "onde": "Onde estão",
+    "voces": {**COMUM, "trouxe": "O que trouxeram para a sessão", "decidir": "O que queriam decidir", "onde": "Onde estão",
               "custa": "O que isto vos custa:", "parar": "O que deixam de fazer, para já",
               "trazer": "Antes da próxima revisão, tragam", "ir": "Para irem", "rec": "Recomendado para vocês",
               "porque": "Porquê para vocês:"},
 }
+# Tom informativo, de relatório: para vários sócios, sem frases de conversa.
+TRATAMENTO["informativo"] = {**TRATAMENTO["voces"], "vimos": "Constatação:", "custa": "Impacto:",
+                             "onde": "Situação", "onde_em": "actual.", "conversa": "Pontos abordados",
+                             "resumo": "Resumo", "resumo_em": "da sessão.", "revisao": "Revisão",
+                             "trazer": "Elementos a apresentar na revisão"}
 
 IMPRIMIR = r"""
 const { chromium } = require('playwright');
