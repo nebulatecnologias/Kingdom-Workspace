@@ -7,10 +7,10 @@ Segue a Tríade da Clareza da página O Conselheiro:
 
 | Página | Conteúdo |
 |---|---|
-| Capa | Cliente, negócio, data, horário, duração, formato, local e próxima revisão |
+| Capa | Cliente, negócio e a ficha da sessão: data, duração, formato, local e próxima revisão |
 | 01 Resumo | Contexto, o que o cliente trouxe, a decisão em causa, a conclusão principal, os pontos da conversa |
 | 02 Raio-X | Pressão em cada frente, gargalos, pontos cegos e oportunidades |
-| 03 Advising | (Opcional) a estrutura comercial desenhada: jornada do cliente com a oferta e o canal de vendas de cada fase. Depois: dor → solução → objectivo e meta → indicador; decisões; o que deixa de fazer; expectativas |
+| 03 Advising | (Opcional) a estrutura comercial desenhada em esboço a lápis: jornada do cliente com a oferta e o canal de vendas de cada fase. Depois: dor → solução → objectivo e meta → indicador; decisões; o que deixa de fazer; expectativas |
 | 04 Plano de acção | Prioridades com nível de urgência, acções, responsável, prazo e «concluído quando» |
 | Opcional | Os próximos 90 dias (calendário) e os indicadores, se houver `plano.calendario` ou `indicadores` |
 | Opcional | Para ires mais longe: add-ons, próximo passo e contactos, se houver `addons`. Sem `addons`, a revisão (próximo passo, o que trazer, contactos) fecha a página do Plano de acção |

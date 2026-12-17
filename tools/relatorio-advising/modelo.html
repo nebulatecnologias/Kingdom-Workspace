@@ -62,11 +62,10 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .capa h1 em { font-style: normal; color: #b5a291; }
 .capa-cliente { margin-top: 12mm; font-size: 17pt; line-height: 1.25; letter-spacing: -.02em; }
 .capa-cliente span { display: block; margin-top: 1.5mm; font-size: 11.5pt; letter-spacing: 0; color: #d8ccbf; }
-.capa-meta { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(237, 230, 220, .16); }
-.capa-meta div { padding: 5mm 4mm 0 0; }
-.capa-meta div.largo { grid-column: span 2; }
-.capa-meta dt { font-size: 7.5pt; color: #b5a291; }
-.capa-meta dd { margin-top: 1mm; font-size: 10.5pt; font-weight: 500; }
+.capa-meta { margin-top: auto; display: grid; grid-template-columns: 38mm 1fr; max-width: 150mm; border-bottom: 1px solid rgba(237, 230, 220, .16); }
+.capa-meta dt, .capa-meta dd { padding: 3.2mm 0; border-top: 1px solid rgba(237, 230, 220, .16); }
+.capa-meta dt { font-size: 8.5pt; color: #b5a291; padding-top: 3.6mm; }
+.capa-meta dd { font-size: 10.5pt; font-weight: 500; line-height: 1.4; }
 .capa-autor { margin-top: 11mm; display: flex; align-items: center; gap: 4mm; }
 .capa-autor img { width: 13mm; height: 13mm; border-radius: 50%; object-fit: cover; }
 .capa-autor b { display: block; font-weight: 500; font-size: 10.5pt; }
@@ -118,29 +117,18 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .fluxo-linha .meta { display: block; margin-top: 1mm; font-weight: 500; color: var(--texto); }
 .parar { margin-top: 9mm; }
 
-/* Advising: jornada do cliente */
-.jornada { margin-top: 8mm; display: grid; grid-template-columns: 21mm repeat(3, 1fr); gap: 3.5mm 4mm; }
-.j-rot { align-self: center; font-size: 8.3pt; font-weight: 500; line-height: 1.3; color: var(--texto-3); }
-.j-seta { grid-column: 2 / -1; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; align-items: center; height: 9mm; }
-.j-seta::before { content: ''; position: absolute; left: 0; right: 1mm; top: 50%; height: 1.2px; background: var(--escuro); }
-.j-seta::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); border-left: 2.6mm solid var(--escuro); border-top: 1.6mm solid transparent; border-bottom: 1.6mm solid transparent; }
-.j-n { position: relative; justify-self: center; display: grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; background: var(--escuro); color: var(--off-texto); font-size: 9pt; font-weight: 500; box-shadow: 0 0 0 1.6mm var(--off); }
-.j-n.primeiro { background: var(--laranja); color: var(--escuro); }
-.j-oferta { align-self: end; display: flex; flex-direction: column; padding: 4.5mm; border-radius: 4.5mm; }
-.j-oferta .rotulo { font-size: 7.6pt; }
-.j-oferta h3 { margin-top: 1.5mm; font-size: 11.5pt; line-height: 1.25; }
-.j-oferta p { margin-top: auto; padding-top: 3mm; font-size: 8.6pt; line-height: 1.4; }
-.j-oferta.d1 { min-height: 34mm; background: var(--doc); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-.j-oferta.d1 p { color: var(--texto-2); }
-.j-oferta.d2 { min-height: 44mm; background: linear-gradient(135deg, var(--cafe-claro), var(--cafe-escuro)); color: var(--off-texto); }
-.j-oferta.d3 { min-height: 54mm; background: var(--escuro); color: var(--off-texto); }
-.j-oferta.d2 .rotulo, .j-oferta.d3 .rotulo { color: #b5a291; }
-.j-oferta.d2 p, .j-oferta.d3 p { color: #d8ccbf; }
-.j-canal { position: relative; padding: 4mm 4.5mm; border-radius: 4.5mm; border: 1px dashed var(--linha-forte); }
-.j-canal::before { content: ''; position: absolute; left: 50%; top: -3.6mm; height: 3.6mm; border-left: 1px dashed var(--linha-forte); }
-.j-canal ul { list-style: none; display: grid; gap: 1.6mm; }
-.j-canal li { position: relative; padding-left: 4.2mm; font-size: 9.4pt; line-height: 1.35; font-weight: 500; }
-.j-canal li::before { content: ''; position: absolute; left: 0; top: 1.5mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--coffee); }
+/* Advising: jornada do cliente, em esboço a lápis */
+.esboco { position: relative; margin-top: 7mm; width: 176mm; }
+.esboco svg { position: absolute; inset: 0; overflow: visible; }
+.e-cel { position: absolute; padding: 3.6mm 4mm; }
+.e-rot { position: absolute; display: flex; align-items: center; font-size: 9pt; font-weight: 500; line-height: 1.3; color: var(--texto-2); }
+.e-n { position: absolute; display: grid; place-items: center; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm; font-size: 10.5pt; font-weight: 500; }
+.e-cel .rotulo { font-size: 7.6pt; }
+.e-cel h3 { margin-top: 1.2mm; font-size: 11.5pt; line-height: 1.25; }
+.e-cel p { margin-top: 2mm; font-size: 8.8pt; line-height: 1.4; color: var(--texto-2); }
+.e-cel ul { list-style: none; display: grid; gap: 1.6mm; }
+.e-cel li { position: relative; padding-left: 4mm; font-size: 9.6pt; line-height: 1.35; font-weight: 500; }
+.e-cel li::before { content: '–'; position: absolute; left: 0; color: var(--texto-3); }
 .j-legenda { margin-top: 5mm; font-size: 8.6pt; color: var(--texto-3); }
 
 /* Plano */
@@ -234,7 +222,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 <section class="pagina escuro capa">
   <div class="capa-topo">
     <img src="logo-offwhite.png" alt="O Conselheiro · Shelton Douglas">
-    <span class="capa-conf">{% if exemplo %}Exemplo ilustrativo{% else %}Confidencial · preparado para {{ cliente.nome }}{% endif %}</span>
+    {% if exemplo %}<span class="capa-conf">Exemplo ilustrativo</span>{% endif %}
   </div>
   <div class="capa-titulo">
     <p class="rotulo">Advising com O Conselheiro</p>
@@ -242,8 +230,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <p class="capa-cliente">{{ cliente.nome }}<span>{{ cliente.negocio }}</span></p>
   </div>
   <dl class="capa-meta">
-    {% for chave, nome, largo in [('data', 'Data da sessão', true), ('horario', 'Horário', false), ('duracao', 'Duração', false), ('formato', 'Formato', false), ('local', 'Local', true), ('revisao', 'Próxima revisão', false)] if sessao.get(chave) %}
-    <div{% if largo %} class="largo"{% endif %}><dt>{{ nome }}</dt><dd>{{ sessao[chave] }}</dd></div>
+    {% for chave, nome in [('data', 'Data da sessão'), ('horario', 'Horário'), ('duracao', 'Duração'), ('formato', 'Formato'), ('local', 'Local'), ('revisao', 'Próxima revisão')] if sessao.get(chave) %}
+    <dt>{{ nome }}</dt><dd>{{ sessao[chave] }}</dd>
     {% endfor %}
   </dl>
   <div class="capa-autor">
@@ -349,16 +337,28 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   {{ fase('03', 'Advising · Estrutura comercial') }}
   <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
   <p class="entrada">{{ jornada.leitura }}</p>
-  <div class="jornada">
-    <div class="j-rot">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</div>
-    <div class="j-seta">{% for e in jornada.etapas %}<span class="j-n{{ ' primeiro' if loop.first }}">{{ loop.index }}</span>{% endfor %}</div>
-    <div class="j-rot">Ofertas</div>
+  {% set n = jornada.etapas | length %}
+  {% set W, L, YS, T, HO, HC = 176, 30, 6, 15, 46, 30 %}
+  {% set C = (W - L) / n %}
+  <div class="esboco" style="height: {{ T + HO + HC + 2 }}mm">
+    <svg viewBox="0 0 {{ W }} {{ T + HO + HC + 2 }}" width="{{ W }}mm" height="{{ T + HO + HC + 2 }}mm" aria-hidden="true">
+      <defs><filter id="grafite" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="7" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="0.45"/></filter></defs>
+      {{ seta(L + 1, YS, W - 1) }}
+      {% for i in range(n) %}
+      <circle cx="{{ L + C * (i + 0.5) }}" cy="{{ YS }}" r="4.2" fill="#EDE6DC"/>
+      {{ circulo(L + C * (i + 0.5), YS, 4, '#FF5E1E' if i == 0 else '#3d3632') }}
+      {% endfor %}
+      {% for y in [T, T + HO, T + HO + HC] %}{{ traco(L, y, W, y) }}{% endfor %}
+      {% for i in range(n + 1) %}{{ traco(L + C * i, T, L + C * i, T + HO + HC) }}{% endfor %}
+    </svg>
+    <div class="e-rot" style="left: 0; top: {{ YS - 4 }}mm; width: {{ L - 3 }}mm; height: 8mm;">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</div>
+    <div class="e-rot" style="left: 0; top: {{ T }}mm; width: {{ L - 3 }}mm; height: {{ HO }}mm;">Ofertas</div>
+    <div class="e-rot" style="left: 0; top: {{ T + HO }}mm; width: {{ L - 3 }}mm; height: {{ HC }}mm;">Canal de vendas</div>
     {% for e in jornada.etapas %}
-    <div class="j-oferta d{{ loop.index }}"><span class="rotulo">{{ e.get("fase", "Fase " ~ loop.index) }}</span><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
-    {% endfor %}
-    <div class="j-rot">Canal de vendas</div>
-    {% for e in jornada.etapas %}
-    <div class="j-canal"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    {% set x = L + C * loop.index0 %}
+    <span class="e-n" style="left: {{ x + C / 2 }}mm; top: {{ YS }}mm;">{{ loop.index }}</span>
+    <div class="e-cel" style="left: {{ x }}mm; top: {{ T }}mm; width: {{ C }}mm; height: {{ HO }}mm;"><span class="rotulo">{{ e.get("fase", "Fase " ~ loop.index) }}</span><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
+    <div class="e-cel" style="left: {{ x }}mm; top: {{ T + HO }}mm; width: {{ C }}mm; height: {{ HC }}mm;"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
     {% endfor %}
   </div>
   {% if jornada.get("legenda") %}<p class="j-legenda">{{ jornada.legenda }}</p>{% endif %}

@@ -7,11 +7,14 @@ Lê os dados do cliente (ver exemplo.json), preenche modelo.html e imprime o PDF
 Chromium do Playwright. Avisa se o texto de alguma página não couber.
 """
 import json
+import math
+import random
 import subprocess
 import sys
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
 
 AQUI = Path(__file__).resolve().parent
 
@@ -45,6 +48,59 @@ const { chromium } = require('playwright');
 """
 
 
+# ── Traços a lápis para o esboço da jornada (SVG em mm, sempre iguais para o mesmo desenho) ──
+GRAFITE = "#3d3632"
+LAPIS = '<path d="{d}" fill="none" stroke="#3d3632" stroke-width="{w}" stroke-opacity="{o}" stroke-linecap="round" stroke-linejoin="round" filter="url(#grafite)"/>'
+PASSAGENS = ((0.36, 0.7), (0.22, 0.5), (0.16, 0.35))  # três passagens, como um traço feito à mão
+
+
+def _rng(*chaves):
+    return random.Random(hash(tuple(round(c, 2) for c in chaves)) & 0xFFFFFFFF)
+
+
+def traco(x1, y1, x2, y2, tremor=1.5):
+    """Linha a lápis: duas passagens ligeiramente tortas, com pontas que passam um pouco do canto."""
+    r = _rng(x1, y1, x2, y2)
+    comp = math.hypot(x2 - x1, y2 - y1) or 1
+    ux, uy = (x2 - x1) / comp, (y2 - y1) / comp
+    nx, ny = -uy, ux
+    saida = []
+    for largura, opac in PASSAGENS:
+        a0, a1 = r.uniform(-2.0, 0.6), r.uniform(-0.6, 2.2)  # recuos e excessos nas pontas
+        p0 = (x1 + ux * a0 + nx * r.uniform(-.7, .7), y1 + uy * a0 + ny * r.uniform(-.7, .7))
+        p3 = (x2 + ux * a1 + nx * r.uniform(-.7, .7), y2 + uy * a1 + ny * r.uniform(-.7, .7))
+        c = []
+        for t in (r.uniform(.25, .4), r.uniform(.6, .75)):
+            d = r.uniform(-tremor, tremor) * min(1, comp / 40)
+            c.append((p0[0] + (p3[0] - p0[0]) * t + nx * d, p0[1] + (p3[1] - p0[1]) * t + ny * d))
+        dd = "M{:.2f} {:.2f} C{:.2f} {:.2f} {:.2f} {:.2f} {:.2f} {:.2f}".format(*p0, *c[0], *c[1], *p3)
+        saida.append(LAPIS.format(d=dd, w=largura, o=opac))
+    return Markup("".join(saida))
+
+
+def circulo(cx, cy, raio, cor=GRAFITE):
+    """Círculo à mão: uma volta e um bocado, que não fecha certinho."""
+    r = _rng(cx, cy, raio)
+    inicio = r.uniform(0, 2 * math.pi)
+    pts = []
+    voltas = r.uniform(1.08, 1.18)
+    n = 28
+    for i in range(n + 1):
+        ang = inicio + 2 * math.pi * voltas * i / n
+        rr = raio * (1 + r.uniform(-.07, .07) + .08 * i / n)
+        pts.append((cx + rr * math.cos(ang) * 1.06, cy + rr * math.sin(ang)))
+    d = "M{:.2f} {:.2f}".format(*pts[0])
+    for i in range(1, len(pts) - 1):  # curvas suaves pelos pontos médios
+        mx, my = (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2
+        d += " Q{:.2f} {:.2f} {:.2f} {:.2f}".format(*pts[i], mx, my)
+    return Markup((LAPIS.format(d=d, w=0.38, o=0.8) + LAPIS.format(d=d, w=0.2, o=0.45)).replace(GRAFITE, cor))
+
+
+def seta(x1, y, x2):
+    """Seta a lápis da esquerda para a direita."""
+    return traco(x1, y, x2, y, tremor=0.9) + traco(x2 - 3.4, y - 2.1, x2 + .6, y) + traco(x2 - 3.4, y + 2.2, x2 + .6, y)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -58,6 +114,7 @@ def main():
     saida = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else dados_path.with_suffix(".pdf")
 
     env = Environment(loader=FileSystemLoader(AQUI), undefined=StrictUndefined, autoescape=True)
+    env.globals.update(traco=traco, circulo=circulo, seta=seta)
     html = env.get_template("modelo.html").render(**dados)
     html_path = AQUI / f".{saida.stem}.html"  # junto do modelo, para as imagens e a letra
     html_path.write_text(html, encoding="utf-8")
