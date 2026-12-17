@@ -139,14 +139,14 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .parar { margin-top: 9mm; }
 
 /* Advising: jornada do cliente, em esboço a lápis */
-.esboco { position: relative; margin-top: 7mm; width: 176mm; }
+.esboco { position: relative; margin-top: 11mm; margin-bottom: 4mm; width: 176mm; }
 .esboco svg { position: absolute; inset: 0; overflow: visible; }
 .e-cel { position: absolute; padding: 3.6mm 3.6mm; }
 .e-rot { position: absolute; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 15pt; font-weight: 500; line-height: 1; color: #3d3632; }
 .e-n { position: absolute; display: grid; place-items: center; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm; font-size: 10.5pt; font-weight: 500; }
 .e-cel .rotulo { font-size: 7.6pt; }
 .e-cel h3 { font-size: 11pt; line-height: 1.25; }
-.e-oferta { padding-top: 4.5mm; }
+.e-oferta { padding-top: 8mm; }
 .e-oferta p { margin-top: 1mm; }
 .e-n.primeiro { color: var(--laranja); }
 .e-titulo { position: absolute; text-align: center; font-family: 'Caveat', cursive; font-size: 30pt; font-weight: 500; line-height: 1; color: #3d3632; transform: rotate(-1.2deg); }
@@ -360,7 +360,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {% macro decisoes_parar() -%}
 <div class="bloco{{ ' duas' if advising.decisoes }}">
   {% if advising.decisoes %}<div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
-  <div class="cartao-cafe"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  <div class="{{ 'cartao-cafe' if advising.decisoes else 'cartao' }}"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
 </div>
 {%- endmacro %}
 {% macro expectativas() -%}
@@ -378,7 +378,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
   <p class="entrada">{{ jornada.leitura }}</p>
   {% set n = jornada.etapas | length %}
-  {% set W, L, X0, YN, LINHA, FIM = 176, 19, 29, 20, 60, 92 %}
+  {% set W, L, X0, YN, LINHA, FIM = 176, 19, 29, 24, 74, 112 %}
   {% set C = (W - X0) / n %}
   <div class="esboco" style="height: {{ FIM + 2 }}mm">
     <svg viewBox="0 0 {{ W }} {{ FIM + 2 }}" width="{{ W }}mm" height="{{ FIM + 2 }}mm" aria-hidden="true">
