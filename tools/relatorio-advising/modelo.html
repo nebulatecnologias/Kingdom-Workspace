@@ -28,6 +28,7 @@ p, li { text-wrap: pretty; }
 .cabeca-marca img { width: 9mm; height: 9mm; }
 .rodape { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--texto-3); }
 .rodape b { font-weight: 500; color: var(--texto-2); }
+.rodape .pag { color: var(--texto); }
 
 /* Títulos de fase */
 .fase { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 2mm; }
@@ -48,6 +49,11 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .cartao-cafe { border-radius: 5mm; padding: 5mm 6mm; background: linear-gradient(135deg, var(--cafe-claro), var(--cafe-escuro)); color: var(--off-texto); }
 .cartao-cafe .rotulo { color: #d8ccbf; }
 .rotulo { font-size: 8pt; font-weight: 500; color: var(--texto-3); letter-spacing: .01em; }
+
+/* Cartões em esboço: o fundo e o contorno a lápis são desenhados por esbocar() */
+.esbocado { position: relative; isolation: isolate; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+.esbocado > .e-fundo, .esbocado > .e-contorno { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.esbocado > .e-contorno { overflow: visible; }
 
 /* Capa */
 .capa { padding: 20mm 18mm; display: flex; flex-direction: column; }
@@ -220,7 +226,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 </style>
 </head>
 <body>
-{% set ns = namespace(p=1) %}
+{% set ns = namespace(p=0) %}
 {% set urgencias = {'urgente': ('Urgente', 3), 'alta': ('Alta', 2), 'media': ('Média', 1), 'baixa': ('Baixa', 0)} %}
 
 {# ───────────────────────── Capa ───────────────────────── #}
@@ -241,7 +247,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   </dl>
   <div class="capa-autor">
     <img src="shelton-rosto.jpg" alt="">
-    <div><b>Shelton Douglas</b><span>O Conselheiro · Conselheiro de empresas e mentor de empreendedores</span></div>
+    <div><b>Shelton Douglas</b><span>O Conselheiro</span></div>
   </div>
 </section>
 
@@ -252,12 +258,13 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 </div>
 {%- endmacro %}
 {% macro rodape(p) -%}
-<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{% if sessao.get("data") %}{{ sessao.get("data_curta", sessao.data) }} · {% endif %}página {{ p }}</span></div>
+<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{% if sessao.get("data") %}{{ sessao.get("data_curta", sessao.data) }} · {% endif %}<b class="pag">Página {{ p }} de {{ total }}</b></span></div>
 {%- endmacro %}
 {% macro fase(n, nome) -%}
 <p class="fase"><span class="fase-n">{{ n }}</span><span class="fase-nome">{{ nome }}</span></p>
 {%- endmacro %}
 {% set jornada = advising.get("jornada") %}
+{% set total = 4 + (1 if jornada else 0) + (1 if (indicadores or plano.get("calendario")) else 0) + (1 if addons else 0) %}
 
 {# ───────────────────────── 01 Resumo ───────────────────────── #}
 <section class="pagina">
@@ -511,5 +518,68 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 </section>
 {% endif %}
 
+
+<svg width="0" height="0" style="position: absolute"><defs><filter id="grafite-cartao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.63" numOctaves="2" seed="3" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="1.7"/></filter></defs></svg>
+<script>
+// Desenha cada cartão como um esboço a lápis: fundo com cantos à mão e contorno em várias passagens.
+window.esbocar = function () {
+  const MM = 96 / 25.4, NS = 'http://www.w3.org/2000/svg';
+  let semente = 11;
+  const r = () => { semente = (semente * 16807) % 2147483647; return (semente - 1) / 2147483646; };
+  const u = (a, b) => a + (b - a) * r();
+  const cartoes = '.cartao, .cartao-cafe, .gargalo, .fluxo-linha, .prio, .prio-lado, .addon, .fecho-caixa';
+  const pt = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  function curva(a, b, bojo) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], c = Math.hypot(dx, dy) || 1, nx = -dy / c, ny = dx / c;
+    const d1 = u(-bojo, bojo), d2 = u(-bojo, bojo);
+    return [[a[0] + dx * .33 + nx * d1, a[1] + dy * .33 + ny * d1], [a[0] + dx * .67 + nx * d2, a[1] + dy * .67 + ny * d2], b];
+  }
+  document.querySelectorAll(cartoes).forEach((el) => {
+    const w = el.offsetWidth, h = el.offsetHeight, cs = getComputedStyle(el);
+    const lado = el.classList.contains('prio-lado');
+    const j = 1.1 * MM * (lado ? .4 : 1);
+    const cantos = [[u(-j, j * .4), u(-j, j * .4)], [w + u(-j * .4, j), u(-j, j * .4)], [w + u(-j * .4, j), h + u(-j * .4, j)], [u(-j, j * .4), h + u(-j * .4, j)]];
+    const bojo = (len) => Math.min(1.6 * MM, len * .012 + .4 * MM) * (lado ? .3 : 1);
+    // Fundo: a mesma cor do cartão, recortada pela forma à mão
+    let d = 'M' + pt(cantos[0]);
+    for (let i = 0; i < 4; i++) {
+      const a = cantos[i], b = cantos[(i + 1) % 4];
+      const [c1, c2, p] = curva(a, b, bojo(Math.hypot(b[0] - a[0], b[1] - a[1])));
+      d += ' C' + pt(c1) + ' ' + pt(c2) + ' ' + pt(p);
+    }
+    const fundo = document.createElement('div');
+    fundo.className = 'e-fundo';
+    fundo.style.backgroundColor = cs.backgroundColor;
+    fundo.style.backgroundImage = cs.backgroundImage;
+    fundo.style.clipPath = "path('" + d + " Z')";
+    el.classList.add('esbocado');
+    el.prepend(fundo);
+    if (lado) return;
+    // Contorno: cada lado em três passagens, com pontas que passam do canto
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'e-contorno');
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    const escuro = el.matches('.cartao-cafe, .addon, .fecho-caixa');
+    const cor = escuro ? '#2a1d16' : '#3d3632';
+    for (let i = 0; i < 4; i++) {
+      const a = cantos[i], b = cantos[(i + 1) % 4];
+      const dx = b[0] - a[0], dy = b[1] - a[1], c = Math.hypot(dx, dy), ux = dx / c, uy = dy / c;
+      [[1.4, .7], [.85, .5], [.6, .35]].forEach(([lw, op]) => {
+        const e0 = u(-1.8, .5) * MM, e1 = u(-.5, 1.8) * MM, q = .5 * MM;
+        const p0 = [a[0] - ux * e0 + u(-q, q), a[1] - uy * e0 + u(-q, q)];
+        const p1 = [b[0] + ux * e1 + u(-q, q), b[1] + uy * e1 + u(-q, q)];
+        const [c1, c2, p] = curva(p0, p1, bojo(c));
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', 'M' + pt(p0) + ' C' + pt(c1) + ' ' + pt(c2) + ' ' + pt(p));
+        path.setAttribute('fill', 'none'); path.setAttribute('stroke', cor);
+        path.setAttribute('stroke-width', lw); path.setAttribute('stroke-opacity', op);
+        path.setAttribute('stroke-linecap', 'round'); path.setAttribute('filter', 'url(#grafite-cartao)');
+        svg.appendChild(path);
+      });
+    }
+    el.prepend(svg);
+  });
+};
+</script>
 </body>
 </html>

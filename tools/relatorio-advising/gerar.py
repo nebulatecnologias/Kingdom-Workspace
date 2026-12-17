@@ -38,8 +38,9 @@ const { chromium } = require('playwright');
   const p = await b.newPage();
   await p.goto('file://' + html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => window.esbocar && window.esbocar());
   const cheias = await p.evaluate(() => [...document.querySelectorAll('.pagina:not(.capa)')]
-    .map((s, i) => [i + 2, s.scrollHeight - s.clientHeight])
+    .map((s, i) => [i + 1, s.scrollHeight - s.clientHeight])
     .filter(([, d]) => d > 1));
   for (const [n, d] of cheias) console.log(`AVISO: a página ${n} passa ${d}px do limite; encurte o texto.`);
   await p.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true });

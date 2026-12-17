@@ -43,3 +43,6 @@ Regras do conteúdo:
   «Recomendado para ti»; o campo `porque` explica a escolha.
 
 Os ficheiros dos clientes (`clientes/`) não entram no repositório: são confidenciais.
+
+Aspecto: as páginas a seguir à capa são numeradas («Página 1 de N»). Os cartões e a jornada são
+desenhados como um esboço a lápis: a função `esbocar()` do modelo corre no Chromium antes de imprimir.
