@@ -175,6 +175,13 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .prio.urg-media .prio-lado, .prio.urg-baixa .prio-lado { background: var(--coffee); }
 .prio.urg-media .urg, .prio.urg-baixa .urg { color: #e8dfd4; }
 .prio-quando { display: block; margin-top: 1.2mm; font-size: 7.8pt; color: #b5a291; }
+/* Prioridades sozinhas na página: mais ar entre elas */
+.prioridades.amplas { margin-top: 10mm; gap: 10mm; }
+.prioridades.amplas .prio-lado { padding: 10mm 6mm; }
+.prioridades.amplas .prio-corpo { padding: 10mm 9mm; }
+.prioridades.amplas .prio-corpo h3 { font-size: 12pt; }
+.prioridades.amplas .accoes { margin-top: 5mm; gap: 3.8mm; }
+.prioridades.amplas .accoes li { font-size: 10pt; }
 /* Revisão (quando não há página de add-ons) */
 .revisao { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1.15fr; gap: 6mm; }
 .revisao strong { display: block; margin-top: 1mm; font-size: 15pt; line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
@@ -425,7 +432,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   {{ fase('04', 'Plano de acção') }}
   <h2>{{ plano.get("titulo", "Por onde começar,") }} <em>{{ plano.get("titulo_em", "e em que ordem.") }}</em></h2>
   <p class="entrada">{{ plano.leitura }}</p>
-  <div class="prioridades">
+  <div class="prioridades{{ ' amplas' if not addons and not trazer }}">
     {% for p in plano.prioridades %}
     {% set u = urgencias.get(p.get("urgencia")) %}
     <div class="prio{% if u %} urg-{{ p.urgencia }}{% endif %}">
