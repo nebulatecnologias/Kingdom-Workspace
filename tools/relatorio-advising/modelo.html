@@ -358,8 +358,8 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 </section>
 
 {% macro decisoes_parar() -%}
-<div class="bloco duas">
-  <div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>
+<div class="bloco{{ ' duas' if advising.decisoes }}">
+  {% if advising.decisoes %}<div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
   <div class="cartao-cafe"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
 </div>
 {%- endmacro %}
