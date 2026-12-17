@@ -120,11 +120,13 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 /* Advising: jornada do cliente, em esboço a lápis */
 .esboco { position: relative; margin-top: 7mm; width: 176mm; }
 .esboco svg { position: absolute; inset: 0; overflow: visible; }
-.e-cel { position: absolute; padding: 3.6mm 4mm; }
+.e-cel { position: absolute; padding: 3.6mm 3.6mm; }
 .e-rot { position: absolute; display: flex; align-items: center; font-size: 9pt; font-weight: 500; line-height: 1.3; color: var(--texto-2); }
 .e-n { position: absolute; display: grid; place-items: center; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm; font-size: 10.5pt; font-weight: 500; }
 .e-cel .rotulo { font-size: 7.6pt; }
-.e-cel h3 { margin-top: 1.2mm; font-size: 11.5pt; line-height: 1.25; }
+.e-cel h3 { font-size: 11pt; line-height: 1.25; }
+.e-oferta { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 2mm; }
+.e-titulo { position: absolute; font-size: 11pt; font-weight: 500; letter-spacing: -.01em; color: var(--texto); }
 .e-cel p { margin-top: 2mm; font-size: 8.8pt; line-height: 1.4; color: var(--texto-2); }
 .e-cel ul { list-style: none; display: grid; gap: 1.6mm; }
 .e-cel li { position: relative; padding-left: 4mm; font-size: 9.6pt; line-height: 1.35; font-weight: 500; }
@@ -338,28 +340,26 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
   <p class="entrada">{{ jornada.leitura }}</p>
   {% set n = jornada.etapas | length %}
-  {% set W, L, YS, T, HO, HC = 176, 30, 6, 15, 46, 30 %}
-  {% set C = (W - L) / n %}
-  <div class="esboco" style="height: {{ T + HO + HC + 2 }}mm">
-    <svg viewBox="0 0 {{ W }} {{ T + HO + HC + 2 }}" width="{{ W }}mm" height="{{ T + HO + HC + 2 }}mm" aria-hidden="true">
+  {% set W, L, X0, YN, LINHA, FIM = 176, 25, 38, 5, 50, 88 %}
+  {% set C = (W - X0) / n %}
+  <div class="esboco" style="height: {{ FIM + 12 }}mm">
+    <svg viewBox="0 0 {{ W }} {{ FIM + 12 }}" width="{{ W }}mm" height="{{ FIM + 12 }}mm" aria-hidden="true">
       <defs><filter id="grafite" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="7" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="0.45"/></filter></defs>
-      {{ seta(L + 1, YS, W - 1) }}
-      {% for i in range(n) %}
-      <circle cx="{{ L + C * (i + 0.5) }}" cy="{{ YS }}" r="4.2" fill="#EDE6DC"/>
-      {{ circulo(L + C * (i + 0.5), YS, 4, '#FF5E1E' if i == 0 else '#3d3632') }}
-      {% endfor %}
-      {% for y in [T, T + HO, T + HO + HC] %}{{ traco(L, y, W, y) }}{% endfor %}
-      {% for i in range(n + 1) %}{{ traco(L + C * i, T, L + C * i, T + HO + HC) }}{% endfor %}
+      {% for i in range(n) %}{{ circulo(X0 + C * (i + 0.5), YN, 4) }}{% endfor %}
+      {% for i in range(1, n) %}{{ traco(X0 + C * i, YN - 2, X0 + C * i, FIM) }}{% endfor %}
+      {{ traco(X0 - 3, LINHA, W, LINHA) }}
+      {{ tracejado(X0 - 2, LINHA - 2.2, W - 1) }}
+      {{ pessoa(L + 6, LINHA - 2.4) }}
     </svg>
-    <div class="e-rot" style="left: 0; top: {{ YS - 4 }}mm; width: {{ L - 3 }}mm; height: 8mm;">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</div>
-    <div class="e-rot" style="left: 0; top: {{ T }}mm; width: {{ L - 3 }}mm; height: {{ HO }}mm;">Ofertas</div>
-    <div class="e-rot" style="left: 0; top: {{ T + HO }}mm; width: {{ L - 3 }}mm; height: {{ HC }}mm;">Canal de vendas</div>
+    <div class="e-rot" style="left: 0; top: {{ LINHA - 20 }}mm; width: {{ L - 2 }}mm; height: 14mm;">Ofertas</div>
+    <div class="e-rot" style="left: 0; top: {{ LINHA }}mm; width: {{ L - 2 }}mm; height: {{ FIM - LINHA }}mm;">Canal de vendas</div>
     {% for e in jornada.etapas %}
-    {% set x = L + C * loop.index0 %}
-    <span class="e-n" style="left: {{ x + C / 2 }}mm; top: {{ YS }}mm;">{{ loop.index }}</span>
-    <div class="e-cel" style="left: {{ x }}mm; top: {{ T }}mm; width: {{ C }}mm; height: {{ HO }}mm;"><span class="rotulo">{{ e.get("fase", "Fase " ~ loop.index) }}</span><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
-    <div class="e-cel" style="left: {{ x }}mm; top: {{ T + HO }}mm; width: {{ C }}mm; height: {{ HC }}mm;"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    {% set x = X0 + C * loop.index0 %}
+    <span class="e-n" style="left: {{ x + C / 2 }}mm; top: {{ YN }}mm;">{{ loop.index }}</span>
+    <div class="e-cel e-oferta" style="left: {{ x }}mm; top: {{ YN + 6 }}mm; width: {{ C }}mm; height: {{ LINHA - YN - 9 }}mm;"><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
+    <div class="e-cel" style="left: {{ x }}mm; top: {{ LINHA + 1 }}mm; width: {{ C }}mm; height: {{ FIM - LINHA - 1 }}mm;"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
     {% endfor %}
+    <p class="e-titulo" style="left: {{ X0 }}mm; top: {{ FIM + 3 }}mm;">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</p>
   </div>
   {% if jornada.get("legenda") %}<p class="j-legenda">{{ jornada.legenda }}</p>{% endif %}
   {{ decisoes_parar() }}

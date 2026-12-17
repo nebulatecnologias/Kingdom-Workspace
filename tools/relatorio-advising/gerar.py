@@ -58,24 +58,25 @@ def _rng(*chaves):
     return random.Random(hash(tuple(round(c, 2) for c in chaves)) & 0xFFFFFFFF)
 
 
-def traco(x1, y1, x2, y2, tremor=1.5):
+def traco(x1, y1, x2, y2, tremor=1.5, cor=GRAFITE, passagens=PASSAGENS, excesso=1.0):
     """Linha a lápis: duas passagens ligeiramente tortas, com pontas que passam um pouco do canto."""
     r = _rng(x1, y1, x2, y2)
     comp = math.hypot(x2 - x1, y2 - y1) or 1
     ux, uy = (x2 - x1) / comp, (y2 - y1) / comp
     nx, ny = -uy, ux
     saida = []
-    for largura, opac in PASSAGENS:
-        a0, a1 = r.uniform(-2.0, 0.6), r.uniform(-0.6, 2.2)  # recuos e excessos nas pontas
-        p0 = (x1 + ux * a0 + nx * r.uniform(-.7, .7), y1 + uy * a0 + ny * r.uniform(-.7, .7))
-        p3 = (x2 + ux * a1 + nx * r.uniform(-.7, .7), y2 + uy * a1 + ny * r.uniform(-.7, .7))
+    for largura, opac in passagens:
+        a0, a1 = r.uniform(-2.0, 0.6) * excesso, r.uniform(-0.6, 2.2) * excesso  # recuos e excessos nas pontas
+        j = .7 * min(1, excesso * 2)
+        p0 = (x1 + ux * a0 + nx * r.uniform(-j, j), y1 + uy * a0 + ny * r.uniform(-j, j))
+        p3 = (x2 + ux * a1 + nx * r.uniform(-j, j), y2 + uy * a1 + ny * r.uniform(-j, j))
         c = []
         for t in (r.uniform(.25, .4), r.uniform(.6, .75)):
             d = r.uniform(-tremor, tremor) * min(1, comp / 40)
             c.append((p0[0] + (p3[0] - p0[0]) * t + nx * d, p0[1] + (p3[1] - p0[1]) * t + ny * d))
         dd = "M{:.2f} {:.2f} C{:.2f} {:.2f} {:.2f} {:.2f} {:.2f} {:.2f}".format(*p0, *c[0], *c[1], *p3)
         saida.append(LAPIS.format(d=dd, w=largura, o=opac))
-    return Markup("".join(saida))
+    return Markup("".join(saida).replace(GRAFITE, cor))
 
 
 def circulo(cx, cy, raio, cor=GRAFITE):
@@ -96,6 +97,27 @@ def circulo(cx, cy, raio, cor=GRAFITE):
     return Markup((LAPIS.format(d=d, w=0.38, o=0.8) + LAPIS.format(d=d, w=0.2, o=0.45)).replace(GRAFITE, cor))
 
 
+def tracejado(x1, y, x2, cor="#FF5E1E", traco_mm=2.8, espaco_mm=1.9):
+    """Caminho tracejado a lápis de cor, da esquerda para a direita."""
+    r = _rng(x1, y, x2)
+    saida, x = [], x1
+    while x < x2 - 1:
+        fim = min(x + traco_mm * r.uniform(.8, 1.2), x2)
+        dy = r.uniform(-.35, .35)
+        saida.append(traco(x, y + dy, fim, y + dy + r.uniform(-.2, .2), tremor=.25, cor=cor, passagens=((0.45, 0.9), (0.26, 0.5)), excesso=.12))
+        x = fim + espaco_mm * r.uniform(.8, 1.2)
+    return Markup("".join(saida))
+
+
+def pessoa(x, pes):
+    """Boneco de palitos, de pé, com os pés na altura `pes`."""
+    cabeca = pes - 13.5
+    t = dict(tremor=.15, excesso=.15)
+    return (circulo(x, cabeca, 2.3) + traco(x, cabeca + 2.4, x, pes - 5, **t)
+            + traco(x - 3, cabeca + 7.2, x, cabeca + 4.4, **t) + traco(x, cabeca + 4.4, x + 3, cabeca + 7.2, **t)
+            + traco(x - 2.6, pes, x, pes - 5, **t) + traco(x, pes - 5, x + 2.6, pes, **t))
+
+
 def seta(x1, y, x2):
     """Seta a lápis da esquerda para a direita."""
     return traco(x1, y, x2, y, tremor=0.9) + traco(x2 - 3.4, y - 2.1, x2 + .6, y) + traco(x2 - 3.4, y + 2.2, x2 + .6, y)
@@ -114,7 +136,7 @@ def main():
     saida = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else dados_path.with_suffix(".pdf")
 
     env = Environment(loader=FileSystemLoader(AQUI), undefined=StrictUndefined, autoescape=True)
-    env.globals.update(traco=traco, circulo=circulo, seta=seta)
+    env.globals.update(traco=traco, circulo=circulo, seta=seta, tracejado=tracejado, pessoa=pessoa)
     html = env.get_template("modelo.html").render(**dados)
     html_path = AQUI / f".{saida.stem}.html"  # junto do modelo, para as imagens e a letra
     html_path.write_text(html, encoding="utf-8")
