@@ -125,7 +125,10 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .e-n { position: absolute; display: grid; place-items: center; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm; font-size: 10.5pt; font-weight: 500; }
 .e-cel .rotulo { font-size: 7.6pt; }
 .e-cel h3 { font-size: 11pt; line-height: 1.25; }
-.e-oferta { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 2mm; }
+.e-oferta { padding-top: 2mm; }
+.e-oferta h3 { min-height: 3.75em; }
+.e-oferta p { margin-top: 1mm; }
+.e-n.primeiro { color: var(--laranja); }
 .e-titulo { position: absolute; font-size: 11pt; font-weight: 500; letter-spacing: -.01em; color: var(--texto); }
 .e-cel p { margin-top: 2mm; font-size: 8.8pt; line-height: 1.4; color: var(--texto-2); }
 .e-cel ul { list-style: none; display: grid; gap: 1.6mm; }
@@ -345,7 +348,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   <div class="esboco" style="height: {{ FIM + 12 }}mm">
     <svg viewBox="0 0 {{ W }} {{ FIM + 12 }}" width="{{ W }}mm" height="{{ FIM + 12 }}mm" aria-hidden="true">
       <defs><filter id="grafite" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="7" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="0.45"/></filter></defs>
-      {% for i in range(n) %}{{ circulo(X0 + C * (i + 0.5), YN, 4) }}{% endfor %}
+      {% for i in range(n) %}{{ circulo(X0 + C * (i + 0.5), YN, 4, '#FF5E1E' if i == 0 else '#3d3632') }}{% endfor %}
       {% for i in range(1, n) %}{{ traco(X0 + C * i, YN - 2, X0 + C * i, FIM) }}{% endfor %}
       {{ traco(X0 - 3, LINHA, W, LINHA) }}
       {{ tracejado(X0 - 2, LINHA - 2.2, W - 1) }}
@@ -355,7 +358,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <div class="e-rot" style="left: 0; top: {{ LINHA }}mm; width: {{ L - 2 }}mm; height: {{ FIM - LINHA }}mm;">Canal de vendas</div>
     {% for e in jornada.etapas %}
     {% set x = X0 + C * loop.index0 %}
-    <span class="e-n" style="left: {{ x + C / 2 }}mm; top: {{ YN }}mm;">{{ loop.index }}</span>
+    <span class="e-n{{ ' primeiro' if loop.first }}" style="left: {{ x + C / 2 }}mm; top: {{ YN }}mm;">{{ loop.index }}</span>
     <div class="e-cel e-oferta" style="left: {{ x }}mm; top: {{ YN + 6 }}mm; width: {{ C }}mm; height: {{ LINHA - YN - 9 }}mm;"><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
     <div class="e-cel" style="left: {{ x }}mm; top: {{ LINHA + 1 }}mm; width: {{ C }}mm; height: {{ FIM - LINHA - 1 }}mm;"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
     {% endfor %}
