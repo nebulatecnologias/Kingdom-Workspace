@@ -46,8 +46,14 @@ const { chromium } = require('playwright');
   await p.goto('file://' + html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => window.esbocar && window.esbocar());
+  // Conteúdo que passa da caixa da página, ou que entra na margem de baixo (onde está o rodapé)
   const cheias = await p.evaluate(() => [...document.querySelectorAll('.pagina:not(.capa)')]
-    .map((s, i) => [i + 1, s.scrollHeight - s.clientHeight])
+    .map((s, i) => {
+      const fundo = s.getBoundingClientRect().bottom - parseFloat(getComputedStyle(s).paddingBottom);
+      const filhos = [...s.querySelectorAll('.colunas *')].filter((e) => !e.closest('.e-contorno'));
+      const baixo = Math.max(0, ...filhos.map((e) => e.getBoundingClientRect().bottom - fundo));
+      return [i + 1, Math.round(Math.max(s.scrollHeight - s.clientHeight, baixo - 3))];
+    })
     .filter(([, d]) => d > 1));
   for (const [n, d] of cheias) console.log(`AVISO: a página ${n} passa ${d}px do limite; encurte o texto.`);
   await p.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true, scale: Number(escala || 1) });

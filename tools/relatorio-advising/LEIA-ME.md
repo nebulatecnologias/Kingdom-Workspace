@@ -53,5 +53,18 @@ Aspecto: as páginas a seguir à capa são numeradas («Página 1 de N»). Os ca
 desenhados como um esboço a lápis: a função `esbocar()` do modelo corre no Chromium antes de imprimir.
 
 Formato A3 em paisagem (42 × 29,7 cm): `python3 gerar.py clientes/cliente.json --a3` cria
-`clientes/cliente-a3.pdf`. Cada página interior abre em duas colunas (título e introdução à
-esquerda, o resto à direita); a página é desenhada a 1/1,25 e impressa com escala 1,25.
+`clientes/cliente-a3.pdf`. A página é desenhada a 1/1,25 e impressa com escala 1,25. Cada página
+interior tem uma faixa de cabeçalho (título à esquerda, introdução à direita) e um corpo em largura
+total que desce até ao rodapé, com uma grelha própria por página:
+
+- Resumo: pontos-chave lado a lado e pontos abordados em duas colunas. Se houver cartões de
+  objectivo ou conclusão, os pontos abordados passam para uma página própria.
+- Raio-X: frentes, pontos cegos e oportunidades à esquerda; gargalos à direita.
+- Jornada: o desenho em grande, com «O que deixam de fazer» e as expectativas ao lado.
+- Dor → solução: a tabela em largura total. Sem jornada, as decisões e as expectativas ganham uma
+  página própria.
+- Plano: as prioridades em colunas, da esquerda para a direita.
+
+A letra foi pensada para impressão: nada fica abaixo de 9 pt no modelo (11 pt no papel) e o texto
+corrido anda pelos 11–12 pt (14–15 pt no papel). O gerador avisa quando algum texto passa da página
+ou entra na margem do rodapé.
