@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Gera o Relatório de Advising d'O Conselheiro em PDF (A4).
+"""Gera o Relatório de Advising d'O Conselheiro em PDF (A4, ou A3 em paisagem com --a3).
 
-Uso:  python3 gerar.py dados.json [saida.pdf]
+Uso:  python3 gerar.py dados.json [saida.pdf] [--a3]
 
 Lê os dados do cliente (ver exemplo.json), preenche modelo.html e imprime o PDF com o
 Chromium do Playwright. Avisa se o texto de alguma página não couber.
@@ -40,7 +40,7 @@ TRATAMENTO["informativo"] = {**TRATAMENTO["voces"], "vimos": "Constatação:", "
 IMPRIMIR = r"""
 const { chromium } = require('playwright');
 (async () => {
-  const [html, pdf] = process.argv.slice(1);
+  const [html, pdf, escala] = process.argv.slice(1);
   const b = await chromium.launch();
   const p = await b.newPage();
   await p.goto('file://' + html, { waitUntil: 'load' });
@@ -50,7 +50,7 @@ const { chromium } = require('playwright');
     .map((s, i) => [i + 1, s.scrollHeight - s.clientHeight])
     .filter(([, d]) => d > 1));
   for (const [n, d] of cheias) console.log(`AVISO: a página ${n} passa ${d}px do limite; encurte o texto.`);
-  await p.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await p.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true, scale: Number(escala || 1) });
   await b.close();
 })();
 """
@@ -132,16 +132,19 @@ def seta(x1, y, x2):
 
 
 def main():
-    if len(sys.argv) < 2:
+    args = [a for a in sys.argv[1:] if a != "--a3"]
+    paisagem = "--a3" in sys.argv[1:]
+    if not args:
         sys.exit(__doc__)
-    dados_path = Path(sys.argv[1]).resolve()
+    dados_path = Path(args[0]).resolve()
     dados = json.loads(dados_path.read_text(encoding="utf-8"))
     dados.setdefault("exemplo", False)
     # Secções opcionais: sem add-ons não há página «mais longe» e a revisão fica no plano.
     for chave, vazio in (("addons", None), ("indicadores", None), ("recursos", []), ("trazer", [])):
         dados.setdefault(chave, vazio)
     dados["t"] = TRATAMENTO[dados.get("tratamento", "tu")]
-    saida = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else dados_path.with_suffix(".pdf")
+    dados["paisagem"] = paisagem
+    saida = Path(args[1]).resolve() if len(args) > 1 else dados_path.with_name(dados_path.stem + ("-a3" if paisagem else "") + ".pdf")
 
     env = Environment(loader=FileSystemLoader(AQUI), undefined=StrictUndefined, autoescape=True)
     env.globals.update(traco=traco, circulo=circulo, seta=seta, tracejado=tracejado, pessoa=pessoa)
@@ -149,7 +152,7 @@ def main():
     html_path = AQUI / f".{saida.stem}.html"  # junto do modelo, para as imagens e a letra
     html_path.write_text(html, encoding="utf-8")
     try:
-        subprocess.run(["node", "-e", IMPRIMIR, str(html_path), str(saida)], check=True)
+        subprocess.run(["node", "-e", IMPRIMIR, str(html_path), str(saida), "1.25" if paisagem else "1"], check=True)
     finally:
         html_path.unlink(missing_ok=True)
     print(f"PDF: {saida}")

@@ -6,7 +6,7 @@
 <style>
 @font-face { font-family: 'Google Sans'; src: url('letra/google-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
 @font-face { font-family: 'Caveat'; src: url('letra/caveat-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
-@page { size: A4; margin: 0; }
+@page { size: {{ '420mm 297mm' if paisagem else 'A4' }}; margin: 0; }
 :root {
   --off: #EDE6DC; --off-texto: #F3EEE6; --laranja: #FF5E1E; --coffee: #49372D; --escuro: #2D1E17;
   --cafe-claro: #5b463a; --cafe-escuro: #3a2b23; --doc: #F4EFE8;
@@ -78,6 +78,33 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .capa-autor b { display: block; font-weight: 500; font-size: 10.5pt; }
 .capa-autor span { font-size: 8.5pt; color: #b5a291; }
 
+/* Paisagem A3 (420 × 297 mm): a página é desenhada a 1/1,25 e impressa com escala 1,25,
+   para a letra crescer na mesma proporção que o papel. */
+.paisagem .pagina { width: 336mm; height: 237.4mm; padding: 14mm 20mm 18mm; }
+.paisagem .rodape { left: 20mm; right: 20mm; bottom: 8mm; }
+.paisagem .colunas { display: grid; grid-template-columns: 100mm 1fr; column-gap: 14mm; align-items: start; }
+.paisagem .col-a { padding-top: 2mm; }
+.paisagem .col-a h2 { font-size: 25pt; }
+.paisagem .col-a .entrada { font-size: 10.5pt; }
+.paisagem .col-b > .bloco:first-child, .paisagem .col-b > .prioridades:first-child { margin-top: 0; }
+.paisagem .col-b > .fluxo:first-child { margin-top: 0; }
+.paisagem .capa { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 20mm; padding: 18mm 20mm; }
+.paisagem .capa-topo { grid-column: 1 / -1; }
+.paisagem .capa-titulo { grid-column: 1; grid-row: 2; align-self: center; margin-top: 0; }
+.paisagem .capa h1 { font-size: 50pt; }
+.paisagem .capa-cliente { font-size: 17pt; }
+.paisagem .capa-meta { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; max-width: none; }
+.paisagem .capa-autor { grid-column: 1; grid-row: 3; margin-top: 0; }
+.paisagem .capa::before { width: 190mm; height: 190mm; right: -70mm; bottom: -85mm; }
+.paisagem .contracapa { display: flex; }
+.paisagem .prioridades.amplas { gap: 5mm; }
+.paisagem .prioridades.amplas .prio-lado { padding: 6mm 5mm; }
+.paisagem .prioridades.amplas .prio-corpo { padding: 6mm 8mm; }
+.paisagem .prioridades.amplas .accoes { margin-top: 3.5mm; gap: 2.8mm; }
+.paisagem .cc-contactos { left: 20mm; right: 20mm; bottom: 16mm; }
+.paisagem .cc-centro img { width: 38mm; height: 38mm; }
+.paisagem .cc-nome { margin-top: 8mm; }
+
 /* Contra-capa */
 .contracapa { page-break-after: auto; break-after: auto; margin-bottom: 0; justify-content: center; align-items: center; text-align: center; }
 .contracapa::before { content: none; }
@@ -140,6 +167,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 
 /* Advising: jornada do cliente, em esboço a lápis */
 .esboco { position: relative; margin-top: 11mm; margin-bottom: 4mm; width: 176mm; }
+.paisagem .esboco { width: 174mm; margin-top: 2mm; }
 .esboco svg { position: absolute; inset: 0; overflow: visible; }
 .e-cel { position: absolute; padding: 3.6mm 3.6mm; }
 .e-rot { position: absolute; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 15pt; font-weight: 500; line-height: 1; color: #3d3632; }
@@ -246,8 +274,12 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 .assinatura span { font-size: 8.3pt; color: #b5a291; }
 </style>
 </head>
-<body>
+<body{% if paisagem %} class="paisagem"{% endif %}>
 {% set ns = namespace(p=0) %}
+{# Em paisagem (A3), cada página interior abre em duas colunas: à esquerda o título e a introdução, à direita o resto. #}
+{% macro abre() %}{% if paisagem %}<div class="colunas"><div class="col-a">{% endif %}{% endmacro %}
+{% macro quebra() %}{% if paisagem %}</div><div class="col-b">{% endif %}{% endmacro %}
+{% macro fecha() %}{% if paisagem %}</div></div>{% endif %}{% endmacro %}
 {% set urgencias = {'urgente': ('Urgente', 3), 'alta': ('Alta', 2), 'media': ('Média', 1), 'baixa': ('Baixa', 0)} %}
 
 {# ───────────────────────── Capa ───────────────────────── #}
@@ -290,6 +322,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {# ───────────────────────── 01 Resumo ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ abre() }}
   {{ fase('01', 'Resumo') }}
   <h2>{{ t.resumo }} <em>{{ t.resumo_em }}</em>{% if exemplo %}<span class="nota-ilustr">Exemplo ilustrativo</span>{% endif %}</h2>
   <p class="entrada">{{ resumo.contexto }}</p>
@@ -308,6 +341,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   {% if resumo.get("pontos_chave") %}
   <ul class="pontos-chave">{% for x in resumo.pontos_chave %}<li><span class="n">{{ loop.index }}</span>{{ x }}</li>{% endfor %}</ul>
   {% endif %}
+  {{ quebra() }}
   <div class="bloco">
     <h3>{{ t.conversa }}</h3>
     <ol class="pontos">
@@ -316,12 +350,14 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% endfor %}
     </ol>
   </div>
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
 {# ───────────────────────── 02 Raio-X ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ abre() }}
   {{ fase('02', 'Raio-X · Diagnóstico') }}
   <h2>{{ t.onde }} <em>{{ t.onde_em }}</em></h2>
   <p class="entrada">{{ raiox.leitura }}</p>
@@ -334,6 +370,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     </div>
     {% endfor %}
   </div>
+  {{ quebra() }}
   <div class="bloco">
     <h3>Gargalos encontrados</h3>
     <div class="gargalos">
@@ -354,6 +391,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <div class="cartao"><h4>Pontos cegos</h4><ul class="lista">{% for x in raiox.pontos_cegos %}<li>{{ x }}</li>{% endfor %}</ul></div>
     <div class="cartao-cafe"><h4>Oportunidades</h4><ul class="lista">{% for x in raiox.oportunidades %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
@@ -374,11 +412,13 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {% if jornada %}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ abre() }}
   {{ fase('03', 'Advising · Estrutura comercial') }}
   <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
   <p class="entrada">{{ jornada.leitura }}</p>
+  {{ quebra() }}
   {% set n = jornada.etapas | length %}
-  {% set W, L, X0, YN, LINHA, FIM = 176, 19, 29, 24, 74, 112 %}
+  {% set W, L, X0, YN, LINHA, FIM = (174 if paisagem else 176), 19, 29, 24, 72, 104 %}
   {% set C = (W - X0) / n %}
   <div class="esboco" style="height: {{ FIM + 2 }}mm">
     <svg viewBox="0 0 {{ W }} {{ FIM + 2 }}" width="{{ W }}mm" height="{{ FIM + 2 }}mm" aria-hidden="true">
@@ -401,6 +441,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
   </div>
   {% if jornada.get("legenda") %}<p class="j-legenda">{{ jornada.legenda }}</p>{% endif %}
   {{ decisoes_parar() }}
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 {% endif %}
@@ -408,9 +449,11 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {# ───────────────────────── 03 Advising: dor → solução ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ abre() }}
   {{ fase('03', 'Advising · Aconselhamento') }}
   <h2>O que precisa <em>de ser feito.</em></h2>
   <p class="entrada">{{ advising.leitura }}</p>
+  {{ quebra() }}
   <div class="fluxo">
     <div class="fluxo-cab"><span>Dor identificada</span><span>Solução recomendada</span><span>Objectivo e meta</span><span>Indicador</span></div>
     {% for s in advising.solucoes %}
@@ -423,15 +466,18 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     {% endfor %}
   </div>
   {% if jornada %}{{ expectativas() }}{% else %}{{ decisoes_parar() }}{% endif %}
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
 {# ───────────────────────── 04 Plano de acção ───────────────────────── #}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ abre() }}
   {{ fase('04', 'Plano de acção') }}
   <h2>{{ plano.get("titulo", "Por onde começar,") }} <em>{{ plano.get("titulo_em", "e em que ordem.") }}</em></h2>
   <p class="entrada">{{ plano.leitura }}</p>
+  {{ quebra() }}
   <div class="prioridades{{ ' amplas' if not addons and not trazer }}">
     {% for p in plano.prioridades %}
     {% set u = urgencias.get(p.get("urgencia")) %}
@@ -472,6 +518,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     </div>
   </div>
   {% endif %}
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 
@@ -479,6 +526,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {% if indicadores or plano.get("calendario") %}
 <section class="pagina">
   {{ cabeca('claro') }}
+  {{ abre() }}
   <h2>Os próximos 90 dias, <em>e como medir.</em></h2>
   {% if plano.get("calendario") %}
   <div class="gantt" style="margin-top: 5mm;">
@@ -490,6 +538,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     </div>
   </div>
   {% endif %}
+  {{ quebra() }}
   {% if indicadores %}
   <div class="bloco">
     <h3>Como saber se está a funcionar</h3>
@@ -510,6 +559,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
     <div class="cartao-cafe"><h4>{{ t.trazer }}</h4><ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul></div>
   </div>
   {% endif %}
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 {% endif %}
@@ -518,8 +568,10 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
 {% if addons %}
 <section class="pagina escuro">
   {{ cabeca('escuro') }}
+  {{ abre() }}
   <h2>{{ t.ir }} <em>mais longe.</em></h2>
   <p class="entrada">{{ addons.leitura }}</p>
+  {{ quebra() }}
   <div class="addons">
     {% for a in addons.lista %}
     <div class="addon {{ 'recomendado' if a.recomendado }}">
@@ -543,6 +595,7 @@ h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
       {% for c in fecho.contactos %}<p>{{ c }}</p>{% endfor %}
     </div>
   </div>
+  {{ fecha() }}
   {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
 </section>
 {% endif %}

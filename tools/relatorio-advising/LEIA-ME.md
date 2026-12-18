@@ -51,3 +51,7 @@ Os ficheiros dos clientes (`clientes/`) não entram no repositório: são confid
 
 Aspecto: as páginas a seguir à capa são numeradas («Página 1 de N»). Os cartões e a jornada são
 desenhados como um esboço a lápis: a função `esbocar()` do modelo corre no Chromium antes de imprimir.
+
+Formato A3 em paisagem (42 × 29,7 cm): `python3 gerar.py clientes/cliente.json --a3` cria
+`clientes/cliente-a3.pdf`. Cada página interior abre em duas colunas (título e introdução à
+esquerda, o resto à direita); a página é desenhada a 1/1,25 e impressa com escala 1,25.
