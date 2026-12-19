@@ -1143,7 +1143,7 @@ a.pcol-t:hover { color: var(--violeta); }
 .grafico-rot { font-size: .875rem; font-weight: 500; color: var(--luz); }
 .grafico-num { margin-top: 12px; font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -.04em; font-weight: 500; color: var(--indigo); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .grafico-desc { margin-top: 10px; max-width: 34ch; line-height: 1.45; color: var(--cinza); }
-.grafico-chip { justify-self: start; align-self: start; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: #FFF0EA; color: var(--laranja-texto); font-size: .9375rem; font-weight: 500; }
+.grafico-chip { justify-self: start; align-self: start; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: #E7F6EC; color: #15803D; font-size: .9375rem; font-weight: 500; }
 .grafico-fonte { margin-top: 20px; font-size: .8125rem; color: var(--cinza); }
 .grafico-linha svg { width: 100%; height: clamp(180px, 20vw, 240px); overflow: visible; }
 .grafico-linha figcaption { display: flex; justify-content: space-between; margin-top: 8px; font-size: .8125rem; color: var(--cinza); }

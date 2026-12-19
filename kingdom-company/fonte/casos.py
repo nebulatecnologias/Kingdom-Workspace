@@ -245,10 +245,10 @@ def grafico(g):
         return f'''<li class="grafico grafico-largo">{cab}{chip}
         <figure class="grafico-linha">
           <svg viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="{E(g["descricao"])}">
-            <defs><linearGradient id="g-linha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF521A" stop-opacity=".32"/><stop offset="1" stop-color="#FF521A" stop-opacity="0"/></linearGradient></defs>
+            <defs><linearGradient id="g-linha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".32"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs>
             <path d="M0 112 L300 112" stroke="#ECEAF4" stroke-width="1" vector-effect="non-scaling-stroke"/>
             <path d="{linha} L300 112 L0 112 Z" fill="url(#g-linha)"/>
-            <path d="{linha}" fill="none" stroke="#FF521A" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <path d="{linha}" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
           </svg>
           <figcaption><span>{E(g["inicio"])}</span><span>{E(g["fim"])}</span></figcaption>
         </figure>{fonte}</li>'''
