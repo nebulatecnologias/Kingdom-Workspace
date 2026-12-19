@@ -252,15 +252,9 @@ def grafico(g):
           </svg>
           <figcaption><span>{E(g["inicio"])}</span><span>{E(g["fim"])}</span></figcaption>
         </figure>{fonte}</li>'''
-    if t == 'passos':
-        return f'<li class="grafico">{cab}<ol class="grafico-passos">{"".join(f"<li>{E(p)}</li>" for p in g["passos"])}</ol></li>'
-    if t == 'funil':
-        et = ''.join(f'<div><span>{E(a)}</span><b>{E(b)}</b><i style="--v:{v}%"></i></div>' for a, b, v in g['etapas'])
-        canais = ''.join(f'<span>{E(x)}</span>' for x in g.get('canais', []))
-        return f'''<li class="grafico">{cab}<div class="grafico-funil" role="img" aria-label="{E(g["descricao"])}">{et}</div>{f'<p class="grafico-canais">{canais}</p>' if canais else ''}</li>'''
-    if t == 'barras':
-        bs = ''.join(f'''<div{' class="destaque-barra"' if r else ''} style="--v:{v}"><i>{f'<em>{E(r)}</em>' if r else ''}</i><span>{E(n)}</span></div>''' for n, v, r in g['barras'])
-        return f'<li class="grafico">{cab}<div class="grafico-barras" role="img" aria-label="{E(g["descricao"])}">{bs}</div></li>'
+    if t in ('passos', 'funil', 'barras'):
+        # Só o número e o texto: os detalhes (passos, barras, canais) ficam fora do cartão.
+        return f'<li class="grafico grafico-simples">{cab}</li>'
     raise ValueError(f'gráfico desconhecido: {t}')
 
 
