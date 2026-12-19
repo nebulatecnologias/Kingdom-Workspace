@@ -424,6 +424,9 @@
   }
   document.querySelectorAll('[data-imprimir]').forEach((b) => b.addEventListener('click', () => { if (window.kcEvento) window.kcEvento('descarregar_material', { material: location.pathname }); window.print(); }));
 
+  // Vídeos em ciclo: parados para quem prefere menos movimento
+  if (calmo) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+
   // Casos: galeria em carrossel (como o das notícias na página inicial)
   document.querySelectorAll('[data-galeria]').forEach((gal) => {
     const itens = [...gal.querySelectorAll('.galeria-item')];
