@@ -427,6 +427,21 @@
   // Vídeos em ciclo: parados para quem prefere menos movimento
   if (calmo) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 
+  // Casos: faixas de fotografias que trocam a imagem principal
+  document.querySelectorAll('[data-faixas]').forEach((lista) => {
+    const img = lista.parentElement.querySelector('[data-faixa-alvo]');
+    if (!img) return;
+    const botoes = [...lista.querySelectorAll('button')];
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      botoes.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      const troca = () => { img.srcset = b.dataset.srcset; img.src = b.dataset.src; img.alt = b.dataset.alt; };
+      if (calmo) { troca(); return; }
+      img.classList.add('troca');
+      setTimeout(() => { img.onload = () => img.classList.remove('troca'); troca(); if (img.complete) img.classList.remove('troca'); }, 200);
+    }));
+  });
+
   // Casos: galeria em carrossel (como o das notícias na página inicial)
   document.querySelectorAll('[data-galeria]').forEach((gal) => {
     const itens = [...gal.querySelectorAll('.galeria-item')];
