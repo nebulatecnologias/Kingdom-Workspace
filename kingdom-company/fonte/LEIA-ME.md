@@ -48,25 +48,38 @@ No Google Analytics, marque `generate_lead` como evento-chave (conversão).
 
 Os dados vêm da ficha preenchida no documento «Casos de clientes · Kingdom Company» (https://claude.ai/artifact/W6gb5bXbthJYdfaZ5F75sV), com um separador por serviço.
 
-1. Criar a pasta `fonte/casos/<slug>/` com o logótipo do cliente (versão normal, a cores; SVG ou PNG) e pelo menos 6 imagens do projeto, com nomes que digam o que mostram.
-2. Acrescentar o caso a `fonte/casos.json`:
+1. Criar a pasta `fonte/casos/<slug>/` com as imagens originais do projecto (5 ou 6, com nomes que digam o que mostram), o logótipo se houver, e o vídeo (MP4 H.264 sem som) com uma imagem de capa.
+2. Acrescentar o caso a `fonte/casos.json` (o caso O Despertar serve de exemplo completo):
 
 ```json
 {
  "slug": "nome-do-cliente",
- "servico": ["desenvolvimento-editorial", "modelos-de-propostas-tecnicas"],
+ "servico": ["assessoria", "sales-performance"],
  "autorizado": true,
- "cliente": "Nome do Cliente", "mostrar_nome": true, "descricao_anonima": "empresa de construção em Maputo",
- "setor": "Construção", "cidade": "Maputo",
- "cores": ["#0F4C5C", "#E9C46A"], "logo": "logo.svg",
- "titulo": "Frase com o resultado", "resumo": "Duas frases sobre o caso.",
- "desafio": "O que estava mal antes.", "fizemos": ["Entregável 1", "Entregável 2"], "duracao": "6 semanas",
- "resultados": [["2", "concursos ganhos em 6 meses"]],
- "frase": "Frase do cliente (opcional)", "autor": "Nome, cargo",
- "imagens": [["capa.jpg", "Legenda que descreve a imagem"]]
+ "cliente": "Nome do Cliente", "realizacao": "Quem organizou (opcional)",
+ "sector": "Eventos", "cidade": "Maputo", "pais": "Moçambique", "ano": "2026",
+ "chamada": "Título da secção na página do serviço",
+ "titulo": "Frase com o resultado", "resumo": "Duas frases sobre o caso (só na página do caso).",
+ "selo": ["+35 %", "média de vendas diárias"],
+ "resultados": [["< 24 h", "para montar a estrutura comercial"]],
+ "desafio": ["Parágrafo"], "fizemos": ["Parágrafo"], "frentes": [["Nome", "Texto"]], "fizemos_fim": ["Parágrafo"], "resultado": ["Parágrafo"],
+ "graficos": {"linha": {}, "passos": {}, "funil": {}, "barras": {}},
+ "video": {"ficheiro": "equipa.mp4", "poster": "equipa.jpg", "numero": "1.294", "texto": "legenda", "descricao": "texto alternativo"},
+ "frase": "Frase do cliente, palavra por palavra", "autor": "Quem disse", "autor_info": "Onde disse",
+ "imagens": [["capa.jpg", "Texto alternativo", [x0, y0, x1, y1]]]
 }
 ```
 
-3. Correr os scripts pela ordem acima. O caso aparece em `/cases/<slug>`, na lista `/cases` e como banner na página do serviço; o link «Cases» do menu passa a levar a `/cases`.
+O terceiro valor de cada imagem é o recorte, em píxeis da imagem original. Use sempre a proporção 4:5 e enquadre as pessoas com o mesmo espaço à volta, para que todas as imagens do carrossel fiquem iguais. `logo`, `realizacao`, `video`, `graficos`, `frentes` e `frase` são opcionais.
 
-As imagens são convertidas para WebP (1600 e 800 px). Na galeria, só a imagem aberta e a seguinte são descarregadas em tamanho grande.
+3. Correr os scripts pela ordem acima. A página do serviço mostra só o carrossel do caso, com a etiqueta do `selo`, o título e o botão «Leia o caso». Os números, a narrativa, os gráficos, o vídeo e a frase ficam na página `/cases/<slug>`. O caso aparece também na lista `/cases`.
+
+As imagens são convertidas para WebP (1600 e 800 px).
+
+## Página de serviço no modelo novo
+
+Um serviço com `"modelo": 2` em `servicos.json` usa a ordem problema, solução, entregáveis e caso, sem «Como trabalhamos». Campos extra:
+
+- `abertura_img`: `[imagem 720, imagem 1080, texto alternativo]` para a abertura.
+- `entregaveis`: lista de `{"titulo", "descricao", "tipo"}`. A descrição diz o que o entregável significa para a empresa; o `tipo` é a etiqueta por baixo (Documento, Ferramenta, Equipa, Todos os dias…). Sem números.
+- `entrega_icones`: um ícone por entregável, pela mesma ordem.

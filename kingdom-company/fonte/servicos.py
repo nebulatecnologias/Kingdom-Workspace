@@ -32,7 +32,7 @@ FASES = [
     ('Proposição de soluções', 'Propomos a solução, o âmbito e o plano, por escrito.'),
     ('Implementação', 'Executamos e entregamos o que foi acordado.'),
     ('Avaliação de resultados', 'Medimos o resultado com indicadores.'),
-    ('Treinamento', 'Preparamos a sua equipa para usar o que entregámos.'),
+    ('Formação', 'Preparamos a sua equipa para usar o que entregámos.'),
     ('Acompanhamento', 'Acompanhamos a aplicação e os próximos passos.'),
 ]
 NUMERO = {4: 'Quatro', 5: 'Cinco', 6: 'Seis', 7: 'Sete'}
@@ -65,10 +65,12 @@ def pagina(s, todos):
         fases_x = 'O mesmo método em todos os serviços, com uma só equipa e indicadores para medir o progresso.'
     rels = ''.join(f'''<li><a href="/{r["area_slug"]}/{r["slug"]}"><span class="serv-rel-ico" aria-hidden="true"><svg><use href="#{ICONE[r["area_slug"]]}"/></svg></span><b>{E(r["nome"])}</b><span>{E(r["depois"])}</span><i>Ver o serviço {SETA}</i></a></li>''' for r in rel[:2])
     entrega_cls = 'seccao serv-entrega' + (' so-previa' if s['validar'] else '')
-    entrega_nota = '<p class="nota-previa">Entregáveis propostos, a confirmar pela direção antes de publicar.</p>' if s['validar'] else ''
+    entrega_nota = '<p class="nota-previa">Entregáveis propostos, a confirmar pela direcção antes de publicar.</p>' if s['validar'] else ''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": s['nome'], "description": s['oque'], "serviceType": s['area'],
           "areaServed": ["MZ"], "provider": {"@id": "https://www.kingdomcompany.co.za/#organizacao"},
           "url": f"https://www.kingdomcompany.co.za{url}"}
+    if s.get('modelo') == 2:
+        return url, pagina_v2(s, rels, entrega_cls, entrega_nota), ld
     main = f'''<main id="conteudo" class="pag-servico">
 
 <section class="abertura abertura-curta" aria-labelledby="t-servico">
@@ -172,6 +174,119 @@ def pagina(s, todos):
     return url, main, ld
 
 
+def pagina_v2(s, rels, entrega_cls, entrega_nota):
+    """Modelo novo da página de serviço: problema, solução, entregáveis e o carrossel do caso.
+    Sem «Como trabalhamos» e sem números do caso (esses ficam na página do caso)."""
+    urg_t, urg_x = s['urgencia']
+    dores = ''.join(f'<li>{E(d)}</li>' for d in s['dores'])
+    quem = ''.join(f'<li><p>{E(q)}</p></li>' for q in s['quem'])
+    icones = s.get('entrega_icones', [])
+    def item(k, e):
+        ico = icones[k] if k < len(icones) else 'i-documento'
+        if isinstance(e, dict):
+            tit, desc, tipo = e['titulo'], e.get('descricao', ''), e.get('tipo', '')
+        else:
+            tit, desc, tipo = e.rstrip('.'), '', ''
+        desc = f'<p>{E(desc)}</p>' if desc else ''
+        tipo = f'<span class="serv-entregas-tipo">{E(tipo)}</span>' if tipo else ''
+        return (f'<li><span class="serv-entregas-ico" aria-hidden="true"><svg><use href="#{ico}"/></svg></span>'
+                f'<div class="serv-entregas-texto"><h3>{E(tit)}</h3>{desc}</div>{tipo}</li>')
+    entrega = ''.join(item(k, e) for k, e in enumerate(s.get('entregaveis') or s['entrega']))
+    frase, _, resto = s['pitch'].partition('. ')
+    img = s.get('abertura_img')
+    media = f'''
+    <figure class="serv-abertura-media">
+      <img src="{img[0]}" srcset="{img[0]} 720w, {img[1]} 1080w" sizes="(max-width: 1023px) 92vw, 440px" width="1080" height="1920" alt="{E(img[2])}">
+    </figure>''' if img else ''
+    return f'''<main id="conteudo" class="pag-servico">
+
+<section class="abertura abertura-curta{' serv-abertura' if img else ''}" aria-labelledby="t-servico">
+  <div class="abertura-luz" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="moldura abertura-in{' serv-abertura-in' if img else ''}">
+    <div class="abertura-arte" aria-hidden="true"><img src="/assets/marca/globo-luz.svg" alt="" width="480" height="480"></div>
+    <div class="abertura-texto">
+      <nav class="migalhas" aria-label="Caminho"><a href="/#servicos">Serviços</a><span aria-hidden="true">/</span><a href="/{s["area_slug"]}">{E(s["area"])}</a></nav>
+      <h1 id="t-servico">{E(s["nome"])}</h1>
+      <p class="abertura-desc">{E(s["oque"])}</p>
+      <div class="acoes">
+        <a class="botao botao-acao" href="/pedido-de-cotacao?servico={s["slug"]}">Pedir cotação {SETA}</a>
+        <a class="botao botao-contorno-claro" href="/pedido-de-cotacao?tipo=avaliacao&amp;servico={s["slug"]}">Pedir avaliação inicial</a>
+      </div>
+    </div>{media}
+  </div>
+</section>
+
+<section class="seccao serv-problema" aria-labelledby="t-problema">
+  <div class="moldura">
+    <div class="serv-duas">
+      <div>
+        <p class="contexto">O problema que resolve</p>
+        <h2 id="t-problema">Reconhece alguma destas situações?</h2>
+        <p class="entrada">{E(s["problema"])}</p>
+      </div>
+      <ul class="serv-dores">{dores}</ul>
+    </div>
+    <div class="serv-quem-bloco">
+      <p class="contexto">Para quem é este serviço</p>
+      <h3 class="serv-sub">Feito para empresas num destes momentos</h3>
+      <ul class="serv-colunas">{quem}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="seccao marfim serv-solucao" aria-labelledby="t-proposta">
+  <div class="moldura">
+    <div class="serv-proposta-in">
+      <p class="contexto" id="t-proposta">A nossa solução</p>
+      <div>
+        <p class="serv-proposta-frase">{E(frase)}.</p>
+        <p class="serv-proposta-resto">{E(resto)}</p>
+      </div>
+    </div>
+    <div class="serv-antes-depois">
+      <div class="antes"><span>Antes</span><p>{E(s["antes"])}</p></div>
+      <div class="seta-ad" aria-hidden="true">{SETA}</div>
+      <div class="depois"><span>Depois</span><p>{E(s["depois"])}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="{entrega_cls}" aria-labelledby="t-entrega">
+  <div class="moldura">
+    <div class="cabeca">
+      <p class="contexto">O que fica consigo</p>
+      <h2 id="t-entrega">Entregáveis concretos da solução</h2>
+      <p class="entrada">Cada proposta é feita à medida: o âmbito final é acordado consigo depois da avaliação inicial.</p>
+      {entrega_nota}
+    </div>
+    <ol class="serv-entregas">{entrega}</ol>
+  </div>
+</section>
+
+{seccao_servico(s["area_slug"], s["slug"])}
+
+<section class="seccao serv-fecho" aria-labelledby="t-fecho">
+  <div class="moldura serv-duas">
+    <div>
+      <p class="contexto">O custo de esperar</p>
+      <h2 id="t-fecho">{E(urg_t)}</h2>
+      <p class="entrada">{E(urg_x)}</p>
+      <p class="serv-fecho-passo">Peça hoje a cotação ou a avaliação inicial e saiba por onde começar.</p>
+      <div class="acoes">
+        <a class="botao botao-acao" href="/pedido-de-cotacao?servico={s["slug"]}">Pedir cotação {SETA}</a>
+        <a class="ligacao" href="/contactos">Fale connosco {SETA}</a>
+      </div>
+    </div>
+    <div>
+      <p class="contexto">Serviços relacionados</p>
+      <ul class="serv-rel">{rels}</ul>
+    </div>
+  </div>
+</section>
+
+</main>'''
+
+
 def proposta(texto):
     frase, _, resto = texto.partition('. ')
     return f'''<section class="serv-proposta" aria-labelledby="t-proposta">
@@ -234,7 +349,7 @@ def pagina_area(a, todos):
     <div class="cabeca">
       <p class="contexto">Por onde começar</p>
       <h2 id="t-escolher">Reconhece alguma destas situações?</h2>
-      <p class="entrada">Encontre a frase que mais se parece com o dia a dia da sua empresa. Se tiver dúvidas, a avaliação inicial indica o serviço certo.</p>
+      <p class="entrada">Encontre a frase que mais se parece com o dia-a-dia da sua empresa. Se tiver dúvidas, a avaliação inicial indica o serviço certo.</p>
     </div>
     <ul class="area-escolher">{escolher}</ul>
   </div>
@@ -280,7 +395,7 @@ def pagina_cotacao(todos):
     passos = [
         ('Recebemos o seu pedido', 'Um consultor contacta-o pelo canal que escolher, para perceber melhor o desafio.'),
         ('Conversa de diagnóstico', 'Uma reunião para perceber o problema, o impacto e a prioridade, com quem decide.'),
-        ('Proposta à medida', 'Recebe por escrito o âmbito, os entregáveis, o prazo e o investimento, pago por marcos do projeto.'),
+        ('Proposta à medida', 'Recebe por escrito o âmbito, os entregáveis, o prazo e o investimento, pago por marcos do projecto.'),
     ]
     lista = ''.join(f'<li><span>{k:02d}</span><div><h3>{E(n)}</h3><p>{E(x)}</p></div></li>' for k, (n, x) in enumerate(passos, 1))
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": "Pedir cotação", "url": f"https://www.kingdomcompany.co.za{url}"}
@@ -314,11 +429,11 @@ def pagina_cotacao(todos):
       </div>
       <div class="cot-campo">
         <label for="c-fase">Em que fase está o negócio?</label>
-        <select id="c-fase" name="fase"><option value="">Escolha uma opção</option><option>Ideia ou projeto ainda por lançar</option><option>Empresa a começar, com menos de 2 anos</option><option>Empresa estabelecida</option><option>Empresa em expansão</option><option>Empresa a reestruturar ou a reposicionar-se</option></select>
+        <select id="c-fase" name="fase"><option value="">Escolha uma opção</option><option>Ideia ou projecto ainda por lançar</option><option>Empresa a começar, com menos de 2 anos</option><option>Empresa estabelecida</option><option>Empresa em expansão</option><option>Empresa a reestruturar ou a reposicionar-se</option></select>
       </div>
       <div class="cot-campo">
         <label for="c-desafio">O que quer resolver? <span class="cot-obrig" aria-hidden="true">*</span></label>
-        <textarea id="c-desafio" name="desafio" rows="5" required aria-describedby="c-desafio-ajuda c-desafio-erro" placeholder="Por exemplo: vamos concorrer a um concurso público em março e as nossas propostas técnicas perdem pontos."></textarea>
+        <textarea id="c-desafio" name="desafio" rows="5" required aria-describedby="c-desafio-ajuda c-desafio-erro" placeholder="Por exemplo: vamos concorrer a um concurso público em Março e as nossas propostas técnicas perdem pontos."></textarea>
         <p class="cot-ajuda" id="c-desafio-ajuda">Duas ou três frases chegam. Diga o que quer resolver e porquê agora.</p>
         <p class="cot-erro" id="c-desafio-erro" aria-live="polite"></p>
       </div>
@@ -336,7 +451,7 @@ def pagina_cotacao(todos):
         </div>
         <div class="cot-campo">
           <label for="c-cargo">Cargo</label>
-          <input id="c-cargo" name="cargo" type="text" autocomplete="organization-title" placeholder="Por exemplo: diretor-geral">
+          <input id="c-cargo" name="cargo" type="text" autocomplete="organization-title" placeholder="Por exemplo: director-geral">
         </div>
       </div>
       <div class="cot-campo">
@@ -413,7 +528,7 @@ def pagina_legal(slug, titulo, desc, data):
     <div class="abertura-texto">
       <h1 id="t-legal">{E(titulo)}</h1>
       <p class="abertura-desc">{E(desc)}</p>
-      <p class="legal-data">Última atualização: <time datetime="{data}">{data_pt(data)}</time></p>
+      <p class="legal-data">Última actualização: <time datetime="{data}">{data_pt(data)}</time></p>
     </div>
   </div>
 </section>
@@ -440,7 +555,7 @@ def pagina_legal(slug, titulo, desc, data):
 
 def data_pt(iso):
     a, m, d = iso.split('-')
-    meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+    meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
     return f'{int(d)} de {meses[int(m) - 1]} de {a}'
 
 

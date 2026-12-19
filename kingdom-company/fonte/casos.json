@@ -1,4 +1,226 @@
 {
  "nota": "Casos reais e autorizados. Cada caso tem as imagens e o logótipo em fonte/casos/<slug>/. Ver fonte/LEIA-ME.md.",
- "casos": []
+ "casos": [
+  {
+   "slug": "o-despertar",
+   "servico": [
+    "assessoria",
+    "sales-performance"
+   ],
+   "autorizado": true,
+   "cliente": "O Despertar, com Deive Leonardo",
+   "mostrar_nome": true,
+   "descricao_anonima": "evento em Maputo",
+   "realizacao": "Laços Eternos",
+   "sector": "Eventos",
+   "cidade": "Maputo",
+   "pais": "Moçambique",
+   "ano": "2026",
+   "chamada": "O Despertar: uma lista de leads transformada em vendas",
+   "titulo": "Uma estrutura comercial montada em menos de 24 horas para converter os leads de O Despertar.",
+   "resumo": "Em seis dias, a equipa abordou 1.294 leads por chamada e WhatsApp, e as vendas da última semana ficaram 35 % acima da média diária anterior.",
+   "selo": [
+    "+35 %",
+    "média de vendas diárias"
+   ],
+   "resultados": [
+    [
+     "< 24 h",
+     "para montar a estrutura comercial"
+    ],
+    [
+     "1.294",
+     "leads abordados pela equipa"
+    ],
+    [
+     "+35 %",
+     "na média de vendas diárias da última semana"
+    ]
+   ],
+   "desafio": [
+    "A organização de O Despertar tinha captado um número grande de leads, com tráfego pago, conteúdos orgânicos e contactos próprios. Faltava uma equipa treinada para a etapa mais importante do processo: transformar esses leads em vendas. Quando nos procuraram, o tempo até ao evento já era curto."
+   ],
+   "fizemos": [
+    "Aceitámos o desafio e, em menos de 24 horas, montámos a estrutura comercial de que o evento precisava. Começámos pelo diagnóstico do próprio processo comercial, identificámos as falhas e propusemos soluções.",
+    "Uma delas era a comunicação nos canais da realização. O público já desconfiava de eventos com figuras internacionais, depois de vários cancelamentos de eventos de artistas estrangeiros em Moçambique. Comunicar bem a realização do evento era, por isso, decisivo para atingir as metas. Avançámos em duas frentes:"
+   ],
+   "frentes": [
+    [
+     "Comunicação",
+     "Criámos uma estratégia de comunicação da realização do evento nas redes sociais próprias: no Instagram da Laços Eternos e no grupo oficial do evento. As interacções subiram e, com elas, o interesse do público."
+    ],
+    [
+     "Conversão",
+     "Com a comunicação em curso, a nossa equipa qualificou a lista de leads, escolheu as melhores oportunidades e fez as abordagens de venda por chamada e por mensagem de WhatsApp."
+    ]
+   ],
+   "fizemos_fim": [
+    "Nas primeiras 48 horas de vendas, identificámos os principais entraves ao fecho. Com essa inteligência comercial, orientámos a gestão do evento na estratégia de pricing para aquele período de vendas."
+   ],
+   "resultado": [
+    "As vendas atingiram o pico na última semana, com uma média diária 35 % acima do período antes da nossa intervenção. Em seis dias, a equipa abordou 1.294 leads, com uma taxa de conversão de 2,7 % nos bilhetes de valor mais alto do evento. Entregámos o projecto com sucesso."
+   ],
+   "graficos": [
+    {
+     "tipo": "linha",
+     "rotulo": "Comunicação da realização",
+     "numero": "1,46 M",
+     "texto": "visualizações no Instagram da Laços Eternos em 30 dias",
+     "chip": "+2.385 % face aos 30 dias anteriores",
+     "valores": [
+      0.01,
+      0.012,
+      0.01,
+      0.011,
+      0.012,
+      0.01,
+      0.012,
+      0.011,
+      0.012,
+      0.013,
+      0.012,
+      0.012,
+      0.015,
+      0.024,
+      0.016,
+      0.012,
+      0.012,
+      0.011,
+      0.012,
+      0.012,
+      0.011,
+      0.012,
+      0.013,
+      0.013,
+      0.02,
+      0.1,
+      1,
+      0.22,
+      0.03,
+      0.018
+     ],
+     "inicio": "9 nov",
+     "fim": "8 dez",
+     "fonte": "Fonte: painel do Instagram da Laços Eternos.",
+     "descricao": "Visualizações diárias de 9 de Novembro a 8 de Dezembro: quase planas durante quatro semanas e um pico muito alto no início de Dezembro, na semana do evento."
+    },
+    {
+     "tipo": "passos",
+     "rotulo": "Arranque",
+     "numero": "< 24 h",
+     "texto": "da primeira conversa à estrutura comercial pronta",
+     "passos": [
+      "Diagnóstico do processo comercial",
+      "Falhas identificadas e soluções propostas",
+      "Equipa pronta para abordar os leads"
+     ]
+    },
+    {
+     "tipo": "funil",
+     "rotulo": "Conversão",
+     "numero": "2,7 %",
+     "texto": "de conversão nos bilhetes de valor mais alto do evento",
+     "etapas": [
+      [
+       "Leads abordados",
+       "1.294",
+       100
+      ],
+      [
+       "Converteram",
+       "2,7 %",
+       2.7
+      ]
+     ],
+     "canais": [
+      "Chamadas",
+      "WhatsApp"
+     ],
+     "descricao": "Dos 1.294 leads abordados, 2,7 % converteram."
+    },
+    {
+     "tipo": "barras",
+     "rotulo": "Ritmo de vendas",
+     "numero": "+35 %",
+     "texto": "na média de vendas diárias na última semana, face ao período antes da intervenção",
+     "barras": [
+      [
+       "Antes",
+       0.74,
+       ""
+      ],
+      [
+       "Última semana",
+       1,
+       "+35 %"
+      ]
+     ],
+     "descricao": "Média de vendas diárias: a última semana ficou 35 % acima do período antes da intervenção."
+    }
+   ],
+   "video": {
+    "ficheiro": "equipa.mp4",
+    "poster": "equipa.jpg",
+    "numero": "1.294",
+    "texto": "leads abordados pela equipa comercial, por chamada e WhatsApp",
+    "descricao": "Vídeo sem som: a equipa comercial no alinhamento antes das abordagens de venda."
+   },
+   "frase": "Uma pausa pra dar um Glória a Deus por esta equipe de respeito, pelos conteúdos, gestão e cuidado com a comunicação deste projecto.",
+   "autor": "Realização de O Despertar",
+   "autor_info": "Laços Eternos, no Instagram",
+   "imagens": [
+    [
+     "publico.jpg",
+     "O público de O Despertar em adoração, de braços levantados, na sala do Centro Internacional de Conferências Joaquim Chissano.",
+     [
+      233,
+      450,
+      1333,
+      1825
+     ]
+    ],
+    [
+     "palco.jpg",
+     "Deive Leonardo no palco de O Despertar, de mãos juntas, com uma camisa de padrão africano.",
+     [
+      227,
+      640,
+      1107,
+      1740
+     ]
+    ],
+    [
+     "adoracao.jpg",
+     "Duas mulheres em oração durante O Despertar, uma delas de joelhos.",
+     [
+      60,
+      250,
+      1260,
+      1750
+     ]
+    ],
+    [
+     "chegada.jpg",
+     "Deive Leonardo à chegada a Maputo, com a bandeira de Moçambique e a equipa da realização vestida com padrões de capulana.",
+     [
+      60,
+      200,
+      1417,
+      1896
+     ]
+    ],
+    [
+     "imprensa.jpg",
+     "Deive Leonardo a falar com a imprensa, com microfones da Sucesso e da Limpopo TV.",
+     [
+      117,
+      150,
+      1217,
+      1525
+     ]
+    ]
+   ],
+   "nota_recorte": "O terceiro valor de cada imagem é o recorte [x0, y0, x1, y1] em píxeis do original, todos em 4:5 e com o assunto a ocupar uma área parecida."
+  }
+ ]
 }

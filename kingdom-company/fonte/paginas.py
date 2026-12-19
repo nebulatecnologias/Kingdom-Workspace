@@ -62,7 +62,7 @@ def pagina_parceiros():
     certs = ['Google', 'Anthropic', 'Semrush', 'Wix', 'Universidade Rock Content']
     tipos = [
         ('i-equipa', 'Indicar clientes', 'Conhece uma empresa que precisa de organizar-se, de se apresentar melhor ou de vender mais? Apresente-nos. Tratamos o contacto com o mesmo cuidado com que trataríamos um cliente seu.'),
-        ('i-foguete', 'Especialistas e fornecedores', 'Fotógrafos, realizadores, designers, programadores, consultores e outros profissionais que queiram trabalhar connosco em projetos de clientes.'),
+        ('i-foguete', 'Especialistas e fornecedores', 'Fotógrafos, realizadores, designers, programadores, consultores e outros profissionais que queiram trabalhar connosco em projectos de clientes.'),
         ('i-instituicao', 'Parcerias institucionais', 'Associações empresariais, câmaras de comércio, incubadoras e instituições que queiram levar formação, diagnóstico ou apoio aos seus membros.'),
     ]
     cartoes = ''.join(f'<li><span class="serv-rel-ico" aria-hidden="true"><svg><use href="#{i}"/></svg></span><h3>{E(t)}</h3><p>{E(x)}</p></li>' for i, t, x in tipos)
@@ -78,7 +78,7 @@ def pagina_parceiros():
     </div>
     <div class="parc-texto">
       <p class="entrada">A SDG (Pty) Ltd é um grupo de empresas de negócios, educação e tecnologia.</p>
-      <p>Através do grupo e de parceiros de negócios internacionais, reunimos uma base de conhecimento nacional e regional. Acompanhamos o que muda em cada setor e damos aos clientes acesso às tendências do seu mercado a tempo de decidir primeiro.</p>
+      <p>Através do grupo e de parceiros de negócios internacionais, reunimos uma base de conhecimento nacional e regional. Acompanhamos o que muda em cada sector e damos aos clientes acesso às tendências do seu mercado a tempo de decidir primeiro.</p>
     </div>
   </div>
 </section>
@@ -88,7 +88,7 @@ def pagina_parceiros():
     <div class="cabeca">
       <p class="contexto">Os nossos segmentos</p>
       <h2 id="t-segmentos">Formação para as pessoas, ao lado do trabalho com as empresas</h2>
-      <p class="entrada">Além da Kingdom Company, o grupo tem dois segmentos dedicados às pessoas, para dar direção, estrutura e método em todas as fases da jornada empreendedora.</p>
+      <p class="entrada">Além da Kingdom Company, o grupo tem dois segmentos dedicados às pessoas, para dar direcção, estrutura e método em todas as fases da jornada empreendedora.</p>
     </div>
     <ul class="area-servs parc-segmentos">
       <li><a href="https://academy.kingdomcompny.com" rel="noopener"><span class="area-serv-rot">Para quem está a começar</span><h3>Kingdom Academy</h3><p>Plataforma de educação online com cursos e livros de marketing, vendas e inteligência artificial, para aprender ao seu ritmo e dar os primeiros passos com método.</p><i>Visitar a Kingdom Academy {SETA}</i></a></li>

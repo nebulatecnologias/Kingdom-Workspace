@@ -1106,15 +1106,6 @@ a.pcol-t:hover { color: var(--violeta); }
 .serv-abertura .abertura-texto { max-width: 660px; }
 .serv-abertura-media { position: relative; z-index: 1; justify-self: end; width: min(100%, 440px); }
 .serv-abertura-media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: var(--raio); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .75); }
-.serv-abertura-painel { position: absolute; left: clamp(-72px, -5vw, -24px); bottom: 28px; width: min(300px, 82%); padding: 18px 22px 16px; border-radius: var(--raio); background: rgba(255, 255, 255, .97); color: var(--tinta); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
-.serv-abertura-painel > p { font-size: .8125rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--violeta); }
-.serv-abertura-painel dl { margin-top: 8px; }
-.serv-abertura-painel dl div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--linha-fria); }
-.serv-abertura-painel dt { font-size: 1.5rem; line-height: 1; font-weight: 500; letter-spacing: -.03em; color: var(--indigo); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.serv-abertura-painel dd { font-size: .9375rem; line-height: 1.35; color: var(--cinza); }
-.serv-abertura-painel a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 4px; font-size: .9375rem; font-weight: 500; color: var(--violeta); text-decoration: none; }
-.serv-abertura-painel a svg { width: 18px; height: 18px; transition: transform .25s var(--sai); }
-.serv-abertura-painel a:hover svg { transform: translateY(3px); }
 
 /* Problema, para quem e solução */
 .serv-quem-bloco { margin-top: clamp(64px, 8vw, 104px); }
@@ -1124,12 +1115,6 @@ a.pcol-t:hover { color: var(--violeta); }
 .serv-solucao .contexto::before { content: ""; position: absolute; top: 0; left: 0; width: 32px; height: 2px; background: linear-gradient(90deg, var(--luz), var(--laranja)); }
 
 /* Entregáveis em cartões */
-.serv-entregas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: ent; }
-.serv-entregas li { position: relative; display: flex; flex-direction: column; gap: 28px; min-height: 196px; padding: 24px; border-radius: var(--raio); background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); counter-increment: ent; }
-.serv-entregas li::after { content: counter(ent, decimal-leading-zero); position: absolute; top: 26px; right: 24px; font-size: .875rem; font-weight: 500; color: var(--claro-2); font-variant-numeric: tabular-nums; }
-.serv-entregas-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--realce); color: var(--indigo); }
-.serv-entregas-ico svg { width: 22px; height: 22px; }
-.serv-entregas p { margin-top: auto; font-size: 1.125rem; line-height: 1.4; font-weight: 500; color: var(--indigo); text-wrap: pretty; }
 
 /* Caso na página de serviço */
 .caso-corpo { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(48px, 6vw, 80px); }
@@ -1139,8 +1124,8 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-lado dd { margin-top: 4px; font-weight: 500; color: var(--indigo); }
 .caso-pilula { display: inline-block; margin-top: 2px; padding: 4px 12px; border-radius: 999px; background: var(--realce); color: var(--violeta); font-size: .9375rem; }
 .caso-texto { max-width: 68ch; }
-.caso-texto h3 { margin: 44px 0 14px; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; color: var(--indigo); }
-.caso-texto h3:first-child { margin-top: 0; }
+.caso-texto h2, .caso-texto h3 { margin: 44px 0 14px; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; color: var(--indigo); }
+.caso-texto h2:first-child, .caso-texto h3:first-child { margin-top: 0; }
 .caso-texto > p { font-size: 1.125rem; line-height: 1.65; color: var(--tinta); }
 .caso-texto > p + p { margin-top: 16px; }
 .caso-frentes { display: grid; gap: 12px; margin: 22px 0; counter-reset: fr; }
@@ -1190,7 +1175,6 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-citacao figcaption span { font-size: .9375rem; color: var(--claro-2); }
 
 @media (max-width: 1080px) {
-  .serv-entregas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .caso-graficos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grafico-largo { grid-template-columns: 1fr; }
   .grafico-largo .grafico-linha { grid-column: 1; grid-row: auto; margin-top: 24px; }
@@ -1199,18 +1183,13 @@ a.pcol-t:hover { color: var(--violeta); }
   .serv-abertura-in { grid-template-columns: 1fr; }
   .serv-abertura-media { justify-self: start; width: 100%; max-width: 560px; }
   .serv-abertura-media img { aspect-ratio: 4 / 3; object-position: 50% 58%; }
-  .serv-abertura-painel { position: relative; left: auto; bottom: auto; width: auto; margin: -56px 16px 0; }
 }
 @media (max-width: 860px) {
   .caso-corpo { grid-template-columns: 1fr; }
   .caso-lado dl { position: static; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
 }
 @media (max-width: 640px) {
-  .serv-entregas, .caso-graficos, .caso-vozes { grid-template-columns: 1fr; }
-  .serv-entregas li { flex-direction: row; align-items: center; gap: 16px; min-height: 0; padding: 18px 52px 18px 18px; }
-  .serv-entregas li::after { top: 50%; transform: translateY(-50%); right: 18px; }
-  .serv-entregas p { margin-top: 0; font-size: 1.0625rem; }
-  .serv-entregas-ico { flex: none; }
+  .caso-graficos, .caso-vozes { grid-template-columns: 1fr; }
   .grafico { padding: 24px 20px; }
   .caso-frentes li { padding: 16px 18px 16px 56px; }
   .caso-frentes li::before { left: 16px; top: 17px; }
@@ -1219,7 +1198,7 @@ a.pcol-t:hover { color: var(--violeta); }
 /* Caso: imagem principal com texto e faixas de fotografias */
 .caso-destaque { display: flex; gap: 12px; height: clamp(540px, 46vw, 680px); }
 .caso-destaque-principal { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--noite); color: var(--branco); --foco: var(--branco); }
-.caso-destaque-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; transition: opacity .35s ease; }
+.caso-destaque-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity .35s ease; }
 .caso-destaque-img.troca { opacity: 0; }
 .caso-destaque-principal::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 12, 31, 0) 20%, rgba(14, 12, 31, .55) 52%, rgba(14, 12, 31, .92) 100%), linear-gradient(90deg, rgba(14, 12, 31, .45), rgba(14, 12, 31, 0) 70%); }
 .caso-destaque-texto { position: absolute; left: 0; bottom: 0; display: grid; gap: 14px; max-width: 760px; padding: clamp(24px, 3.4vw, 40px); }
@@ -1257,4 +1236,56 @@ a.pcol-t:hover { color: var(--violeta); }
   .caso-faixas button::after { bottom: 8px; }
   .caso-vozes { grid-template-columns: 1fr; }
   .caso-video { min-height: 0; aspect-ratio: 4 / 5; }
+}
+
+.caso-destaque-botao { justify-self: start; margin-top: 6px; }
+.caso-destaque-principal.sem-texto::after { display: none; }
+
+/* Página do caso */
+.caso-pag-meta { margin-bottom: 14px; font-size: 1rem; font-weight: 500; color: var(--lavanda); }
+.caso-pag-abertura h1 { max-width: 24ch; }
+.caso-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 880px; margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.caso-kpis dt { font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -.04em; font-weight: 500; color: #FF8A5C; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.caso-kpis dd { margin-top: 10px; max-width: 24ch; line-height: 1.45; color: var(--claro-1); }
+.seccao.caso-pag-imagens > .moldura { padding-block: clamp(40px, 5vw, 64px) 0; }
+.caso-pag-imagens .caso-destaque { height: clamp(420px, 44vw, 640px); }
+.seccao.caso-pag-corpo > .moldura { padding-block: clamp(56px, 7vw, 96px); }
+.caso-pag-corpo .caso-corpo { margin-top: 0; }
+.caso-pag-numeros .caso-graficos-titulo { display: none; }
+
+/* Cartão de caso (/cases e outros casos): fotografia com o texto por cima */
+.caso-cartao-link { position: relative; display: flex; align-items: flex-end; min-height: 460px; height: 100%; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--noite); color: var(--branco); text-decoration: none; }
+.caso-cartao-link > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .7s var(--sai); }
+.caso-cartao-link::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 12, 31, 0) 25%, rgba(14, 12, 31, .9) 100%); }
+.caso-cartao-link:hover > img { transform: scale(1.03); }
+.caso-cartao-texto { display: grid; gap: 10px; padding: clamp(22px, 3vw, 32px); }
+.caso-cartao-titulo { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
+.caso-cartao-link .caso-destaque-ir { text-decoration: none; }
+.caso-cartao-link:hover .caso-destaque-ir { text-decoration: underline; }
+@media (max-width: 860px) {
+  .caso-kpis { grid-template-columns: 1fr; gap: 18px; }
+  .caso-pag-imagens .caso-destaque { height: auto; }
+  .caso-pag-imagens .caso-destaque-principal { min-height: 0; aspect-ratio: 4 / 5; }
+}
+
+/* Entregáveis: grelha com linhas finas, ícone, título, descrição e etiqueta */
+.serv-entregas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linha); }
+.serv-entregas li { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 28px 28px 32px; border-bottom: 1px solid var(--linha); }
+.serv-entregas li:not(:nth-child(4n+1)) { border-left: 1px solid var(--linha); }
+.serv-entregas-ico { display: block; width: 24px; height: 24px; margin-bottom: clamp(28px, 4vw, 56px); color: var(--indigo); }
+.serv-entregas-ico svg { width: 24px; height: 24px; }
+.serv-entregas-texto { display: grid; gap: 10px; }
+.serv-entregas h3 { font-size: 1.1875rem; line-height: 1.25; letter-spacing: -.015em; font-weight: 500; color: var(--indigo); text-wrap: balance; }
+.serv-entregas-texto p { font-size: 1rem; line-height: 1.55; color: var(--cinza); text-wrap: pretty; }
+.serv-entregas-tipo { align-self: stretch; margin-top: auto; padding: 9px 12px; border-radius: var(--raio-dentro); background: var(--realce); font-size: .875rem; font-weight: 500; line-height: 1.3; color: var(--indigo); }
+@media (max-width: 1080px) {
+  .serv-entregas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .serv-entregas li:not(:nth-child(4n+1)) { border-left: 0; }
+  .serv-entregas li:nth-child(2n) { border-left: 1px solid var(--linha); }
+}
+@media (max-width: 640px) {
+  .serv-entregas { grid-template-columns: 1fr; }
+  .serv-entregas li:nth-child(2n) { border-left: 0; }
+  .serv-entregas li { padding: 24px 0 28px; }
+  .serv-entregas-ico { margin-bottom: 8px; }
 }

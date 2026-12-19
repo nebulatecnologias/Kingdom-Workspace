@@ -7,7 +7,7 @@
    "nome": "Identidade Visual",
    "slug": "identidade-visual",
    "oque": "É um serviço de desenvolvimento estratégico e criativo da identidade visual de uma marca, que transforma o seu posicionamento, personalidade e valores em elementos visuais que orientam a forma como a empresa se apresenta e é reconhecida no mercado.",
-   "problema": "Resolve a dificuldade de empresas que não possuem uma identidade visual profissional, coerente e alinhada com o seu posicionamento, prejudicando a perceção de credibilidade, diferenciação e consistência da marca.",
+   "problema": "Resolve a dificuldade de empresas que não possuem uma identidade visual profissional, coerente e alinhada com o seu posicionamento, prejudicando a percepção de credibilidade, diferenciação e consistência da marca.",
    "dores": [
     "A empresa apresenta uma imagem amadora.",
     "O logótipo não representa a dimensão ou a qualidade do negócio.",
@@ -19,7 +19,7 @@
     "Empreendedores que estão a iniciar um negócio.",
     "Empresas que pretendem reposicionar ou modernizar a sua marca.",
     "Negócios em expansão que precisam de profissionalizar a sua comunicação.",
-    "Empresas cuja identidade visual já não corresponde ao seu posicionamento atual."
+    "Empresas cuja identidade visual já não corresponde ao seu posicionamento actual."
    ],
    "antes": "Uma empresa com uma apresentação visual pouco estruturada, inconsistente ou incapaz de comunicar adequadamente a sua identidade.",
    "depois": "Uma marca com identidade visual definida, coerente e profissional, preparada para se apresentar de forma consistente nos seus diferentes pontos de contacto.",
@@ -27,7 +27,7 @@
     "Desenvolvimento do conceito visual.",
     "Criação do logótipo.",
     "Definição da paleta cromática.",
-    "Seleção tipográfica.",
+    "Selecção tipográfica.",
     "Elementos gráficos complementares.",
     "Manual de identidade visual.",
     "Aplicações da marca em materiais selecionados."
@@ -76,7 +76,7 @@
     "Modelos editáveis para as próximas propostas."
    ],
    "validar": false,
-   "pitch": "Ajudamos empresas a apresentar propostas técnicas que respondem exatamente ao que o júri avalia. Construímos a proposta a partir do caderno de encargos e deixamos modelos prontos, para que a empresa concorra com mais qualidade e menos esforço em cada concurso.",
+   "pitch": "Ajudamos empresas a apresentar propostas técnicas que respondem exactamente ao que o júri avalia. Construímos a proposta a partir do caderno de encargos e deixamos modelos prontos, para que a empresa concorra com mais qualidade e menos esforço em cada concurso.",
    "urgencia": [
     "O próximo concurso não espera pela sua proposta.",
     "Cada concurso perdido na parte técnica é um contrato que podia ser seu."
@@ -92,35 +92,35 @@
    "area_slug": "desenvolvimento-editorial",
    "nome": "Perfis Corporativos",
    "slug": "perfis-corporativos",
-   "oque": "É um serviço de redação e paginação do perfil corporativo, o documento que apresenta a empresa (história, serviços, equipa, clientes e projetos) em reuniões, propostas, parcerias e candidaturas.",
+   "oque": "É um serviço de redacção e paginação do perfil corporativo, o documento que apresenta a empresa (história, serviços, equipa, clientes e projectos) em reuniões, propostas, parcerias e candidaturas.",
    "problema": "Resolve a dificuldade de empresas que não têm uma apresentação escrita à altura do que já entregam, perdendo credibilidade nos primeiros contactos com clientes, parceiros e financiadores.",
    "dores": [
-    "A empresa envia um PDF antigo, com informação desatualizada.",
-    "A apresentação não mostra a dimensão dos projetos e dos clientes que a empresa já tem.",
+    "A empresa envia um PDF antigo, com informação desactualizada.",
+    "A apresentação não mostra a dimensão dos projectos e dos clientes que a empresa já tem.",
     "Cada colaborador apresenta a empresa de forma diferente.",
     "Grandes clientes e instituições pedem um perfil, e o que existe não convence.",
     "Sempre que é preciso apresentar a empresa, alguém monta um documento de raiz."
    ],
    "quem": [
-    "Empresas com clientes e projetos realizados, mas sem um documento que os mostre.",
+    "Empresas com clientes e projectos realizados, mas sem um documento que os mostre.",
     "Empresas que se registam como fornecedoras de grandes empresas, instituições ou ONG.",
     "Empresas que vão a reuniões comerciais, parcerias ou candidaturas.",
     "Empresas que mudaram de serviços, de dimensão ou de marca."
    ],
    "antes": "Uma empresa que se apresenta com documentos improvisados, que não fazem justiça ao que já realizou.",
-   "depois": "Uma empresa que é levada a sério à primeira, com uma apresentação profissional, atualizada e fácil de adaptar a cada oportunidade.",
+   "depois": "Uma empresa que é levada a sério à primeira, com uma apresentação profissional, actualizada e fácil de adaptar a cada oportunidade.",
    "entrega": [
-    "Entrevista com a direção.",
-    "Redação e revisão dos textos.",
+    "Entrevista com a direcção.",
+    "Redacção e revisão dos textos.",
     "Paginação com a marca da empresa.",
-    "Portefólio de projetos e clientes.",
+    "Portefólio de projectos e clientes.",
     "Versões em PDF, PPTX e DOCX, prontas a enviar e a editar.",
     "Versão para impressão."
    ],
    "validar": false,
-   "pitch": "Ajudamos empresas a apresentar-se ao nível do que já entregam. Escrevemos e desenhamos o perfil corporativo que mostra a história, os serviços e os projetos da empresa, pronto a enviar a clientes, parceiros e financiadores.",
+   "pitch": "Ajudamos empresas a apresentar-se ao nível do que já entregam. Escrevemos e desenhamos o perfil corporativo que mostra a história, os serviços e os projectos da empresa, pronto a enviar a clientes, parceiros e financiadores.",
    "urgencia": [
-    "Cada perfil desatualizado apresenta uma empresa mais pequena do que a sua.",
+    "Cada perfil desactualizado apresenta uma empresa mais pequena do que a sua.",
     "Clientes e financiadores decidem muitas vezes só pelo documento que recebem."
    ],
    "rotulo": "A empresa apresentada em PDF, PPTX e DOCX",
@@ -134,11 +134,11 @@
    "area_slug": "consultoria-estrategica",
    "nome": "Plano de Negócios",
    "slug": "plano-de-negocios",
-   "oque": "É um serviço de elaboração do plano de negócios, que estrutura o modelo de negócio, o mercado, a concorrência e as projeções financeiras num documento que bancos, investidores e parceiros conseguem avaliar.",
+   "oque": "É um serviço de elaboração do plano de negócios, que estrutura o modelo de negócio, o mercado, a concorrência e as projecções financeiras num documento que bancos, investidores e parceiros conseguem avaliar.",
    "problema": "Resolve a dificuldade de empreendedores e empresas que precisam de financiamento ou de validar um investimento, mas não conseguem demonstrar, com números sólidos, que o negócio é viável.",
    "dores": [
     "O banco ou o investidor pede um plano e não sabe por onde começar.",
-    "As projeções financeiras não resistem às primeiras perguntas.",
+    "As projecções financeiras não resistem às primeiras perguntas.",
     "Não sabe quanto pedir, para quê, nem em quanto tempo consegue pagar.",
     "A ideia tem potencial, mas não é apresentada de forma convincente.",
     "Vai investir sem ter validado o mercado, os custos e o retorno."
@@ -150,19 +150,19 @@
     "Empresas que vão expandir, abrir uma nova unidade ou lançar uma linha de negócio.",
     "Candidatos a programas de financiamento com prazo de submissão."
    ],
-   "antes": "Uma ideia ou um projeto de expansão sem estrutura nem números que convençam quem financia.",
+   "antes": "Uma ideia ou um projecto de expansão sem estrutura nem números que convençam quem financia.",
    "depois": "Um plano de negócios sólido, com números que se defendem, pronto a apresentar a bancos e investidores e a orientar o crescimento.",
    "entrega": [
     "Análise do mercado e da concorrência.",
     "Modelo de negócio.",
-    "Projeções financeiras.",
+    "Projecções financeiras.",
     "Plano de negócios completo.",
     "Pitch deck para investidores.",
     "Modelo financeiro editável.",
     "Preparação para a reunião com bancos e investidores."
    ],
    "validar": false,
-   "pitch": "Ajudamos empreendedores e empresas a transformar uma ideia ou um projeto de expansão num plano de negócios sólido. Estruturamos o mercado, o modelo e os números para que chegue ao banco ou ao investidor preparado para responder a todas as perguntas.",
+   "pitch": "Ajudamos empreendedores e empresas a transformar uma ideia ou um projecto de expansão num plano de negócios sólido. Estruturamos o mercado, o modelo e os números para que chegue ao banco ou ao investidor preparado para responder a todas as perguntas.",
    "urgencia": [
     "Sem um plano sólido, a resposta do banco ou do investidor tende a ser não.",
     "Números que não resistem às primeiras perguntas fecham portas difíceis de voltar a abrir."
@@ -170,7 +170,7 @@
    "rotulo": "Para bancos, investidores e parceiros",
    "seo": [
     "Elaboração de Plano de Negócios em Maputo",
-    "Plano de negócios para bancos e investidores em Moçambique: mercado, modelo de negócio e projeções financeiras sólidas. Peça uma cotação à medida."
+    "Plano de negócios para bancos e investidores em Moçambique: mercado, modelo de negócio e projecções financeiras sólidas. Peça uma cotação à medida."
    ]
   },
   {
@@ -178,41 +178,41 @@
    "area_slug": "consultoria-estrategica",
    "nome": "Planeamento Estratégico",
    "slug": "planeamento-estrategico",
-   "oque": "É um serviço de consultoria que conduz a direção na definição das prioridades, metas e responsáveis para o ano, e transforma essas decisões num plano de ação que se consegue acompanhar.",
+   "oque": "É um serviço de consultoria que conduz a direcção na definição das prioridades, metas e responsáveis para o ano, e transforma essas decisões num plano de acção que se consegue acompanhar.",
    "problema": "Resolve a dificuldade de empresas que crescem ou mudam sem um rumo claro, em que a equipa trabalha muito mas sem prioridades, metas nem responsabilidades definidas.",
    "dores": [
     "A empresa trabalha muito, mas não sabe para onde vai.",
     "Tudo é urgente e nada avança.",
     "As metas ficam no papel e ninguém responde por elas.",
     "O dono passa o dia a apagar fogos em vez de dirigir.",
-    "Sócios e diretores puxam em direções diferentes."
+    "Sócios e directores puxam em direcções diferentes."
    ],
    "quem": [
     "Empresas em crescimento que perderam o foco.",
     "Empresas no início de um novo ano fiscal.",
     "Empresas com vendas ou resultados estagnados.",
-    "Empresas com novos sócios, nova direção ou uma mudança de estratégia."
+    "Empresas com novos sócios, nova direcção ou uma mudança de estratégia."
    ],
-   "antes": "Uma empresa que reage ao dia a dia, com uma equipa ocupada mas desalinhada.",
-   "depois": "Uma empresa com um rumo definido, metas claras, responsáveis por cada uma e uma direção que acompanha os resultados.",
+   "antes": "Uma empresa que reage ao dia-a-dia, com uma equipa ocupada mas desalinhada.",
+   "depois": "Uma empresa com um rumo definido, metas claras, responsáveis por cada uma e uma direcção que acompanha os resultados.",
    "entrega": [
-    "Diagnóstico da situação atual.",
-    "Sessões de trabalho com a direção.",
+    "Diagnóstico da situação actual.",
+    "Sessões de trabalho com a direcção.",
     "Prioridades e metas para o ano.",
-    "Plano de ação com responsáveis e prazos.",
+    "Plano de acção com responsáveis e prazos.",
     "Indicadores de acompanhamento.",
     "Reuniões de acompanhamento da execução."
    ],
    "validar": true,
-   "pitch": "Ajudamos a direção a definir para onde a empresa vai e como lá chegar. Transformamos as prioridades em metas, responsáveis e um plano de ação acompanhado, para que a equipa trabalhe na mesma direção e os resultados apareçam.",
+   "pitch": "Ajudamos a direcção a definir para onde a empresa vai e como lá chegar. Transformamos as prioridades em metas, responsáveis e um plano de acção acompanhado, para que a equipa trabalhe na mesma direcção e os resultados apareçam.",
    "urgencia": [
-    "Cada trimestre sem direção é um trimestre de esforço sem resultado.",
+    "Cada trimestre sem direcção é um trimestre de esforço sem resultado.",
     "Quanto mais tarde definir para onde vai, mais tempo e dinheiro ficam presos no que não dá resultado."
    ],
    "rotulo": "Prioridades, metas e responsáveis",
    "seo": [
     "Planeamento Estratégico Empresarial em Maputo",
-    "Planeamento estratégico para empresas em Moçambique: prioridades, metas, responsáveis e plano de ação acompanhado. Peça uma avaliação inicial."
+    "Planeamento estratégico para empresas em Moçambique: prioridades, metas, responsáveis e plano de acção acompanhado. Peça uma avaliação inicial."
    ]
   },
   {
@@ -220,7 +220,7 @@
    "area_slug": "consultoria-estrategica",
    "nome": "Advisory (Aconselhamento Empresarial)",
    "slug": "advisory",
-   "oque": "É um serviço de aconselhamento empresarial que apoia donos e diretores na análise de uma decisão importante, dos seus cenários e riscos, antes de avançar.",
+   "oque": "É um serviço de aconselhamento empresarial que apoia donos e directores na análise de uma decisão importante, dos seus cenários e riscos, antes de avançar.",
    "problema": "Resolve a dificuldade de quem tem de tomar decisões com grande impacto na empresa sem uma opinião independente e experiente com quem as discutir.",
    "dores": [
     "Decide sozinho, sem ninguém de confiança com quem discutir.",
@@ -232,7 +232,7 @@
    "quem": [
     "Donos e sócios perante um investimento importante.",
     "Empresas a escolher um novo sócio, parceiro ou mercado.",
-    "Diretores perante uma reestruturação, uma contratação-chave ou uma mudança de modelo de negócio."
+    "Directores perante uma reestruturação, uma contratação-chave ou uma mudança de modelo de negócio."
    ],
    "antes": "Uma decisão adiada ou tomada às cegas, com medo de errar.",
    "depois": "Uma decisão tomada com clareza e segurança, conhecendo os cenários, os riscos e o plano B.",
@@ -243,7 +243,7 @@
     "Sessões de acompanhamento da execução."
    ],
    "validar": true,
-   "pitch": "Ajudamos donos e diretores a tomar decisões importantes com mais clareza e menos risco. Analisamos consigo os cenários e as consequências, para que avance com segurança e com um plano para o que pode correr mal.",
+   "pitch": "Ajudamos donos e directores a tomar decisões importantes com mais clareza e menos risco. Analisamos consigo os cenários e as consequências, para que avance com segurança e com um plano para o que pode correr mal.",
    "urgencia": [
     "Uma decisão adiada também é uma decisão, e quase sempre a mais cara.",
     "Enquanto espera, as opções diminuem, e decidir à pressa aumenta o risco."
@@ -251,7 +251,7 @@
    "rotulo": "Aconselhamento empresarial para decisões importantes",
    "seo": [
     "Advisory e Aconselhamento Empresarial",
-    "Aconselhamento empresarial para donos e diretores em Moçambique: análise de cenários e decisões importantes com menos risco. Fale com um consultor."
+    "Aconselhamento empresarial para donos e directores em Moçambique: análise de cenários e decisões importantes com menos risco. Fale com um consultor."
    ]
   },
   {
@@ -259,7 +259,7 @@
    "area_slug": "assessoria",
    "nome": "Produção Audiovisual",
    "slug": "producao-audiovisual",
-   "oque": "É um serviço de produção de vídeo e fotografia, do guião à edição, que mostra a empresa, a equipa, os produtos e os projetos com qualidade profissional.",
+   "oque": "É um serviço de produção de vídeo e fotografia, do guião à edição, que mostra a empresa, a equipa, os produtos e os projectos com qualidade profissional.",
    "problema": "Resolve a dificuldade de empresas que não têm conteúdo visual próprio capaz de mostrar a qualidade do que fazem, e por isso não são vistas nem lembradas por quem decide.",
    "dores": [
     "O mercado não conhece a empresa nem o que ela faz.",
@@ -270,7 +270,7 @@
    ],
    "quem": [
     "Empresas que vão lançar um produto, uma unidade ou um serviço.",
-    "Empresas que querem mostrar instalações, equipa ou projetos a clientes e investidores.",
+    "Empresas que querem mostrar instalações, equipa ou projectos a clientes e investidores.",
     "Empresas que vão renovar o site ou as redes sociais.",
     "Empresas que organizam ou participam em eventos."
    ],
@@ -284,7 +284,7 @@
     "Versões curtas para as redes sociais."
    ],
    "validar": true,
-   "pitch": "Ajudamos empresas a mostrar o que fazem com a qualidade que merecem. Produzimos vídeos e fotografias que apresentam a empresa, a equipa e os projetos, para que os clientes percebam o seu valor antes de falarem consigo.",
+   "pitch": "Ajudamos empresas a mostrar o que fazem com a qualidade que merecem. Produzimos vídeos e fotografias que apresentam a empresa, a equipa e os projectos, para que os clientes percebam o seu valor antes de falarem consigo.",
    "urgencia": [
     "Se o mercado não vê o seu trabalho, escolhe quem se mostra melhor.",
     "Os clientes avaliam a empresa pelas imagens que encontram antes de falarem consigo."
@@ -316,7 +316,7 @@
     "Donos que publicam eles próprios, quando têm tempo."
    ],
    "antes": "Redes paradas ou irregulares, que tiram confiança a quem as visita.",
-   "depois": "Uma presença constante e profissional, que gera confiança e contactos sem ocupar o tempo da direção.",
+   "depois": "Uma presença constante e profissional, que gera confiança e contactos sem ocupar o tempo da direcção.",
    "entrega": [
     "Estratégia e linha editorial.",
     "Calendário mensal de publicações.",
@@ -341,7 +341,7 @@
    "area_slug": "assessoria",
    "nome": "Produção de Campanhas Publicitárias",
    "slug": "campanhas-publicitarias",
-   "oque": "É um serviço de planeamento e produção de campanhas publicitárias, do objetivo e da mensagem aos criativos e aos anúncios, com o resultado medido no fim.",
+   "oque": "É um serviço de planeamento e produção de campanhas publicitárias, do objectivo e da mensagem aos criativos e aos anúncios, com o resultado medido no fim.",
    "problema": "Resolve a dificuldade de empresas que investem em publicidade sem estratégia, sem saber o que cada anúncio traz, ou que têm um lançamento sem plano de comunicação.",
    "dores": [
     "Já gastou em anúncios e não sabe o que trouxeram.",
@@ -357,24 +357,24 @@
     "Empresas que já anunciam, mas sem resultados claros."
    ],
    "antes": "Dinheiro gasto em anúncios sem estratégia e sem saber o que trouxe.",
-   "depois": "Campanhas com objetivo, mensagem e público definidos, e cada metical investido ligado a um resultado medido.",
+   "depois": "Campanhas com objectivo, mensagem e público definidos, e cada metical investido ligado a um resultado medido.",
    "entrega": [
-    "Objetivo, público e mensagem da campanha.",
+    "Objectivo, público e mensagem da campanha.",
     "Conceito criativo.",
     "Criativos em imagem e vídeo.",
     "Configuração e gestão dos anúncios.",
     "Relatório de resultados."
    ],
    "validar": true,
-   "pitch": "Ajudamos empresas a transformar o investimento em publicidade em resultados. Definimos o objetivo, a mensagem e o público, produzimos os criativos e gerimos os anúncios, para que saiba exatamente o que cada campanha trouxe.",
+   "pitch": "Ajudamos empresas a transformar o investimento em publicidade em resultados. Definimos o objectivo, a mensagem e o público, produzimos os criativos e gerimos os anúncios, para que saiba exactamente o que cada campanha trouxe.",
    "urgencia": [
     "Cada anúncio sem estratégia é dinheiro que não volta.",
-    "Sem objetivo nem medição, não sabe o que funciona nem o que deve cortar."
+    "Sem objectivo nem medição, não sabe o que funciona nem o que deve cortar."
    ],
    "rotulo": "Do conceito aos anúncios",
    "seo": [
     "Campanhas Publicitárias e Anúncios em Maputo",
-    "Campanhas publicitárias para empresas em Moçambique: objetivo, mensagem, criativos e gestão de anúncios online, com resultados medidos. Peça uma cotação."
+    "Campanhas publicitárias para empresas em Moçambique: objectivo, mensagem, criativos e gestão de anúncios online, com resultados medidos. Peça uma cotação."
    ]
   },
   {
@@ -419,7 +419,7 @@
    "fases": [
     [
      "Preparação",
-     "Na primeira semana: diagnóstico, metas, projeção, calendário, pricing, CRM e dashboard, e uma compra de teste."
+     "Na primeira semana: diagnóstico, metas, projecção, calendário, pricing, CRM e dashboard, e uma compra de teste."
     ],
     [
      "Lançamento",
@@ -445,6 +445,64 @@
    "relacionados": [
     "campanhas-publicitarias",
     "crm-e-sistemas-de-vendas"
+   ],
+   "modelo": 2,
+   "abertura_img": [
+    "/img/casos/o-despertar/equipa-720.webp",
+    "/img/casos/o-despertar/equipa-1080.webp",
+    "A equipa comercial da Kingdom Company reunida à mesa, com os portáteis abertos, no alinhamento antes das abordagens de venda."
+   ],
+   "entrega_icones": [
+    "i-alvo",
+    "i-loja",
+    "i-codigo",
+    "i-equipa",
+    "i-documento",
+    "i-telefone",
+    "i-grafico",
+    "i-funil"
+   ],
+   "entregaveis": [
+    {
+     "titulo": "Diagnóstico do processo de vendas",
+     "descricao": "Fica a saber onde as vendas se perdem hoje, do primeiro contacto ao pagamento, e recebe as melhorias por ordem de prioridade.",
+     "tipo": "Diagnóstico"
+    },
+    {
+     "titulo": "Estratégia de pricing",
+     "descricao": "Preços e condições pensados para a meta, para que cada venda contribua para o resultado e a equipa saiba o que pode oferecer.",
+     "tipo": "Estratégia"
+    },
+    {
+     "titulo": "CRM de vendas e dashboard ao vivo",
+     "descricao": "Cada lead, contacto e venda fica registado, e vê a qualquer momento como a equipa avança face à meta.",
+     "tipo": "Ferramenta"
+    },
+    {
+     "titulo": "Equipa de vendas treinada",
+     "descricao": "Duas vendedoras treinadas no seu produto a contactar os seus clientes, sem ter de recrutar nem formar uma equipa interna.",
+     "tipo": "Equipa"
+    },
+    {
+     "titulo": "Playbook de vendas",
+     "descricao": "O guião, as respostas às objecções e as regras de follow-up ficam escritos, e o processo deixa de depender de uma só pessoa.",
+     "tipo": "Documento"
+    },
+    {
+     "titulo": "Abordagem por WhatsApp, chamadas e follow-up",
+     "descricao": "Os seus leads são contactados pelos canais que já usam, e nenhum fica sem resposta nem sem uma segunda tentativa.",
+     "tipo": "Execução"
+    },
+    {
+     "titulo": "Análise diária dos indicadores",
+     "descricao": "Os números de cada dia são consolidados e analisados, para corrigir o rumo enquanto ainda há tempo de cumprir a meta.",
+     "tipo": "Todos os dias"
+    },
+    {
+     "titulo": "Relatório semanal de inteligência comercial",
+     "descricao": "Todas as semanas sabe o que os clientes dizem, o que está a resultar e o que vai mudar na semana seguinte.",
+     "tipo": "Todas as semanas"
+    }
    ]
   },
   {
@@ -452,7 +510,7 @@
    "area_slug": "desenvolvimento-tecnologico",
    "nome": "Dashboards de Gestão",
    "slug": "dashboards-de-gestao",
-   "oque": "É um serviço de desenvolvimento de painéis de gestão que reúnem os dados da empresa (vendas, finanças e operações) num só lugar, com os indicadores que a direção precisa de acompanhar.",
+   "oque": "É um serviço de desenvolvimento de painéis de gestão que reúnem os dados da empresa (vendas, finanças e operações) num só lugar, com os indicadores que a direcção precisa de acompanhar.",
    "problema": "Resolve a dificuldade de empresas que decidem sem dados fiáveis e a tempo, porque a informação está espalhada, chega tarde ou depende de uma só pessoa.",
    "dores": [
     "Toma decisões por intuição porque os números chegam tarde.",
@@ -462,22 +520,22 @@
     "Os problemas são descobertos quando o prejuízo já aconteceu."
    ],
    "quem": [
-    "Empresas com vários departamentos, lojas, filiais ou projetos.",
-    "Diretores que precisam de prestar contas a sócios ou investidores.",
+    "Empresas com vários departamentos, lojas, filiais ou projectos.",
+    "Directores que precisam de prestar contas a sócios ou investidores.",
     "Empresas em crescimento cujos relatórios já não dão conta do volume."
    ],
-   "antes": "Uma direção que decide às cegas, à espera de relatórios que chegam tarde e não batem certo.",
-   "depois": "Uma direção que vê a empresa em tempo real e decide a tempo, com números em que todos confiam.",
+   "antes": "Uma direcção que decide às cegas, à espera de relatórios que chegam tarde e não batem certo.",
+   "depois": "Uma direcção que vê a empresa em tempo real e decide a tempo, com números em que todos confiam.",
    "entrega": [
-    "Levantamento dos indicadores com a direção.",
+    "Levantamento dos indicadores com a direcção.",
     "Ligação às fontes de dados da empresa.",
     "Painel de gestão com os indicadores.",
-    "Acessos para a direção e a equipa.",
+    "Acessos para a direcção e a equipa.",
     "Formação para usar o painel.",
     "Manutenção mensal."
    ],
    "validar": true,
-   "pitch": "Ajudamos a direção a ver a empresa em tempo real. Reunimos os dados de vendas, finanças e operações num só painel, para que decida a tempo e com números em que confia.",
+   "pitch": "Ajudamos a direcção a ver a empresa em tempo real. Reunimos os dados de vendas, finanças e operações num só painel, para que decida a tempo e com números em que confia.",
    "urgencia": [
     "Quando os números chegam tarde, a decisão também chega tarde.",
     "Com a informação espalhada por folhas de Excel, os problemas aparecem quando já custaram dinheiro."
@@ -504,7 +562,7 @@
    ],
    "quem": [
     "Empresas que ainda não têm site.",
-    "Empresas com um site desatualizado ou que não gera contactos.",
+    "Empresas com um site desactualizado ou que não gera contactos.",
     "Empresas que mudaram de marca ou de serviços.",
     "Empresas que querem vender ou receber pedidos online."
    ],
@@ -540,17 +598,17 @@
    "dores": [
     "Clientes interessados ficam esquecidos por falta de seguimento.",
     "Os contactos estão no telemóvel de cada vendedor e saem com ele.",
-    "Não sabe quanto vai faturar no próximo mês.",
+    "Não sabe quanto vai facturar no próximo mês.",
     "Não sabe em que fase está cada negócio nem o que cada vendedor está a fazer.",
     "Cada vendedor trabalha à sua maneira, e o cliente sente a diferença."
    ],
    "quem": [
     "Empresas com equipa comercial, ou a montá-la.",
     "Empresas com um volume de clientes que já não cabe numa folha de cálculo.",
-    "Diretores comerciais que precisam de prever e controlar as vendas."
+    "Directores comerciais que precisam de prever e controlar as vendas."
    ],
    "antes": "Vendas que dependem da memória de cada vendedor, com oportunidades perdidas e resultados imprevisíveis.",
-   "depois": "Um processo comercial organizado, com nenhum cliente esquecido e uma direção que sabe o que vai entrar.",
+   "depois": "Um processo comercial organizado, com nenhum cliente esquecido e uma direcção que sabe o que vai entrar.",
    "entrega": [
     "Mapeamento do processo comercial.",
     "Configuração do CRM (etapas, campos e utilizadores).",
