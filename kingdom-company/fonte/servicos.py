@@ -234,23 +234,6 @@ def pagina_v2(s, rels, entrega_cls, entrega_nota):
   </div>
 </section>
 
-<section class="seccao marfim serv-solucao" aria-labelledby="t-proposta">
-  <div class="moldura">
-    <div class="serv-proposta-in">
-      <p class="contexto" id="t-proposta">A nossa solução</p>
-      <div>
-        <p class="serv-proposta-frase">{E(frase)}.</p>
-        <p class="serv-proposta-resto">{E(resto)}</p>
-      </div>
-    </div>
-    <div class="serv-antes-depois">
-      <div class="antes"><span>Antes</span><p>{E(s["antes"])}</p></div>
-      <div class="seta-ad" aria-hidden="true">{SETA}</div>
-      <div class="depois"><span>Depois</span><p>{E(s["depois"])}</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="{entrega_cls}" aria-labelledby="t-entrega">
   <div class="moldura">
     <div class="cabeca">
