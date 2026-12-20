@@ -1306,7 +1306,7 @@ a.pcol-t:hover { color: var(--violeta); }
 }
 @media (max-width: 640px) {
   .caso-destaque { --faixa: 48px; height: 64vw; }
-  .caso-painel:nth-child(n+5) { display: none; }
+  .caso-painel.so-largo { display: none; }
   .caso-destaque.com-texto { height: auto; }
   .caso-destaque.com-texto .caso-paineis { height: 64vw; }
   .caso-paineis { gap: 8px; }

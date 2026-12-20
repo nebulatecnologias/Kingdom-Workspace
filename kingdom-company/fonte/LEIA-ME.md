@@ -70,7 +70,7 @@ Os dados vêm da ficha preenchida no documento «Casos de clientes · Kingdom Co
 }
 ```
 
-O terceiro valor de cada imagem é o recorte, em píxeis da imagem original. Use sempre a proporção 4:5 e enquadre as pessoas com o mesmo espaço à volta, para que todas as imagens do carrossel fiquem iguais. `logo`, `realizacao`, `video`, `graficos`, `frentes` e `frase` são opcionais.
+O terceiro valor de cada imagem é o recorte, em píxeis da imagem original. Use sempre a proporção 4:5 e enquadre as pessoas com o mesmo espaço à volta, para que todas as imagens do carrossel fiquem iguais. `logo`, `realizacao`, `video`, `graficos`, `frentes` e `frase` são opcionais. No telemóvel o carrossel mostra só 4 fotografias: indique em `"ocultar_movel": ["ficheiro.jpg", …]` as que ficam de fora (a primeira nunca); sem esse campo, saem da 5.ª em diante.
 
 3. Correr os scripts pela ordem acima. A página do serviço mostra só o carrossel do caso, com a etiqueta do `selo`, o título e o botão «Leia o caso». Os números, a narrativa, os gráficos, o vídeo e a frase ficam na página `/cases/<slug>`. O caso aparece também na lista `/cases`.
 

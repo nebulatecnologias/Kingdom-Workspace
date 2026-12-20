@@ -110,7 +110,7 @@ def imagens(c):
         g = webp(origem, saida / f'{base}-1600.webp', 1600, recorte)
         p = webp(origem, saida / f'{base}-800.webp', 800, recorte)
         res.append({'src': f'/img/casos/{c["slug"]}/{base}-1600.webp', 'p': f'/img/casos/{c["slug"]}/{base}-800.webp',
-                    'w': g[0], 'h': g[1], 'pw': p[0], 'legenda': legenda})
+                    'w': g[0], 'h': g[1], 'pw': p[0], 'legenda': legenda, 'ficheiro': ficheiro})
     return res
 
 
@@ -175,9 +175,14 @@ def faixas(c, sizes, texto=''):
     O texto do caso vive no painel activo e muda de painel com ele."""
     imgs = c['_imagens']
     n = len(imgs)
+    # No telemóvel só ficam 4 fotografias: as de «ocultar_movel» no casos.json, ou da 5.ª em diante
+    ocultar = c.get('ocultar_movel')
+    def escondida(k, i):
+        return i['ficheiro'] in ocultar if ocultar else k >= 4
     def painel(k, i):
         carga = '' if k == 0 else ' loading="lazy"'
-        return (f'<li class="caso-painel{" ativa" if k == 0 else ""}">'
+        classes = ' ativa' if k == 0 else (' so-largo' if escondida(k, i) else '')
+        return (f'<li class="caso-painel{classes}">'
                 f'<button type="button" aria-pressed="{"true" if k == 0 else "false"}" aria-label="Ver a fotografia {k + 1} de {n}">'
                 f'<img src="{i["src"]}" srcset="{srcset(i)}" sizes="{sizes}" width="{i["w"]}" height="{i["h"]}" alt="{E(i["legenda"])}"{carga} decoding="async"></button>'
                 f'{texto if k == 0 else ""}</li>')

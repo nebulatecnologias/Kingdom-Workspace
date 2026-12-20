@@ -169,6 +169,7 @@
    "frase": "Uma pausa pra dar um Glória a Deus por esta equipe de respeito, pelos conteúdos, gestão e cuidado com a comunicação deste projeto.",
    "autor": "Realização de O Despertar",
    "autor_info": "Laços Eternos, no Instagram",
+   "ocultar_movel": ["palco.jpg", "imprensa.jpg"],
    "imagens": [
     ["orador.jpg", "Deive Leonardo a sorrir no palco de O Despertar, com o nome do evento no ecrã atrás.", [200, 700, 1080, 1800]],
     [
