@@ -1308,4 +1308,5 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-destaque-frase { max-width: 60ch; font-size: 1.0625rem; line-height: 1.5; color: var(--claro-1); }
 .caso-destaque .caso-destaque-ir { margin-top: 4px; font-size: 1.0625rem; }
 @media (min-width: 861px) and (max-width: 1180px) { .caso-painel .caso-destaque-frase { display: none; } }
-.caso-video-etiqueta { position: absolute; top: clamp(16px, 2.2vw, 24px); left: clamp(16px, 2.2vw, 24px); z-index: 1; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--indigo); font-size: .9375rem; font-weight: 500; line-height: 1.2; box-shadow: 0 6px 20px -8px rgba(14, 12, 31, .4); }
+.caso-video-etiqueta { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 11px 22px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; background: rgba(20, 18, 40, .22); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 6px 20px -8px rgba(14, 12, 31, .45); font-size: 1rem; font-weight: 500; line-height: 1.2; letter-spacing: -.005em; color: var(--branco); text-shadow: 0 1px 2px rgba(14, 12, 31, .35); }
+@media (max-width: 560px) { .caso-video-etiqueta { top: 14px; left: 14px; padding: 9px 18px; font-size: .9375rem; } }
