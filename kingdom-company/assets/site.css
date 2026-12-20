@@ -631,7 +631,7 @@ a.pcol-t:hover { color: var(--violeta); }
   .orbita { transform: scale(.82); }
   .noticias-cabeca { align-items: flex-start; flex-direction: column; }
   .noticias-faixa { height: 64vw; gap: 8px; }
-  .noticia { flex-basis: 24px; }
+  .noticia { flex-basis: 48px; }
   .capa-identidade img { width: 360px; right: -80px; }
   .noticia-texto { flex-direction: column; }
   .newsletter-campo { flex-direction: column; }
@@ -1107,7 +1107,8 @@ a.pcol-t:hover { color: var(--violeta); }
 .ajuda-corpo p { flex: 1 1 22rem; }
 @media (max-width: 760px) {
   .ajuda-com-img { grid-template-columns: minmax(0, 1fr); padding: 6px; }
-  .ajuda-img { min-height: 0; aspect-ratio: 16 / 10; }
+  .ajuda-img { align-self: start; min-height: 0; height: auto; aspect-ratio: 16 / 10; }
+  .ajuda-img img { position: static; display: block; height: auto; aspect-ratio: 16 / 10; }
   .ajuda-corpo { padding: 22px 18px 18px; }
   .ajuda-corpo p { flex-basis: 100%; }
 }
@@ -1133,7 +1134,8 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-lado dl div { padding: 14px 0; border-bottom: 1px solid var(--linha); }
 .caso-lado dt { font-size: .875rem; color: var(--cinza); }
 .caso-lado dd { margin-top: 4px; font-weight: 500; color: var(--indigo); }
-.caso-pilula { display: inline-block; margin-top: 2px; padding: 4px 12px; border-radius: 999px; background: var(--realce); color: var(--violeta); font-size: .9375rem; }
+.caso-pilula { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.caso-pilula:hover { color: var(--violeta); }
 .caso-texto { max-width: 68ch; }
 .caso-texto h2, .caso-texto h3 { margin: 44px 0 14px; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; color: var(--indigo); }
 .caso-texto h2:first-child, .caso-texto h3:first-child { margin-top: 0; }
@@ -1303,7 +1305,8 @@ a.pcol-t:hover { color: var(--violeta); }
   .caso-destaque > .caso-destaque-texto { position: static; width: 100%; max-width: none; margin-top: 8px; border-radius: var(--raio); background: var(--noite); color: var(--branco); --foco: var(--branco); }
 }
 @media (max-width: 640px) {
-  .caso-destaque { --faixa: 24px; height: 64vw; }
+  .caso-destaque { --faixa: 48px; height: 64vw; }
+  .caso-painel:nth-child(n+5) { display: none; }
   .caso-destaque.com-texto { height: auto; }
   .caso-destaque.com-texto .caso-paineis { height: 64vw; }
   .caso-paineis { gap: 8px; }

@@ -149,7 +149,7 @@
     [...ul.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
   });
 
-  // Blog de notícias: lê blog/noticias.json (mantido pela automação) e mostra as 5 mais recentes
+  // Blog de notícias: lê blog/noticias.json (mantido pela automação) e mostra as 5 mais recentes (4 no telemóvel)
   const not = document.querySelector('[data-noticias]');
   if (not) {
     const vazio = document.querySelector('[data-n-vazio]');
@@ -159,7 +159,7 @@
     const dataPt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${+m[3]} ${meses[+m[2] - 1]} ${m[1]}` : ''; };
     const ler = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
     const monta = (itens) => {
-      itens = (Array.isArray(itens) ? itens : []).filter((x) => x && x.titulo).sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 5);
+      itens = (Array.isArray(itens) ? itens : []).filter((x) => x && x.titulo).sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, window.matchMedia('(max-width: 640px)').matches ? 4 : 5);
       if (!itens.length) { if (setas) setas.hidden = true; return; }
       const faixa = not.querySelector('.noticias-faixa');
       itens.forEach((x, k) => {
