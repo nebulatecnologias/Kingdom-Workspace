@@ -1299,3 +1299,12 @@ a.pcol-t:hover { color: var(--violeta); }
 }
 }
 @media (prefers-reduced-motion: reduce) { .caso-painel, .caso-painel img { transition: none; } }
+
+/* Texto sobre a fotografia do caso: tamanhos e estrutura da referência */
+.caso-painel .caso-destaque-texto, .caso-destaque > .caso-destaque-texto { gap: 12px; padding: clamp(24px, 2.8vw, 40px); }
+.caso-destaque .caso-selo { margin-bottom: 6px; padding: 9px 14px; font-size: 1rem; }
+.caso-destaque .caso-destaque-meta { font-size: 1.0625rem; }
+.caso-destaque h3 { font-size: clamp(1.5rem, 2.1vw, 1.875rem); line-height: 1.2; letter-spacing: -.02em; max-width: 26ch; }
+.caso-destaque-frase { max-width: 60ch; font-size: 1.0625rem; line-height: 1.5; color: var(--claro-1); }
+.caso-destaque .caso-destaque-ir { margin-top: 4px; font-size: 1.0625rem; }
+@media (min-width: 861px) and (max-width: 1180px) { .caso-painel .caso-destaque-frase { display: none; } }

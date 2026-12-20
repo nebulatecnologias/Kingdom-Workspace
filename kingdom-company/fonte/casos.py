@@ -215,7 +215,8 @@ def seccao_servico(area, slug):
           {selo(c)}
           <p class="caso-destaque-meta">{meta(c)}</p>
           <h3 id="t-caso-titulo">{E(c["titulo"])}</h3>
-          <a class="botao botao-claro caso-destaque-botao" href="/cases/{c["slug"]}">Leia o caso {SETA}</a>
+          {f'<p class="caso-destaque-frase">«{E(c["frase"])}»</p>' if c.get("frase") else ''}
+          <a class="caso-destaque-ir" href="/cases/{c["slug"]}">Leia o caso {SETA}</a>
         </div>'''
         return f'''<section class="seccao marfim serv-caso" id="caso" aria-labelledby="t-caso">
   <div class="moldura">
