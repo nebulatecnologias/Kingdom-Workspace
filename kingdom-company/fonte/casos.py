@@ -281,7 +281,8 @@ def pagina_caso(c, servicos, outros):
     graficos = ''.join(grafico(g) for g in c.get('graficos', []))
     v = c.get('_video')
     vid = f'''<figure class="caso-video">
-        <video src="{v["src"]}" poster="{v["poster_src"]}" width="720" height="1280" muted loop playsinline autoplay preload="metadata" aria-label="{E(v["descricao"])}"></video>
+        <video src="{v["src"]}" poster="{v["poster_1080"]}" width="1080" height="1350" muted loop playsinline autoplay preload="metadata" aria-label="{E(v["descricao"])}"></video>
+        {f'<span class="caso-video-etiqueta">{E(v["etiqueta"])}</span>' if v.get("etiqueta") else ''}
         <figcaption><b>{E(v["numero"])}</b><span>{E(v["texto"])}</span></figcaption>
       </figure>''' if v else ''
     frase = f'''<figure class="caso-citacao">

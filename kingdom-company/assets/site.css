@@ -1209,7 +1209,7 @@ a.pcol-t:hover { color: var(--violeta); }
 /* Caso: vídeo com número e citação */
 .caso-vozes { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
 .caso-video { position: relative; min-height: 440px; overflow: hidden; border-radius: var(--raio); background: var(--noite); color: var(--branco); }
-.caso-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.caso-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
 .caso-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 12, 31, 0) 45%, rgba(14, 12, 31, .78) 100%); pointer-events: none; }
 .caso-video figcaption { position: absolute; left: 0; bottom: 0; z-index: 1; display: grid; gap: 6px; padding: clamp(24px, 3.4vw, 40px); }
 .caso-video figcaption b { font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -.04em; font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -1308,3 +1308,4 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-destaque-frase { max-width: 60ch; font-size: 1.0625rem; line-height: 1.5; color: var(--claro-1); }
 .caso-destaque .caso-destaque-ir { margin-top: 4px; font-size: 1.0625rem; }
 @media (min-width: 861px) and (max-width: 1180px) { .caso-painel .caso-destaque-frase { display: none; } }
+.caso-video-etiqueta { position: absolute; top: clamp(16px, 2.2vw, 24px); left: clamp(16px, 2.2vw, 24px); z-index: 1; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--indigo); font-size: .9375rem; font-weight: 500; line-height: 1.2; box-shadow: 0 6px 20px -8px rgba(14, 12, 31, .4); }
