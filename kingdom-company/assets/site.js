@@ -189,6 +189,13 @@
         if (calmo) aplica(); else { texto.classList.add('muda'); setTimeout(aplica, 280); }
       };
       lista.forEach((li, k) => li.firstChild.addEventListener('click', () => mostra(k)));
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let espera = null;
+        lista.forEach((li, k) => {
+          li.addEventListener('mouseenter', () => { clearTimeout(espera); espera = setTimeout(() => { if (k !== i) mostra(k); }, 90); });
+          li.addEventListener('mouseleave', () => clearTimeout(espera));
+        });
+      }
       document.querySelector('[data-n-ant]').addEventListener('click', () => mostra(i - 1));
       document.querySelector('[data-n-seg]').addEventListener('click', () => mostra(i + 1));
       let toque = null;
@@ -427,19 +434,29 @@
   // Vídeos em ciclo: parados para quem prefere menos movimento
   if (calmo) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 
-  // Casos: faixas de fotografias que trocam a imagem principal
-  document.querySelectorAll('[data-faixas]').forEach((lista) => {
-    const img = lista.parentElement.querySelector('[data-faixa-alvo]');
-    if (!img) return;
-    const botoes = [...lista.querySelectorAll('button')];
-    botoes.forEach((b) => b.addEventListener('click', () => {
-      if (b.getAttribute('aria-pressed') === 'true') return;
-      botoes.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      const troca = () => { img.srcset = b.dataset.srcset; img.src = b.dataset.src; img.alt = b.dataset.alt; };
-      if (calmo) { troca(); return; }
-      img.classList.add('troca');
-      setTimeout(() => { img.onload = () => img.classList.remove('troca'); troca(); if (img.complete) img.classList.remove('troca'); }, 200);
-    }));
+  // Carrosséis em acordeão: o painel alarga-se ao passar o rato, ao clicar ou com o teclado
+  const comRato = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('[data-acordeao]').forEach((caixa) => {
+    const paineis = [...caixa.querySelectorAll('.caso-painel')];
+    const texto = caixa.querySelector('.caso-destaque-texto');
+    let espera = null;
+    const ativa = (p) => {
+      if (p.classList.contains('ativa')) return;
+      paineis.forEach((o) => { o.classList.toggle('ativa', o === p); o.firstElementChild.setAttribute('aria-pressed', String(o === p)); });
+      const img = p.querySelector('img'); if (img.loading === 'lazy') img.loading = 'eager';
+      if (!texto) return;
+      if (calmo) { p.append(texto); return; }
+      texto.classList.add('muda');
+      setTimeout(() => { if (p.classList.contains('ativa')) p.append(texto); requestAnimationFrame(() => texto.classList.remove('muda')); }, 320);
+    };
+    paineis.forEach((p) => {
+      p.firstElementChild.addEventListener('click', () => ativa(p));
+      p.firstElementChild.addEventListener('focus', () => ativa(p));
+      if (comRato) {
+        p.addEventListener('mouseenter', () => { clearTimeout(espera); espera = setTimeout(() => ativa(p), 90); });
+        p.addEventListener('mouseleave', () => clearTimeout(espera));
+      }
+    });
   });
 
   // Casos: galeria em carrossel (como o das notícias na página inicial)

@@ -1196,11 +1196,6 @@ a.pcol-t:hover { color: var(--violeta); }
 }
 
 /* Caso: imagem principal com texto e faixas de fotografias */
-.caso-destaque { display: flex; gap: 12px; height: clamp(540px, 46vw, 680px); }
-.caso-destaque-principal { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--noite); color: var(--branco); --foco: var(--branco); }
-.caso-destaque-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity .35s ease; }
-.caso-destaque-img.troca { opacity: 0; }
-.caso-destaque-principal::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 12, 31, 0) 20%, rgba(14, 12, 31, .55) 52%, rgba(14, 12, 31, .92) 100%), linear-gradient(90deg, rgba(14, 12, 31, .45), rgba(14, 12, 31, 0) 70%); }
 .caso-destaque-texto { position: absolute; left: 0; bottom: 0; display: grid; gap: 14px; max-width: 760px; padding: clamp(24px, 3.4vw, 40px); }
 .caso-selo { justify-self: start; display: inline-flex; align-items: baseline; gap: 8px; margin-bottom: 4px; padding: 8px 14px; border-radius: var(--raio-dentro); background: var(--branco); color: var(--cinza); font-size: .9375rem; }
 .caso-selo b { font-weight: 500; color: var(--tinta); }
@@ -1210,14 +1205,6 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-destaque-ir { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--branco); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: .3em; }
 .caso-destaque-ir svg { width: 18px; height: 18px; transition: transform .25s var(--sai); }
 .caso-destaque-ir:hover svg { transform: translateX(3px); }
-.caso-faixas { display: flex; flex: 0 0 auto; gap: 12px; }
-.caso-faixas li { width: clamp(56px, 6.2vw, 100px); }
-.caso-faixas button { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: var(--raio); background: var(--linha); cursor: pointer; }
-.caso-faixas img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .6s var(--sai), filter .3s; }
-.caso-faixas button:hover img { transform: scale(1.04); filter: none; }
-.caso-faixas button::after { content: ""; position: absolute; left: 50%; bottom: 14px; width: 24px; height: 3px; margin-left: -12px; border-radius: 2px; background: var(--laranja); opacity: 0; transition: opacity .25s; }
-.caso-faixas button[aria-pressed="true"]::after { opacity: 1; }
-.caso-faixas button[aria-pressed="true"] img { filter: none; }
 
 /* Caso: vídeo com número e citação */
 .caso-vozes { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
@@ -1229,17 +1216,11 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-video figcaption span { max-width: 30ch; line-height: 1.45; color: var(--claro-1); }
 .caso-citacao { display: flex; flex-direction: column; gap: 24px; padding: clamp(28px, 3.4vw, 40px); border-radius: var(--raio); color: var(--branco); background: radial-gradient(70% 60% at 100% 0%, rgba(111, 103, 214, .35) 0, transparent 70%), linear-gradient(160deg, var(--noite), var(--indigo)); }
 @media (max-width: 860px) {
-  .caso-destaque { flex-direction: column; height: auto; }
-  .caso-destaque-principal { min-height: 600px; }
-  .caso-faixas { height: 88px; gap: 8px; }
-  .caso-faixas li { flex: 1 1 0; width: auto; }
-  .caso-faixas button::after { bottom: 8px; }
   .caso-vozes { grid-template-columns: 1fr; }
   .caso-video { min-height: 0; aspect-ratio: 4 / 5; }
 }
 
 .caso-destaque-botao { justify-self: start; margin-top: 6px; }
-.caso-destaque-principal.sem-texto::after { display: none; }
 
 /* Página do caso */
 .caso-pag-meta { margin-bottom: 14px; font-size: 1rem; font-weight: 500; color: var(--lavanda); }
@@ -1248,7 +1229,6 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-kpis dt { font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -.04em; font-weight: 500; color: #FF8A5C; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .caso-kpis dd { margin-top: 10px; max-width: 24ch; line-height: 1.45; color: var(--claro-1); }
 .seccao.caso-pag-imagens > .moldura { padding-block: clamp(40px, 5vw, 64px) 0; }
-.caso-pag-imagens .caso-destaque { height: clamp(420px, 44vw, 640px); }
 .seccao.caso-pag-corpo > .moldura { padding-block: clamp(56px, 7vw, 96px); }
 .caso-pag-corpo .caso-corpo { margin-top: 0; }
 .caso-pag-numeros .caso-graficos-titulo { display: none; }
@@ -1264,8 +1244,6 @@ a.pcol-t:hover { color: var(--violeta); }
 .caso-cartao-link:hover .caso-destaque-ir { text-decoration: underline; }
 @media (max-width: 860px) {
   .caso-kpis { grid-template-columns: 1fr; gap: 18px; }
-  .caso-pag-imagens .caso-destaque { height: auto; }
-  .caso-pag-imagens .caso-destaque-principal { min-height: 0; aspect-ratio: 4 / 5; }
 }
 
 /* Entregáveis: grelha com linhas finas, ícone, título, descrição e etiqueta */
@@ -1289,3 +1267,27 @@ a.pcol-t:hover { color: var(--violeta); }
   .serv-entregas li { padding: 24px 0 28px; }
   .serv-entregas-ico { margin-bottom: 8px; }
 }
+
+/* Carrossel do caso em acordeão: a fotografia activa alarga-se no lugar */
+.caso-destaque { --faixa: clamp(56px, 6.2vw, 100px); height: clamp(540px, 46vw, 680px); }
+.caso-paineis { display: flex; gap: 12px; height: 100%; }
+.caso-painel { position: relative; flex: 0 0 var(--faixa); min-width: 0; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--noite); color: var(--branco); --foco: var(--branco); transition: flex-grow .7s var(--sai), flex-basis .7s var(--sai); }
+.caso-painel.ativa { flex: 1 1 auto; }
+.caso-painel > button { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.caso-painel.ativa > button { cursor: default; }
+.caso-painel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.85); transition: transform .7s var(--sai), filter .4s; }
+.caso-painel.ativa img { filter: none; }
+.caso-painel:not(.ativa):hover img { filter: none; transform: scale(1.04); }
+.caso-painel > button:focus-visible { outline: 3px solid var(--foco); outline-offset: -6px; }
+.com-texto .caso-painel.ativa::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(14, 12, 31, 0) 20%, rgba(14, 12, 31, .55) 52%, rgba(14, 12, 31, .92) 100%), linear-gradient(90deg, rgba(14, 12, 31, .45), rgba(14, 12, 31, 0) 60%); }
+.caso-painel .caso-destaque-texto { width: min(760px, 100%); transition: opacity .3s ease; }
+.caso-destaque-texto.muda { opacity: 0; }
+.caso-pag-imagens .caso-destaque { height: clamp(420px, 44vw, 640px); }
+@media (max-width: 860px) {
+  .caso-destaque, .caso-pag-imagens .caso-destaque { height: auto; }
+  .caso-paineis { flex-wrap: wrap; gap: 8px; height: auto; }
+  .caso-painel { flex: 1 1 0; height: 88px; transition: none; }
+  .caso-painel.ativa { order: -1; flex: 0 0 100%; height: auto; min-height: 600px; }
+  .caso-pag-imagens .caso-painel.ativa { min-height: 0; aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) { .caso-painel, .caso-painel img { transition: none; } }

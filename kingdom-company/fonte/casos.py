@@ -171,16 +171,19 @@ def selo(c):
 
 
 def faixas(c, sizes, texto=''):
-    """Imagem principal com faixas de fotografias ao lado (todas recortadas na mesma proporção)."""
+    """Carrossel em acordeão: todas as fotografias lado a lado; a activa alarga-se (ao passar o rato, ao clicar ou com o teclado).
+    O texto do caso vive no painel activo e muda de painel com ele."""
     imgs = c['_imagens']
-    i0 = imgs[0]
-    botoes = ''.join(f'''<li><button type="button" aria-pressed="{'true' if k == 0 else 'false'}" data-src="{i["src"]}" data-srcset="{srcset(i)}" data-alt="{E(i["legenda"])}"><img src="{i["p"]}" width="{i["pw"]}" height="{round(i["h"] * i["pw"] / i["w"])}" loading="lazy" decoding="async" alt=""><span class="visual-oculto">Ver a fotografia {k + 1} de {len(imgs)}</span></button></li>''' for k, i in enumerate(imgs))
-    return f'''<div class="caso-destaque">
-      <div class="caso-destaque-principal{' sem-texto' if not texto else ''}">
-        <img class="caso-destaque-img" data-faixa-alvo src="{i0["src"]}" srcset="{srcset(i0)}" sizes="{sizes}" width="{i0["w"]}" height="{i0["h"]}" alt="{E(i0["legenda"])}">
-        {texto}
-      </div>
-      <ul class="caso-faixas" data-faixas aria-label="Fotografias de {E(nome(c))}">{botoes}</ul>
+    n = len(imgs)
+    def painel(k, i):
+        carga = '' if k == 0 else ' loading="lazy"'
+        return (f'<li class="caso-painel{" ativa" if k == 0 else ""}">'
+                f'<button type="button" aria-pressed="{"true" if k == 0 else "false"}" aria-label="Ver a fotografia {k + 1} de {n}">'
+                f'<img src="{i["src"]}" srcset="{srcset(i)}" sizes="{sizes}" width="{i["w"]}" height="{i["h"]}" alt="{E(i["legenda"])}"{carga} decoding="async"></button>'
+                f'{texto if k == 0 else ""}</li>')
+    paineis = ''.join(painel(k, i) for k, i in enumerate(imgs))
+    return f'''<div class="caso-destaque{' com-texto' if texto else ''}" data-acordeao>
+      <ul class="caso-paineis" aria-label="Fotografias de {E(nome(c))}">{paineis}</ul>
     </div>'''
 
 
