@@ -35,7 +35,7 @@ Uma só família: **Google Sans** (a mesma dos outros sites do ecossistema).
 
 ## Contactos oficiais (R35, revista a 13/11/2026)
 - Email: contact@kingdomcompany.co.za
-- Telefones: +258 87 664 1836 · +258 85 1877 115
+- Telefones: +258 87 880 3178 · +258 85 1800 920
 - Morada: Edifício Millennium Park, Av. Vladimir Lenine, n.º 174, Maputo 1106, Moçambique
 - Site: www.kingdomcompany.co.za
 

@@ -21,9 +21,9 @@ A Kingdom Company é uma empresa moçambicana de desenvolvimento empresarial, me
 
 ### R35 · Contactos oficiais da Kingdom Company
 
-Contactos oficiais da Kingdom Company: email contact@kingdomcompany.co.za; telefones +258 87 664 1836 e +258 85 1877 115 (desde 13/11/2026; antes +258 85 1800 920); morada em Moçambique: Edifício Millennium Park, Av. Vladimir Lenine, n.º 174, Maputo 1106; site www.kingdomcompany.co.za (o domínio novo da marca). Desde 13/11/2026 a Kingdom Company não mostra nenhuma morada na África do Sul, em nenhum sítio (nem no site), e o site só fala em servir empresas em Moçambique. Papelaria, assinaturas de email, cartões, redes e site mostram só os contactos de Moçambique.
+Contactos oficiais da Kingdom Company: email contact@kingdomcompany.co.za; telefones +258 87 880 3178 e +258 85 1800 920 (desde 20/12/2026; de 13/11/2026 a 20/12/2026 eram +258 87 664 1836 e +258 85 1877 115); morada em Moçambique: Edifício Millennium Park, Av. Vladimir Lenine, n.º 174, Maputo 1106; site www.kingdomcompany.co.za (o domínio novo da marca). Desde 13/11/2026 a Kingdom Company não mostra nenhuma morada na África do Sul, em nenhum sítio (nem no site), e o site só fala em servir empresas em Moçambique. Papelaria, assinaturas de email, cartões, redes e site mostram só os contactos de Moçambique. A mudança de 20/12/2026 aplica-se só à Kingdom Company: o site da DT Company continua com +258 82 987 8424 e +258 87 664 1836.
 
-*08/11/2026 · Decisão do Shelton; revista a 13/11/2026*
+*08/11/2026 · Decisão do Shelton; revista a 13/11/2026 e a 20/12/2026*
 
 ### R20 · Jornada entre braços e escada de valor de cada braço
 
