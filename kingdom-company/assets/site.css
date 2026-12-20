@@ -89,8 +89,10 @@ p { text-wrap: pretty; }
 .nav-botao:hover, .nav-item.aberto > .nav-botao { color: var(--violeta); }
 .nav-item.aberto > .nav-botao svg { transform: rotate(180deg); }
 .nav-acoes { display: flex; align-items: center; gap: 10px; }
-.menu { display: none; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; padding: 0 14px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit; font: 500 1rem var(--letra); cursor: pointer; }
-.menu svg { width: 20px; height: 20px; }
+.menu { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: auto; margin-right: -12px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
+.menu svg { width: 28px; height: 28px; }
+/* O texto «Menu»/«Fechar» fica só para leitores de ecrã */
+.menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* Painéis do menu (computador): presos ao topo, como uma gaveta */
 .painel { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--margem); visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity .18s, transform .22s var(--sai), visibility 0s .22s; pointer-events: none; }
