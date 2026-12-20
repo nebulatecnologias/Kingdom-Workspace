@@ -440,14 +440,18 @@
     const paineis = [...caixa.querySelectorAll('.caso-painel')];
     const texto = caixa.querySelector('.caso-destaque-texto');
     let espera = null;
+    const estreito = window.matchMedia('(max-width: 860px)');
+    // Em ecrãs estreitos o texto fica por baixo do carrossel; nos largos vive no painel activo
+    const arruma = () => { if (!texto) return; if (estreito.matches) caixa.append(texto); else caixa.querySelector('.caso-painel.ativa').append(texto); };
+    arruma(); estreito.addEventListener('change', arruma);
     const ativa = (p) => {
       if (p.classList.contains('ativa')) return;
       paineis.forEach((o) => { o.classList.toggle('ativa', o === p); o.firstElementChild.setAttribute('aria-pressed', String(o === p)); });
       const img = p.querySelector('img'); if (img.loading === 'lazy') img.loading = 'eager';
-      if (!texto) return;
+      if (!texto || estreito.matches) return;
       if (calmo) { p.append(texto); return; }
       texto.classList.add('muda');
-      setTimeout(() => { if (p.classList.contains('ativa')) p.append(texto); requestAnimationFrame(() => texto.classList.remove('muda')); }, 320);
+      setTimeout(() => { if (p.classList.contains('ativa') && !estreito.matches) p.append(texto); requestAnimationFrame(() => texto.classList.remove('muda')); }, 320);
     };
     paineis.forEach((p) => {
       p.firstElementChild.addEventListener('click', () => ativa(p));

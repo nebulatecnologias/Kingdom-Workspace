@@ -1269,7 +1269,8 @@ a.pcol-t:hover { color: var(--violeta); }
 }
 
 /* Carrossel do caso em acordeão: a fotografia activa alarga-se no lugar */
-.caso-destaque { --faixa: clamp(56px, 6.2vw, 100px); height: clamp(540px, 46vw, 680px); }
+.caso-destaque { --faixa: clamp(56px, 6.2vw, 100px); height: clamp(260px, 36vw, 460px); }
+.caso-destaque.com-texto { min-height: 340px; }
 .caso-paineis { display: flex; gap: 12px; height: 100%; }
 .caso-painel { position: relative; flex: 0 0 var(--faixa); min-width: 0; overflow: hidden; isolation: isolate; border-radius: var(--raio); background: var(--noite); color: var(--branco); --foco: var(--branco); transition: flex-grow .7s var(--sai), flex-basis .7s var(--sai); }
 .caso-painel.ativa { flex: 1 1 auto; }
@@ -1282,12 +1283,19 @@ a.pcol-t:hover { color: var(--violeta); }
 .com-texto .caso-painel.ativa::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(14, 12, 31, 0) 20%, rgba(14, 12, 31, .55) 52%, rgba(14, 12, 31, .92) 100%), linear-gradient(90deg, rgba(14, 12, 31, .45), rgba(14, 12, 31, 0) 60%); }
 .caso-painel .caso-destaque-texto { width: min(760px, 100%); transition: opacity .3s ease; }
 .caso-destaque-texto.muda { opacity: 0; }
-.caso-pag-imagens .caso-destaque { height: clamp(420px, 44vw, 640px); }
+@media (max-width: 1023px) { .caso-destaque { --faixa: 40px; } }
 @media (max-width: 860px) {
-  .caso-destaque, .caso-pag-imagens .caso-destaque { height: auto; }
-  .caso-paineis { flex-wrap: wrap; gap: 8px; height: auto; }
-  .caso-painel { flex: 1 1 0; height: 88px; transition: none; }
-  .caso-painel.ativa { order: -1; flex: 0 0 100%; height: auto; min-height: 600px; }
-  .caso-pag-imagens .caso-painel.ativa { min-height: 0; aspect-ratio: 4 / 5; }
+  .caso-destaque.com-texto { min-height: 0; }
+  .caso-destaque.com-texto .caso-paineis { height: clamp(260px, 36vw, 460px); }
+  .com-texto .caso-painel.ativa::after { display: none; }
+  /* O texto sai do painel e fica num cartão escuro por baixo (o painel é estreito demais) */
+  .caso-destaque > .caso-destaque-texto { position: static; width: 100%; max-width: none; margin-top: 8px; border-radius: var(--raio); background: var(--noite); color: var(--branco); --foco: var(--branco); }
+}
+@media (max-width: 640px) {
+  .caso-destaque { --faixa: 24px; height: 64vw; }
+  .caso-destaque.com-texto { height: auto; }
+  .caso-destaque.com-texto .caso-paineis { height: 64vw; }
+  .caso-paineis { gap: 8px; }
+}
 }
 @media (prefers-reduced-motion: reduce) { .caso-painel, .caso-painel img { transition: none; } }
