@@ -4,7 +4,7 @@
   {
    "area": "Desenvolvimento Editorial",
    "area_slug": "desenvolvimento-editorial",
-   "nome": "Identidade Visual",
+   "nome": "Criação de Logótipo e Identidade Visual",
    "slug": "identidade-visual",
    "oque": "É um serviço de desenvolvimento estratégico e criativo da identidade visual de uma marca, que transforma o seu posicionamento, personalidade e valores em elementos visuais que orientam a forma como a empresa se apresenta e é reconhecida no mercado.",
    "problema": "Resolve a dificuldade de empresas que não possuem uma identidade visual profissional, coerente e alinhada com o seu posicionamento, prejudicando a percepção de credibilidade, diferenciação e consistência da marca.",
@@ -30,7 +30,7 @@
     "Selecção tipográfica.",
     "Elementos gráficos complementares.",
     "Manual de identidade visual.",
-    "Aplicações da marca em materiais selecionados."
+    "Aplicações da marca em materiais seleccionados."
    ],
    "validar": false,
    "pitch": "Ajudamos empresas a construir uma identidade visual profissional e estratégica, alinhada com o seu posicionamento e com a imagem que pretendem transmitir ao mercado. Desenvolvemos os elementos visuais que permitem apresentar a marca com maior consistência, personalidade e credibilidade nos seus diferentes pontos de contacto.",
@@ -38,18 +38,18 @@
     "Enquanto a marca parecer amadora, o mercado julga o seu trabalho por ela.",
     "Cada proposta ou visita ao site com uma imagem abaixo do seu nível é uma oportunidade que pode ir para a concorrência."
    ],
-   "rotulo": "Logótipo, cores e manual de marca",
+   "rotulo": "Conceito, cores, tipografia e manual de marca",
    "seo": [
-    "Identidade Visual e Logótipo em Maputo",
+    "Criação de Logótipo e Identidade Visual em Maputo",
     "Criação de identidade visual para empresas em Moçambique: logótipo, cores, tipografia e manual de marca. Peça uma cotação à medida."
    ]
   },
   {
    "area": "Desenvolvimento Editorial",
    "area_slug": "desenvolvimento-editorial",
-   "nome": "Modelos de Propostas Técnicas",
+   "nome": "Propostas Técnicas e Financeiras para Concursos Públicos",
    "slug": "modelos-de-propostas-tecnicas",
-   "oque": "É um serviço de construção de propostas técnicas para concursos, feitas a partir do caderno de encargos e dos critérios de avaliação, que deixa à empresa modelos editáveis para os concursos seguintes.",
+   "oque": "É um serviço de construção de propostas técnicas e financeiras para concursos públicos e privados, feitas a partir do caderno de encargos e dos critérios de avaliação, que deixa à empresa modelos editáveis para os concursos seguintes.",
    "problema": "Resolve a dificuldade de empresas com capacidade técnica que perdem concursos pela forma como apresentam as propostas, por falta de método na estruturação das propostas, de tempo ou de conhecimento dos critérios de avaliação.",
    "dores": [
     "Perde concursos por pontos na parte técnica, não no preço.",
@@ -70,7 +70,7 @@
     "Análise do caderno de encargos e dos critérios de avaliação.",
     "Checklist de desenvolvimento da proposta.",
     "Proposta técnica redigida e paginada com a marca da empresa.",
-    "Sugestão de proposta financeira.",
+    "Proposta financeira preparada de acordo com o caderno de encargos.",
     "Checklist de submissão e revisão final.",
     "Acompanhamento até à submissão e aos pedidos de esclarecimento.",
     "Modelos editáveis para as próximas propostas."
@@ -81,16 +81,16 @@
     "O próximo concurso não espera pela sua proposta.",
     "Cada concurso perdido na parte técnica é um contrato que podia ser seu."
    ],
-   "rotulo": "Prontos para concursos e cadernos de encargos",
+   "rotulo": "Do caderno de encargos à submissão",
    "seo": [
-    "Propostas Técnicas para Concursos Públicos",
-    "Propostas técnicas para concursos em Moçambique, feitas a partir do caderno de encargos, e modelos prontos para os próximos. Peça uma cotação."
+    "Propostas Técnicas e Financeiras para Concursos",
+    "Propostas técnicas e financeiras para concursos em Moçambique, feitas a partir do caderno de encargos, e modelos prontos para os próximos. Peça uma cotação."
    ]
   },
   {
    "area": "Desenvolvimento Editorial",
    "area_slug": "desenvolvimento-editorial",
-   "nome": "Perfis Corporativos",
+   "nome": "Perfil Corporativo (Company Profile)",
    "slug": "perfis-corporativos",
    "oque": "É um serviço de redacção e paginação do perfil corporativo, o documento que apresenta a empresa (história, serviços, equipa, clientes e projectos) em reuniões, propostas, parcerias e candidaturas.",
    "problema": "Resolve a dificuldade de empresas que não têm uma apresentação escrita à altura do que já entregam, perdendo credibilidade nos primeiros contactos com clientes, parceiros e financiadores.",
@@ -125,14 +125,14 @@
    ],
    "rotulo": "A empresa apresentada em PDF, PPTX e DOCX",
    "seo": [
-    "Perfil Corporativo de Empresa em Maputo",
+    "Perfil Corporativo (Company Profile) em Maputo",
     "Perfil corporativo da sua empresa, escrito e desenhado em PDF, PPTX e DOCX, pronto a enviar a clientes, parceiros e financiadores em Moçambique."
    ]
   },
   {
    "area": "Consultoria Estratégica",
    "area_slug": "consultoria-estrategica",
-   "nome": "Plano de Negócios",
+   "nome": "Elaboração de Plano de Negócio",
    "slug": "plano-de-negocios",
    "oque": "É um serviço de elaboração do plano de negócios, que estrutura o modelo de negócio, o mercado, a concorrência e as projecções financeiras num documento que bancos, investidores e parceiros conseguem avaliar.",
    "problema": "Resolve a dificuldade de empreendedores e empresas que precisam de financiamento ou de validar um investimento, mas não conseguem demonstrar, com números sólidos, que o negócio é viável.",
@@ -169,7 +169,7 @@
    ],
    "rotulo": "Para bancos, investidores e parceiros",
    "seo": [
-    "Elaboração de Plano de Negócios em Maputo",
+    "Elaboração de Plano de Negócio em Maputo",
     "Plano de negócios para bancos e investidores em Moçambique: mercado, modelo de negócio e projecções financeiras sólidas. Peça uma cotação à medida."
    ]
   },
@@ -218,9 +218,9 @@
   {
    "area": "Consultoria Estratégica",
    "area_slug": "consultoria-estrategica",
-   "nome": "Advisory (Aconselhamento Empresarial)",
+   "nome": "Consultoria Empresarial",
    "slug": "advisory",
-   "oque": "É um serviço de aconselhamento empresarial que apoia donos e directores na análise de uma decisão importante, dos seus cenários e riscos, antes de avançar.",
+   "oque": "É um serviço de consultoria empresarial que apoia donos e directores na análise de uma decisão importante, dos seus cenários e riscos, antes de avançar.",
    "problema": "Resolve a dificuldade de quem tem de tomar decisões com grande impacto na empresa sem uma opinião independente e experiente com quem as discutir.",
    "dores": [
     "Decide sozinho, sem ninguém de confiança com quem discutir.",
@@ -250,16 +250,16 @@
    ],
    "rotulo": "Aconselhamento empresarial para decisões importantes",
    "seo": [
-    "Advisory e Aconselhamento Empresarial",
-    "Aconselhamento empresarial para donos e directores em Moçambique: análise de cenários e decisões importantes com menos risco. Fale com um consultor."
+    "Consultoria Empresarial em Maputo",
+    "Consultoria empresarial para donos e directores em Moçambique: análise de cenários e decisões importantes com menos risco. Fale com um consultor."
    ]
   },
   {
    "area": "Assessoria Estratégica",
    "area_slug": "assessoria",
-   "nome": "Produção Audiovisual",
+   "nome": "Vídeo Institucional e Filmagem de Eventos",
    "slug": "producao-audiovisual",
-   "oque": "É um serviço de produção de vídeo e fotografia, do guião à edição, que mostra a empresa, a equipa, os produtos e os projectos com qualidade profissional.",
+   "oque": "É um serviço de produção de vídeo e fotografia, do guião à edição, para vídeos institucionais e para a cobertura de eventos, que mostra a empresa, a equipa, os produtos e os projectos com qualidade profissional.",
    "problema": "Resolve a dificuldade de empresas que não têm conteúdo visual próprio capaz de mostrar a qualidade do que fazem, e por isso não são vistas nem lembradas por quem decide.",
    "dores": [
     "O mercado não conhece a empresa nem o que ela faz.",
@@ -281,6 +281,7 @@
     "Captação de vídeo e fotografia.",
     "Edição e pós-produção.",
     "Vídeo institucional.",
+    "Filmagem e fotografia de eventos.",
     "Versões curtas para as redes sociais."
    ],
    "validar": true,
@@ -289,10 +290,10 @@
     "Se o mercado não vê o seu trabalho, escolhe quem se mostra melhor.",
     "Os clientes avaliam a empresa pelas imagens que encontram antes de falarem consigo."
    ],
-   "rotulo": "Vídeos institucionais e conteúdo",
+   "rotulo": "Guião, filmagem, edição e fotografia",
    "seo": [
-    "Produção de Vídeo Institucional em Maputo",
-    "Produção audiovisual para empresas em Moçambique: vídeos institucionais, fotografia corporativa e conteúdo que mostra o seu trabalho. Peça uma cotação."
+    "Vídeo Institucional e Filmagem de Eventos em Maputo",
+    "Vídeos institucionais, filmagem e fotografia de eventos para empresas em Moçambique, do guião à edição, com versões para as redes sociais. Peça uma cotação."
    ]
   },
   {
@@ -339,7 +340,7 @@
   {
    "area": "Assessoria Estratégica",
    "area_slug": "assessoria",
-   "nome": "Produção de Campanhas Publicitárias",
+   "nome": "Publicidade e Anúncios no Facebook e Instagram",
    "slug": "campanhas-publicitarias",
    "oque": "É um serviço de planeamento e produção de campanhas publicitárias, do objectivo e da mensagem aos criativos e aos anúncios, com o resultado medido no fim.",
    "problema": "Resolve a dificuldade de empresas que investem em publicidade sem estratégia, sem saber o que cada anúncio traz, ou que têm um lançamento sem plano de comunicação.",
@@ -373,8 +374,8 @@
    ],
    "rotulo": "Do conceito aos anúncios",
    "seo": [
-    "Campanhas Publicitárias e Anúncios em Maputo",
-    "Campanhas publicitárias para empresas em Moçambique: objectivo, mensagem, criativos e gestão de anúncios online, com resultados medidos. Peça uma cotação."
+    "Anúncios no Facebook e Instagram para Empresas",
+    "Anúncios no Facebook e Instagram para empresas em Moçambique: objectivo, mensagem, criativos e gestão das campanhas, com resultados medidos. Peça uma cotação."
    ]
   },
   {
@@ -415,7 +416,7 @@
     "Cada contacto sem resposta é uma venda que vai para a concorrência.",
     "Com uma meta e um prazo, cada semana sem uma equipa a vender é receita que não volta."
    ],
-   "rotulo": "Processo, sistema e equipa de vendas",
+   "rotulo": "Terceirização de vendas e equipa comercial",
    "fases": [
     [
      "Preparação",
@@ -439,7 +440,7 @@
     ]
    ],
    "seo": [
-    "Kingdom Sales Performance: Equipa de Vendas em Maputo",
+    "Kingdom Sales Performance: Terceirização de Vendas",
     "Desenvolvemos um processo comercial estruturado, com um sistema de acompanhamento de resultados em tempo real e a nossa equipa comercial de profissionais treinados para vender nas suas campanhas, eventos e lançamentos."
    ],
    "relacionados": [
@@ -503,9 +504,9 @@
   {
    "area": "Desenvolvimento Tecnológico",
    "area_slug": "desenvolvimento-tecnologico",
-   "nome": "Dashboards de Gestão",
+   "nome": "Dashboards de Gestão em Power BI",
    "slug": "dashboards-de-gestao",
-   "oque": "É um serviço de desenvolvimento de painéis de gestão que reúnem os dados da empresa (vendas, finanças e operações) num só lugar, com os indicadores que a direcção precisa de acompanhar.",
+   "oque": "É um serviço de desenvolvimento de painéis de gestão, em Power BI ou noutra ferramenta adequada, que reúnem os dados da empresa (vendas, finanças e operações) num só lugar, com os indicadores que a direcção precisa de acompanhar.",
    "problema": "Resolve a dificuldade de empresas que decidem sem dados fiáveis e a tempo, porque a informação está espalhada, chega tarde ou depende de uma só pessoa.",
    "dores": [
     "Toma decisões por intuição porque os números chegam tarde.",
@@ -537,14 +538,14 @@
    ],
    "rotulo": "Os números da empresa num só lugar",
    "seo": [
-    "Dashboards de Gestão para Empresas",
-    "Dashboards de gestão que reúnem vendas, finanças e operações num só painel, para decidir com números fiáveis. Para empresas em Moçambique."
+    "Dashboards de Gestão em Power BI para Empresas",
+    "Dashboards de gestão em Power BI que reúnem vendas, finanças e operações num só painel, para decidir com números fiáveis. Para empresas em Moçambique."
    ]
   },
   {
    "area": "Desenvolvimento Tecnológico",
    "area_slug": "desenvolvimento-tecnologico",
-   "nome": "Websites e Aplicativos",
+   "nome": "Criação de Sites e Aplicativos Móveis",
    "slug": "websites-e-aplicativos",
    "oque": "É um serviço de desenho e desenvolvimento de sites e aplicações pensados para apresentar a empresa com credibilidade e gerar contactos e vendas, com alojamento e manutenção.",
    "problema": "Resolve a dificuldade de empresas que não são encontradas online, ou que têm um site que não transmite confiança nem traz clientes.",
@@ -586,7 +587,7 @@
   {
    "area": "Desenvolvimento Tecnológico",
    "area_slug": "desenvolvimento-tecnologico",
-   "nome": "CRM e Sistemas de Vendas",
+   "nome": "Sistema CRM para Gestão de Clientes",
    "slug": "crm-e-sistemas-de-vendas",
    "oque": "É um serviço de implementação de um CRM e de um processo de vendas, que regista cada cliente, oportunidade e conversa, e organiza o acompanhamento comercial da equipa.",
    "problema": "Resolve a dificuldade de empresas que perdem vendas por falta de seguimento e não conseguem prever nem controlar o trabalho da equipa comercial.",
@@ -618,10 +619,10 @@
     "Cada cliente esquecido é uma venda que estava quase feita.",
     "Sem seguimento, os clientes interessados compram a quem lhes ligou primeiro."
    ],
-   "rotulo": "Clientes, oportunidades e vendas num só sistema",
+   "rotulo": "Processo comercial, funil e painel de vendas",
    "seo": [
-    "Implementação de CRM e Sistemas de Vendas",
-    "Implementação de CRM para empresas em Moçambique: clientes, oportunidades e seguimento de vendas num só sistema. Peça uma avaliação inicial."
+    "Sistema CRM para Gestão de Clientes e Vendas",
+    "Sistema CRM para empresas em Moçambique: clientes, oportunidades e seguimento de vendas num só sistema. Peça uma avaliação inicial."
    ]
   }
  ]
