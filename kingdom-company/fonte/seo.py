@@ -298,8 +298,7 @@ def llms():
         l.append('')
     l += ['## Empresa', '', f'- [Página inicial]({D}/): quem somos, áreas, método, perguntas frequentes',
           f'- [Contactos]({D}/contactos): moradas, telefones, email e mapa',
-          f'- [Pedido de cotação]({D}/pedido-de-cotacao): formulário para pedir cotação ou avaliação inicial',
-          f'- [Parceiros]({D}/parceiros): o grupo SDG (Pty) Ltd, o Kingdom Training, a Kingdom Academy e como ser parceiro', '',
+          f'- [Pedido de cotação]({D}/pedido-de-cotacao): formulário para pedir cotação ou avaliação inicial', '',
           '## Recursos gratuitos', '',
           f'- [Ferramentas gratuitas]({D}/ferramentas-gratuitas): diagnóstico do negócio, calculadora do ponto de equilíbrio e calculadora do retorno de campanhas, em meticais']
     for m in json.loads((SITE / 'fonte' / 'materiais.json').read_text(encoding='utf-8'))['materiais']:

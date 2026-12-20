@@ -9,7 +9,7 @@ Na pasta `kingdom-company`, por esta ordem:
 ```
 python3 fonte/casos.py      # casos de clientes: /cases, /cases/<slug> e imagens WebP (antes de servicos.py)
 python3 fonte/servicos.py   # 13 serviços, 4 áreas, pedido de cotação, privacidade, termos, 404
-python3 fonte/paginas.py    # parceiros, ferramentas gratuitas, materiais gratuitos (3 guias)
+python3 fonte/paginas.py    # ferramentas gratuitas, materiais gratuitos (3 guias)
 python3 blog/construir.py   # blog (só quando há artigos novos; precisa de: pip install markdown)
 python3 fonte/seo.py        # SEO em todas as páginas + sitemap.xml, robots.txt e llms.txt
 ```

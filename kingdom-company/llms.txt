@@ -50,7 +50,6 @@ Factos principais:
 - [Página inicial](https://www.kingdomcompany.co.za/): quem somos, áreas, método, perguntas frequentes
 - [Contactos](https://www.kingdomcompany.co.za/contactos): moradas, telefones, email e mapa
 - [Pedido de cotação](https://www.kingdomcompany.co.za/pedido-de-cotacao): formulário para pedir cotação ou avaliação inicial
-- [Parceiros](https://www.kingdomcompany.co.za/parceiros): o grupo SDG (Pty) Ltd, o Kingdom Training, a Kingdom Academy e como ser parceiro
 
 ## Recursos gratuitos
 

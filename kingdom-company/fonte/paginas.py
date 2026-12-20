@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera /parceiros, /ferramentas-gratuitas, /materiais-gratuitos e um guia por material
+"""Gera /ferramentas-gratuitas, /materiais-gratuitos e um guia por material
 (/materiais-gratuitos/<slug>), a partir de fonte/materiais.json e dos dados dos serviços.
 
 Uso (na pasta kingdom-company), depois de fonte/servicos.py e antes de fonte/seo.py:
@@ -54,77 +54,6 @@ def fecho(titulo, texto, servico=None):
     {rel}
   </div>
 </section>'''
-
-
-# ---------- Parceiros ----------
-
-def pagina_parceiros():
-    certs = ['Google', 'Anthropic', 'Semrush', 'Wix', 'Universidade Rock Content']
-    tipos = [
-        ('i-equipa', 'Indicar clientes', 'Conhece uma empresa que precisa de organizar-se, de se apresentar melhor ou de vender mais? Apresente-nos. Tratamos o contacto com o mesmo cuidado com que trataríamos um cliente seu.'),
-        ('i-foguete', 'Especialistas e fornecedores', 'Fotógrafos, realizadores, designers, programadores, consultores e outros profissionais que queiram trabalhar connosco em projectos de clientes.'),
-        ('i-instituicao', 'Parcerias institucionais', 'Associações empresariais, câmaras de comércio, incubadoras e instituições que queiram levar formação, diagnóstico ou apoio aos seus membros.'),
-    ]
-    cartoes = ''.join(f'<li><span class="serv-rel-ico" aria-hidden="true"><svg><use href="#{i}"/></svg></span><h3>{E(t)}</h3><p>{E(x)}</p></li>' for i, t, x in tipos)
-    main = f'''<main id="conteudo" class="pag-servico pag-parceiros">
-
-{abertura('t-parceiros', 'Parceiros', 'A Kingdom Company faz parte de um grupo com base na África do Sul e trabalha com uma rede de parceiros, para levar a cada cliente mais do que uma empresa sozinha conseguiria.')}
-
-<section class="seccao" aria-labelledby="t-grupo">
-  <div class="moldura serv-duas">
-    <div>
-      <p class="contexto">O nosso grupo</p>
-      <h2 id="t-grupo">Membro da SDG (Pty) Ltd</h2>
-    </div>
-    <div class="parc-texto">
-      <p class="entrada">A SDG (Pty) Ltd é um grupo de empresas de negócios, educação e tecnologia.</p>
-      <p>Através do grupo e de parceiros de negócios internacionais, reunimos uma base de conhecimento nacional e regional. Acompanhamos o que muda em cada sector e damos aos clientes acesso às tendências do seu mercado a tempo de decidir primeiro.</p>
-    </div>
-  </div>
-</section>
-
-<section class="seccao marfim" aria-labelledby="t-segmentos">
-  <div class="moldura">
-    <div class="cabeca">
-      <p class="contexto">Os nossos segmentos</p>
-      <h2 id="t-segmentos">Formação para as pessoas, ao lado do trabalho com as empresas</h2>
-      <p class="entrada">Além da Kingdom Company, o grupo tem dois segmentos dedicados às pessoas, para dar direcção, estrutura e método em todas as fases da jornada empreendedora.</p>
-    </div>
-    <ul class="area-servs parc-segmentos">
-      <li><a href="https://academy.kingdomcompny.com" rel="noopener"><span class="area-serv-rot">Para quem está a começar</span><h3>Kingdom Academy</h3><p>Plataforma de educação online com cursos e livros de marketing, vendas e inteligência artificial, para aprender ao seu ritmo e dar os primeiros passos com método.</p><i>Visitar a Kingdom Academy {SETA}</i></a></li>
-      <li><a href="https://training.kingdomcompny.com" rel="noopener"><span class="area-serv-rot">Para líderes e equipas</span><h3>Kingdom Training</h3><p>Programas de desenvolvimento pessoal e profissional que fortalecem a mentalidade, a inteligência emocional e a performance de líderes e equipas, com formação prática em vendas, atendimento e gestão.</p><i>Visitar o Kingdom Training {SETA}</i></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="seccao" aria-labelledby="t-certs">
-  <div class="moldura serv-duas">
-    <div>
-      <p class="contexto">Certificações da equipa</p>
-      <h2 id="t-certs">Cinco certificações internacionais</h2>
-      <p class="entrada">A nossa equipa tem certificações internacionais em marketing, inteligência artificial e vendas.</p>
-    </div>
-    <ul class="parc-certs">{''.join(f'<li>{E(c)}</li>' for c in certs)}</ul>
-  </div>
-</section>
-
-<section class="seccao marfim" aria-labelledby="t-ser">
-  <div class="moldura">
-    <div class="cabeca">
-      <p class="contexto">Seja nosso parceiro</p>
-      <h2 id="t-ser">Três formas de trabalharmos juntos</h2>
-      <p class="entrada">Procuramos parceiros que partilhem o nosso cuidado com o cliente e com a qualidade do trabalho.</p>
-    </div>
-    <ul class="parc-tipos">{cartoes}</ul>
-    <div class="ajuda">
-      <p><strong>Quer ser parceiro?</strong> Escreva-nos a dizer quem é e como gostaria de colaborar.</p>
-      <a class="botao botao-acao" href="mailto:contact@kingdomcompany.co.za?subject=Parceria%20com%20a%20Kingdom%20Company">Propor uma parceria {SETA}</a>
-    </div>
-  </div>
-</section>
-
-</main>'''
-    return main
 
 
 # ---------- Ferramentas gratuitas ----------
@@ -281,9 +210,6 @@ def pagina_material(m):
 
 def main():
     antes, depois = partes_base()
-    escreve(antes, depois, '/parceiros', 'Parceiros e Grupo SDG · Kingdom Company',
-            'A Kingdom Company é membro da SDG (Pty) Ltd e trabalha com o Kingdom Training, a Kingdom Academy e uma rede de parceiros. Saiba como ser parceiro.',
-            None, pagina_parceiros(), SITE / 'parceiros.html')
     escreve(antes, depois, '/ferramentas-gratuitas', 'Ferramentas Gratuitas para Empresas · Kingdom Company',
             'Ferramentas gratuitas para empresas: diagnóstico do negócio, calculadora do ponto de equilíbrio e calculadora do retorno de campanhas, em meticais.',
             None, pagina_ferramentas(), SITE / 'ferramentas-gratuitas.html')
@@ -293,7 +219,7 @@ def main():
     for m in MATERIAIS:
         escreve(antes, depois, f'/materiais-gratuitos/{m["slug"]}', f'{m["seo"][0]} · Kingdom Company', m['seo'][1],
                 None, pagina_material(m), SITE / 'materiais-gratuitos' / f'{m["slug"]}.html')
-    print(f'parceiros, ferramentas, materiais + {len(MATERIAIS)} guias')
+    print(f'ferramentas, materiais + {len(MATERIAIS)} guias')
 
 
 if __name__ == '__main__':
