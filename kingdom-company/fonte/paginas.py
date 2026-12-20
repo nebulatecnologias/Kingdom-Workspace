@@ -215,13 +215,13 @@ def pagina_materiais():
     itens = ''.join(f'''<li><a href="/materiais-gratuitos/{m["slug"]}"><span class="area-serv-rot">{E(m["tipo"])} · {sum(len(g[1]) for g in m["grupos"])} pontos</span><h3>{E(m["titulo"])}</h3><p>{E(m["resumo"])}</p><i>Abrir o {m["tipo"].lower()} {SETA}</i></a></li>''' for m in MATERIAIS)
     main = f'''<main id="conteudo" class="pag-servico pag-materiais">
 
-{abertura('t-mat', 'Materiais gratuitos', 'Guias e checklists para preparar os documentos mais importantes da sua empresa. Abra, use no ecrã ou guarde em PDF, sem registo.')}
+{abertura('t-mat', 'Materiais gratuitos', 'Guias, modelos e checklists para os documentos, o marketing e a presença online da sua empresa. Abra, use no ecrã ou guarde em PDF, sem registo.')}
 
 <section class="seccao marfim" aria-labelledby="t-mat-lista">
   <div class="moldura">
     <div class="cabeca">
       <p class="contexto">Para usar já</p>
-      <h2 id="t-mat-lista">{len(MATERIAIS)} materiais para os documentos que decidem negócios</h2>
+      <h2 id="t-mat-lista">{len(MATERIAIS)} materiais para usar na sua empresa</h2>
     </div>
     <ul class="area-servs">{itens}</ul>
   </div>
@@ -256,7 +256,7 @@ def pagina_material(m):
       </div>'''
     main = f'''<main id="conteudo" class="pag-servico pag-material">
 
-{abertura('t-material', m['titulo'], m['intro'], m['tipo'] + ' gratuito' if m['tipo'] == 'Guia' else m['tipo'] + ' gratuita', acoes)}
+{abertura('t-material', m['titulo'], m['intro'], m['tipo'] + (' gratuito' if m['tipo'] in ('Guia', 'Modelo') else ' gratuita'), acoes)}
 
 <section class="seccao mat-corpo" aria-label="{E(m["titulo"])}">
   <div class="moldura mat-duas">
@@ -287,8 +287,8 @@ def main():
     escreve(antes, depois, '/ferramentas-gratuitas', 'Ferramentas Gratuitas para Empresas · Kingdom Company',
             'Ferramentas gratuitas para empresas: diagnóstico do negócio, calculadora do ponto de equilíbrio e calculadora do retorno de campanhas, em meticais.',
             None, pagina_ferramentas(), SITE / 'ferramentas-gratuitas.html')
-    escreve(antes, depois, '/materiais-gratuitos', 'Materiais Gratuitos: Guias e Checklists · Kingdom Company',
-            'Guias e checklists gratuitos para empresas em Moçambique: proposta técnica para concursos, perfil corporativo e plano de negócios para o banco.',
+    escreve(antes, depois, '/materiais-gratuitos', 'Materiais Gratuitos: Guias, Modelos e Checklists · Kingdom Company',
+            'Guias, modelos e checklists gratuitos para empresas em Moçambique: proposta técnica, perfil corporativo, plano de negócio, marketing digital e perfil da empresa no Google.',
             None, pagina_materiais(), SITE / 'materiais-gratuitos' / 'index.html')
     for m in MATERIAIS:
         escreve(antes, depois, f'/materiais-gratuitos/{m["slug"]}', f'{m["seo"][0]} · Kingdom Company', m['seo'][1],

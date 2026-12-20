@@ -1089,6 +1089,19 @@ a.pcol-t:hover { color: var(--violeta); }
 @media (max-width: 860px) {
   .area-servs:has(> li:nth-child(4)) { grid-template-columns: 1fr; }
 }
+/* Materiais gratuitos: grelha de 3 colunas (2 no tablet), com linhas entre filas */
+@media (min-width: 1081px) {
+  .pag-materiais .area-servs:has(> li:nth-child(4)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(3n+1) { border-left: 0; }
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(3n+1) a { padding-left: 0; }
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(n+4) { border-top: 1px solid var(--linha-fria); }
+}
+@media (min-width: 861px) and (max-width: 1080px) {
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(odd) { border-left: 0; }
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(odd) a { padding-left: 0; }
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(even) { border-left: 1px solid var(--linha-fria); }
+  .pag-materiais .area-servs:has(> li:nth-child(4)) > li:nth-child(even) a { padding-left: 28px; }
+}
 
 /* Onde estamos (página inicial): foto do edifício ao lado do mapa */
 .local { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
