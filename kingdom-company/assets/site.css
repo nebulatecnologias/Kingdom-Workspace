@@ -1339,3 +1339,13 @@ a.pcol-t:hover { color: var(--violeta); }
 @media (min-width: 861px) and (max-width: 1180px) { .caso-painel .caso-destaque-frase { display: none; } }
 .caso-video-etiqueta { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 11px 22px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; background: rgba(20, 18, 40, .22); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 6px 20px -8px rgba(14, 12, 31, .45); font-size: 1rem; font-weight: 500; line-height: 1.2; letter-spacing: -.005em; color: var(--branco); text-shadow: 0 1px 2px rgba(14, 12, 31, .35); }
 @media (max-width: 560px) { .caso-video-etiqueta { top: 14px; left: 14px; padding: 9px 18px; font-size: .9375rem; } }
+
+/* Flyer do serviço: resumo em imagem antes do fecho */
+.serv-flyer .serv-duas { align-items: center; }
+.serv-flyer-imgs { display: grid; gap: 28px; }
+.serv-flyer-imgs figure { margin: 0; }
+.serv-flyer-imgs img { display: block; width: 100%; height: auto; border-radius: var(--raio); box-shadow: 0 28px 56px -28px rgba(14, 12, 31, .5); }
+.serv-flyer-imgs figcaption { margin-top: 14px; }
+.serv-flyer-imgs figcaption a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--violeta); text-decoration: none; }
+.serv-flyer-imgs figcaption a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.serv-flyer-imgs figcaption svg { width: 16px; height: 16px; }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.kingdomcompany.co.za/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/assessoria</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.kingdomcompany.co.za/assessoria</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/marketing-digital.jpg</image:loc></image:image></url>
   <url><loc>https://www.kingdomcompany.co.za/blog</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/cases</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica</loc><lastmod>2026-12-20</lastmod></url>
@@ -13,25 +13,25 @@
   <url><loc>https://www.kingdomcompany.co.za/pedido-de-cotacao</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/privacidade</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/termos</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/assessoria/campanhas-publicitarias</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/assessoria/gestao-de-redes-sociais</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/assessoria/producao-audiovisual</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/assessoria/sales-performance</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.kingdomcompany.co.za/assessoria/campanhas-publicitarias</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/publicidade-e-anuncios-no-facebook-e-instagram.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/assessoria/gestao-de-redes-sociais</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/gestao-de-redes-sociais.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/assessoria/producao-audiovisual</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/video-institucional-e-filmagem-de-eventos.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/assessoria/sales-performance</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/terceirizacao-de-vendas-e-equipa-comercial.jpg</image:loc></image:image></url>
   <url><loc>https://www.kingdomcompany.co.za/blog/agentes-de-ia-chegam-aos-negocios</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/blog/oportunidades-de-negocio-mocambique-2027</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/blog/plano-de-negocios-que-o-banco-aprova</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/blog/quanto-custa-criar-um-site-em-mocambique</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/blog/tendencias-de-marketing-2027</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/cases/o-despertar</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica/advisory</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica/planeamento-estrategico</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica/plano-de-negocios</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-editorial/identidade-visual</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-editorial/modelos-de-propostas-tecnicas</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-editorial/perfis-corporativos</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/crm-e-sistemas-de-vendas</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/dashboards-de-gestao</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/websites-e-aplicativos</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica/advisory</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/consultoria-empresarial.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica/planeamento-estrategico</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/planeamento-estrategico.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/consultoria-estrategica/plano-de-negocios</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/elaboracao-de-plano-de-negocio.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-editorial/identidade-visual</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/criacao-de-logotipo-e-identidade-visual.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-editorial/modelos-de-propostas-tecnicas</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/proposta-tecnica-e-financeira-para-concursos-publicos.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-editorial/perfis-corporativos</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/perfil-corporativo-company-profile.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/crm-e-sistemas-de-vendas</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/sistema-crm-para-gestao-de-clientes.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/dashboards-de-gestao</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/dashboards-de-gestao-em-power-bi.jpg</image:loc></image:image></url>
+  <url><loc>https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/websites-e-aplicativos</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/criacao-de-sites-para-empresas.jpg</image:loc></image:image><image:image><image:loc>https://www.kingdomcompany.co.za/img/flyers/criacao-de-aplicativos-moveis.jpg</image:loc></image:image></url>
   <url><loc>https://www.kingdomcompany.co.za/materiais-gratuitos/checklist-proposta-tecnica</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/materiais-gratuitos/estrutura-plano-de-negocios</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.kingdomcompany.co.za/materiais-gratuitos/guia-perfil-corporativo</loc><lastmod>2026-12-20</lastmod></url>

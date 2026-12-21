@@ -25,6 +25,9 @@ SERVICOS = json.loads((SITE / 'fonte' / 'servicos.json').read_text(encoding='utf
 AREAS = json.loads((SITE / 'fonte' / 'areas.json').read_text(encoding='utf-8'))['areas']
 FORA = {'fonte', 'assets', 'img', '.impeccable', 'node_modules'}
 E = lambda s: html.escape(s, quote=True)
+FLYERS = {}
+for _f in json.loads((SITE / 'fonte' / 'flyers.json').read_text(encoding='utf-8'))['flyers']:
+    FLYERS.setdefault(_f['pagina'], []).append(_f)
 ORG = f'{D}/#organizacao'
 SITE_ID = f'{D}/#site'
 
@@ -188,6 +191,12 @@ def bloco(rel, url, titulo, desc, corpo):
         base = re.sub(r'[^a-z0-9-]+', '-', Path(caso['imagens'][0][0]).stem.lower()).strip('-')
         img = f'/img/casos/{caso["slug"]}/{base}-1600.webp'
     img_dims = '' if artigo or caso else '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+    img_alt = titulo
+    if url in FLYERS:
+        f = FLYERS[url][0]
+        img = f'/img/flyers/{f["ficheiro"]}.jpg'
+        img_dims = '\n<meta property="og:image:width" content="1600">\n<meta property="og:image:height" content="1200">'
+        img_alt = f'{f["titulo"]} · Kingdom Company'
     nao_indexar = rel.as_posix() == '404.html'
     linhas = [
         '<!-- seo -->',
@@ -201,7 +210,7 @@ def bloco(rel, url, titulo, desc, corpo):
         f'<meta property="og:description" content="{E(desc)}">',
         f'<meta property="og:url" content="{D}{url}">',
         f'<meta property="og:image" content="{D}{img}">{img_dims}',
-        f'<meta property="og:image:alt" content="{E(titulo)}">',
+        f'<meta property="og:image:alt" content="{E(img_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{E(titulo)}">',
         f'<meta name="twitter:description" content="{E(desc)}">',
@@ -247,8 +256,11 @@ def main():
         if rel.as_posix() != '404.html':
             mapa.append((url, ultima_mudanca(f)))
     ordem = lambda u: (u[0] != '/', u[0].count('/'), u[0])
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += [f'  <url><loc>{D}{u}</loc><lastmod>{d}</lastmod></url>' for u, d in sorted(mapa, key=ordem)]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    def imagens(u):
+        return ''.join(f'<image:image><image:loc>{D}/img/flyers/{f["ficheiro"]}.jpg</image:loc></image:image>' for f in FLYERS.get(u, []))
+    xml += [f'  <url><loc>{D}{u}</loc><lastmod>{d}</lastmod>{imagens(u)}</url>' for u, d in sorted(mapa, key=ordem)]
     xml.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(xml) + '\n', encoding='utf-8')
     robots = f'''# Kingdom Company · www.kingdomcompany.co.za

@@ -83,3 +83,7 @@ Um serviço com `"modelo": 2` em `servicos.json` usa a ordem problema, solução
 - `abertura_img`: `[imagem 720, imagem 1080, texto alternativo]` para a abertura.
 - `entregaveis`: lista de `{"titulo", "descricao", "tipo"}`. A descrição diz o que o entregável significa para a empresa; o `tipo` é a etiqueta por baixo (Documento, Ferramenta, Equipa, Todos os dias…). Sem números.
 - `entrega_icones`: um ícone por entregável, pela mesma ordem.
+
+## Flyers dos serviços
+
+`fonte/flyers.json` tem um flyer por serviço do Google Meu Negócio (título, frase, quatro pontos e a página do site). Para os gerar de novo: `node tools/flyers-servicos/render.js` (ou só alguns: `node tools/flyers-servicos/render.js marketing-digital`). As imagens ficam em `img/flyers/` (JPG 1600 × 1200). Depois corra `servicos.py` e `seo.py`: cada página com flyer mostra-o na secção «O serviço numa imagem», usa-o como imagem de partilha e no JSON-LD, e o sitemap lista-o como imagem.
