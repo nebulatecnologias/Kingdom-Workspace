@@ -194,8 +194,8 @@ def bloco(rel, url, titulo, desc, corpo):
     img_alt = titulo
     if url in FLYERS:
         f = FLYERS[url][0]
-        img = f'/img/flyers/{f["ficheiro"]}.jpg'
-        img_dims = '\n<meta property="og:image:width" content="1600">\n<meta property="og:image:height" content="1200">'
+        img = f'/img/flyers/og/{f["ficheiro"]}.jpg'
+        img_dims = '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
         img_alt = f'{f["titulo"]} · Kingdom Company'
     nao_indexar = rel.as_posix() == '404.html'
     linhas = [
@@ -259,7 +259,7 @@ def main():
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     def imagens(u):
-        return ''.join(f'<image:image><image:loc>{D}/img/flyers/{f["ficheiro"]}.jpg</image:loc></image:image>' for f in FLYERS.get(u, []))
+        return ''.join(f'<image:image><image:loc>{D}/img/flyers/{c}{f["ficheiro"]}.jpg</image:loc></image:image>' for f in FLYERS.get(u, []) for c in ('og/', ''))
     xml += [f'  <url><loc>{D}{u}</loc><lastmod>{d}</lastmod>{imagens(u)}</url>' for u, d in sorted(mapa, key=ordem)]
     xml.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(xml) + '\n', encoding='utf-8')

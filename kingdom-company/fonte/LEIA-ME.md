@@ -86,4 +86,4 @@ Um serviço com `"modelo": 2` em `servicos.json` usa a ordem problema, solução
 
 ## Flyers dos serviços
 
-`fonte/flyers.json` tem um flyer por serviço do Google Meu Negócio (título, frase, quatro pontos e a página do site). Para os gerar de novo: `node tools/flyers-servicos/render.js` (ou só alguns: `node tools/flyers-servicos/render.js marketing-digital`). As imagens ficam em `img/flyers/` (JPG 1600 × 1200). Depois corra `servicos.py` e `seo.py`: cada página com flyer mostra-o na secção «O serviço numa imagem», usa-o como imagem de partilha e no JSON-LD, e o sitemap lista-o como imagem.
+`fonte/flyers.json` tem um flyer por serviço do Google Meu Negócio (título, frase, quatro pontos e a página do site). Para os gerar de novo: `node tools/flyers-servicos/render.js` (ou só alguns: `node tools/flyers-servicos/render.js marketing-digital`). As imagens ficam em `img/flyers/` (JPG 1600 × 1200, para o Google Meu Negócio) e `img/flyers/og/` (1200 × 630, para a partilha). Depois corra `servicos.py` e `seo.py`. Os flyers não aparecem nas páginas: são a imagem de partilha (og:image) das páginas dos serviços, entram no JSON-LD do serviço e o sitemap lista-os como imagens.

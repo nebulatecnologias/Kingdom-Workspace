@@ -39,41 +39,11 @@ NUMERO = {4: 'Quatro', 5: 'Cinco', 6: 'Seis', 7: 'Sete'}
 SETA = '<svg aria-hidden="true"><use href="#i-seta"/></svg>'
 
 # Flyers dos serviços (fonte/flyers.json, gerados por tools/flyers-servicos/render.js).
-# Cada página com flyer mostra-o antes do fecho, para o Google o encontrar e indexar.
+# Não aparecem na página: servem de imagem de partilha (og:image) e de imagem do serviço no JSON-LD,
+# para o Google e as redes os mostrarem quando o link aparece numa pesquisa ou é partilhado.
 FLYERS = {}
 for _f in json.loads((SITE / 'fonte' / 'flyers.json').read_text(encoding='utf-8'))['flyers']:
     FLYERS.setdefault(_f['pagina'], []).append(_f)
-
-
-def seccao_flyer(url):
-    fls = FLYERS.get(url)
-    if not fls:
-        return ''
-    figs = ''.join(f'''
-      <figure>
-        <img src="/img/flyers/{f["ficheiro"]}.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="{E(f["titulo"])} em Maputo, Kingdom Company: {E(f["frase"])}">
-        <figcaption><a href="/img/flyers/{f["ficheiro"]}.jpg" download>Descarregar {'a imagem' if len(fls) == 1 else E(f["titulo"])} {SETA}</a></figcaption>
-      </figure>''' for f in fls)
-    texto = 'este resumo' if len(fls) == 1 else 'estes resumos'
-    return f'''<section class="seccao serv-flyer" aria-labelledby="t-flyer">
-  <div class="moldura serv-duas">
-    <div>
-      <p class="contexto">Resumo do serviço</p>
-      <h2 id="t-flyer">O serviço numa imagem</h2>
-      <p class="entrada">Guarde ou partilhe {texto} com a sua equipa, sócios ou parceiros.</p>
-    </div>
-    <div class="serv-flyer-imgs">{figs}
-    </div>
-  </div>
-</section>
-
-'''
-
-
-def com_flyer(url, corpo):
-    marca = '<section class="seccao serv-fecho"'
-    s = seccao_flyer(url)
-    return corpo.replace(marca, s + marca, 1) if s else corpo
 
 
 def partes_base():
@@ -624,14 +594,12 @@ def main():
     css_v = re.search(r'site\.css\?v=(\d+)', antes).group(1)
     for s in DADOS:
         url, corpo, ld = pagina(s, DADOS)
-        corpo = com_flyer(url, corpo)
         if url in FLYERS:
-            ld['image'] = [f'https://www.kingdomcompany.co.za/img/flyers/{f["ficheiro"]}.jpg' for f in FLYERS[url]]
+            ld['image'] = [f'https://www.kingdomcompany.co.za/img/flyers/{c}{f["ficheiro"]}.jpg' for f in FLYERS[url] for c in ('og/', '')]
         escreve(antes, depois, url, f'{s["seo"][0]} · Kingdom Company', s['seo'][1], ld, corpo,
                 SITE / s['area_slug'] / f'{s["slug"]}.html')
     for a in AREAS:
         url, corpo, ld = pagina_area(a, DADOS)
-        corpo = com_flyer(url, corpo)
         escreve(antes, depois, url, f'{a["seo"][0]} · Kingdom Company', a['seo'][1], ld, corpo,
                 SITE / a['slug'] / 'index.html')
     url, corpo, ld = pagina_cotacao(DADOS)

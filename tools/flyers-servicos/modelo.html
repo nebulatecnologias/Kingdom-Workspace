@@ -31,6 +31,18 @@ h1{font-weight:500;letter-spacing:-.035em;line-height:1.04;font-size:76px;max-wi
 .cta svg{width:22px;height:22px}
 .contactos{text-align:right;font-size:21px;line-height:1.45;color:var(--claro-1)}
 .contactos b{display:block;font-weight:500;color:var(--branco);font-size:23px}
+
+/* Versão de partilha (1200 x 630) para o link no WhatsApp, Facebook e Google */
+body.og,body.og .f{width:1200px;height:630px}
+body.og .f{padding:52px 64px 48px}
+body.og .icone,body.og .itens{display:none}
+body.og .corpo{padding-top:0}
+body.og h1{font-size:64px}
+body.og .frase{margin-top:16px;font-size:25px}
+body.og .arte{width:720px;right:-200px}
+body.og .cta{padding:14px 26px;font-size:20px}
+body.og .contactos{font-size:19px}
+body.og .contactos b{font-size:21px}
 </style></head>
 <body><div class="f">
 <div class="grao"></div><div class="luz"><i></i><i></i><i></i></div>
@@ -54,14 +66,15 @@ const ICONES={
  'i-camara':'<rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/>',
  'i-codigo':'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
  'i-grafico':'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>'};
-window.preencher=async function(d){
+window.preencher=async function(d,og){
+ if(og)document.body.classList.add('og');
  document.getElementById('area').textContent=d.area;
  document.getElementById('icone').innerHTML=ICONES[d.icone];
  const h=document.getElementById('titulo'); h.textContent=d.titulo;
  document.getElementById('frase').textContent=d.frase;
  document.getElementById('itens').innerHTML=d.itens.map(i=>'<li>'+i.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('');
  await document.fonts.ready;
- let s=76; const corpo=document.querySelector('.corpo'), pe=document.querySelector('.pe'), topo=document.querySelector('.topo');
+ let s=og?64:76; const corpo=document.querySelector('.corpo'), pe=document.querySelector('.pe'), topo=document.querySelector('.topo');
  const folga=()=>Math.min(pe.getBoundingClientRect().top-corpo.getBoundingClientRect().bottom, corpo.getBoundingClientRect().top-topo.getBoundingClientRect().bottom);
  const linhas=()=>Math.round(h.getBoundingClientRect().height/(s*1.04));
  while((folga()<28 || linhas()>3) && s>48){s-=2;h.style.fontSize=s+'px'}
