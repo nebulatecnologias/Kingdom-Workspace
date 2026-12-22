@@ -20,7 +20,7 @@ A direcção vem do *Guia: como gerar um site de vendas* (área de membros), com
 
 ## 1. Princípios
 
-1. **Clareza acima de tudo.** É o que o produto vende ("menos informação, mais clareza"),
+1. **Clareza acima de tudo.** É o que o produto vende ("mais clareza e resultados tangíveis"),
    por isso a página é sóbria: uma cor forte só, pouco texto por bloco, muito espaço.
 2. **O laranja é raro.** Vai nos botões principais e em pequenos sinais. Nunca em fundos
    grandes nem em texto corrido.

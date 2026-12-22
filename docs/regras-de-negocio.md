@@ -305,3 +305,9 @@ O site da Kingdom Company (www.kingdomcompany.co.za) não mostra preços, sem ex
 O mapa usa as cores da Kingdom: destaques a laranja, bordas cinza e fundo creme. Os sites da Kingdom Company passam a usar a paleta C (marfim #FAF9F5, índigo #2B2850 e laranja #FF521A) e a letra Google Sans, definidas em docs/marca/kingdom-company.md; até o site novo estar pronto, a versão 2 mantém o azul. As bios seguem a estrutura da bio d'O Conselheiro, com as cores de cada marca.
 
 *10/10/2026 · Decisão do Shelton*
+
+### R45 · Slogan d'O Conselheiro
+
+O slogan d'O Conselheiro é «Para quem precisa de mais clareza e resultados tangíveis.» Substitui «Para quem precisa de menos informação e mais clareza.» Usa-se no título da página inicial e nas descrições para partilha do site, no rodapé do site e da bio, na assinatura de email do Advising e no email de seguimento (R44).
+
+*22/12/2026 · Decisão do Shelton*
