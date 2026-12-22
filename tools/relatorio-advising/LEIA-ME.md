@@ -68,3 +68,19 @@ total que desce até ao rodapé, com uma grelha própria por página:
 A letra foi pensada para impressão: nada fica abaixo de 9 pt no modelo (11 pt no papel) e o texto
 corrido anda pelos 11–12 pt (14–15 pt no papel). O gerador avisa quando algum texto passa da página
 ou entra na margem do rodapé.
+
+## Email de seguimento (R44)
+
+Depois de cada sessão, o relatório segue por email, de
+«Shelton Douglas · O Conselheiro <oconselheiro@kingdomcompany.co.za>» (domínio verificado na Resend).
+
+1. Juntar ao JSON do cliente o bloco `email` (ver `exemplo.json`): `para`, `assunto`, `previa` (a
+   linha que aparece antes de abrir), `saudacao`, `antes` e `depois` (parágrafos antes e depois do
+   cartão do relatório) e `fecho`. A data da sessão e a da revisão vêm de `sessao`.
+2. `python3 gerar.py clientes/cliente.json` cria o PDF A4 vertical.
+3. `python3 seguimento.py clientes/cliente.json` cria `cliente-email.html` e `cliente-email.txt`.
+4. Mostrar ao Shelton o email e o PDF. Só depois da confirmação, enviar pela Resend com o PDF em
+   anexo e «Responder para» o email que o Shelton indicou.
+
+O modelo está em `email/modelo.html`: faixa café com o logótipo, cartão do relatório com a próxima
+revisão, assinatura com a foto e o selo, e rodapé. As imagens vêm de oconselheiro.kingdomcompny.com/img.

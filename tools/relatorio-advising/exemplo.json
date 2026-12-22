@@ -110,5 +110,25 @@
     "proximo_passo": "Revisão a 16 de Janeiro de 2027",
     "mensagem": "Começa pela prioridade 1 esta semana. Se surgir uma decisão que não estava no plano, fala comigo antes de a tomares.",
     "contactos": ["comercial@kingdomcompny.com", "oconselheiro.kingdomcompny.com"]
+  },
+  "email": {
+    "para": [
+      "cliente@exemplo.co.mz"
+    ],
+    "assunto": "Relatório da nossa sessão de Advising · Loja Marés",
+    "previa": "O resumo da sessão, as orientações e as acções prioritárias, em anexo.",
+    "saudacao": "Hey, fam!",
+    "antes": [
+      "Espero que este e-mail vos encontre bem.",
+      "Partilho, abaixo, o relatório da nossa última sessão de Advising, que reúne um resumo dos principais pontos que abordámos, bem como as orientações e acções prioritárias a implementar."
+    ],
+    "depois": [
+      "A próxima revisão do progresso e da execução destas acções está agendada para o dia 16 de Janeiro. Esta sessão de acompanhamento será oferecida como um bónus no âmbito do nosso programa de Advising, sem qualquer custo adicional.",
+      "Aproveito para reforçar a importância de avançarem com a implementação das acções prioritárias o quanto antes. A consistência na execução será fundamental para alcançarmos as metas estabelecidas e garantirmos o progresso esperado até ao segundo semestre de 2027.",
+      "Mais do que definir boas estratégias, o nosso foco deve estar em transformá-las em resultados concretos.",
+      "Conto com o vosso compromisso e dedicação nesta próxima etapa.",
+      "Sem mais de momento, despeço-me."
+    ],
+    "fecho": "Vamos para cima!"
   }
 }

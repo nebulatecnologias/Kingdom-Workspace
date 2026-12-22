@@ -242,6 +242,12 @@ Na Kingdom Company não há descontos, nem por pagamento antecipado nem por paco
 
 *09/11/2026 · Decisão do Shelton; exceção a 23/11/2026*
 
+### R44 · Email de seguimento depois de cada Advising
+
+Depois de cada sessão de Business Advising, o cliente recebe um email de seguimento de «Shelton Douglas · O Conselheiro <oconselheiro@kingdomcompany.co.za>», com o Relatório de Advising em PDF (A4 vertical) em anexo. Este endereço só envia estes emails de seguimento. O email usa a identidade d'O Conselheiro e o layout dos emails da área de membros. O texto segue o modelo do Shelton: abre com «Hey, fam!», partilha o relatório, indica a data da próxima revisão (oferecida como bónus do programa, sem custo), reforça a execução das acções prioritárias e fecha com «Vamos para cima!». O Shelton envia os dados do cliente e o resumo da sessão; o Claude cria o relatório e o email, e só os envia depois da confirmação do Shelton.
+
+*22/12/2026 · Decisão do Shelton*
+
 ## Tráfego e conteúdo
 
 ### R10 · Atração orgânica e tráfego pago ficam separados
