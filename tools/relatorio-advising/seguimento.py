@@ -50,7 +50,7 @@ def preparar(caminho):
     linhas += [""]
     for p in v["depois"]:
         linhas += [textwrap.fill(p, 78), ""]
-    linhas += [v["fecho"], "", "Shelton Douglas", "Business Advisor · O Conselheiro", "+258 85 1800 920"]
+    linhas += [v["fecho"], "", "Shelton Douglas", "Business Advisor · O Conselheiro", "+258 87 880 3178", "+258 85 1800 920"]
     texto = "\n".join(linhas) + "\n"
 
     base = caminho.with_suffix("")
