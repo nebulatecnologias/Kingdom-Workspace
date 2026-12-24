@@ -48,6 +48,8 @@ O Shelton envia os dados do cliente (nome, negócio, email, data, formato) e o r
    - `to`: o email do cliente que o Shelton deu; sem cc nem bcc, salvo se ele pedir.
    - `html` e `text`: os ficheiros gerados.
    - Anexo: o PDF. Passa de 1 MB, por isso carrega-o com `create-file-upload` e anexa pelo `fileId`.
+   - Imagens: anexa também o logótipo e a foto com `filename`, `url` e `contentId` (`logo-conselheiro` e
+     `foto-shelton`; o gerador mostra os valores). Sem isto, não aparecem no email.
    - `idempotencyKey`: `seguimento-<id da sessão>`.
    Confirma a entrega com `get-email` e actualiza a agenda: `email.estado: "enviado"`,
    `enviado_em` (AAAA-MM-DD), `para`, `assunto`, `resend_id`.
