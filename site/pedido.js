@@ -1,4 +1,4 @@
-/* Pedido de pré-agenda do Advising: diálogo em passos, calendário e envio para /api/pre-agenda. */
+/* Pedido de pré-agenda do Advising: diálogo em passos, calendário e envio para a função conselheiro-pre-agenda (Supabase). */
 (function(){
   "use strict";
   var dlg = document.getElementById("pedido");
