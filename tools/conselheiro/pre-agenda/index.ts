@@ -114,7 +114,7 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 <div style="font-size:16px;line-height:1.4;font-weight:500;color:#2D1E17;padding-top:2px;">${esc(quando)}</div>
 <div style="font-size:14px;line-height:1.5;color:#56463c;padding-top:2px;">${esc(p.formato)}</div>
 </td></tr></table>
-<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${esc(p.whatsapp)} para confirmar a disponibilidade da data e o formato. O pagamento por M-Pesa só acontece depois dessa confirmação.</p>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${esc(p.whatsapp)} para confirmar a disponibilidade da data e o formato. O pagamento só acontece depois dessa confirmação.</p>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Até lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 26px;border-top:1px solid #efe9e2;"><tr>
 <td style="padding:18px 14px 0 0;"><img src="${IMG}/assinatura-shelton.png" width="60" height="60" alt="Shelton Douglas" style="display:block;width:60px;height:60px;border:0;"></td>
@@ -122,7 +122,7 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 </tr></table>`;
 
   const textoShelton = [`Novo pedido de pré-agenda: ${p.nome}`, `Pré-agenda: ${quando}`, `Formato: ${p.formato}`, `Investimento: ${p.investimento}`, `Fase do projecto: ${p.fase}`, `Facturação média: ${p.facturacao}`, `Principal desafio: ${p.desafio}`, p.detalhe ? `Em poucas palavras: ${p.detalhe}` : "", `Urgência: ${p.urgencia}`, `Quem decide: ${p.decisao}`, `Email: ${p.email}`, `WhatsApp: ${p.whatsapp} (${wa})`].filter(Boolean).join("\n");
-  const textoPessoa = `Olá, ${nome1}!\n\nRecebemos o teu pedido de Advising com O Conselheiro.\n\nPré-agenda: ${quando}\n${p.formato}\n\nO Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${p.whatsapp} para confirmar a disponibilidade da data e o formato. O pagamento por M-Pesa só acontece depois dessa confirmação.\n\nAté lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.\n\nShelton Douglas\nBusiness Advisor · O Conselheiro`;
+  const textoPessoa = `Olá, ${nome1}!\n\nRecebemos o teu pedido de Advising com O Conselheiro.\n\nPré-agenda: ${quando}\n${p.formato}\n\nO Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${p.whatsapp} para confirmar a disponibilidade da data e o formato. O pagamento só acontece depois dessa confirmação.\n\nAté lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.\n\nShelton Douglas\nBusiness Advisor · O Conselheiro`;
 
   const a = await enviar({
     from: `O Conselheiro · Pré-agenda <${DE}>`, to: [SHELTON], reply_to: p.email,
