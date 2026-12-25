@@ -132,3 +132,9 @@
 /* o reset de site.css tira a margem automática do diálogo e pinta os títulos com a cor da página */
 .pedido{ margin:auto; }
 .pedido h3{ color:var(--tinta); background:none; -webkit-text-fill-color:currentColor; }
+
+/* abertura sem o painel: o fundo (grelha e luz) desvanece em baixo em vez de acabar num corte */
+.abertura{ padding-bottom:96px; }
+.abertura-fundo{ -webkit-mask-image:linear-gradient(#000 55%, transparent 100%); mask-image:linear-gradient(#000 55%, transparent 100%); }
+.abertura-fundo .luz{ top:34%; }
+@media (max-width:640px){ .abertura{ padding-bottom:64px; } }
