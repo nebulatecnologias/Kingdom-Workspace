@@ -107,22 +107,16 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 <p style="margin:0 0 22px;font-size:13.5px;line-height:1.55;color:#6e5d52;">Responder a este email escreve directamente a ${esc(nome1)}. A pessoa recebeu a confirmação de que, havendo agenda, a contactas por chamada.</p>`;
 
   const corpoPessoa = `
-<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#2D1E17;">Olá, ${esc(nome1)}!</p>
-<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Recebemos o teu pedido de Advising com O Conselheiro.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 20px;border-collapse:separate;"><tr><td bgcolor="#F4EFE8" style="background:#F4EFE8;border:1px solid #E3DACD;border-radius:14px;padding:16px 18px;${fonte}">
-<div style="font-size:13px;color:#6e5d52;">Pré-agenda</div>
-<div style="font-size:16px;line-height:1.4;font-weight:500;color:#2D1E17;padding-top:2px;">${esc(quando)}</div>
-<div style="font-size:14px;line-height:1.5;color:#56463c;padding-top:2px;">${esc(p.formato)}</div>
-</td></tr></table>
-<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${esc(p.whatsapp)} para confirmar a disponibilidade da data e o formato. O pagamento só acontece depois dessa confirmação.</p>
-<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Até lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 26px;border-top:1px solid #efe9e2;"><tr>
-<td style="padding:18px 14px 0 0;"><img src="${IMG}/assinatura-shelton.png" width="60" height="60" alt="Shelton Douglas" style="display:block;width:60px;height:60px;border:0;"></td>
-<td style="padding-top:18px;${fonte}"><div style="font-size:15.5px;line-height:20px;font-weight:500;color:#2D1E17;">Shelton Douglas</div><div style="font-size:13px;line-height:18px;color:#6e5d52;">Business Advisor · O Conselheiro</div></td>
-</tr></table>`;
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#2D1E17;">Olá,</p>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O teu pedido de pré-agendamento foi recebido com sucesso.</p>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton analisa pessoalmente cada pedido para avaliar se o Advising é adequado ao desafio apresentado e verificar a disponibilidade na agenda.</p>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Caso o teu pedido seja aprovado e exista disponibilidade, entraremos em contacto contigo, através do número indicado no formulário, para confirmar a data e os detalhes da sessão.</p>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Entretanto, começa a organizar as principais dúvidas, desafios e decisões que gostarias de abordar durante o Advising. Quanto mais clareza tiveres sobre o que precisas de resolver, mais produtiva será a nossa sessão.</p>
+<p style="margin:8px 0 2px;font-size:15.5px;line-height:1.65;color:#56463c;">Até breve,</p>
+<p style="margin:0 0 26px;font-size:15.5px;line-height:1.65;font-weight:500;color:#2D1E17;">Equipa Shelton Douglas</p>`;
 
   const textoShelton = [`Novo pedido de pré-agenda: ${p.nome}`, `Pré-agenda: ${quando}`, `Formato: ${p.formato}`, `Investimento: ${p.investimento}`, `Fase do projecto: ${p.fase}`, `Facturação média: ${p.facturacao}`, `Principal desafio: ${p.desafio}`, p.detalhe ? `Em poucas palavras: ${p.detalhe}` : "", `Urgência: ${p.urgencia}`, `Quem decide: ${p.decisao}`, `Email: ${p.email}`, `WhatsApp: ${p.whatsapp} (${wa})`].filter(Boolean).join("\n");
-  const textoPessoa = `Olá, ${nome1}!\n\nRecebemos o teu pedido de Advising com O Conselheiro.\n\nPré-agenda: ${quando}\n${p.formato}\n\nO Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${p.whatsapp} para confirmar a disponibilidade da data e o formato. O pagamento só acontece depois dessa confirmação.\n\nAté lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.\n\nShelton Douglas\nBusiness Advisor · O Conselheiro`;
+  const textoPessoa = `Olá,\n\nO teu pedido de pré-agendamento foi recebido com sucesso.\n\nO Shelton analisa pessoalmente cada pedido para avaliar se o Advising é adequado ao desafio apresentado e verificar a disponibilidade na agenda.\n\nCaso o teu pedido seja aprovado e exista disponibilidade, entraremos em contacto contigo, através do número indicado no formulário, para confirmar a data e os detalhes da sessão.\n\nEntretanto, começa a organizar as principais dúvidas, desafios e decisões que gostarias de abordar durante o Advising. Quanto mais clareza tiveres sobre o que precisas de resolver, mais produtiva será a nossa sessão.\n\nAté breve,\n\nEquipa Shelton Douglas`;
 
   const a = await enviar({
     from: `O Conselheiro · Pré-agenda <${DE}>`, to: [SHELTON], reply_to: p.email,
@@ -131,9 +125,9 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
     text: textoShelton,
   }, `pre-agenda-shelton-${reg.id}`);
   const b = await enviar({
-    from: `Shelton Douglas · O Conselheiro <${DE}>`, to: [p.email], reply_to: SHELTON,
+    from: `Equipa Shelton Douglas · O Conselheiro <${DE}>`, to: [p.email], reply_to: SHELTON,
     subject: "Recebemos o teu pedido de Advising",
-    html: moldura(`Pré-agenda para ${quando}. O Shelton liga-te para confirmar.`, "Recebemos o teu pedido de Advising", "Advising · Shelton Douglas", corpoPessoa, "Recebes este email porque pediste uma pré-agenda de Advising no site d'O Conselheiro. Para qualquer dúvida, basta responder.<br>Para quem precisa de mais clareza e resultados tangíveis."),
+    html: moldura("O teu pedido de pré-agendamento foi recebido com sucesso.", "Recebemos o teu pedido de Advising", "Advising · Shelton Douglas", corpoPessoa, "Recebes este email porque pediste uma pré-agenda de Advising no site d'O Conselheiro. Para qualquer dúvida, basta responder.<br>Para quem precisa de mais clareza e resultados tangíveis."),
     text: textoPessoa,
   }, `pre-agenda-pessoa-${reg.id}`);
 
