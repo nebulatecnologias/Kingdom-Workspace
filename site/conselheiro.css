@@ -300,6 +300,7 @@ body:not([data-passo="0"]) .pp-intro{ display:none; }
 .pedido-pagina .passo.activo{ animation:entra-p .45s cubic-bezier(.2,.8,.2,1); }
 @keyframes entra-p{ from{ opacity:0; transform:translateY(14px); filter:blur(3px); } to{ opacity:1; transform:none; filter:none; } }
 .pedido-pagina .passo .conta{ font-size:14px; font-weight:500; color:#B5400F; font-variant-numeric:tabular-nums; }
+.pedido-pagina .passo h3:first-child{ margin-top:0; }
 .pedido-pagina .passo h3{ margin-top:10px; font-size:clamp(25px,3.2vw,34px); line-height:1.1; letter-spacing:-.032em; text-wrap:balance; }
 .pedido-pagina .ajuda{ margin-top:12px; font-size:16.5px; line-height:1.55; color:var(--tinta-2); max-width:56ch; }
 .pedido-pagina .ajuda.incluido{ margin-top:18px; font-size:15px; color:var(--tinta-3); }
