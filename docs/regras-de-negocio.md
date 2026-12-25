@@ -102,6 +102,12 @@ O Business Advising fica no piso da R22. Online: 2.650 MT por hora. Presencial: 
 
 *10/10/2026 · Decisão do Shelton; revista a 08/11/2026 e a 25/12/2026 (pré-agenda do Advising)*
 
+### R46 · O que o Business Advising inclui
+
+O Business Advising (R17) inclui: a sessão com o Shelton (até 2 horas, online ou presencial); acesso ao Relatório de Advising com o diagnóstico, as soluções e o plano de acção (R44); acesso a ferramentas e documentos estratégicos escolhidos com base nas soluções propostas na sessão; suporte por WhatsApp para dúvidas de execução durante os 30 dias até à sessão de revisão; e a sessão de revisão aos 30 dias, sem custo adicional. O site d'O Conselheiro mostra estes entregáveis na secção «O que recebes» e mostra o caso da Dra. Domingas Trindade como caso de sucesso, sem dizer que os resultados vieram de uma só sessão: o caso começou por um diagnóstico e um plano de acção e teve acompanhamento da execução.
+
+*25/12/2026 · Decisão do Shelton*
+
 ### R18 · Comunidade Tracktion (arquivada: não existe)
 
 *Arquivada a 10/10/2026 por decisão do Shelton. Texto original:*

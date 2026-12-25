@@ -150,3 +150,66 @@
 .relatorio-foto{ margin:44px auto 0; width:100%; max-width:1140px; }
 .relatorio-foto img{ display:block; width:100%; height:auto; }
 @media (max-width:640px){ .relatorio-foto{ width:calc(100% + 40px); max-width:none; margin:34px -20px 0; } }
+
+/* ---------- fila de fotos: menos sobreposição, rosto ao centro ---------- */
+.caras li{ width:56px; height:56px; }
+.caras li + li{ margin-left:-8px; }
+.caras img{ object-position:50% 50%; }
+@media (max-width:640px){ .caras li{ width:44px; height:44px; } .caras li + li{ margin-left:-6px; } }
+
+/* ---------- sobretítulo com ponto, como na página do Expert 10X ---------- */
+.sobretitulo{ display:inline-flex; align-items:center; gap:9px; margin-bottom:18px; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--laranja); }
+.sobretitulo i{ width:8px; height:8px; border-radius:50%; background:var(--laranja); box-shadow:0 0 0 4px rgba(255,94,30,.18); }
+.claro .sobretitulo{ color:#B5400F; }
+
+/* ---------- o que recebes: grelha de entregáveis ---------- */
+.inclui{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.inclui article{ padding:28px 26px 30px; border-radius:24px; background:linear-gradient(135deg,var(--cartao-a),var(--cartao-b)); box-shadow:inset 0 0 0 1px rgba(var(--t),.1); }
+.inclui .ico{ width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:rgba(255,94,30,.14); color:var(--laranja); }
+.inclui .ico svg{ width:21px; height:21px; }
+.inclui h3{ margin-top:26px; font-size:19px; letter-spacing:-.02em; line-height:1.25; }
+.inclui p{ margin-top:8px; color:var(--texto-2); font-size:15.5px; line-height:1.55; }
+.recebes-cta.centro{ justify-content:center; text-align:center; flex-direction:column; }
+@media (max-width:900px){ .inclui{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px){ .inclui{ grid-template-columns:minmax(0,1fr); } .inclui article{ display:grid; grid-template-columns:46px 1fr; column-gap:16px; padding:22px 20px; } .inclui .ico{ grid-row:span 2; } .inclui h3{ margin-top:2px; } }
+
+/* ---------- caso de sucesso: grelha em três colunas ---------- */
+.caso{ display:grid; grid-template-columns:1fr 1.05fr 1fr; gap:16px; align-items:stretch; }
+.caso-col{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+.caso-cartao{ border-radius:24px; background:var(--cartao-a); box-shadow:inset 0 0 0 1px rgba(var(--t),.1); padding:26px; }
+.caso-cartao small{ display:block; color:var(--texto-3); font-size:14px; line-height:1.4; }
+.caso-seguidores{ display:flex; align-items:center; gap:16px; }
+.caso-seguidores .ico{ width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center; background:rgba(255,94,30,.14); color:#B5400F; }
+.caso-seguidores .ico svg{ width:22px; height:22px; }
+.caso-seguidores b{ display:block; font-size:28px; font-weight:500; letter-spacing:-.03em; line-height:1.1; }
+.caso-resumo{ flex:1; display:flex; flex-direction:column; }
+.caso-resumo .rotulo{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+.caso-resumo p{ color:var(--texto-2); font-size:15.5px; line-height:1.6; }
+.caso-resumo p + p{ margin-top:12px; }
+.caso-numero{ margin-top:auto; padding-top:26px; }
+.caso-numero b{ display:block; font-size:clamp(40px,4vw,54px); font-weight:500; letter-spacing:-.045em; line-height:1; }
+.caso-numero b span{ font-size:.42em; letter-spacing:0; margin-left:4px; color:var(--texto-3); }
+.caso-numero small{ margin-top:8px; }
+.caso-foto{ margin:0; flex:1; min-height:420px; border-radius:24px; overflow:hidden; background:var(--cartao-b); }
+.caso-foto img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; }
+.caso-laranja{ display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--laranja); box-shadow:none; color:#2D1E17; }
+.caso-laranja b{ display:block; font-size:54px; font-weight:500; letter-spacing:-.045em; line-height:1; color:#2D1E17; }
+.caso-laranja small{ color:#2D1E17; margin-top:6px; font-size:15px; }
+.caso-laranja .ico{ width:52px; height:52px; border-radius:50%; flex:none; display:grid; place-items:center; background:#2D1E17; color:var(--laranja); }
+.caso-laranja .ico svg{ width:24px; height:24px; }
+.caso-frase{ flex:1; margin:0; font-size:clamp(22px,2.2vw,28px); line-height:1.3; letter-spacing:-.025em; color:var(--texto); }
+.caso-frase em{ font-style:normal; color:#B5400F; }
+.caso-posicao b{ display:block; font-size:clamp(30px,3vw,40px); font-weight:500; letter-spacing:-.04em; line-height:1.05; margin-bottom:10px; }
+@media (max-width:900px){
+  .caso{ grid-template-columns:minmax(0,1fr); }
+  .caso-col:nth-child(2){ order:-1; }
+  .caso-foto{ min-height:0; aspect-ratio:4/5; max-height:560px; }
+  .caso-frase{ flex:none; }
+}
+.caso-frase{ display:flex; flex-direction:column; }
+.caso-frase blockquote{ margin:0; }
+.caso-percurso{ list-style:none; margin-top:auto; padding-top:28px; display:grid; gap:0; }
+.caso-percurso li{ position:relative; display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0 12px 22px; border-top:1px solid rgba(var(--t),.12); font-size:15px; letter-spacing:0; line-height:1.4; }
+.caso-percurso li::before{ content:""; position:absolute; left:0; top:18px; width:9px; height:9px; border-radius:50%; background:var(--laranja); }
+.caso-percurso b{ font-weight:500; color:var(--texto); }
+.caso-percurso span{ color:var(--texto-2); }
