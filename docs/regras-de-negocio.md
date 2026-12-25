@@ -98,9 +98,9 @@ Cada turma do Kingdom Tracktion dura 3 meses e tem 6 pessoas, com no máximo 4 t
 
 ### R17 · Business Advising no piso: 2.650 MT por hora online, 5.800 MT presencial
 
-O Business Advising fica no piso da R22. Online: 2.650 MT por hora. Presencial: 5.800 MT até 2 horas (2 × 2.650 MT mais cerca de 500 MT de deslocação). Fecha direto no site (R08). Não aparece no site da Kingdom Company (R36); o Advisory da DT Company é um serviço diferente (R40).
+O Business Advising fica no piso da R22. Online: 2.650 MT por hora. Presencial: 5.800 MT até 2 horas (2 × 2.650 MT mais cerca de 500 MT de deslocação). Desde 25/12/2026, o botão «Agendar» do site d'O Conselheiro abre um pedido de pré-agenda em passos: nome, email, WhatsApp, fase do projecto, facturação média, principal desafio, urgência, quem decide, formato com o preço, se a pessoa está em condições de investir, e o dia e período preferidos. O preço não aparece na página, só no formato escolhido dentro do pedido. Cada pedido chega ao Shelton (shelton.d@kingdomcompany.co.za), enviado de oconselheiro@kingdomcompany.co.za, e a pessoa recebe uma confirmação. O Shelton liga a quem estiver qualificado, se tiver agenda; o pagamento por M-Pesa só acontece depois da chamada (R08). Não aparece no site da Kingdom Company (R36); o Advisory da DT Company é um serviço diferente (R40).
 
-*10/10/2026 · Decisão do Shelton; revista a 08/11/2026*
+*10/10/2026 · Decisão do Shelton; revista a 08/11/2026 e a 25/12/2026 (pré-agenda do Advising)*
 
 ### R18 · Comunidade Tracktion (arquivada: não existe)
 
@@ -214,9 +214,9 @@ A Kingdom Library não faz parte da estrutura. Quem compra um livro ou uma maste
 
 ### R08 · Quem fecha no site e quem passa por vendedor
 
-Os livros e o Business Advising fecham direto no site, sem vendedor; nessas linhas, a etapa de Fechamento fica vazia. O Tracktion e a Kingdom Company passam por um vendedor. O Business Advising não aparece no site da Kingdom Company (R36).
+Os livros fecham direto no site, sem vendedor; nessa linha, a etapa de Fechamento fica vazia. O Business Advising fecha por chamada do Shelton: a pessoa faz uma pré-agenda no site d'O Conselheiro e, se houver agenda e o caso for indicado, o Shelton liga-lhe, confirma a data e envia o pagamento por M-Pesa (R17). O Tracktion e a Kingdom Company passam por um vendedor. O Business Advising não aparece no site da Kingdom Company (R36).
 
-*10/10/2026 · Decisão do Shelton; revista a 08/11/2026*
+*10/10/2026 · Decisão do Shelton; revista a 08/11/2026 e a 25/12/2026 (pré-agenda do Advising)*
 
 ### R09 · Cada fechamento tem um responsável e um canal
 

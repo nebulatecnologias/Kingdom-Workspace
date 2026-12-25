@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Advising com O Conselheiro | Shelton Douglas</title>
-<meta name="description" content="Sessão estratégica e personalizada com Shelton Douglas, O Conselheiro, para identificar o que está a bloquear o teu negócio e definir o que fazer a seguir. Online ou presencial em Maputo.">
+<meta name="description" content="Advising com Shelton Douglas, O Conselheiro: uma sessão de 1 a 2 horas para ver onde está o teu negócio, o que o trava e o que resolver primeiro. Sais com relatório e plano de acção. Online ou presencial em Maputo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oconselheiro.kingdomcompny.com/">
 <meta property="og:title" content="Advising com O Conselheiro | Shelton Douglas">
@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/cafe.css">
+<link rel="stylesheet" href="/conselheiro.css">
 <script>document.documentElement.classList.add('anima');</script>
 </head>
 <body>
@@ -75,13 +76,12 @@
       <span><b>O Conselheiro</b><small>Shelton Douglas</small></span>
     </a>
     <nav aria-label="Secções">
-      <a href="#metodo">Método</a>
-      <a href="#nao-e">Para quem é</a>
+      <a href="#recebes">O que recebes</a>
+      <a href="#como">Como funciona</a>
       <a href="#conselheiro">O Conselheiro</a>
-      <a href="#investimento">Investimento</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a href="#investimento" class="botao botao-principal botao-pequeno">Marcar Advising</a>
+    <a href="#agendar" class="botao botao-principal botao-pequeno" data-agendar>Agendar Advising</a>
   </div>
 </header>
 
@@ -92,16 +92,15 @@
   <div class="abertura-fundo" aria-hidden="true"><div class="grelha"></div><div class="luz"></div><div class="foto"></div></div>
   <div class="contentor">
     <h1 class="revela">Para quem precisa de mais clareza <span>e resultados tangíveis.</span></h1>
-    <p class="entrada revela">Uma sessão estratégica e personalizada com <strong>Shelton Douglas, O Conselheiro</strong>, para identificar o que está a bloquear o teu negócio, projecto ou carreira e definir com clareza o que fazer a seguir.</p>
-    <p class="preco-abertura revela"><span><b>Online</b> 2.650 MT por hora</span><span><b>Presencial em Maputo</b> <s>5.800</s> 3.650 MT até 2 horas, em promoção até 30 de Novembro</span></p>
+    <p class="entrada revela">Numa sessão de 1 a 2 horas com <strong>Shelton Douglas, O Conselheiro</strong>, vemos onde está o teu negócio, o que o está a travar e o que resolver primeiro. Sais com um relatório e um plano de acção por escrito.</p>
     <div class="abertura-botoes revela">
-      <a href="#investimento" class="botao botao-principal">Quero marcar o meu Advising <svg><use href="#i-seta"/></svg></a>
-      <a href="#raio-x" class="botao botao-linha">Fazer o Raio-X rápido</a>
+      <a href="#agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
+      <a href="#recebes" class="botao botao-linha">Ver o que recebes</a>
     </div>
     <div class="abertura-factos revela">
       <span><svg><use href="#i-relogio"/></svg>Sessão de 1 a 2 horas</span>
-      <span><svg><use href="#i-pessoa-certo"/></svg>Conduzida pessoalmente</span>
-      <span><svg><use href="#i-dinheiro"/></svg>Pagas por M-Pesa</span>
+      <span><svg><use href="#i-ecra"/></svg>Online ou presencial em Maputo</span>
+      <span><svg><use href="#i-calendario"/></svg>Revisão aos 30 dias incluída</span>
     </div>
 
     <div class="palco">
@@ -175,203 +174,69 @@
   </div>
 </section>
 
-<!-- ============ 3. RAIO-X RÁPIDO ============ -->
-<section class="seccao claro" id="raio-x">
+<!-- ============ 3. A DOR ============ -->
+<section class="seccao dor">
   <div class="contentor">
     <div class="cabeca revela">
-      <h2>Faz o teu Raio-X rápido.</h2>
-      <p class="entrada">Marca o que estás a viver hoje e vê onde está a maior pressão. Não é um diagnóstico: é o ponto de partida para a conversa na sessão.</p>
+      <h2>Trabalhas muito, mas o negócio não sai do lugar.</h2>
+      <p class="entrada">Se estás a viver uma destas situações, o problema raramente é falta de esforço:</p>
     </div>
-    <div class="teste">
-      <div class="cartao teste-lado revela">
-        <div class="campo">
-          <label for="nome-negocio">O nome do teu negócio ou projecto</label>
-          <input id="nome-negocio" type="text" maxlength="40" placeholder="Por exemplo: Padaria Aurora" autocomplete="off">
-        </div>
-        <fieldset class="grupo-sinais">
-          <legend>O que se aplica a ti?</legend>
-          <div class="sintomas" id="sintomas">
-            <label class="sintoma"><input type="checkbox" value="vendas"><span>As vendas não avançam</span></label>
-            <label class="sintoma"><input type="checkbox" value="equipa"><span>A equipa não entrega como deveria</span></label>
-            <label class="sintoma"><input type="checkbox" value="dono"><span>O negócio depende demasiado de mim</span></label>
-            <label class="sintoma"><input type="checkbox" value="processos"><span>Os processos estão desorganizados</span></label>
-            <label class="sintoma"><input type="checkbox" value="sobrecarga"><span>Estou sobrecarregado</span></label>
-            <label class="sintoma"><input type="checkbox" value="ideia"><span>Tenho uma ideia e não sei por onde começar</span></label>
-            <label class="sintoma"><input type="checkbox" value="conhecimento"><span>Tenho conhecimento e não sei monetizá-lo</span></label>
-            <label class="sintoma"><input type="checkbox" value="decisao"><span>Tenho uma decisão importante pendente</span></label>
-          </div>
-        </fieldset>
-      </div>
-
-      <div class="teste-resultado vidro revela" aria-live="polite">
-        <div class="janela-topo">
-          <span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="janela-titulo">Raio-X · <b id="nome-saida" style="font-weight:500;color:#fff">O teu negócio</b></span>
-          <span class="etiqueta" id="contagem-sinais">0 sinais</span>
-        </div>
-        <div class="janela-corpo">
-          <div class="resultado-grelha">
-            <svg class="radar-grande" viewBox="-52 -16 304 214" role="img" aria-label="Radar com a pressão em cada área, calculada a partir do que marcaste.">
-              <g fill="none" stroke="rgba(255,255,255,.12)">
-                <polygon points="100.0,20.0 176.1,75.3 147.0,164.7 53.0,164.7 23.9,75.3"/>
-                <polygon points="100.0,40.0 157.1,81.5 135.3,148.5 64.7,148.5 42.9,81.5"/>
-                <polygon points="100.0,60.0 138.0,87.6 123.5,132.4 76.5,132.4 62.0,87.6"/>
-                <polygon points="100.0,80.0 119.0,93.8 111.8,116.2 88.2,116.2 81.0,93.8"/>
-                <path d="M100 100 100 20M100 100 176.1 75.3M100 100 147 164.7M100 100 53 164.7M100 100 23.9 75.3"/>
-              </g>
-              <polygon id="radar-area" class="area" points="100.0,96.8 103.0,99.0 101.9,102.6 98.1,102.6 97.0,99.0" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-              <g fill="#bdbdbd" font-size="13" font-family="Google Sans, sans-serif">
-                <text x="100" y="4" text-anchor="middle">Vendas</text>
-                <text x="186" y="72">Equipa</text>
-                <text x="156" y="186">Processos</text>
-                <text x="44" y="186" text-anchor="end">Delegação</text>
-                <text x="14" y="72" text-anchor="end">Direcção</text>
-              </g>
-            </svg>
-            <ul class="areas" id="areas">
-              <li data-area="vendas"><div>Vendas<b>0%</b></div><span class="barrinha"><i></i></span></li>
-              <li data-area="equipa"><div>Equipa<b>0%</b></div><span class="barrinha"><i></i></span></li>
-              <li data-area="processos"><div>Processos<b>0%</b></div><span class="barrinha"><i></i></span></li>
-              <li data-area="delegacao"><div>Delegação<b>0%</b></div><span class="barrinha"><i></i></span></li>
-              <li data-area="direccao"><div>Direcção<b>0%</b></div><span class="barrinha"><i></i></span></li>
-            </ul>
-          </div>
-          <div class="por-onde contorno">
-            <small id="por-onde-titulo">Por onde começar</small>
-            <p id="por-onde-texto">Marca pelo menos um sinal ao lado para veres onde está a maior pressão.</p>
-            <a href="#investimento" class="botao botao-principal botao-pequeno" id="por-onde-botao" style="margin-top:16px" hidden>Levar isto para a sessão <svg><use href="#i-seta"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="seccao claro" id="solucao" style="padding-top:0">
-  <div class="contentor">
-    <div class="cabeca centro revela">
-      <h2>Talvez não precises de mais uma formação.</h2>
-      <p class="entrada">Talvez precises de alguém que consiga olhar para o teu cenário e ajudar-te a ver o que tu não estás a ver. O Advising é uma sessão de aconselhamento estratégico e personalizado onde analisamos o teu contexto, identificamos os principais gargalos e definimos o que precisa de ser resolvido primeiro.</p>
-    </div>
+    <ul class="dores">
+      <li class="revela"><svg><use href="#i-sobe"/></svg><span>As vendas não crescem e já não sabes o que mudar.</span></li>
+      <li class="revela"><svg><use href="#i-peso"/></svg><span>Tudo passa por ti e a equipa não avança sem ti.</span></li>
+      <li class="revela"><svg><use href="#i-labirinto"/></svg><span>Tens várias ideias e não sabes qual atacar primeiro.</span></li>
+      <li class="revela"><svg><use href="#i-bussola"/></svg><span>Tens uma decisão importante pendente e falta-te clareza para a tomar.</span></li>
+    </ul>
+    <p class="viragem revela">Não precisas de mais informação. Precisas de alguém de fora que veja o teu cenário e te diga o que fazer primeiro. <strong>É isso que o Advising faz.</strong></p>
     <div class="nao-e revela">
       <span><svg><use href="#i-x"/></svg>Não é uma conversa motivacional</span>
       <span><svg><use href="#i-x"/></svg>Não é uma aula genérica</span>
       <span><svg><use href="#i-x"/></svg>Não é um pacote de conselhos prontos</span>
     </div>
-    <p class="afirmacao revela">É uma sessão para trazer <strong>clareza e direcção.</strong></p>
   </div>
 </section>
 
-<!-- ============ 5. PILARES: O MÉTODO ============ -->
-<section class="seccao" id="metodo" style="padding-top:40px">
+<!-- ============ 4. O QUE RECEBES ============ -->
+<section class="seccao claro" id="recebes">
   <div class="contentor">
-    <div class="cabeca centro revela">
-      <h2>A Tríade da Clareza</h2>
-      <p class="entrada">Para alcançar qualquer resultado consistente são precisas três clarezas: ver com precisão onde estás, compreender qual é o caminho certo a seguir e saber com exactidão o que fazer, em que ordem e em que momento.</p>
+    <div class="cabeca revela">
+      <h2>O que recebes</h2>
+      <p class="entrada">Uma sessão conduzida pessoalmente pelo Shelton e adaptada ao teu contexto, em três fases. A Tríade da Clareza.</p>
     </div>
-
-    <nav class="separadores" aria-label="Fases do método">
-      <div class="separadores-dentro vidro" id="separadores">
-        <span class="indicador" aria-hidden="true"></span>
-        <a href="#pilar-raio-x" class="activo">Raio-X</a>
-        <a href="#pilar-advising">Advising</a>
-        <a href="#pilar-plano">Plano</a>
-      </div>
-    </nav>
-
-    <article class="pilar" id="pilar-raio-x">
-      <div class="pilar-texto revela">
-        <div class="fase"><span>01</span>Diagnóstico</div>
+    <div class="fases">
+      <article class="fase revela">
+        <span class="num">1</span>
+        <small>Onde estás</small>
         <h3>Raio-X</h3>
-        <p>Perceber onde estás. Analisamos a situação actual do teu negócio, projecto, equipa ou contexto pessoal.</p>
-        <ul class="lista-certos">
-          <li><svg><use href="#i-certo"/></svg>Identificação de dores, gargalos, pontos cegos e oportunidades.</li>
-          <li><svg><use href="#i-certo"/></svg>Análise dos dados disponíveis: financeiros, operacionais e de mercado.</li>
-          <li><svg><use href="#i-certo"/></svg>Definição clara de onde estás hoje, o verdadeiro ponto de partida.</li>
-        </ul>
-      </div>
-      <div class="cartao desenho revela" data-desenho>
-        <div class="radar-pilar">
-          <div class="varrimento" aria-hidden="true"></div>
-          <svg viewBox="-52 -16 304 214" role="img" aria-label="Radar a mapear a situação actual em cinco áreas.">
-            <g fill="none" stroke="rgba(255,255,255,.12)">
-              <polygon points="100.0,20.0 176.1,75.3 147.0,164.7 53.0,164.7 23.9,75.3"/>
-              <polygon points="100.0,40.0 157.1,81.5 135.3,148.5 64.7,148.5 42.9,81.5"/>
-              <polygon points="100.0,60.0 138.0,87.6 123.5,132.4 76.5,132.4 62.0,87.6"/>
-              <polygon points="100.0,80.0 119.0,93.8 111.8,116.2 88.2,116.2 81.0,93.8"/>
-              <path d="M100 100 100 20M100 100 176.1 75.3M100 100 147 164.7M100 100 53 164.7M100 100 23.9 75.3"/>
-            </g>
-            <polygon class="surge" style="--d:.9s" points="100.0,52.0 138.0,87.6 135.3,148.5 57.7,158.2 69.6,90.1" fill="rgba(255,255,255,.14)"/>
-            <polygon class="traco" pathLength="1" points="100.0,52.0 138.0,87.6 135.3,148.5 57.7,158.2 69.6,90.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-            <g fill="#fff" class="surge" style="--d:1.2s">
-              <circle cx="100" cy="52" r="3.5"/><circle cx="138" cy="87.6" r="3.5"/><circle cx="135.3" cy="148.5" r="3.5"/><circle cx="57.7" cy="158.2" r="3.5"/><circle cx="69.6" cy="90.1" r="3.5"/>
-            </g>
-            <g fill="#bdbdbd" font-size="13" font-family="Google Sans, sans-serif">
-              <text x="100" y="4" text-anchor="middle">Vendas</text>
-              <text x="186" y="72">Equipa</text>
-              <text x="156" y="186">Processos</text>
-              <text x="44" y="186" text-anchor="end">Delegação</text>
-              <text x="14" y="72" text-anchor="end">Direcção</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-    </article>
-
-    <article class="pilar" id="pilar-advising">
-      <div class="pilar-texto revela">
-        <div class="fase"><span>02</span>Aconselhamento</div>
+        <p>As dores, os gargalos, os pontos cegos e as oportunidades do teu negócio, a partir dos dados que tiveres: financeiros, operacionais e de mercado.</p>
+      </article>
+      <article class="fase revela">
+        <span class="num">2</span>
+        <small>O que fazer</small>
         <h3>Advising</h3>
-        <p>Perceber o que precisa de ser feito. A partir do diagnóstico, definimos as soluções recomendadas, objectivos, metas e prioridades.</p>
-        <ul class="lista-certos">
-          <li><svg><use href="#i-certo"/></svg>Soluções recomendadas a partir das dores identificadas.</li>
-          <li><svg><use href="#i-certo"/></svg>Indicadores de desempenho para acompanhar cada solução.</li>
-          <li><svg><use href="#i-certo"/></svg>Alinhamento de expectativas: o que é realista alcançar e em que prazo.</li>
-        </ul>
-      </div>
-      <div class="cartao desenho revela" data-desenho>
-        <div class="fluxo" id="fluxo">
-          <div class="no"><span class="ico-caixa"><svg><use href="#i-lupa"/></svg></span><span><b>Dor identificada</b><small>O que está a travar o crescimento</small></span></div>
-          <div class="ligacao" aria-hidden="true"></div>
-          <div class="no"><span class="ico-caixa"><svg><use href="#i-bussola"/></svg></span><span><b>Solução recomendada</b><small>O caminho certo para este contexto</small></span></div>
-          <div class="ligacao" aria-hidden="true"></div>
-          <div class="no"><span class="ico-caixa"><svg><use href="#i-alvo"/></svg></span><span><b>Objectivo e meta</b><small>O que é realista e em que prazo</small></span></div>
-          <div class="ligacao" aria-hidden="true"></div>
-          <div class="no"><span class="ico-caixa"><svg><use href="#i-grafico"/></svg></span><span><b>Indicador de desempenho</b><small>Como acompanhar se está a funcionar</small></span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="pilar" id="pilar-plano">
-      <div class="pilar-texto revela">
-        <div class="fase"><span>03</span>Roadmap</div>
+        <p>A solução para cada dor, com objectivos, metas realistas e os indicadores para acompanhares se está a funcionar.</p>
+      </article>
+      <article class="fase revela">
+        <span class="num">3</span>
+        <small>Por onde começar</small>
         <h3>Plano</h3>
-        <p>Saber exactamente como avançar. Transformamos a solução num roteiro executável, com sequência lógica: o que precisa de ser resolvido primeiro para desbloquear o resto.</p>
-        <ul class="lista-certos">
-          <li><svg><use href="#i-certo"/></svg>Etapas, prioridades e responsáveis.</li>
-          <li><svg><use href="#i-certo"/></svg>Documento final claro e accionável, pronto para executares.</li>
-          <li><svg><use href="#i-certo"/></svg>Sais a saber onde estás, o que te bloqueia, o que resolver primeiro e o que fazer a seguir.</li>
-        </ul>
-      </div>
-      <div class="cartao desenho revela" data-desenho>
-        <div class="documento">
-          <div class="doc-topo"><b>Plano de acção</b><small>Exemplo ilustrativo</small></div>
-          <div class="gantt">
-            <div class="gantt-linha"><span>Prioridade 1</span><span class="gantt-pista"><i style="--i:0%;--w:34%;--d:.2s"></i></span></div>
-            <div class="gantt-linha"><span>Prioridade 2</span><span class="gantt-pista"><i style="--i:24%;--w:40%;--d:.45s"></i></span></div>
-            <div class="gantt-linha"><span>Prioridade 3</span><span class="gantt-pista"><i style="--i:52%;--w:30%;--d:.7s"></i></span></div>
-            <div class="gantt-linha"><span>Indicadores</span><span class="gantt-pista"><i style="--i:10%;--w:90%;--d:.95s"></i></span></div>
-          </div>
-          <div class="gantt-meses" aria-hidden="true"><span>·</span><span>Mês 1</span><span>Mês 2</span><span>Mês 3</span></div>
-          <div class="assinatura" style="margin-top:22px">
-            <svg viewBox="0 0 150 52" fill="none" aria-hidden="true"><path class="traco" style="--d:1.2s" pathLength="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 38C12 12 24 8 22 30S30 46 40 26 52 10 55 30 64 42 72 22C76 13 81 34 88 30S99 16 104 28 117 37 130 18M18 45C52 41 96 40 144 38"/></svg>
-            <small>Shelton Douglas<br>O Conselheiro</small>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <div class="fim-pilares" aria-hidden="true"></div>
+        <p>As prioridades por ordem, com etapas e responsáveis: o que resolver primeiro para desbloquear o resto.</p>
+      </article>
+    </div>
+    <div class="entregas">
+      <article class="entrega revela">
+        <span class="ico"><svg><use href="#i-documento"/></svg></span>
+        <div><h3>Relatório de Advising por escrito</h3><p>Recebes por email o resumo da sessão, as soluções e o plano de acção, num documento pronto a executar.</p></div>
+      </article>
+      <article class="entrega revela">
+        <span class="ico"><svg><use href="#i-calendario"/></svg></span>
+        <div><h3>Revisão do progresso aos 30 dias</h3><p>Uma sessão de acompanhamento para rever a execução das acções prioritárias, sem custo adicional.</p></div>
+      </article>
+    </div>
+    <div class="recebes-cta revela">
+      <a href="#agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
+      <p>Leva 2 minutos. O Shelton confirma a data contigo por chamada.</p>
+    </div>
   </div>
 </section>
 
@@ -432,49 +297,26 @@
   </div>
 </section>
 
-<!-- ============ 9. INVESTIMENTO ============ -->
-<section class="seccao" id="investimento" style="border-top:1px solid var(--linha);overflow:hidden">
-  <div class="precos-fundo" aria-hidden="true"></div>
-  <div class="contentor" style="position:relative">
-    <div class="cabeca centro revela">
-      <h2>Escolhe a forma de fazer o teu Advising</h2>
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="seccao" id="como">
+  <div class="contentor">
+    <div class="cabeca revela">
+      <h2>Como funciona</h2>
+      <p class="entrada">O Shelton conduz poucas sessões por semana. Por isso começamos por um pedido.</p>
     </div>
-    <div class="planos">
-      <div class="cartao plano revela">
-        <div class="plano-tipo"><svg><use href="#i-ecra"/></svg>Advising Online</div>
-        <h3>Sessão individual por Google Meet</h3>
-        <p class="desc">Para quem está fora de Maputo ou prefere resolver sem sair do escritório.</p>
-        <div class="plano-preco"><span class="valor" data-valor="2650">2.650</span><span class="unidade">MT por hora</span></div>
-        <ul>
-          <li><svg><use href="#i-certo"/></svg>Raio-X, Advising e Plano na mesma sessão</li>
-          <li><svg><use href="#i-certo"/></svg>Conduzida pessoalmente por Shelton Douglas</li>
-          <li><svg><use href="#i-certo"/></svg>Totalmente adaptada ao teu contexto</li>
-        </ul>
-        <a href="https://payflow.kingdomcompny.com/business-advising-com-o-conselheiro-online" class="botao botao-linha botao-largo">Marcar Advising Online <svg><use href="#i-seta"/></svg></a>
-      </div>
-      <div class="cartao plano destaque revela">
-        <div class="plano-tipo"><svg><use href="#i-local"/></svg>Advising Presencial<span class="promo">Promoção até 30 de Novembro</span></div>
-        <h3>Sessão individual em Maputo</h3>
-        <p class="desc">Para cenários mais complexos, que pedem mais tempo e análise de documentos.</p>
-        <div class="plano-preco"><span class="antes">5.800 MT</span><span class="valor" data-valor="3650">3.650</span><span class="unidade">MT por até 2 horas</span></div>
-        <ul>
-          <li><svg><use href="#i-certo"/></svg>Raio-X, Advising e Plano com mais profundidade</li>
-          <li><svg><use href="#i-certo"/></svg>Em local previamente acordado ou na Kingdom Company</li>
-          <li><svg><use href="#i-certo"/></svg>Espaço para envolver a equipa ou os sócios</li>
-        </ul>
-        <a href="https://payflow.kingdomcompny.com/business-advising-com-o-conselheiro-presencial" class="botao botao-escuro botao-largo">Marcar Advising Presencial <svg><use href="#i-seta"/></svg></a>
-      </div>
-    </div>
-
-    <div class="marcar-passos">
-      <div class="cartao medio revela"><span class="n">01</span><span class="ico-caixa"><svg><use href="#i-bussola"/></svg></span><h3 class="t4">Escolhes o formato</h3><p>Decides se queres a sessão presencial, em Maputo, ou online por Google Meet.</p></div>
-      <div class="cartao medio revela"><span class="n">02</span><span class="ico-caixa"><svg><use href="#i-dinheiro"/></svg></span><h3 class="t4">Pagas por M-Pesa</h3><p>Na página de pagamento do formato que escolheste.</p></div>
-      <div class="cartao medio revela"><span class="n">03</span><span class="ico-caixa"><svg><use href="#i-calendario"/></svg></span><h3 class="t4">Recebes o link de agendamento</h3><p>Logo a seguir ao pagamento, recebes um link para escolheres a data e o local da sessão.</p></div>
+    <ol class="passos-pedido">
+      <li class="revela"><h3>Preenches o pedido</h3><p>Contas-nos sobre o teu projecto e o teu principal desafio, e escolhes o dia que preferes. Leva 2 minutos.</p></li>
+      <li class="revela"><h3>O Shelton liga-te</h3><p>Se houver agenda e o Advising fizer sentido para o teu caso, o Shelton liga-te para confirmar a data e o formato.</p></li>
+      <li class="revela"><h3>Fazes a sessão</h3><p>Confirmas com o pagamento por M-Pesa e fazes o Advising, online por Google Meet ou presencial em Maputo.</p></li>
+    </ol>
+    <div class="como-cta revela">
+      <a href="#agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
+      <p>É um pré-agendamento: só pagas depois de confirmarmos a data.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 10. PERGUNTAS ============ -->
+<!-- ============ PERGUNTAS ============ -->
 <section class="seccao claro" id="perguntas">
   <div class="contentor">
     <div class="cabeca centro revela">
@@ -486,30 +328,34 @@
         <div class="resposta" id="r1" role="region" aria-labelledby="p1"><div><p>Numa sessão de 1 a 2 horas passamos pelas três fases da Tríade da Clareza: o Raio-X da tua situação actual, o Advising com as soluções e prioridades, e o Plano, um roteiro com etapas, prioridades e responsáveis, pronto para executares.</p></div></div>
       </div>
       <div class="pergunta-item">
-        <button type="button" aria-expanded="false" aria-controls="r2" id="p2">Online ou presencial: qual devo escolher?<span class="mais" aria-hidden="true"></span></button>
-        <div class="resposta" id="r2" role="region" aria-labelledby="p2"><div><p>O online, por Google Meet, é para quem está fora de Maputo ou prefere resolver sem sair do escritório. O presencial é para cenários mais complexos, que pedem mais tempo e análise de documentos, e dá espaço para envolver a equipa ou os sócios.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="r2" id="p2">Como marco a sessão?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r2" role="region" aria-labelledby="p2"><div><p>Carregas em «Agendar o meu Advising», respondes a algumas perguntas e escolhes o dia que preferes. É um pré-agendamento: se houver disponibilidade e o Advising for indicado para o teu caso, o Shelton liga-te para confirmar a data e o formato.</p></div></div>
       </div>
       <div class="pergunta-item">
         <button type="button" aria-expanded="false" aria-controls="r3" id="p3">Quanto custa?<span class="mais" aria-hidden="true"></span></button>
-        <div class="resposta" id="r3" role="region" aria-labelledby="p3"><div><p>O Advising Online custa 2.650 MT por hora. O Advising Presencial, em Maputo, custa 5.800 MT por até 2 horas; até 30 de Novembro está em promoção a 3.650 MT. Pagas por M-Pesa na página de pagamento.</p></div></div>
+        <div class="resposta" id="r3" role="region" aria-labelledby="p3"><div><p>O valor depende do formato e aparece no pedido, antes de o enviares. O pagamento é feito por M-Pesa, só depois de confirmarmos a data na chamada.</p></div></div>
       </div>
       <div class="pergunta-item">
-        <button type="button" aria-expanded="false" aria-controls="r4" id="p4">Como marco a sessão?<span class="mais" aria-hidden="true"></span></button>
-        <div class="resposta" id="r4" role="region" aria-labelledby="p4"><div><p>Escolhes o formato e pagas por M-Pesa na página de pagamento. Logo a seguir, recebes um link para escolheres a data e o local da sessão.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="r4" id="p4">Online ou presencial: qual devo escolher?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r4" role="region" aria-labelledby="p4"><div><p>O online, por Google Meet, é para quem está fora de Maputo ou prefere resolver sem sair do escritório. O presencial é para cenários mais complexos, que pedem mais tempo e análise de documentos, e dá espaço para envolver a equipa ou os sócios.</p></div></div>
       </div>
       <div class="pergunta-item">
-        <button type="button" aria-expanded="false" aria-controls="r5" id="p5">O que devo preparar antes?<span class="mais" aria-hidden="true"></span></button>
-        <div class="resposta" id="r5" role="region" aria-labelledby="p5"><div><p>Vem com as principais dúvidas que tens, os desafios que estás a enfrentar, as decisões que precisas de tomar e os teus principais objectivos. Quanto mais claro for o cenário, mais profundo e objectivo poderá ser o aconselhamento.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="r5" id="p5">Todos os pedidos são aceites?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r5" role="region" aria-labelledby="p5"><div><p>Não. O Advising é para quem está disposto a implementar o que for definido. O Shelton lê cada pedido e liga quando há agenda e o Advising é indicado para o teu caso.</p></div></div>
       </div>
       <div class="pergunta-item">
-        <button type="button" aria-expanded="false" aria-controls="r6" id="p6">Com o que saio da sessão?<span class="mais" aria-hidden="true"></span></button>
-        <div class="resposta" id="r6" role="region" aria-labelledby="p6"><div><p>Com clareza sobre onde estás, o que te está a bloquear, o que precisa de ser resolvido primeiro e o que fazer a seguir, num documento final claro e accionável. Sais com direcção, e não apenas com ideias.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="r6" id="p6">O que devo preparar antes?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r6" role="region" aria-labelledby="p6"><div><p>Vem com as principais dúvidas que tens, os desafios que estás a enfrentar, as decisões que precisas de tomar e os teus principais objectivos. Quanto mais claro for o cenário, mais profundo e objectivo poderá ser o aconselhamento.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false" aria-controls="r7" id="p7">Com o que saio da sessão?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r7" role="region" aria-labelledby="p7"><div><p>Com clareza sobre onde estás, o que te está a bloquear, o que resolver primeiro e o que fazer a seguir. Recebes depois o Relatório de Advising por email e tens uma revisão do progresso aos 30 dias, sem custo adicional.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 11. FECHO ============ -->
+<!-- ============ FECHO ============ -->
 <section class="fecho" id="marcar">
   <canvas id="estrelas" aria-hidden="true"></canvas>
   <div class="nascer" aria-hidden="true"></div>
@@ -518,8 +364,8 @@
     <div class="selo revela"><img src="/img/logo-offwhite.png" alt="" width="360" height="360"></div>
     <h2 class="revela">Uma sessão pode mudar a forma como vês o teu negócio.</h2>
     <p class="entrada revela">Não precisas de mais seis meses a tentar descobrir o que está errado. Precisas de uma sessão para ver o problema e decidir o que fazer primeiro.</p>
-    <div class="tres revela"><span>Menos informação</span><span>Mais clareza</span><span>Melhores decisões</span></div>
-    <div class="revela"><a href="#investimento" class="botao botao-principal">Marcar o meu Advising <svg><use href="#i-seta"/></svg></a></div>
+    <div class="tres revela"><span>Mais clareza</span><span>Melhores decisões</span><span>Resultados tangíveis</span></div>
+    <div class="revela"><a href="#agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a></div>
   </div>
 </section>
 
@@ -536,7 +382,7 @@
       <div>
         <h3 class="t4">Página</h3>
         <div class="rodape-links">
-          <a href="#metodo">Método</a><a href="#conselheiro">O Conselheiro</a><a href="#investimento">Investimento</a><a href="#perguntas">Perguntas</a>
+          <a href="#recebes">O que recebes</a><a href="#como">Como funciona</a><a href="#conselheiro">O Conselheiro</a><a href="#perguntas">Perguntas</a>
         </div>
       </div>
       <div>
@@ -552,6 +398,93 @@
   </div>
 </footer>
 
+<!-- ============ PEDIDO DE PRÉ-AGENDA ============ -->
+<dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+  <div class="pedido-topo">
+    <img src="/img/logo-castanho.png" alt="" width="360" height="360">
+    <div><b id="pedido-titulo">Agendar Advising</b><small>Pré-agendamento · 2 minutos</small></div>
+    <button type="button" class="pedido-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pedido-barra" aria-hidden="true"><i></i></div>
+  <form id="form-pedido" novalidate>
+    <div class="pedido-corpo">
+      <section class="passo activo" data-obrigatorio="nome,email,whatsapp" aria-labelledby="t1">
+        <p class="conta">Pergunta 1 de 9</p><h3 id="t1">Vamos começar por ti.</h3><p class="ajuda">O Shelton usa estes contactos para te ligar e confirmar a sessão.</p>
+        <div class="campos">
+          <div class="campo-p"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="100" required></div>
+          <div class="campo-p"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+          <div class="campo-p"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+258 8X XXX XXXX" required></div>
+          <div class="armadilha" aria-hidden="true"><label for="f-site">Site da empresa</label><input id="f-site" name="site_empresa" type="text" tabindex="-1" autocomplete="off"></div>
+        </div>
+      </section>
+      <section class="passo" data-obrigatorio="fase" data-avanca aria-labelledby="t2">
+        <p class="conta">Pergunta 2 de 9</p><h3 id="t2">Em que fase está o teu projecto?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="fase" value="Ainda é uma ideia"><span>Ainda é uma ideia</span></label><label class="opcao"><input type="radio" name="fase" value="Comecei há menos de 1 ano"><span>Comecei há menos de 1 ano</span></label><label class="opcao"><input type="radio" name="fase" value="Negócio a funcionar há 1 a 3 anos"><span>Negócio a funcionar há 1 a 3 anos</span></label><label class="opcao"><input type="radio" name="fase" value="Empresa estabelecida, há mais de 3 anos"><span>Empresa estabelecida, há mais de 3 anos</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="facturacao" data-avanca aria-labelledby="t3">
+        <p class="conta">Pergunta 3 de 9</p><h3 id="t3">Qual é a facturação média por mês?</h3><p class="ajuda">Um valor aproximado chega. Fica só entre ti e o Shelton.</p>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="facturacao" value="Ainda não facturo"><span>Ainda não facturo</span></label><label class="opcao"><input type="radio" name="facturacao" value="Até 50.000 MT"><span>Até 50.000 MT</span></label><label class="opcao"><input type="radio" name="facturacao" value="De 50.000 a 200.000 MT"><span>De 50.000 a 200.000 MT</span></label><label class="opcao"><input type="radio" name="facturacao" value="De 200.000 a 1.000.000 MT"><span>De 200.000 a 1.000.000 MT</span></label><label class="opcao"><input type="radio" name="facturacao" value="Mais de 1.000.000 MT"><span>Mais de 1.000.000 MT</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="desafio" aria-labelledby="t4">
+        <p class="conta">Pergunta 4 de 9</p><h3 id="t4">Qual é o teu principal desafio hoje?</h3>
+        <div class="opcoes duas" role="radiogroup"><label class="opcao"><input type="radio" name="desafio" value="Vendas"><span>Vendas</span></label><label class="opcao"><input type="radio" name="desafio" value="Equipa e delegação"><span>Equipa e delegação</span></label><label class="opcao"><input type="radio" name="desafio" value="Processos e organização"><span>Processos e organização</span></label><label class="opcao"><input type="radio" name="desafio" value="Direcção e próximos passos"><span>Direcção e próximos passos</span></label><label class="opcao"><input type="radio" name="desafio" value="Lançar ou monetizar uma ideia"><span>Lançar ou monetizar uma ideia</span></label><label class="opcao"><input type="radio" name="desafio" value="Outro"><span>Outro</span></label></div>
+        <div class="campos"><div class="campo-p"><label for="f-detalhe">Conta em poucas palavras <span style="font-weight:400;color:var(--tinta-3)">(opcional)</span></label><textarea id="f-detalhe" name="detalhe" maxlength="800" rows="3"></textarea></div></div>
+      </section>
+      <section class="passo" data-obrigatorio="urgencia" data-avanca aria-labelledby="t5">
+        <p class="conta">Pergunta 5 de 9</p><h3 id="t5">Quão urgente é resolver isto?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="urgencia" value="Preciso de resolver já, esta semana"><span>Preciso de resolver já, esta semana</span></label><label class="opcao"><input type="radio" name="urgencia" value="Nas próximas 2 a 4 semanas"><span>Nas próximas 2 a 4 semanas</span></label><label class="opcao"><input type="radio" name="urgencia" value="Nos próximos 3 meses"><span>Nos próximos 3 meses</span></label><label class="opcao"><input type="radio" name="urgencia" value="Ainda estou a explorar"><span>Ainda estou a explorar</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="decisao" data-avanca aria-labelledby="t6">
+        <p class="conta">Pergunta 6 de 9</p><h3 id="t6">Há mais alguém que decide contigo?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="decisao" value="Não, decido sozinho"><span>Não, decido sozinho</span></label><label class="opcao"><input type="radio" name="decisao" value="Sim, um ou mais sócios"><span>Sim, um ou mais sócios</span></label><label class="opcao"><input type="radio" name="decisao" value="Sim, o meu cônjuge ou a família"><span>Sim, o meu cônjuge ou a família</span></label><label class="opcao"><input type="radio" name="decisao" value="Sim, a direcção ou a administração"><span>Sim, a direcção ou a administração</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="formato" data-avanca aria-labelledby="t7">
+        <p class="conta">Pergunta 7 de 9</p><h3 id="t7">Que formato preferes?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="formato" value="Online, por Google Meet"><span><span><b>Online</b><em>Por Google Meet</em></span><span class="precos">2.650 MT<small>por hora</small></span></span></label><label class="opcao"><input type="radio" name="formato" value="Presencial, em Maputo"><span><span><b>Presencial</b><em>Em Maputo, com mais tempo e análise de documentos</em></span><span class="precos">5.800 MT<small>até 2 horas</small></span></span></label></div>
+        <p class="ajuda" style="margin-top:14px">Inclui o Relatório de Advising por escrito e a revisão do progresso aos 30 dias.</p>
+      </section>
+      <section class="passo" data-obrigatorio="investimento" data-avanca aria-labelledby="t8">
+        <p class="conta">Pergunta 8 de 9</p><h3 id="t8">Estás em condições de fazer este investimento?</h3><p class="ajuda">O pagamento é por M-Pesa e só acontece depois de o Shelton confirmar a data contigo.</p>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="investimento" value="Sim, estou pronto para investir"><span>Sim, estou pronto para investir</span></label><label class="opcao"><input type="radio" name="investimento" value="Sim, mas só a partir do próximo mês"><span>Sim, mas só a partir do próximo mês</span></label><label class="opcao"><input type="radio" name="investimento" value="Não neste momento"><span>Não neste momento</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="data,periodo" aria-labelledby="t9">
+        <p class="conta">Pergunta 9 de 9</p><h3 id="t9">Para quando gostarias de marcar?</h3><p class="ajuda">Escolhe o dia que preferes. É um pré-agendamento: o Shelton confirma a data contigo por chamada.</p>
+        <div class="cal">
+          <div class="cal-cab">
+            <b id="cal-mes" aria-live="polite"></b>
+            <button type="button" id="cal-ant" aria-label="Mês anterior"><svg><use href="#i-seta-esq"/></svg></button>
+            <button type="button" id="cal-seg" aria-label="Mês seguinte"><svg><use href="#i-seta"/></svg></button>
+          </div>
+          <div class="cal-sem" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+          <div class="cal-dias" id="cal-dias"></div>
+        </div>
+        <input type="hidden" name="data">
+        <p class="cal-escolha" id="cal-escolha" aria-live="polite"></p>
+        <div class="opcoes duas" role="radiogroup"><label class="opcao"><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label><label class="opcao"><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label></div>
+      </section>
+      <section class="passo" data-revisao aria-labelledby="t10">
+        <p class="conta">Último passo</p><h3 id="t10">Confirma o teu pedido.</h3>
+        <p class="ajuda">Ao enviar, recebes um email de confirmação. Se houver agenda e o Advising fizer sentido para o teu caso, o Shelton liga-te para o WhatsApp que deixaste.</p>
+        <dl class="resumo-pedido" id="resumo-pedido"></dl>
+      </section>
+      <section class="passo" data-fim aria-labelledby="t11">
+        <div class="feito-pedido">
+          <div class="selo-ok"><svg><use href="#i-certo"/></svg></div>
+          <h3 id="t11">Pedido enviado, <span id="feito-nome"></span>.</h3>
+          <p class="ajuda">Pré-agenda para <b id="feito-data"></b>. Enviámos a confirmação para <b id="feito-email"></b>. Se houver agenda e o Advising fizer sentido para o teu caso, o Shelton liga-te para confirmar.</p>
+        </div>
+      </section>
+      <p class="erro-passo" id="pedido-erro" role="alert"></p>
+    </div>
+    <div class="pedido-pe">
+      <button type="button" class="voltar" id="pedido-voltar" hidden><svg><use href="#i-seta-esq"/></svg>Voltar</button>
+      <button type="button" class="seguinte" id="pedido-seguinte">Continuar <svg><use href="#i-seta"/></svg></button>
+    </div>
+  </form>
+</dialog>
+
+
 <script src="/site.js" defer></script>
+<script src="/pedido.js" defer></script>
 </body>
 </html>

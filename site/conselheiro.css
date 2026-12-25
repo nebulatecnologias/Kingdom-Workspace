@@ -1,0 +1,134 @@
+/* ============================================================
+   Página do Advising (Dezembro 2026): estrutura da Escala Previsível
+   (dor, o que recebes, como funciona) e o pedido de pré-agenda em
+   passos. Carrega depois de site.css e cafe.css e usa as suas cores.
+============================================================ */
+
+/* a abertura fica mais curta, como na Escala */
+.abertura .entrada{ max-width:720px; }
+.abertura-factos span svg{ color:var(--laranja); }
+
+/* ---------- dor ---------- */
+.dor .cabeca{ margin-bottom:40px; }
+.dores{ list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; max-width:980px; }
+.dores li{ display:flex; gap:16px; align-items:flex-start; padding:22px 24px; border-radius:22px; background:rgba(var(--t),.03); box-shadow:inset 0 0 0 1px rgba(var(--t),.1); font-size:17px; line-height:1.45; color:var(--texto); }
+.dores svg{ width:22px; height:22px; flex:none; color:var(--laranja); margin-top:1px; }
+.viragem{ margin-top:44px; max-width:860px; font-size:clamp(22px,2.4vw,30px); line-height:1.25; letter-spacing:-.03em; color:var(--texto-3); }
+.viragem strong{ color:var(--texto); font-weight:500; }
+.dor .nao-e{ justify-content:flex-start; margin:30px 0 0; }
+@media (max-width:720px){ .dores{ grid-template-columns:minmax(0,1fr); } }
+
+/* ---------- o que recebes ---------- */
+.fases{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.fase{ padding:30px 28px; border-radius:26px; background:var(--cartao-a); box-shadow:inset 0 0 0 1px rgba(var(--t),.1); }
+.fase .num{ display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--laranja); color:#2D1E17; font-weight:500; font-size:15px; }
+.fase small{ display:block; margin-top:22px; font-size:13.5px; color:var(--texto-3); }
+.fase h3{ font-size:28px; letter-spacing:-.03em; line-height:1.1; margin-top:4px; }
+.fase p{ margin-top:12px; color:var(--texto-2); font-size:16px; line-height:1.55; }
+.entregas{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+.entrega{ display:flex; gap:18px; align-items:flex-start; padding:26px 28px; border-radius:26px; box-shadow:inset 0 0 0 1px rgba(var(--t),.14); }
+.entrega .ico{ width:48px; height:48px; border-radius:14px; flex:none; display:grid; place-items:center; background:var(--preto); color:#F3EEE6; }
+.entrega .ico svg{ width:22px; height:22px; }
+.entrega h3{ font-size:19px; letter-spacing:-.02em; line-height:1.25; }
+.entrega p{ margin-top:6px; color:var(--texto-2); font-size:15.5px; line-height:1.5; }
+.recebes-cta{ margin-top:40px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+.recebes-cta p{ color:var(--texto-3); font-size:15px; }
+@media (max-width:900px){ .fases{ grid-template-columns:minmax(0,1fr); } .entregas{ grid-template-columns:minmax(0,1fr); } }
+
+/* ---------- como funciona ---------- */
+.passos-pedido{ list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; counter-reset:p; }
+.passos-pedido li{ position:relative; padding:30px 28px 32px; border-radius:26px; background:rgba(var(--t),.03); box-shadow:inset 0 0 0 1px rgba(var(--t),.12); }
+.passos-pedido li::before{ counter-increment:p; content:counter(p); display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--acento); color:var(--sobre-acento); font-weight:500; }
+.passos-pedido h3{ font-size:22px; letter-spacing:-.02em; margin-top:20px; }
+.passos-pedido p{ margin-top:10px; color:var(--texto-2); font-size:16px; line-height:1.55; }
+.como-cta{ margin-top:40px; display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; }
+.como-cta p{ color:var(--texto-3); font-size:15px; }
+@media (max-width:900px){ .passos-pedido{ grid-template-columns:minmax(0,1fr); } }
+
+/* ============================================================
+   Pedido de pré-agenda (diálogo em passos)
+============================================================ */
+.pedido{ --fundo:#F7F3EE; --tinta:#2D1E17; --tinta-2:#56463c; --tinta-3:#6e5d52; --borda:rgba(45,30,23,.16);
+  width:min(640px, calc(100vw - 24px)); max-height:min(92dvh, 860px); padding:0; border:0; border-radius:26px;
+  background:var(--fundo); color:var(--tinta); box-shadow:0 40px 120px -30px rgba(0,0,0,.6); overflow:hidden; }
+.pedido::backdrop{ background:rgba(20,13,9,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.pedido[open]{ display:flex; flex-direction:column; }
+.pedido-topo{ display:flex; align-items:center; gap:14px; padding:18px 22px 0; }
+.pedido-topo img{ width:34px; height:34px; }
+.pedido-topo b{ font-weight:500; font-size:15px; }
+.pedido-topo small{ display:block; color:var(--tinta-3); font-size:13px; }
+.pedido-fechar{ margin-left:auto; width:44px; height:44px; border-radius:50%; border:1px solid var(--borda); background:transparent; color:var(--tinta); display:grid; place-items:center; cursor:pointer; }
+.pedido-fechar svg{ width:18px; height:18px; }
+.pedido-barra{ height:4px; margin:16px 22px 0; border-radius:4px; background:rgba(45,30,23,.1); overflow:hidden; }
+.pedido-barra i{ display:block; height:100%; width:var(--p,8%); background:var(--laranja); border-radius:4px; transition:width .35s ease; }
+.pedido form{ display:flex; flex-direction:column; min-height:0; flex:1; }
+.pedido-corpo{ padding:26px 26px 10px; overflow-y:auto; flex:1; }
+.passo{ display:none; }
+.passo.activo{ display:block; animation:entra .3s ease; }
+@keyframes entra{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .passo.activo{ animation:none; } .pedido-barra i{ transition:none; } }
+.passo .conta{ font-size:13px; color:var(--tinta-3); }
+.passo h3{ font-size:clamp(24px,3.4vw,30px); line-height:1.12; letter-spacing:-.03em; margin-top:6px; }
+.passo .ajuda{ margin-top:8px; color:var(--tinta-2); font-size:15.5px; line-height:1.5; }
+.campos{ display:grid; gap:14px; margin-top:22px; }
+.campo-p label{ display:block; font-size:14px; font-weight:500; margin-bottom:6px; }
+.campo-p input, .campo-p textarea{ width:100%; font:inherit; font-size:16px; color:var(--tinta); background:#fff; border:1px solid var(--borda); border-radius:14px; padding:13px 15px; min-height:50px; }
+.campo-p textarea{ min-height:92px; resize:vertical; }
+.campo-p input:focus, .campo-p textarea:focus{ outline:2px solid var(--laranja); outline-offset:1px; border-color:transparent; }
+.campo-p small{ display:block; margin-top:5px; color:var(--tinta-3); font-size:13px; }
+.opcoes{ display:grid; gap:10px; margin-top:22px; }
+.opcoes.duas{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.opcao{ position:relative; }
+.opcao input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.opcao > span{ display:flex; align-items:center; gap:12px; min-height:56px; padding:14px 16px; border-radius:16px; background:#fff; border:1px solid var(--borda); font-size:16px; line-height:1.35; transition:border-color .15s, background .15s; }
+.opcao > span::before{ content:""; width:20px; height:20px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1.5px rgba(45,30,23,.35); }
+.opcao > input:checked + span{ border-color:var(--tinta); background:#fff; box-shadow:0 0 0 1px var(--tinta); }
+.opcao > input:checked + span::before{ background:var(--laranja); box-shadow:inset 0 0 0 4px #fff, 0 0 0 1.5px var(--tinta); }
+.opcao > input:focus-visible + span{ outline:2px solid var(--laranja); outline-offset:2px; }
+.opcao > span > span:first-child{ flex:1; min-width:0; }
+.opcao b{ font-weight:500; }
+.opcao em{ font-style:normal; display:block; color:var(--tinta-3); font-size:14px; margin-top:2px; }
+.opcao .precos{ margin-left:auto; text-align:right; font-weight:500; white-space:nowrap; }
+.opcao .precos small{ display:block; font-weight:400; color:var(--tinta-3); font-size:12.5px; }
+.preco-caixa{ margin-top:18px; padding:16px 18px; border-radius:16px; background:#2D1E17; color:#F3EEE6; font-size:15.5px; line-height:1.5; }
+.preco-caixa b{ font-weight:500; color:#fff; }
+.erro-passo{ min-height:22px; margin-top:12px; color:#b3261e; font-size:14.5px; }
+@media (max-width:520px){ .opcoes.duas{ grid-template-columns:minmax(0,1fr); } .pedido-corpo{ padding:22px 18px 8px; } }
+
+/* calendário da pré-agenda */
+.cal{ margin-top:20px; border:1px solid var(--borda); border-radius:18px; background:#fff; padding:14px; }
+.cal-cab{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.cal-cab b{ flex:1; font-weight:500; font-size:16px; }
+.cal-cab button{ width:40px; height:40px; border-radius:50%; border:1px solid var(--borda); background:transparent; color:var(--tinta); display:grid; place-items:center; cursor:pointer; }
+.cal-cab button:disabled{ opacity:.3; cursor:default; }
+.cal-cab svg{ width:16px; height:16px; }
+.cal-sem, .cal-dias{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; }
+.cal-sem span{ font-size:12px; color:var(--tinta-3); padding-bottom:4px; }
+.cal-dias button{ height:42px; border-radius:12px; border:0; background:transparent; font:inherit; font-size:15px; color:var(--tinta); cursor:pointer; }
+.cal-dias button:hover:not(:disabled){ background:rgba(45,30,23,.07); }
+.cal-dias button:disabled{ color:rgba(45,30,23,.25); cursor:default; }
+.cal-dias button.escolhido{ background:#2D1E17; color:#F3EEE6; font-weight:500; }
+.cal-dias button:focus-visible{ outline:2px solid var(--laranja); outline-offset:1px; }
+.cal-escolha{ margin-top:12px; font-size:15px; color:var(--tinta-2); }
+.cal-escolha b{ color:var(--tinta); font-weight:500; }
+
+.pedido-pe{ display:flex; gap:10px; align-items:center; padding:14px 22px 20px; border-top:1px solid rgba(45,30,23,.08); background:var(--fundo); }
+.pedido-pe .voltar{ min-height:50px; padding:0 18px; border-radius:999px; border:1px solid var(--borda); background:transparent; color:var(--tinta); font:inherit; font-size:15px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+.pedido-pe .voltar svg{ width:16px; height:16px; }
+.pedido-pe .seguinte{ margin-left:auto; min-height:50px; padding:0 24px; border-radius:999px; border:0; background:var(--laranja); color:#2D1E17; font:inherit; font-size:16px; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:10px; }
+.pedido-pe .seguinte svg{ width:17px; height:17px; }
+.pedido-pe .seguinte:disabled{ opacity:.6; cursor:default; }
+.pedido-pe button:focus-visible{ outline:2px solid #2D1E17; outline-offset:2px; }
+.resumo-pedido{ margin-top:18px; border:1px solid var(--borda); border-radius:16px; background:#fff; overflow:hidden; }
+.resumo-pedido div{ display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr); gap:12px; padding:10px 14px; border-bottom:1px solid rgba(45,30,23,.08); font-size:14.5px; }
+.resumo-pedido div:last-child{ border-bottom:0; }
+.resumo-pedido dt{ color:var(--tinta-3); }
+.resumo-pedido dd{ margin:0; overflow-wrap:anywhere; }
+.feito-pedido{ text-align:center; padding:20px 4px 10px; }
+.feito-pedido .selo-ok{ width:64px; height:64px; margin:0 auto 18px; border-radius:50%; background:#2D1E17; display:grid; place-items:center; color:var(--laranja); }
+.feito-pedido .selo-ok svg{ width:28px; height:28px; }
+.armadilha{ position:absolute !important; left:-9999px !important; width:1px; height:1px; overflow:hidden; }
+
+/* o reset de site.css tira a margem automática do diálogo e pinta os títulos com a cor da página */
+.pedido{ margin:auto; }
+.pedido h3{ color:var(--tinta); background:none; -webkit-text-fill-color:currentColor; }
