@@ -32,7 +32,7 @@
     dlg.querySelector(".pedido-corpo").scrollTop = 0;
     var ultimo = passos[i].hasAttribute("data-fim");
     var revisao = passos[i].hasAttribute("data-revisao");
-    barra.style.setProperty("--p", Math.round(((i + 1) / passos.length) * 100) + "%");
+    barra.style.setProperty("--p", ((i + 1) / passos.length).toFixed(3));
     btnVoltar.hidden = i === 0 || ultimo;
     btnSeg.hidden = false;
     btnSeg.firstChild.nodeValue = ultimo ? "Fechar " : revisao ? "Enviar pedido " : "Continuar ";

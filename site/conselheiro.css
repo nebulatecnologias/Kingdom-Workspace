@@ -60,7 +60,7 @@
 .pedido-fechar{ margin-left:auto; width:44px; height:44px; border-radius:50%; border:1px solid var(--borda); background:transparent; color:var(--tinta); display:grid; place-items:center; cursor:pointer; }
 .pedido-fechar svg{ width:18px; height:18px; }
 .pedido-barra{ height:4px; margin:16px 22px 0; border-radius:4px; background:rgba(45,30,23,.1); overflow:hidden; }
-.pedido-barra i{ display:block; height:100%; width:var(--p,8%); background:var(--laranja); border-radius:4px; transition:width .35s ease; }
+.pedido-barra i{ display:block; height:100%; width:100%; transform:scaleX(var(--p,.08)); transform-origin:left center; background:var(--laranja); border-radius:4px; transition:transform .35s ease; }
 .pedido form{ display:flex; flex-direction:column; min-height:0; flex:1; }
 .pedido-corpo{ padding:26px 26px 10px; overflow-y:auto; flex:1; }
 .passo{ display:none; }
