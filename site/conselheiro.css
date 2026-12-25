@@ -250,3 +250,9 @@
 .dor .cabeca h2{ max-width:1100px; }
 .dor .cabeca .entrada{ max-width:920px; }
 .dor .viragem{ max-width:920px; }
+
+/* para quem é: duas listas de altura diferente ficam alinhadas em cima; secções seguidas da mesma cor separadas por uma linha */
+.para-quem{ align-items:start; }
+.para-quem h3 strong{ font-weight:inherit; color:#B5400F; }
+#nao-e + #como .contentor, #conselheiro + #agendar-advising .contentor{ border-top:1px solid rgba(var(--t),.12); padding-top:clamp(56px,7vw,96px); }
+#nao-e + #como, #conselheiro + #agendar-advising{ padding-top:0; }
