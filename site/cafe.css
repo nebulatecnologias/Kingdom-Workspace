@@ -196,13 +196,20 @@ svg [fill="#000"]{ fill:var(--preto); }
 .numeros-prova dd{ margin-top:8px; font-size:14.5px; color:var(--texto-3); line-height:1.45; }
 @media (max-width:700px){
   .prova-rostos{ padding:10px 0 70px; }
-  .rostos{ flex-direction:column; text-align:center; gap:14px; }
+  .rostos{ flex-direction:column; text-align:center; gap:16px; }
+  .rostos p{ font-size:15.5px; max-width:34ch; text-wrap:balance; }
   .caras li{ width:44px; height:44px; }
-  .numeros-prova{ grid-template-columns:1fr; margin-top:30px; }
-  .numeros-prova div, .numeros-prova div:first-child{ padding:16px 0; border-left:0; border-bottom:1px solid var(--linha); display:flex; align-items:baseline; gap:14px; }
-  .numeros-prova div:last-child{ border-bottom:0; }
-  .numeros-prova dt{ font-size:26px; min-width:96px; }
-  .numeros-prova dd{ margin:0; }
+  /* números numa coluna própria, todos com a mesma largura, e o texto sempre a começar no mesmo ponto */
+  .numeros-prova{ grid-template-columns:max-content minmax(0,1fr); column-gap:20px; margin-top:34px; }
+  .numeros-prova div, .numeros-prova div:first-child{ grid-column:1 / -1; display:grid; grid-template-columns:108px minmax(0,1fr); grid-template-columns:subgrid; align-items:center; padding:18px 0; border-left:0; border-bottom:1px solid var(--linha); }
+  .numeros-prova div:last-child{ border-bottom:0; padding-bottom:0; }
+  .numeros-prova dt{ font-size:28px; letter-spacing:-.045em; }
+  .numeros-prova dd{ margin:0; font-size:15px; line-height:1.4; text-wrap:pretty; }
+}
+@media (max-width:380px){
+  .numeros-prova{ column-gap:14px; }
+  .numeros-prova dt{ font-size:24px; }
+  .numeros-prova dd{ font-size:14.5px; }
 }
 
 .para-quem{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
