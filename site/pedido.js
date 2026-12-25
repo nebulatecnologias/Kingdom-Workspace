@@ -12,6 +12,7 @@
   var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   var SEMANA = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
   var i = 0, aberto = Date.now(), enviado = false;
+  var INSTAGRAM = "https://www.instagram.com/sheltondouglaschairman/";
   try{ if(window.fbq) window.fbq("track","InitiateCheckout"); }catch(_){}
 
   function mostrar(){
@@ -23,7 +24,7 @@
     barra.style.setProperty("--p", ((i + 1) / passos.length).toFixed(3));
     btnVoltar.hidden = i === 0 || ultimo;
     btnSeg.hidden = false;
-    btnSeg.firstChild.nodeValue = ultimo ? "Voltar ao site " : revisao ? "Enviar pedido " : "Continuar ";
+    btnSeg.firstChild.nodeValue = ultimo ? "Visitar o Instagram do Shelton " : revisao ? "Enviar pedido " : "Continuar ";
     erro.textContent = "";
     if(revisao) resumo();
     var f = passos[i].querySelector("input[type=text], input[type=email], input[type=tel], textarea");
@@ -50,7 +51,7 @@
 
   btnVoltar.addEventListener("click", function(){ if(i > 0){ i--; mostrar(); } });
   btnSeg.addEventListener("click", function(){
-    if(passos[i].hasAttribute("data-fim")){ location.href = "/"; return; }
+    if(passos[i].hasAttribute("data-fim")){ var ig = document.createElement("a"); ig.href = INSTAGRAM; ig.target = "_blank"; ig.rel = "noopener"; document.body.appendChild(ig); ig.click(); ig.remove(); return; }
     var m = valida();
     if(m){ erro.textContent = m; return; }
     if(passos[i].hasAttribute("data-revisao")){ enviar(); return; }
