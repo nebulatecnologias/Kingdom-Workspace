@@ -142,3 +142,6 @@
 /* headline longa (Dezembro 2026): mais pequena que o slogan, para ler em 3 a 4 linhas */
 .abertura h1.titulo-longo{ font-size:clamp(32px,4.4vw,62px); line-height:1.06; max-width:1060px; }
 .abertura .entrada{ max-width:760px; }
+
+/* barra de cima só com a marca, ao centro */
+.barra-dentro{ justify-content:center; }
