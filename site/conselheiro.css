@@ -138,3 +138,7 @@
 .abertura-fundo{ -webkit-mask-image:linear-gradient(#000 55%, transparent 100%); mask-image:linear-gradient(#000 55%, transparent 100%); }
 .abertura-fundo .luz{ top:34%; }
 @media (max-width:640px){ .abertura{ padding-bottom:64px; } }
+
+/* headline longa (Dezembro 2026): mais pequena que o slogan, para ler em 3 a 4 linhas */
+.abertura h1.titulo-longo{ font-size:clamp(32px,4.4vw,62px); line-height:1.06; max-width:1060px; }
+.abertura .entrada{ max-width:760px; }

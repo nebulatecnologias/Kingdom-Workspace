@@ -308,6 +308,6 @@ O mapa usa as cores da Kingdom: destaques a laranja, bordas cinza e fundo creme.
 
 ### R45 · Slogan d'O Conselheiro
 
-O slogan d'O Conselheiro é «Para quem precisa de mais clareza e resultados tangíveis.» Substitui «Para quem precisa de menos informação e mais clareza.» Usa-se no título da página inicial e nas descrições para partilha do site, no rodapé do site e da bio, na assinatura de email do Advising e no email de seguimento (R44).
+O slogan d'O Conselheiro é «Para quem precisa de mais clareza e resultados tangíveis.» Substitui «Para quem precisa de menos informação e mais clareza.» Usa-se nas descrições para partilha do site, no rodapé do site e da bio, na assinatura de email do Advising e no email de seguimento (R44). Desde 25/12/2026 já não é o título da página inicial: o título passou a ser «Uma única sessão para descobrires o que está a travar o teu negócio e definires o caminho mais rápido para os teus próximos resultados.»
 
-*22/12/2026 · Decisão do Shelton*
+*22/12/2026 · Decisão do Shelton; revista a 25/12/2026 (headline nova do site)*
