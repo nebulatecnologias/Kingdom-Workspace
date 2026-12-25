@@ -180,9 +180,13 @@
 .teasers{ list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
 .teaser{ min-width:0; }
 @media (max-width:900px){
-  .teasers{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:0 20px 6px; scrollbar-width:none; }
+  /* carrossel só na horizontal: sem deslocação vertical, espaço para a sombra, encaixe suave um a um */
+  .teasers{ display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory; scroll-padding-inline:20px; scroll-behavior:smooth; touch-action:pan-x pan-y;
+    margin:0 -20px -34px; padding:0 20px 34px; scrollbar-width:none; }
   .teasers::-webkit-scrollbar{ display:none; }
-  .teaser{ flex:0 0 min(86%,360px); scroll-snap-align:center; }
+  .teaser{ flex:0 0 min(84%,340px); scroll-snap-align:start; scroll-snap-stop:always; }
+  .teaser:last-child{ margin-right:20px; }
 }
 
 /* ---------- caso de sucesso, como na Escala Previsível ---------- */
