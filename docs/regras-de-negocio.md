@@ -108,6 +108,12 @@ O Business Advising (R17) inclui: a sessão com o Shelton (até 2 horas, online 
 
 *25/12/2026 · Decisão do Shelton*
 
+### R47 · Business Advising: garantia de 24 horas
+
+Quem faz o Business Advising (R17) e sente que não teve nenhum proveito pode pedir o reembolso por email ou WhatsApp até 24 horas depois da sessão, e recebe 100% do valor. O site d'O Conselheiro mostra a garantia por baixo do cartão «O teu Advising» e na pergunta «Quanto custa?». É diferente da garantia de 7 dias dos livros (R32).
+
+*25/12/2026 · Decisão do Shelton*
+
 ### R18 · Comunidade Tracktion (arquivada: não existe)
 
 *Arquivada a 10/10/2026 por decisão do Shelton. Texto original:*
