@@ -1,41 +1,28 @@
-/* Pedido de pré-agenda do Advising: diálogo em passos, calendário e envio para a função conselheiro-pre-agenda (Supabase). */
+/* Pedido de pré-agenda do Advising, em página própria (/agendar): passos, calendário e envio para a função conselheiro-pre-agenda (Supabase). */
 (function(){
   "use strict";
-  var dlg = document.getElementById("pedido");
-  if(!dlg) return;
+  var caixa = document.getElementById("pedido");
+  if(!caixa) return;
   var form = document.getElementById("form-pedido");
   var passos = [].slice.call(form.querySelectorAll(".passo"));
-  var barra = dlg.querySelector(".pedido-barra i");
+  var barra = caixa.querySelector(".pedido-barra i");
   var btnVoltar = document.getElementById("pedido-voltar");
   var btnSeg = document.getElementById("pedido-seguinte");
   var erro = document.getElementById("pedido-erro");
   var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   var SEMANA = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
-  var i = 0, aberto = 0, enviado = false;
-
-  function abrir(e){
-    if(e) e.preventDefault();
-    if(enviado){ passos.forEach(function(p){ p.classList.remove("activo"); }); passos[passos.length-1].classList.add("activo"); }
-    aberto = Date.now();
-    if(typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
-    mostrar();
-    try{ if(window.fbq) window.fbq("track","InitiateCheckout"); }catch(_){}
-  }
-  function fechar(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-  document.querySelectorAll("[data-agendar]").forEach(function(b){ b.addEventListener("click", abrir); });
-  if(location.hash === "#agendar") setTimeout(abrir, 400);
-  dlg.querySelector(".pedido-fechar").addEventListener("click", fechar);
-  dlg.addEventListener("click", function(e){ if(e.target === dlg) fechar(); });
+  var i = 0, aberto = Date.now(), enviado = false;
+  try{ if(window.fbq) window.fbq("track","InitiateCheckout"); }catch(_){}
 
   function mostrar(){
     passos.forEach(function(p, n){ p.classList.toggle("activo", n === i); });
-    dlg.querySelector(".pedido-corpo").scrollTop = 0;
+    if(caixa.getBoundingClientRect().top < 0) caixa.scrollIntoView({ block:"start" });
     var ultimo = passos[i].hasAttribute("data-fim");
     var revisao = passos[i].hasAttribute("data-revisao");
     barra.style.setProperty("--p", ((i + 1) / passos.length).toFixed(3));
     btnVoltar.hidden = i === 0 || ultimo;
     btnSeg.hidden = false;
-    btnSeg.firstChild.nodeValue = ultimo ? "Fechar " : revisao ? "Enviar pedido " : "Continuar ";
+    btnSeg.firstChild.nodeValue = ultimo ? "Voltar ao site " : revisao ? "Enviar pedido " : "Continuar ";
     erro.textContent = "";
     if(revisao) resumo();
     var f = passos[i].querySelector("input[type=text], input[type=email], input[type=tel], textarea");
@@ -55,13 +42,14 @@
     if(faltas.indexOf("email") > -1 || (obrig.indexOf("email") > -1 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor("email")))) return "Escreve um email válido.";
     if(faltas.indexOf("whatsapp") > -1 || (obrig.indexOf("whatsapp") > -1 && valor("whatsapp").replace(/\D/g,"").length < 9)) return "Escreve o teu número de WhatsApp.";
     if(faltas.indexOf("data") > -1) return "Escolhe um dia no calendário.";
+    if(faltas.indexOf("periodo") > -1 && obrig.indexOf("data") > -1) return "Escolhe a hora de início.";
     if(faltas.length) return "Escolhe uma das opções para continuar.";
     return "";
   }
 
   btnVoltar.addEventListener("click", function(){ if(i > 0){ i--; mostrar(); } });
   btnSeg.addEventListener("click", function(){
-    if(passos[i].hasAttribute("data-fim")){ fechar(); return; }
+    if(passos[i].hasAttribute("data-fim")){ location.href = "/"; return; }
     var m = valida();
     if(m){ erro.textContent = m; return; }
     if(passos[i].hasAttribute("data-revisao")){ enviar(); return; }
@@ -69,13 +57,15 @@
   });
   form.addEventListener("submit", function(e){ e.preventDefault(); btnSeg.click(); });
   form.addEventListener("change", function(e){
+    erro.textContent = "";
+    if(e.target.name === "formato") document.getElementById("valor-escolhido").textContent = e.target.getAttribute("data-valor") || "este valor";
     if(e.target.type === "radio" && passos[i].hasAttribute("data-avanca")){
       erro.textContent = "";
       setTimeout(function(){ if(!valida()){ i++; mostrar(); } }, 260);
     }
   });
 
-  /* ---- calendário: de amanhã até 60 dias, sem domingos ---- */
+  /* ---- calendário: de amanhã até 60 dias, só de segunda a sexta-feira ---- */
   var calDias = document.getElementById("cal-dias"), calMes = document.getElementById("cal-mes");
   var calAnt = document.getElementById("cal-ant"), calSeg = document.getElementById("cal-seg");
   var hoje = new Date(); hoje.setHours(0,0,0,0);
@@ -94,7 +84,7 @@
     for(var k = 0; k < desloc; k++) h += "<span></span>";
     for(var d = 1; d <= total; d++){
       var dt = new Date(vista.getFullYear(), vista.getMonth(), d), s = iso(dt);
-      var off = dt < min || dt > max || dt.getDay() === 0;
+      var off = dt < min || dt > max || dt.getDay() === 0 || dt.getDay() === 6;
       h += '<button type="button" data-d="' + s + '"' + (off ? " disabled" : "") + (s === escolhido ? ' class="escolhido" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="' + porExtenso(s) + '">' + d + "</button>";
     }
     calDias.innerHTML = h;
@@ -110,7 +100,7 @@
   desenha();
 
   /* ---- revisão das respostas ---- */
-  var ROTULOS = [["nome","Nome"],["email","Email"],["whatsapp","WhatsApp"],["fase","Fase do projecto"],["facturacao","Facturação média"],["desafio","Principal desafio"],["detalhe","Em poucas palavras"],["urgencia","Urgência"],["decisao","Quem decide"],["formato","Formato"],["investimento","Investimento"],["data","Pré-agenda"],["periodo","Período"]];
+  var ROTULOS = [["nome","Nome"],["email","Email"],["whatsapp","WhatsApp"],["fase","Fase do projecto"],["facturacao","Facturação média"],["desafio","Principal desafio"],["detalhe","Em poucas palavras"],["urgencia","Urgência"],["decisao","Quem decide"],["formato","Formato"],["investimento","Investimento"],["data","Pré-agenda"],["periodo","Hora"]];
   function esc(v){ return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function resumo(){
     document.getElementById("resumo-pedido").innerHTML = ROTULOS.map(function(r){
@@ -132,7 +122,7 @@
       .then(function(){
         enviado = true; i = passos.length - 1;
         document.getElementById("feito-nome").textContent = dados.nome.split(" ")[0];
-        document.getElementById("feito-data").textContent = dados.data_extenso + (dados.periodo ? ", " + dados.periodo.toLowerCase() : "");
+        document.getElementById("feito-data").textContent = dados.data_extenso + (dados.periodo ? ", às " + dados.periodo : "");
         document.getElementById("feito-email").textContent = dados.email;
         mostrar();
         try{ if(window.fbq) window.fbq("track","Lead"); }catch(_){}

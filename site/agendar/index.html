@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!-- Pedido de pré-agenda do Advising, em página própria. Envio em /pedido.js. -->
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar Advising | O Conselheiro</title>
+<meta name="description" content="Pré-agendamento do Advising com Shelton Douglas, O Conselheiro. Responde a algumas perguntas e escolhe o dia e a hora que preferes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oconselheiro.kingdomcompny.com/agendar">
+<meta property="og:title" content="Advising com O Conselheiro | Shelton Douglas">
+<meta property="og:description" content="Para quem precisa de mais clareza e resultados tangíveis. Sessão estratégica e personalizada, online ou presencial em Maputo.">
+<meta property="og:image" content="https://oconselheiro.kingdomcompny.com/og-oconselheiro.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Shelton Douglas, O Conselheiro">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Advising com O Conselheiro | Shelton Douglas">
+<meta name="twitter:description" content="Para quem precisa de mais clareza e resultados tangíveis.">
+<meta name="twitter:image" content="https://oconselheiro.kingdomcompny.com/og-oconselheiro.jpg">
+<meta name="theme-color" content="#EDE6DC">
+<link rel="canonical" href="https://oconselheiro.kingdomcompny.com/agendar">
+<link rel="icon" href="/img/logo-castanho.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cafe.css">
+<link rel="stylesheet" href="/conselheiro.css">
+</head>
+<body class="pagina-pedido">
+<!-- ============ ÍCONES (traço 1.8) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-seta-esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+    <symbol id="i-certo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+    <symbol id="i-bussola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4Z"/></symbol>
+    <symbol id="i-rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.5 5.5H14a3.5 3.5 0 0 1 0 7h-4a3.5 3.5 0 0 0 0 7h5.5"/></symbol>
+    <symbol id="i-sobe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18 14.4A6.2 6.2 0 0 1 21.2 20"/></symbol>
+    <symbol id="i-ancora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M4 13a8 8 0 0 0 16 0"/><path d="M8.5 10.5h7"/></symbol>
+    <symbol id="i-camadas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.8-9 4.8-9-4.8Z"/><path d="m3 12 9 4.8 9-4.8"/><path d="m3 16.2 9 4.8 9-4.8"/></symbol>
+    <symbol id="i-peso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4 8h16"/><path d="M7.5 8 4 15.5a3.8 3.8 0 0 0 7 0Z"/><path d="M16.5 8 13 15.5a3.8 3.8 0 0 0 7 0Z"/></symbol>
+    <symbol id="i-ideia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-1.1 1.3-1.1 2.2h-5c0-.9-.5-1.7-1.1-2.2A6 6 0 0 1 12 3Z"/></symbol>
+    <symbol id="i-dinheiro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="18.4" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/></symbol>
+    <symbol id="i-labirinto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 9 15"/><path d="M14 3.5h6.5V10"/><path d="M9 15V9.5H15"/><path d="m15 9.5 5.5-5.5"/></symbol>
+    <symbol id="i-ecra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4s7-6.1 7-11.4a7 7 0 1 0-14 0c0 5.3 7 11.4 7 11.4Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-pessoa-certo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="3.6"/><path d="M3.5 20a6.5 6.5 0 0 1 11.2-4.5"/><path d="m15.5 18.5 2 2 4-4.5"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="2.4"/><path d="m3.6 7 8.4 5.8L20.4 7"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 3.6h-2A2.2 2.2 0 0 0 3 5.9C3 14.2 9.8 21 18.1 21a2.2 2.2 0 0 0 2.3-2.2v-2l-4.3-1.6-2 2.2a14.5 14.5 0 0 1-5.5-5.5l2.2-2Z"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.6h17M8 2.8v4M16 2.8v4"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></symbol>
+    <symbol id="i-pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></symbol>
+    <symbol id="i-trofeu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></symbol>
+    <symbol id="i-play-cheio" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="l-google" viewBox="0 0 24 24"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+    <symbol id="l-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
+    <symbol id="l-semrush" viewBox="0 0 24 24"><path fill="currentColor" d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></symbol>
+    <symbol id="l-wix" viewBox="0 0 24 24"><path fill="currentColor" d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></symbol>
+  </defs>
+</svg>
+
+<header class="pp-topo">
+  <a href="/" class="pp-sair"><svg><use href="#i-seta-esq"/></svg><span>Voltar ao site</span></a>
+  <a href="/" class="pp-marca" aria-label="O Conselheiro, página inicial"><img src="/img/logo-castanho.png" alt="" width="360" height="360"></a>
+</header>
+<main class="pedido pedido-pagina" id="pedido" aria-labelledby="pedido-titulo">
+  <div class="pedido-topo">
+    <div><b id="pedido-titulo">Agendar o meu Advising</b><small>Pré-agendamento · 2 minutos</small></div>
+  </div>
+  <div class="pedido-barra" aria-hidden="true"><i></i></div>
+  <form id="form-pedido" novalidate>
+    <div class="pedido-corpo">
+      <section class="passo activo" data-obrigatorio="nome,email,whatsapp" aria-labelledby="t1">
+        <p class="conta">Pergunta 1 de 9</p><h3 id="t1">Vamos começar por ti.</h3><p class="ajuda">O Shelton usa estes contactos para te ligar e confirmar a sessão.</p>
+        <div class="campos">
+          <div class="campo-p"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="100" required></div>
+          <div class="campo-p"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+          <div class="campo-p"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+258 8X XXX XXXX" required></div>
+          <div class="armadilha" aria-hidden="true"><label for="f-site">Site da empresa</label><input id="f-site" name="site_empresa" type="text" tabindex="-1" autocomplete="off"></div>
+        </div>
+      </section>
+      <section class="passo" data-obrigatorio="fase" data-avanca aria-labelledby="t2">
+        <p class="conta">Pergunta 2 de 9</p><h3 id="t2">Em que fase está o teu projecto?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="fase" value="Ainda é uma ideia"><span>Ainda é uma ideia</span></label><label class="opcao"><input type="radio" name="fase" value="Comecei há menos de 1 ano"><span>Comecei há menos de 1 ano</span></label><label class="opcao"><input type="radio" name="fase" value="Negócio a funcionar há 1 a 3 anos"><span>Negócio a funcionar há 1 a 3 anos</span></label><label class="opcao"><input type="radio" name="fase" value="Empresa estabelecida, há mais de 3 anos"><span>Empresa estabelecida, há mais de 3 anos</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="facturacao" data-avanca aria-labelledby="t3">
+        <p class="conta">Pergunta 3 de 9</p><h3 id="t3">Qual é a facturação média por mês?</h3><p class="ajuda">Um valor aproximado chega. Fica só entre ti e o Shelton.</p>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="facturacao" value="Ainda não facturo"><span>Ainda não facturo</span></label><label class="opcao"><input type="radio" name="facturacao" value="Até 50.000 MT"><span>Até 50.000 MT</span></label><label class="opcao"><input type="radio" name="facturacao" value="De 50.000 a 200.000 MT"><span>De 50.000 a 200.000 MT</span></label><label class="opcao"><input type="radio" name="facturacao" value="De 200.000 a 1.000.000 MT"><span>De 200.000 a 1.000.000 MT</span></label><label class="opcao"><input type="radio" name="facturacao" value="Mais de 1.000.000 MT"><span>Mais de 1.000.000 MT</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="desafio" aria-labelledby="t4">
+        <p class="conta">Pergunta 4 de 9</p><h3 id="t4">Qual é o teu principal desafio hoje?</h3>
+        <div class="opcoes duas" role="radiogroup"><label class="opcao"><input type="radio" name="desafio" value="Vendas"><span>Vendas</span></label><label class="opcao"><input type="radio" name="desafio" value="Equipa e delegação"><span>Equipa e delegação</span></label><label class="opcao"><input type="radio" name="desafio" value="Processos e organização"><span>Processos e organização</span></label><label class="opcao"><input type="radio" name="desafio" value="Direcção e próximos passos"><span>Direcção e próximos passos</span></label><label class="opcao"><input type="radio" name="desafio" value="Lançar ou monetizar uma ideia"><span>Lançar ou monetizar uma ideia</span></label><label class="opcao"><input type="radio" name="desafio" value="Outro"><span>Outro</span></label></div>
+        <div class="campos"><div class="campo-p"><label for="f-detalhe">Conta em poucas palavras <span style="font-weight:400;color:var(--tinta-3)">(opcional)</span></label><textarea id="f-detalhe" name="detalhe" maxlength="800" rows="3"></textarea></div></div>
+      </section>
+      <section class="passo" data-obrigatorio="urgencia" data-avanca aria-labelledby="t5">
+        <p class="conta">Pergunta 5 de 9</p><h3 id="t5">Quão urgente é resolver isto?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="urgencia" value="Preciso de resolver já, esta semana"><span>Preciso de resolver já, esta semana</span></label><label class="opcao"><input type="radio" name="urgencia" value="Nas próximas 2 a 4 semanas"><span>Nas próximas 2 a 4 semanas</span></label><label class="opcao"><input type="radio" name="urgencia" value="Nos próximos 3 meses"><span>Nos próximos 3 meses</span></label><label class="opcao"><input type="radio" name="urgencia" value="Ainda estou a explorar"><span>Ainda estou a explorar</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="decisao" data-avanca aria-labelledby="t6">
+        <p class="conta">Pergunta 6 de 9</p><h3 id="t6">Há mais alguém que decide contigo?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="decisao" value="Não, decido sozinho"><span>Não, decido sozinho</span></label><label class="opcao"><input type="radio" name="decisao" value="Sim, um ou mais sócios"><span>Sim, um ou mais sócios</span></label><label class="opcao"><input type="radio" name="decisao" value="Sim, o meu cônjuge ou a família"><span>Sim, o meu cônjuge ou a família</span></label><label class="opcao"><input type="radio" name="decisao" value="Sim, a direcção ou a administração"><span>Sim, a direcção ou a administração</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="formato" data-avanca aria-labelledby="t7">
+        <p class="conta">Pergunta 7 de 9</p><h3 id="t7">O Advising tem dois modelos: online, a <span class="sem-quebra">3.800 MT</span>, e presencial, a <span class="sem-quebra">6.400 MT</span>. Qual destes modelos preferes?</h3>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="formato" value="Online, por Google Meet" data-valor="3.800 MT"><span><span><b>Online</b><em>Por Google Meet</em></span><span class="precos">3.800 MT<small>até 2 horas</small></span></span></label><label class="opcao"><input type="radio" name="formato" value="Presencial, em Maputo" data-valor="6.400 MT"><span><span><b>Presencial</b><em>Em Maputo, no escritório da Kingdom Company</em></span><span class="precos">6.400 MT<small>até 2 horas</small></span></span></label></div>
+        <p class="ajuda" style="margin-top:14px">Os dois modelos incluem o Relatório de Advising, as ferramentas para aplicar o plano, suporte por WhatsApp e a sessão de revisão aos 30 dias.</p>
+      </section>
+      <section class="passo" data-obrigatorio="investimento" data-avanca aria-labelledby="t8">
+        <p class="conta">Pergunta 8 de 9</p><h3 id="t8">Sobre a disponibilidade: consegues fazer o investimento de <span id="valor-escolhido">este valor</span> para receberes o direccionamento do Shelton Douglas?</h3><p class="ajuda">O pagamento é por M-Pesa e só acontece depois de o Shelton confirmar a data contigo.</p>
+        <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="investimento" value="Sim, à vista"><span>Sim, à vista</span></label><label class="opcao"><input type="radio" name="investimento" value="Não consigo"><span>Não consigo</span></label><label class="opcao"><input type="radio" name="investimento" value="Preciso de mais informação para decidir"><span>Preciso de mais informação para decidir</span></label></div>
+      </section>
+      <section class="passo" data-obrigatorio="data,periodo" aria-labelledby="t9">
+        <p class="conta">Pergunta 9 de 9</p><h3 id="t9">Se o teu pedido for aprovado, para quando gostarias de marcar a tua sessão?</h3><p class="ajuda">Escolhe um dia de segunda a sexta-feira e a hora de início. As sessões decorrem entre as 9:30 e as 17:30.</p>
+        <div class="cal">
+          <div class="cal-cab">
+            <b id="cal-mes" aria-live="polite"></b>
+            <button type="button" id="cal-ant" aria-label="Mês anterior"><svg><use href="#i-seta-esq"/></svg></button>
+            <button type="button" id="cal-seg" aria-label="Mês seguinte"><svg><use href="#i-seta"/></svg></button>
+          </div>
+          <div class="cal-sem" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+          <div class="cal-dias" id="cal-dias"></div>
+        </div>
+        <input type="hidden" name="data">
+        <p class="cal-escolha" id="cal-escolha" aria-live="polite"></p>
+        <p class="horas-titulo" id="horas-titulo">Hora de início</p>
+        <div class="opcoes horas" role="radiogroup" aria-labelledby="horas-titulo"><label class="opcao"><input type="radio" name="periodo" value="9:30"><span>9:30</span></label><label class="opcao"><input type="radio" name="periodo" value="10:30"><span>10:30</span></label><label class="opcao"><input type="radio" name="periodo" value="11:30"><span>11:30</span></label><label class="opcao"><input type="radio" name="periodo" value="12:30"><span>12:30</span></label><label class="opcao"><input type="radio" name="periodo" value="13:30"><span>13:30</span></label><label class="opcao"><input type="radio" name="periodo" value="14:30"><span>14:30</span></label><label class="opcao"><input type="radio" name="periodo" value="15:30"><span>15:30</span></label></div>
+        <p class="nota-data">A disponibilidade da data e da hora é confirmada depois de enviares o pedido.</p>
+      </section>
+      <section class="passo" data-revisao aria-labelledby="t10">
+        <p class="conta">Último passo</p><h3 id="t10">Confirma o teu pedido.</h3>
+        <p class="ajuda">Ao enviar, recebes um email de confirmação. Se houver agenda e o Advising fizer sentido para o teu caso, o Shelton liga-te para o WhatsApp que deixaste.</p>
+        <dl class="resumo-pedido" id="resumo-pedido"></dl>
+      </section>
+      <section class="passo" data-fim aria-labelledby="t11">
+        <div class="feito-pedido">
+          <div class="selo-ok"><svg><use href="#i-certo"/></svg></div>
+          <h3 id="t11">Pedido enviado, <span id="feito-nome"></span>.</h3>
+          <p class="ajuda">Pré-agenda para <b id="feito-data"></b>. A disponibilidade é confirmada pelo Shelton. Enviámos a confirmação para <b id="feito-email"></b>. Se houver agenda e o Advising fizer sentido para o teu caso, o Shelton liga-te para confirmar.</p>
+        </div>
+      </section>
+      <p class="erro-passo" id="pedido-erro" role="alert"></p>
+    </div>
+    <div class="pedido-pe">
+      <button type="button" class="voltar" id="pedido-voltar" hidden><svg><use href="#i-seta-esq"/></svg>Voltar</button>
+      <button type="button" class="seguinte" id="pedido-seguinte">Continuar <svg><use href="#i-seta"/></svg></button>
+    </div>
+  </form>
+</main>
+<p class="pp-rodape">O Conselheiro · Kingdom Company · <a href="mailto:shelton.d@kingdomcompany.co.za">shelton.d@kingdomcompany.co.za</a></p>
+<script src="/pedido.js" defer></script>
+</body>
+</html>

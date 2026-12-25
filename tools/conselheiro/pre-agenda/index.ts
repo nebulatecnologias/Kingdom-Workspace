@@ -17,8 +17,9 @@ const OPCOES: Record<string, string[]> = {
   urgencia: ["Preciso de resolver já, esta semana", "Nas próximas 2 a 4 semanas", "Nos próximos 3 meses", "Ainda estou a explorar"],
   decisao: ["Não, decido sozinho", "Sim, um ou mais sócios", "Sim, o meu cônjuge ou a família", "Sim, a direcção ou a administração"],
   formato: ["Online, por Google Meet", "Presencial, em Maputo"],
-  investimento: ["Sim, estou pronto para investir", "Sim, mas só a partir do próximo mês", "Não neste momento"],
-  periodo: ["Manhã", "Tarde"],
+  investimento: ["Sim, à vista", "Não consigo", "Preciso de mais informação para decidir",
+    "Sim, estou pronto para investir", "Sim, mas só a partir do próximo mês", "Não neste momento"], // as três últimas são do pedido antigo, até as páginas abertas actualizarem
+  periodo: ["9:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30", "Manhã", "Tarde"],
 };
 const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const SEMANA = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
@@ -70,7 +71,7 @@ Deno.serve(async (req) => {
   for (const [k, ops] of Object.entries(OPCOES)) if (!ops.includes((p as Record<string, string>)[k])) return resp(400, { erro: k });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data)) return resp(400, { erro: "data" });
   const dia = new Date(p.data + "T12:00:00Z"), agora = Date.now();
-  if (isNaN(+dia) || +dia < agora - 2 * 864e5 || +dia > agora + 75 * 864e5) return resp(400, { erro: "data" });
+  if (isNaN(+dia) || +dia < agora - 2 * 864e5 || +dia > agora + 75 * 864e5 || dia.getUTCDay() === 0 || (dia.getUTCDay() === 6 && /:/.test(p.periodo))) return resp(400, { erro: "data" });
 
   // no máximo 4 pedidos do mesmo email ou WhatsApp em 24 horas
   const desde = new Date(agora - 864e5).toISOString();
@@ -83,10 +84,10 @@ Deno.serve(async (req) => {
   if (error || !reg) return resp(500, { erro: "registo" });
   if (!RESEND) return resp(500, { erro: "envio" });
 
-  const quando = `${extenso(p.data)}, ${p.periodo.toLowerCase()}`;
+  const quando = /:/.test(p.periodo) ? `${extenso(p.data)}, às ${p.periodo}` : `${extenso(p.data)}, ${p.periodo.toLowerCase()}`;
   const nome1 = p.nome.split(/\s+/)[0];
   const wa = "https://wa.me/" + (tel.length === 9 ? "258" + tel : tel);
-  const alerta = p.investimento === "Não neste momento" ? "Disse que não está em condições de investir neste momento." : p.urgencia === "Ainda estou a explorar" ? "Disse que ainda está a explorar." : "";
+  const alerta = p.investimento === "Não consigo" || p.investimento === "Não neste momento" ? "Disse que não consegue fazer o investimento." : p.investimento === "Preciso de mais informação para decidir" ? "Precisa de mais informação para decidir sobre o investimento." : p.urgencia === "Ainda estou a explorar" ? "Disse que ainda está a explorar." : "";
 
   const corpoShelton = `
 <p style="margin:0 0 6px;font-size:13px;color:#6e5d52;">Novo pedido de pré-agenda</p>
@@ -113,7 +114,7 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 <div style="font-size:16px;line-height:1.4;font-weight:500;color:#2D1E17;padding-top:2px;">${esc(quando)}</div>
 <div style="font-size:14px;line-height:1.5;color:#56463c;padding-top:2px;">${esc(p.formato)}</div>
 </td></tr></table>
-<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${esc(p.whatsapp)} para confirmar a data e o formato. O pagamento por M-Pesa só acontece depois dessa confirmação.</p>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${esc(p.whatsapp)} para confirmar a disponibilidade da data e o formato. O pagamento por M-Pesa só acontece depois dessa confirmação.</p>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Até lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 26px;border-top:1px solid #efe9e2;"><tr>
 <td style="padding:18px 14px 0 0;"><img src="${IMG}/assinatura-shelton.png" width="60" height="60" alt="Shelton Douglas" style="display:block;width:60px;height:60px;border:0;"></td>
@@ -121,7 +122,7 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 </tr></table>`;
 
   const textoShelton = [`Novo pedido de pré-agenda: ${p.nome}`, `Pré-agenda: ${quando}`, `Formato: ${p.formato}`, `Investimento: ${p.investimento}`, `Fase do projecto: ${p.fase}`, `Facturação média: ${p.facturacao}`, `Principal desafio: ${p.desafio}`, p.detalhe ? `Em poucas palavras: ${p.detalhe}` : "", `Urgência: ${p.urgencia}`, `Quem decide: ${p.decisao}`, `Email: ${p.email}`, `WhatsApp: ${p.whatsapp} (${wa})`].filter(Boolean).join("\n");
-  const textoPessoa = `Olá, ${nome1}!\n\nRecebemos o teu pedido de Advising com O Conselheiro.\n\nPré-agenda: ${quando}\n${p.formato}\n\nO Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${p.whatsapp} para confirmar a data e o formato. O pagamento por M-Pesa só acontece depois dessa confirmação.\n\nAté lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.\n\nShelton Douglas\nBusiness Advisor · O Conselheiro`;
+  const textoPessoa = `Olá, ${nome1}!\n\nRecebemos o teu pedido de Advising com O Conselheiro.\n\nPré-agenda: ${quando}\n${p.formato}\n\nO Shelton lê cada pedido. Se houver agenda e o Advising for indicado para o teu caso, liga-te para o ${p.whatsapp} para confirmar a disponibilidade da data e o formato. O pagamento por M-Pesa só acontece depois dessa confirmação.\n\nAté lá, vai pensando nas principais dúvidas, nos desafios e nas decisões que queres levar para a sessão.\n\nShelton Douglas\nBusiness Advisor · O Conselheiro`;
 
   const a = await enviar({
     from: `O Conselheiro · Pré-agenda <${DE}>`, to: [SHELTON], reply_to: p.email,

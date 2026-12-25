@@ -96,11 +96,11 @@ Cada turma do Kingdom Tracktion dura 3 meses e tem 6 pessoas, com no máximo 4 t
 
 *10/10/2026 · Decisão do Shelton*
 
-### R17 · Business Advising no piso: 2.650 MT por hora online, 5.800 MT presencial
+### R17 · Business Advising: 3.800 MT online, 6.400 MT presencial
 
-O Business Advising fica no piso da R22. Online: 2.650 MT por hora. Presencial: 5.800 MT até 2 horas (2 × 2.650 MT mais cerca de 500 MT de deslocação). Desde 25/12/2026, o botão «Agendar» do site d'O Conselheiro abre um pedido de pré-agenda em passos: nome, email, WhatsApp, fase do projecto, facturação média, principal desafio, urgência, quem decide, formato com o preço, se a pessoa está em condições de investir, e o dia e período preferidos. O preço não aparece na página, só no formato escolhido dentro do pedido. Cada pedido chega ao Shelton (shelton.d@kingdomcompany.co.za), enviado de oconselheiro@kingdomcompany.co.za, e a pessoa recebe uma confirmação. O Shelton liga a quem estiver qualificado, se tiver agenda; o pagamento por M-Pesa só acontece depois da chamada (R08). Não aparece no site da Kingdom Company (R36); o Advisory da DT Company é um serviço diferente (R40).
+O Business Advising é uma sessão de até 2 horas com o Shelton. Online, por Google Meet: 3.800 MT. Presencial, em Maputo, no escritório da Kingdom Company: 6.400 MT. O presencial fica acima do piso da R22; o online fica abaixo dele quando a sessão chega às 2 horas (1.900 MT por hora), por decisão do Shelton a 25/12/2026. Desde 25/12/2026, o botão «Agendar o meu Advising» do site d'O Conselheiro leva à página /agendar, um pedido de pré-agenda em passos numa página completa: nome, email, WhatsApp, fase do projecto, facturação média, principal desafio, urgência, quem decide, o modelo com o preço («O Advising tem dois modelos: online, a 3.800 MT, e presencial, a 6.400 MT. Qual destes modelos preferes?»), a disponibilidade para investir (Sim, à vista · Não consigo · Preciso de mais informação para decidir) e, se o pedido for aprovado, o dia (de segunda a sexta-feira) e a hora de início (das 9:30 às 15:30, de hora a hora, para a sessão acabar até às 17:30). O pedido diz que a disponibilidade da data é confirmada depois do envio. O preço não aparece na página de vendas, só dentro do pedido. Cada pedido chega ao Shelton (shelton.d@kingdomcompany.co.za), enviado de oconselheiro@kingdomcompany.co.za, e a pessoa recebe uma confirmação. O Shelton liga a quem estiver qualificado, se tiver agenda; o pagamento por M-Pesa só acontece depois da chamada (R08). Não aparece no site da Kingdom Company (R36); o Advisory da DT Company é um serviço diferente (R40).
 
-*10/10/2026 · Decisão do Shelton; revista a 08/11/2026 e a 25/12/2026 (pré-agenda do Advising)*
+*10/10/2026 · Decisão do Shelton; revista a 08/11/2026 e a 25/12/2026 (pré-agenda do Advising; novos preços, 3.800 MT online e 6.400 MT presencial, e pedido em página própria)*
 
 ### R46 · O que o Business Advising inclui
 
