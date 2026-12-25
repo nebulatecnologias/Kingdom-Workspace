@@ -9,6 +9,7 @@
   var btnVoltar = document.getElementById("pedido-voltar");
   var btnSeg = document.getElementById("pedido-seguinte");
   var erro = document.getElementById("pedido-erro");
+  var etapas = [].slice.call(document.querySelectorAll("#pp-etapas li"));
   var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   var SEMANA = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
   var i = 0, aberto = Date.now(), enviado = false;
@@ -16,7 +17,14 @@
 
   function mostrar(){
     passos.forEach(function(p, n){ p.classList.toggle("activo", n === i); });
-    if(caixa.getBoundingClientRect().top < 0) caixa.scrollIntoView({ block:"start" });
+    document.body.setAttribute("data-passo", String(i));
+    etapas.forEach(function(li){
+      var de = +li.getAttribute("data-de"), ate = +li.getAttribute("data-ate");
+      li.classList.toggle("feita", i > ate || passos[i].hasAttribute("data-fim"));
+      li.classList.toggle("actual", i >= de && i <= ate && !passos[i].hasAttribute("data-fim"));
+      if(li.classList.contains("actual")) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+    if(caixa.getBoundingClientRect().top < 0) window.scrollTo({ top: window.scrollY + caixa.getBoundingClientRect().top, behavior: "instant" });
     var ultimo = passos[i].hasAttribute("data-fim");
     var revisao = passos[i].hasAttribute("data-revisao");
     barra.style.setProperty("--p", ((i + 1) / passos.length).toFixed(3));
@@ -132,4 +140,6 @@
       })
       .then(function(){ btnSeg.disabled = false; if(!enviado) btnSeg.firstChild.nodeValue = "Enviar pedido "; });
   }
+
+  mostrar();
 })();

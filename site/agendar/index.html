@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/cafe.css">
 <link rel="stylesheet" href="/conselheiro.css">
 </head>
-<body class="pagina-pedido">
+<body class="pagina-pedido" data-passo="0">
 <!-- ============ ÍCONES (traço 1.8) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -72,14 +72,36 @@
   </defs>
 </svg>
 
-<header class="pp-topo">
-  <a href="/" class="pp-sair"><svg><use href="#i-seta-esq"/></svg><span>Voltar ao site</span></a>
-  <a href="/" class="pp-marca" aria-label="O Conselheiro, página inicial"><img src="/img/logo-castanho.png" alt="" width="360" height="360"></a>
-</header>
-<main class="pedido pedido-pagina" id="pedido" aria-labelledby="pedido-titulo">
-  <div class="pedido-topo">
-    <div><b id="pedido-titulo">Agendar o meu Advising</b><small>Pré-agendamento · 2 minutos</small></div>
+<div class="pp">
+<aside class="pp-lado" aria-label="Sobre o Advising">
+  <div class="pp-lado-topo">
+    <a href="/" class="pp-sair"><svg aria-hidden="true"><use href="#i-seta-esq"/></svg><span>Voltar ao site</span></a>
+    <a href="/" class="pp-marca" aria-label="O Conselheiro, página inicial"><img src="/img/logo-offwhite.png" alt="" width="360" height="360"></a>
   </div>
+  <div class="pp-intro">
+    <div class="pp-anfitriao">
+      <img src="/img/shelton-rosto.jpg" alt="Shelton Douglas" width="480" height="480">
+      <div><b>Shelton Douglas</b><span>Business Advisor · O Conselheiro</span></div>
+    </div>
+    <h1 id="pedido-titulo">Agendar o meu Advising</h1>
+    <p class="pp-lead">Nove perguntas curtas sobre ti e o teu negócio. Leva cerca de 2 minutos.</p>
+    <ul class="pp-factos">
+      <li><svg aria-hidden="true"><use href="#i-relogio"/></svg>Sessão de até 2 horas</li>
+      <li><svg aria-hidden="true"><use href="#i-local"/></svg>Online, por Google Meet, ou presencial, em Maputo</li>
+      <li><svg aria-hidden="true"><use href="#i-documento"/></svg>Relatório de Advising e ferramentas</li>
+      <li><svg aria-hidden="true"><use href="#i-calendario"/></svg>Sessão de revisão aos 30 dias</li>
+    </ul>
+  </div>
+  <ol class="pp-etapas" id="pp-etapas">
+    <li data-de="0" data-ate="0"><i aria-hidden="true"><svg><use href="#i-certo"/></svg></i>Os teus contactos</li>
+    <li data-de="1" data-ate="5"><i aria-hidden="true"><svg><use href="#i-certo"/></svg></i>O teu negócio</li>
+    <li data-de="6" data-ate="7"><i aria-hidden="true"><svg><use href="#i-certo"/></svg></i>Modelo e investimento</li>
+    <li data-de="8" data-ate="8"><i aria-hidden="true"><svg><use href="#i-certo"/></svg></i>Data e hora</li>
+    <li data-de="9" data-ate="10"><i aria-hidden="true"><svg><use href="#i-certo"/></svg></i>Confirmação</li>
+  </ol>
+  <p class="pp-nota">A disponibilidade da data e da hora é confirmada depois de enviares o pedido.</p>
+</aside>
+<main class="pedido pedido-pagina" id="pedido" aria-labelledby="pedido-titulo">
   <div class="pedido-barra" aria-hidden="true"><i></i></div>
   <form id="form-pedido" novalidate>
     <div class="pedido-corpo">
@@ -103,7 +125,7 @@
       <section class="passo" data-obrigatorio="desafio" aria-labelledby="t4">
         <p class="conta">Pergunta 4 de 9</p><h3 id="t4">Qual é o teu principal desafio hoje?</h3>
         <div class="opcoes duas" role="radiogroup"><label class="opcao"><input type="radio" name="desafio" value="Vendas"><span>Vendas</span></label><label class="opcao"><input type="radio" name="desafio" value="Equipa e delegação"><span>Equipa e delegação</span></label><label class="opcao"><input type="radio" name="desafio" value="Processos e organização"><span>Processos e organização</span></label><label class="opcao"><input type="radio" name="desafio" value="Direcção e próximos passos"><span>Direcção e próximos passos</span></label><label class="opcao"><input type="radio" name="desafio" value="Lançar ou monetizar uma ideia"><span>Lançar ou monetizar uma ideia</span></label><label class="opcao"><input type="radio" name="desafio" value="Outro"><span>Outro</span></label></div>
-        <div class="campos"><div class="campo-p"><label for="f-detalhe">Conta em poucas palavras <span style="font-weight:400;color:var(--tinta-3)">(opcional)</span></label><textarea id="f-detalhe" name="detalhe" maxlength="800" rows="3"></textarea></div></div>
+        <div class="campos"><div class="campo-p"><label for="f-detalhe">Conta em poucas palavras <span class="opcional">(opcional)</span></label><textarea id="f-detalhe" name="detalhe" maxlength="800" rows="3"></textarea></div></div>
       </section>
       <section class="passo" data-obrigatorio="urgencia" data-avanca aria-labelledby="t5">
         <p class="conta">Pergunta 5 de 9</p><h3 id="t5">Quão urgente é resolver isto?</h3>
@@ -116,7 +138,7 @@
       <section class="passo" data-obrigatorio="formato" data-avanca aria-labelledby="t7">
         <p class="conta">Pergunta 7 de 9</p><h3 id="t7">O Advising tem dois modelos: online, a <span class="sem-quebra">3.800 MT</span>, e presencial, a <span class="sem-quebra">6.400 MT</span>. Qual destes modelos preferes?</h3>
         <div class="opcoes" role="radiogroup"><label class="opcao"><input type="radio" name="formato" value="Online, por Google Meet" data-valor="3.800 MT"><span><span><b>Online</b><em>Por Google Meet</em></span><span class="precos">3.800 MT<small>até 2 horas</small></span></span></label><label class="opcao"><input type="radio" name="formato" value="Presencial, em Maputo" data-valor="6.400 MT"><span><span><b>Presencial</b><em>Em Maputo, no escritório da Kingdom Company</em></span><span class="precos">6.400 MT<small>até 2 horas</small></span></span></label></div>
-        <p class="ajuda" style="margin-top:14px">Os dois modelos incluem o Relatório de Advising, as ferramentas para aplicar o plano, suporte por WhatsApp e a sessão de revisão aos 30 dias.</p>
+        <p class="ajuda incluido">Os dois modelos incluem o Relatório de Advising, as ferramentas para aplicar o plano, suporte por WhatsApp e a sessão de revisão aos 30 dias.</p>
       </section>
       <section class="passo" data-obrigatorio="investimento" data-avanca aria-labelledby="t8">
         <p class="conta">Pergunta 8 de 9</p><h3 id="t8">Sobre a disponibilidade: consegues fazer o investimento de <span id="valor-escolhido">este valor</span> para receberes o direccionamento do Shelton Douglas?</h3><p class="ajuda">O pagamento só acontece depois de o Shelton confirmar a data contigo.</p>
@@ -158,8 +180,9 @@
       <button type="button" class="seguinte" id="pedido-seguinte">Continuar <svg><use href="#i-seta"/></svg></button>
     </div>
   </form>
+  <p class="pp-rodape">O Conselheiro · Kingdom Company · <a href="mailto:shelton.d@kingdomcompany.co.za">shelton.d@kingdomcompany.co.za</a></p>
 </main>
-<p class="pp-rodape">O Conselheiro · Kingdom Company · <a href="mailto:shelton.d@kingdomcompany.co.za">shelton.d@kingdomcompany.co.za</a></p>
+</div>
 <script src="/pedido.js" defer></script>
 </body>
 </html>

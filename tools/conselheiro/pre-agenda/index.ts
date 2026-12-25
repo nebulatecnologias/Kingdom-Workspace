@@ -107,8 +107,14 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 <p style="margin:0 0 22px;font-size:13.5px;line-height:1.55;color:#6e5d52;">Responder a este email escreve directamente a ${esc(nome1)}. A pessoa recebeu a confirmação de que, havendo agenda, a contactas por chamada.</p>`;
 
   const corpoPessoa = `
-<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#2D1E17;">Olá,</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#2D1E17;">Olá, ${esc(nome1)},</p>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O teu pedido de pré-agendamento foi recebido com sucesso.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 20px;border-collapse:separate;"><tr><td bgcolor="#F4EFE8" style="background:#F4EFE8;border:1px solid #E3DACD;border-radius:14px;padding:16px 18px;${fonte}">
+<div style="font-size:12.5px;line-height:18px;color:#6e5d52;">Data pretendida</div>
+<div style="font-size:16px;line-height:1.4;font-weight:500;color:#2D1E17;padding-top:2px;">${esc(quando)}</div>
+<div style="font-size:12.5px;line-height:18px;color:#6e5d52;padding-top:12px;">Modelo</div>
+<div style="font-size:15px;line-height:1.4;color:#2D1E17;padding-top:2px;">${esc(p.formato)}</div>
+</td></tr></table>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">O Shelton analisa pessoalmente cada pedido para avaliar se o Advising é adequado ao desafio apresentado e verificar a disponibilidade na agenda.</p>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Caso o teu pedido seja aprovado e exista disponibilidade, entraremos em contacto contigo, através do número indicado no formulário, para confirmar a data e os detalhes da sessão.</p>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.65;color:#56463c;">Entretanto, começa a organizar as principais dúvidas, desafios e decisões que gostarias de abordar durante o Advising. Quanto mais clareza tiveres sobre o que precisas de resolver, mais produtiva será a nossa sessão.</p>
@@ -116,7 +122,7 @@ ${linha("Email", p.email)}${linha("WhatsApp", p.whatsapp)}
 <p style="margin:0 0 26px;font-size:15.5px;line-height:1.65;font-weight:500;color:#2D1E17;">Equipa Shelton Douglas</p>`;
 
   const textoShelton = [`Novo pedido de pré-agenda: ${p.nome}`, `Pré-agenda: ${quando}`, `Formato: ${p.formato}`, `Investimento: ${p.investimento}`, `Fase do projecto: ${p.fase}`, `Facturação média: ${p.facturacao}`, `Principal desafio: ${p.desafio}`, p.detalhe ? `Em poucas palavras: ${p.detalhe}` : "", `Urgência: ${p.urgencia}`, `Quem decide: ${p.decisao}`, `Email: ${p.email}`, `WhatsApp: ${p.whatsapp} (${wa})`].filter(Boolean).join("\n");
-  const textoPessoa = `Olá,\n\nO teu pedido de pré-agendamento foi recebido com sucesso.\n\nO Shelton analisa pessoalmente cada pedido para avaliar se o Advising é adequado ao desafio apresentado e verificar a disponibilidade na agenda.\n\nCaso o teu pedido seja aprovado e exista disponibilidade, entraremos em contacto contigo, através do número indicado no formulário, para confirmar a data e os detalhes da sessão.\n\nEntretanto, começa a organizar as principais dúvidas, desafios e decisões que gostarias de abordar durante o Advising. Quanto mais clareza tiveres sobre o que precisas de resolver, mais produtiva será a nossa sessão.\n\nAté breve,\n\nEquipa Shelton Douglas`;
+  const textoPessoa = `Olá, ${nome1},\n\nO teu pedido de pré-agendamento foi recebido com sucesso.\n\nData pretendida: ${quando}\nModelo: ${p.formato}\n\nO Shelton analisa pessoalmente cada pedido para avaliar se o Advising é adequado ao desafio apresentado e verificar a disponibilidade na agenda.\n\nCaso o teu pedido seja aprovado e exista disponibilidade, entraremos em contacto contigo, através do número indicado no formulário, para confirmar a data e os detalhes da sessão.\n\nEntretanto, começa a organizar as principais dúvidas, desafios e decisões que gostarias de abordar durante o Advising. Quanto mais clareza tiveres sobre o que precisas de resolver, mais produtiva será a nossa sessão.\n\nAté breve,\n\nEquipa Shelton Douglas`;
 
   const a = await enviar({
     from: `O Conselheiro · Pré-agenda <${DE}>`, to: [SHELTON], reply_to: p.email,
