@@ -4,7 +4,8 @@
 Uso:  python3 seguimento.py clientes/cliente.json
 
 Lê o bloco "email" do JSON (ver exemplo.json) e os dados da sessão, e cria, ao lado do JSON,
-cliente-email.html (para pré-visualizar e enviar) e cliente-email.txt (a versão em texto).
+cliente-email.html (para enviar), cliente-email-previa.html (para ver no browser) e
+cliente-email.txt (a versão em texto).
 O envio é feito pela Resend, de «Shelton Douglas · O Conselheiro <oconselheiro@kingdomcompany.co.za>»,
 com o PDF do relatório em anexo, só depois da confirmação do Shelton.
 """
@@ -17,6 +18,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 AQUI = Path(__file__).resolve().parent
 IMG = "https://oconselheiro.kingdomcompny.com/img"
+# As imagens vão dentro do email (anexos com contentId), para aparecerem também no telemóvel.
+IMAGENS = {"logo-conselheiro": "logo-offwhite.png", "foto-shelton": "assinatura-shelton.png"}
 REMETENTE = "Shelton Douglas · O Conselheiro <oconselheiro@kingdomcompany.co.za>"
 
 
@@ -26,7 +29,8 @@ def preparar(caminho):
     e = dados["email"]
     sessao = dados.get("sessao", {})
     v = {
-        "img": IMG,
+        "logo": "cid:logo-conselheiro",
+        "foto": "cid:foto-shelton",
         "assunto": e["assunto"],
         "previa": e.get("previa", ""),
         "saudacao": e["saudacao"],
@@ -40,6 +44,10 @@ def preparar(caminho):
     }
     amb = Environment(loader=FileSystemLoader(AQUI / "email"), autoescape=select_autoescape(["html"]))
     html = amb.get_template("modelo.html").render(**v)
+    # Pré-visualização para o browser, que não abre imagens «cid:».
+    previa = html
+    for cid, ficheiro in IMAGENS.items():
+        previa = previa.replace(f"cid:{cid}", (AQUI.parent.parent / "site" / "img" / ficheiro).as_uri())
 
     linhas = [v["saudacao"], ""]
     for p in v["antes"]:
@@ -55,11 +63,15 @@ def preparar(caminho):
 
     base = caminho.with_suffix("")
     (Path(f"{base}-email.html")).write_text(html, encoding="utf-8")
+    (Path(f"{base}-email-previa.html")).write_text(previa, encoding="utf-8")
     (Path(f"{base}-email.txt")).write_text(texto, encoding="utf-8")
     print(f"De: {REMETENTE}")
     print(f"Para: {', '.join(e.get('para', [])) or '(falta o email do cliente)'}")
     print(f"Assunto: {v['assunto']}")
-    print(f"Criados: {base}-email.html e {base}-email.txt")
+    print(f"Criados: {base}-email.html (enviar), {base}-email-previa.html (ver) e {base}-email.txt")
+    print("Anexar também, na Resend, as imagens com o contentId:")
+    for cid, ficheiro in IMAGENS.items():
+        print(f"  contentId={cid}  url={IMG}/{ficheiro}")
 
 
 if __name__ == "__main__":

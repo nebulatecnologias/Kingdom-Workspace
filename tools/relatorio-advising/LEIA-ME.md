@@ -78,11 +78,13 @@ Depois de cada sessão, o relatório segue por email, de
    linha que aparece antes de abrir), `saudacao`, `antes` e `depois` (parágrafos antes e depois do
    cartão do relatório) e `fecho`. A data da sessão e a da revisão vêm de `sessao`.
 2. `python3 gerar.py clientes/cliente.json` cria o PDF A4 vertical.
-3. `python3 seguimento.py clientes/cliente.json` cria `cliente-email.html` e `cliente-email.txt`.
+3. `python3 seguimento.py clientes/cliente.json` cria `cliente-email.html` (para enviar),
+   `cliente-email-previa.html` (para ver no browser) e `cliente-email.txt`.
 4. Mostrar ao Shelton o email e o PDF. Só depois da confirmação, enviar pela Resend com o PDF em
    anexo e «Responder para» shelton.d@kingdomcompany.co.za.
 5. Registar a sessão e a revisão na Agenda d'O Conselheiro. O processo completo está na skill
    `.claude/skills/conselheiro/SKILL.md`.
 
 O modelo está em `email/modelo.html`: faixa café com o logótipo, cartão do relatório com a próxima
-revisão, assinatura com a foto e o selo, e rodapé. As imagens vêm de oconselheiro.kingdomcompny.com/img.
+revisão, assinatura com a foto e o selo, e rodapé. As imagens vão dentro do email: na Resend,
+anexá-las com `url` e `contentId` (o gerador mostra os valores), além do PDF.
