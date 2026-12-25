@@ -145,3 +145,8 @@
 
 /* barra de cima só com a marca, ao centro */
 .barra-dentro{ justify-content:center; }
+
+/* imagem do relatório na abertura, como o pacote na Escala Previsível */
+.relatorio-foto{ margin:44px auto 0; width:100%; max-width:1140px; }
+.relatorio-foto img{ display:block; width:100%; height:auto; }
+@media (max-width:640px){ .relatorio-foto{ width:calc(100% + 40px); max-width:none; margin:34px -20px 0; } }
