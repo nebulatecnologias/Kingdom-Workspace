@@ -63,6 +63,7 @@
     <symbol id="i-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></symbol>
     <symbol id="i-pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></symbol>
     <symbol id="i-trofeu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></symbol>
     <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
     <symbol id="l-google" viewBox="0 0 24 24"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
     <symbol id="l-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
@@ -175,6 +176,27 @@
         <p>As prioridades por ordem, com etapas e responsáveis: o que resolver primeiro para desbloquear o resto.</p>
       </article>
     </div>
+    <div class="teasers-cabeca revela">
+      <h3>Vê como é uma sessão</h3>
+      <p>Excertos de sessões de Advising com o Shelton.</p>
+    </div>
+    <ul class="teasers" data-teasers>
+      <li class="teaser revela">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DbBQ0e6CYDJ/" data-instgrm-version="14">
+          <a href="https://www.instagram.com/reel/DbBQ0e6CYDJ/" target="_blank" rel="noopener" class="teaser-reserva"><svg><use href="#i-play"/></svg><span>Ver o teaser 1 no Instagram</span></a>
+        </blockquote>
+      </li>
+      <li class="teaser revela">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DhUjTf5xrU_/" data-instgrm-version="14">
+          <a href="https://www.instagram.com/reel/DhUjTf5xrU_/" target="_blank" rel="noopener" class="teaser-reserva"><svg><use href="#i-play"/></svg><span>Ver o teaser 2 no Instagram</span></a>
+        </blockquote>
+      </li>
+      <li class="teaser revela">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DhQycv7RGKd/" data-instgrm-version="14">
+          <a href="https://www.instagram.com/reel/DhQycv7RGKd/" target="_blank" rel="noopener" class="teaser-reserva"><svg><use href="#i-play"/></svg><span>Ver o teaser 3 no Instagram</span></a>
+        </blockquote>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -518,5 +540,20 @@
 
 <script src="/site.js" defer></script>
 <script src="/pedido.js" defer></script>
+<script>
+/* teasers do Instagram: o script da Instagram só carrega quando a secção se aproxima do ecrã */
+(function(){
+  var lista = document.querySelector('[data-teasers]'); if(!lista) return;
+  var carregado = false;
+  function carrega(){
+    if(carregado) return; carregado = true;
+    var sc = document.createElement('script'); sc.src = 'https://www.instagram.com/embed.js'; sc.async = true;
+    document.body.appendChild(sc);
+  }
+  if(!('IntersectionObserver' in window)) return carrega();
+  var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ carrega(); io.disconnect(); } }, { rootMargin:'600px 0px' });
+  io.observe(lista);
+})();
+</script>
 </body>
 </html>

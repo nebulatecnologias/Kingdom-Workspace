@@ -213,3 +213,19 @@
 .caso-percurso li::before{ content:""; position:absolute; left:0; top:18px; width:9px; height:9px; border-radius:50%; background:var(--laranja); }
 .caso-percurso b{ font-weight:500; color:var(--texto); }
 .caso-percurso span{ color:var(--texto-2); }
+
+/* ---------- teasers de sessões (reels do Instagram) ---------- */
+.teasers-cabeca{ margin-top:72px; margin-bottom:28px; }
+.teasers-cabeca h3{ font-size:clamp(24px,2.4vw,32px); letter-spacing:-.03em; line-height:1.15; }
+.teasers-cabeca p{ margin-top:8px; color:var(--texto-2); font-size:16px; }
+.teasers{ list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
+.teaser{ min-width:0; }
+.teasers .instagram-media{ margin:0 !important; min-width:0 !important; width:100% !important; max-width:none !important; border-radius:22px !important; overflow:hidden; background:var(--cartao-a) !important; border:0 !important; box-shadow:inset 0 0 0 1px rgba(var(--t),.1) !important; }
+.teasers iframe.instagram-media{ min-width:0 !important; }
+.teaser-reserva{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; aspect-ratio:9/16; padding:24px; text-align:center; color:var(--texto); text-decoration:none; font-size:15px; background:linear-gradient(160deg,#49372D,#2D1E17); color:#F3EEE6; }
+.teaser-reserva svg{ width:56px; height:56px; color:var(--laranja); }
+@media (max-width:900px){
+  .teasers{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:0 20px 6px; scrollbar-width:none; }
+  .teasers::-webkit-scrollbar{ display:none; }
+  .teaser{ flex:0 0 min(86%,360px); scroll-snap-align:center; }
+}
