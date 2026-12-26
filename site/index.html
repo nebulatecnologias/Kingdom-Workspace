@@ -1,662 +1,445 @@
 <!DOCTYPE html>
+<!-- Página de vendas: estrutura e efeitos em /site.css e /site.js, cores (paleta café) em /cafe.css. -->
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O Conselheiro — Advising Estratégico | Shelton Douglas</title>
-<meta name="description" content="Advising estratégico para empreendedores, líderes e especialistas que precisam de clareza, estrutura e um plano de ação executável. Conduzido por Shelton Douglas — O Conselheiro, Kingdom Company.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advising com O Conselheiro | Shelton Douglas</title>
+<meta name="description" content="Advising com Shelton Douglas, O Conselheiro: uma única sessão para descobrires o que está a travar o teu negócio e saíres com um plano de acção claro para os próximos resultados. Online ou presencial em Maputo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oconselheiro.kingdomcompny.com/">
+<meta property="og:title" content="Advising com O Conselheiro | Shelton Douglas">
+<meta property="og:description" content="Para quem precisa de mais clareza e resultados tangíveis. Sessão estratégica e personalizada, online ou presencial em Maputo.">
+<meta property="og:image" content="https://oconselheiro.kingdomcompny.com/og-oconselheiro.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Shelton Douglas, O Conselheiro">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Advising com O Conselheiro | Shelton Douglas">
+<meta name="twitter:description" content="Para quem precisa de mais clareza e resultados tangíveis.">
+<meta name="twitter:image" content="https://oconselheiro.kingdomcompny.com/og-oconselheiro.jpg">
+<meta name="theme-color" content="#EDE6DC">
+<link rel="canonical" href="https://oconselheiro.kingdomcompny.com/">
+<link rel="icon" href="/img/logo-castanho.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cafe.css">
+<link rel="stylesheet" href="/conselheiro.css">
+<script>document.documentElement.classList.add('anima');</script>
 </head>
-<body class="bg-ink text-white grain overflow-x-hidden">
+<body>
 
-<!-- scroll progress -->
-<div class="fixed top-0 left-0 right-0 h-[2px] z-[70] bg-white/5">
-  <div id="progress" class="h-full w-full bg-lime-500 origin-left" style="transform:scaleX(0);box-shadow:0 0 12px #c7f534"></div>
-</div>
+<!-- ============ ÍCONES (traço 1.8) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-seta-esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+    <symbol id="i-certo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+    <symbol id="i-bussola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4Z"/></symbol>
+    <symbol id="i-rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.5 5.5H14a3.5 3.5 0 0 1 0 7h-4a3.5 3.5 0 0 0 0 7h5.5"/></symbol>
+    <symbol id="i-sobe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18 14.4A6.2 6.2 0 0 1 21.2 20"/></symbol>
+    <symbol id="i-ancora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M4 13a8 8 0 0 0 16 0"/><path d="M8.5 10.5h7"/></symbol>
+    <symbol id="i-camadas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.8-9 4.8-9-4.8Z"/><path d="m3 12 9 4.8 9-4.8"/><path d="m3 16.2 9 4.8 9-4.8"/></symbol>
+    <symbol id="i-peso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4 8h16"/><path d="M7.5 8 4 15.5a3.8 3.8 0 0 0 7 0Z"/><path d="M16.5 8 13 15.5a3.8 3.8 0 0 0 7 0Z"/></symbol>
+    <symbol id="i-ideia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-1.1 1.3-1.1 2.2h-5c0-.9-.5-1.7-1.1-2.2A6 6 0 0 1 12 3Z"/></symbol>
+    <symbol id="i-dinheiro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="18.4" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/></symbol>
+    <symbol id="i-labirinto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 9 15"/><path d="M14 3.5h6.5V10"/><path d="M9 15V9.5H15"/><path d="m15 9.5 5.5-5.5"/></symbol>
+    <symbol id="i-ecra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4s7-6.1 7-11.4a7 7 0 1 0-14 0c0 5.3 7 11.4 7 11.4Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-pessoa-certo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="3.6"/><path d="M3.5 20a6.5 6.5 0 0 1 11.2-4.5"/><path d="m15.5 18.5 2 2 4-4.5"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="2.4"/><path d="m3.6 7 8.4 5.8L20.4 7"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 3.6h-2A2.2 2.2 0 0 0 3 5.9C3 14.2 9.8 21 18.1 21a2.2 2.2 0 0 0 2.3-2.2v-2l-4.3-1.6-2 2.2a14.5 14.5 0 0 1-5.5-5.5l2.2-2Z"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.6h17M8 2.8v4M16 2.8v4"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></symbol>
+    <symbol id="i-pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></symbol>
+    <symbol id="i-trofeu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></symbol>
+    <symbol id="i-play-cheio" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="l-google" viewBox="0 0 24 24"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+    <symbol id="l-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
+    <symbol id="l-semrush" viewBox="0 0 24 24"><path fill="currentColor" d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></symbol>
+    <symbol id="l-wix" viewBox="0 0 24 24"><path fill="currentColor" d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></symbol>
+  </defs>
+</svg>
 
-<!-- ============================ NAV ============================ -->
-<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <div id="nav-inner" class="mt-4 flex items-center justify-between rounded-full border border-white/10 bg-black/60 backdrop-blur-xl px-5 py-3 transition-all duration-500">
-      <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="O Conselheiro — início">
-        <span class="grid place-items-center w-9 h-9 rounded-xl bg-lime-500">
-          <svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 L23.2 17.4 L38.5 20 L23.2 22.6 L20 38.5 L16.8 22.6 L1.5 20 L16.8 17.4 Z" fill="#000"/></svg>
-        </span>
-        <span class="font-semibold tracking-tight text-[15px]">O Conselheiro<span class="text-lime-500">.</span></span>
-      </a>
-
-      <nav class="hidden lg:flex items-center gap-1 text-sm text-muted">
-        <a href="#metodologia" class="px-3.5 py-2 rounded-full hover:text-white hover:bg-white/5 transition-colors">Metodologia</a>
-        <a href="#programa" class="px-3.5 py-2 rounded-full hover:text-white hover:bg-white/5 transition-colors">Programa</a>
-        <a href="#para-quem" class="px-3.5 py-2 rounded-full hover:text-white hover:bg-white/5 transition-colors">Para Quem É</a>
-        <a href="#conselheiro" class="px-3.5 py-2 rounded-full hover:text-white hover:bg-white/5 transition-colors">O Conselheiro</a>
-        <a href="#como-funciona" class="px-3.5 py-2 rounded-full hover:text-white hover:bg-white/5 transition-colors">Como Funciona</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#contacto" data-magnetic class="hidden sm:inline-flex btn-shine items-center gap-2 rounded-full bg-white text-black text-sm font-semibold px-5 py-2.5 hover:bg-lime-500 transition-colors">
-          Agendar sessão
-        </a>
-        <button id="menu-btn" class="lg:hidden grid place-items-center w-10 h-10 rounded-full border border-white/10 text-white" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden lg:hidden mt-2 rounded-3xl border border-white/10 bg-black/90 backdrop-blur-xl p-5">
-      <nav class="flex flex-col">
-        <a href="#metodologia" class="py-3 border-b border-white/5 text-muted hover:text-white transition-colors">Metodologia</a>
-        <a href="#programa" class="py-3 border-b border-white/5 text-muted hover:text-white transition-colors">Programa</a>
-        <a href="#para-quem" class="py-3 border-b border-white/5 text-muted hover:text-white transition-colors">Para Quem É</a>
-        <a href="#conselheiro" class="py-3 border-b border-white/5 text-muted hover:text-white transition-colors">O Conselheiro</a>
-        <a href="#como-funciona" class="py-3 text-muted hover:text-white transition-colors">Como Funciona</a>
-      </nav>
-      <a href="#contacto" class="mt-4 flex items-center justify-center gap-2 rounded-full bg-lime-500 text-black font-semibold px-5 py-3">Agendar sessão</a>
-    </div>
+<!-- ============ 1. BARRA DE CIMA ============ -->
+<header class="barra" id="barra">
+  <div class="barra-dentro">
+    <a href="#topo" class="marca" aria-label="Advising com O Conselheiro, início">
+      <img src="/img/logo-castanho.png" alt="" width="360" height="360">
+      <span><b>O Conselheiro</b><small>Shelton Douglas</small></span>
+    </a>
   </div>
 </header>
 
-<!-- ============================ HERO ============================ -->
-<section id="top" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-32 pb-24">
-  <!-- starfield -->
-  <svg class="absolute inset-0 w-full h-full opacity-70" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
-    <g fill="#fff">
-      <circle class="star-a" cx="120" cy="140" r="1.3"/><circle class="star-b" cx="310" cy="80" r="1"/>
-      <circle class="star-c" cx="480" cy="210" r="1.5"/><circle class="star-a" cx="690" cy="110" r="1"/>
-      <circle class="star-b" cx="880" cy="260" r="1.2"/><circle class="star-c" cx="1090" cy="90" r="1.4"/>
-      <circle class="star-a" cx="1280" cy="200" r="1"/><circle class="star-b" cx="1380" cy="420" r="1.3"/>
-      <circle class="star-c" cx="60" cy="380" r="1.1"/><circle class="star-a" cx="210" cy="520" r="1"/>
-      <circle class="star-b" cx="1210" cy="560" r="1.2"/><circle class="star-c" cx="990" cy="430" r="1"/>
-      <circle class="star-a" cx="760" cy="330" r="0.9"/><circle class="star-b" cx="420" cy="620" r="1.1"/>
-      <circle class="star-c" cx="1330" cy="700" r="1"/><circle class="star-a" cx="150" cy="700" r="1.2"/>
-      <circle cx="560" cy="60" r="0.8"/><circle cx="1010" cy="660" r="0.9"/>
-      <circle cx="330" cy="300" r="0.8"/><circle cx="1150" cy="330" r="0.9"/>
-    </g>
-  </svg>
+<main id="topo">
 
-  <!-- planet arc -->
-  <div data-parallax="0.18" class="absolute left-1/2 -translate-x-1/2 top-[38%] w-[160vw] max-w-[1900px] aspect-square rounded-full planet"></div>
-
-  <!-- floating orbs -->
-  <div data-parallax="0.32" class="orb animate-float w-[320px] h-[320px] bg-lime-500/12 left-[6%] top-[22%]"></div>
-  <div data-parallax="0.24" class="orb animate-float-alt w-[260px] h-[260px] bg-white/8 right-[8%] top-[30%]"></div>
-
-  <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
-    <div data-reveal class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 text-[13px] text-white/80 mb-8">
-      <span class="relative grid place-items-center w-2 h-2">
-        <span class="absolute inset-0 rounded-full bg-lime-500 pulse-ring"></span>
-        <span class="w-2 h-2 rounded-full bg-lime-500"></span>
-      </span>
-      Advising com O Conselheiro · Kingdom Company
+<!-- ============ 2. ABERTURA ============ -->
+<section class="abertura claro">
+  <div class="abertura-fundo" aria-hidden="true"><div class="grelha"></div><div class="luz"></div><div class="foto"></div></div>
+  <div class="contentor">
+    <h1 class="revela titulo-longo">Uma única sessão para descobrires o que está a travar o teu negócio <span>e definires o caminho mais rápido para os teus próximos resultados.</span></h1>
+    <p class="entrada revela">Obtém um diagnóstico estratégico, identifica os principais pontos-cegos do teu negócio e recebe um plano de acção claro e personalizado para atingires os teus objectivos, sem desperdiçar tempo, dinheiro e energia em tentativas e erros.</p>
+    <div class="abertura-botoes revela">
+      <a href="/agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
     </div>
-
-    <h1 data-reveal style="--reveal-delay:90ms" class="font-semibold tracking-[-0.045em] leading-[0.95] text-[clamp(2.6rem,8.2vw,6rem)]">
-      Para quem precisa de<br>
-      <span class="text-faint">menos informação e</span><br>
-      <span class="text-lime-500">mais clareza.</span>
-    </h1>
-
-    <p data-reveal style="--reveal-delay:180ms" class="mt-7 text-muted text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-      Advising para empreendedores, líderes e especialistas que se sentem estagnados,
-      sobrecarregados ou sem clareza sobre o próximo passo, seja no negócio, na carreira ou nos
-      seus projetos.
-    </p>
-
-    <div data-reveal style="--reveal-delay:270ms" class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-      <a href="#contacto" data-magnetic class="group btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-lime-500 text-black font-semibold px-7 py-4 hover:bg-lime-400 transition-colors">
-        <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        Agendar uma sessão
-      </a>
-      <a href="#metodologia" data-magnetic class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-white font-semibold px-7 py-4 hover:bg-white/15 transition-colors">
-        Ver a metodologia
-      </a>
+    <div class="abertura-factos revela">
+      <span><svg><use href="#i-relogio"/></svg>Sessão de até 2 horas</span>
+      <span><svg><use href="#i-ecra"/></svg>Online ou presencial</span>
+      <span><svg><use href="#i-calendario"/></svg>Sessão de revisão após 30 dias</span>
     </div>
+    <figure class="relatorio-foto">
+      <img src="/img/relatorio-advising.webp" srcset="/img/relatorio-advising-1000.webp 1000w, /img/relatorio-advising.webp 1983w" sizes="(max-width:900px) 100vw, 1140px" alt="Relatório de Advising d'O Conselheiro com lupa, bússola, gráficos, lista de prioridades e um pino de destino num mapa" width="1983" height="661" fetchpriority="high">
+    </figure>
   </div>
-
-  <a href="#dores" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-faint hover:text-white transition-colors" aria-label="Rolar para baixo">
-    <span class="text-[11px] uppercase tracking-[0.25em]">Rolar</span>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-  </a>
 </section>
 
-<!-- ============================ MARQUEE — DORES ============================ -->
-<section id="dores" class="relative py-16 border-y border-white/8 bg-surface/40">
-  <p data-reveal class="text-center text-sm text-faint mb-8 px-5">Os gargalos que travam o crescimento, e que identificamos no diagnóstico</p>
-
-  <div class="marquee marquee-mask overflow-hidden">
-    <div class="marquee-track gap-3 pr-3">
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Vendas estagnadas</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Equipa com baixa performance</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Processos desestruturados</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Dependência excessiva do dono</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Sobrecarga</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Falta de motivação</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <!-- duplicate for seamless loop -->
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85" aria-hidden="true">Vendas estagnadas</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500" aria-hidden="true"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85" aria-hidden="true">Equipa com baixa performance</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500" aria-hidden="true"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85" aria-hidden="true">Processos desestruturados</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500" aria-hidden="true"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85" aria-hidden="true">Dependência excessiva do dono</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500" aria-hidden="true"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85" aria-hidden="true">Sobrecarga</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500" aria-hidden="true"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85" aria-hidden="true">Falta de motivação</span>
-      <span class="shrink-0 grid place-items-center w-2 h-2 self-center rounded-full bg-lime-500" aria-hidden="true"></span>
+<!-- ============ PROVA: QUEM JÁ CONFIOU ============ -->
+<section class="prova-rostos claro">
+  <div class="contentor">
+    <div class="rostos revela">
+      <ul class="caras" aria-hidden="true">
+        <li><img src="/img/clientes/pedro-loforte.jpg" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="/img/clientes/criss-joan.jpg" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="/img/clientes/luhane-gagnaux.jpg" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="/img/clientes/lizete-mangueleze.jpg" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="/img/clientes/arcelia-massango.jpg" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="/img/clientes/solange-mateus.jpg" alt="" width="200" height="200" loading="lazy"></li>
+        <li><img src="/img/clientes/akeem-matsinhe.jpg" alt="" width="200" height="200" loading="lazy"></li>
+      </ul>
+      <p>Empresários, comunicadores, influenciadores e líderes de negócios de referência em Moçambique confiam no trabalho e na orientação estratégica do Conselheiro.</p>
     </div>
+    <dl class="numeros-prova revela">
+      <div><dt>+100</dt><dd>empresários mentorados no Kingdom Founders</dd></div>
+      <div><dt>+50</dt><dd>empresas acompanhadas em marketing e vendas</dd></div>
+      <div><dt>+13.000</dt><dd>alunos no O Segredo, o curso mais vendido de 2022 e 2023</dd></div>
+    </dl>
   </div>
+</section>
 
-  <div class="marquee marquee-mask overflow-hidden mt-3" aria-hidden="true">
-    <div class="marquee-track marquee-track-rev gap-3 pr-3">
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Ideia que não sai do papel</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Conhecimento sem monetização</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Sem saber o próximo passo</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Empresa que não anda sem si</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Perda de sentido no que faz</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Ideia que não sai do papel</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Conhecimento sem monetização</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Sem saber o próximo passo</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Empresa que não anda sem si</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
-      <span class="shrink-0 rounded-full border border-white/10 bg-surface-2 px-6 py-3 text-[15px] text-white/85">Perda de sentido no que faz</span>
-      <span class="shrink-0 w-2 h-2 self-center rounded-full bg-lime-500"></span>
+<!-- ============ 3. A DOR ============ -->
+<section class="seccao dor">
+  <div class="contentor">
+    <div class="cabeca revela">
+      <h2>O teu negócio não está a crescer ao ritmo que poderia. Sabes o que está realmente a travar o crescimento?</h2>
+      <p class="entrada">Nem sempre o problema é falta de esforço, ideias ou oportunidades. Muitas vezes, é um problema de estrutura, estratégia ou decisões que continuam por tomar.</p>
+      <p class="entrada">Vê se reconheces alguma destas situações:</p>
+    </div>
+    <ul class="dores">
+      <li class="revela"><svg><use href="#i-sobe"/></svg><span><strong>As vendas estagnaram:</strong> já experimentaste diferentes abordagens, mas os resultados continuam praticamente os mesmos.</span></li>
+      <li class="revela"><svg><use href="#i-peso"/></svg><span><strong>Tudo depende de ti:</strong> a equipa não toma iniciativa, os processos não funcionam e o negócio não avança sem a tua intervenção.</span></li>
+      <li class="revela"><svg><use href="#i-labirinto"/></svg><span><strong>Falta de prioridades:</strong> tens várias ideias e oportunidades, mas não sabes onde concentrar os recursos para gerar resultados.</span></li>
+      <li class="revela"><svg><use href="#i-bussola"/></svg><span><strong>Decisões adiadas:</strong> sabes que precisas de mudar alguma coisa, mas continuas sem clareza sobre qual é o próximo passo.</span></li>
+    </ul>
+    <div class="viragem revela">
+      <p>O problema é que continuar a operar sem identificar a verdadeira causa custa-te mais do que imaginas: dinheiro, tempo, oportunidades e energia.</p>
+      <p><strong>É exactamente para isso que existe o Advising.</strong></p>
+      <p>Numa sessão individual com o Shelton, analisas o teu negócio, identificas os principais gargalos e defines as prioridades e decisões que deves tomar para avançar com mais clareza e direcção.</p>
     </div>
   </div>
 </section>
 
-<!-- ============================ OBJETIVO ============================ -->
-<section class="relative py-28 md:py-36 overflow-hidden">
-  <div class="orb animate-float w-[420px] h-[420px] bg-lime-500/8 -left-32 top-10"></div>
-  <div class="relative max-w-5xl mx-auto px-5 sm:px-8">
-    <span data-reveal class="inline-block rounded-full border border-lime-500/25 bg-lime-500/10 text-lime-500 text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 mb-7">O objetivo</span>
-    <h2 data-reveal style="--reveal-delay:80ms" class="font-semibold tracking-[-0.035em] leading-[1.05] text-[clamp(2rem,5.2vw,3.6rem)] max-w-4xl">
-      Trazer clareza sobre o que está a acontecer e
-      <span class="text-faint">construir um caminho prático para avançar.</span>
-    </h2>
-
-    <div class="grid md:grid-cols-2 gap-5 mt-14">
-      <div data-reveal style="--reveal-delay:140ms" class="spotlight lift rounded-3xl border border-white/10 bg-surface p-8">
-        <p class="text-muted leading-relaxed">
-          Através de uma abordagem estratégica e personalizada, identificamos os gargalos
-          pessoais e empresariais que estão a limitar o crescimento: de vendas estagnadas e
-          equipas com baixa performance a processos desestruturados, sobrecarga e dificuldade
-          em transformar conhecimento e ideias em negócios sustentáveis.
-        </p>
-      </div>
-      <div data-reveal style="--reveal-delay:220ms" class="spotlight lift rounded-3xl border border-white/10 bg-surface p-8">
-        <p class="text-muted leading-relaxed">
-          O papel do Advisor é definir o que precisa de ser resolvido primeiro e dar o suporte
-          especializado necessário para tomar melhores decisões, criando maior autonomia,
-          performance e sustentabilidade.
-        </p>
-      </div>
+<!-- ============ PARA QUEM É ============ -->
+<section class="seccao claro" id="nao-e">
+  <div class="contentor">
+    <div class="cabeca revela">
+      <h2>Para quem é o Advising.</h2>
+      <p class="entrada">Para quem procura clareza, está disposto a tomar decisões e assume o compromisso de implementar o que for preciso para avançar.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================ METODOLOGIA (BENTO) ============================ -->
-<section id="metodologia" class="relative py-24 md:py-32">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="max-w-3xl mb-14">
-      <span data-reveal class="inline-block rounded-full border border-lime-500/25 bg-lime-500/10 text-lime-500 text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 mb-6">Nossa metodologia</span>
-      <h2 data-reveal style="--reveal-delay:80ms" class="font-semibold tracking-[-0.035em] leading-[1.05] text-[clamp(2rem,5.2vw,3.4rem)]">
-        A Tríade da Clareza
-      </h2>
-      <p data-reveal style="--reveal-delay:150ms" class="mt-5 text-muted text-lg leading-relaxed">
-        Todo empreendedor, para alcançar qualquer resultado consistente, precisa de três
-        clarezas essenciais.
-      </p>
-    </div>
-
-    <div class="grid lg:grid-cols-3 gap-4">
-      <!-- big card -->
-      <article data-reveal class="spotlight lift lg:col-span-2 rounded-[28px] border border-white/10 bg-surface overflow-hidden">
-        <div class="p-8 md:p-10">
-          <h3 class="font-semibold text-2xl tracking-tight mb-3">Enxergar, decidir e executar — nesta ordem.</h3>
-          <p class="text-muted leading-relaxed max-w-lg">
-            Enxergar com precisão onde está, compreender qual é o caminho certo a seguir e
-            saber com exatidão o que fazer, em que ordem e em que momento.
-          </p>
-        </div>
-        <!-- browser mock -->
-        <div class="mx-8 md:mx-10 mb-[-1px] rounded-t-2xl border border-white/10 border-b-0 bg-surface-2 overflow-hidden">
-          <div class="flex items-center gap-1.5 px-4 py-3 border-b border-white/8">
-            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-lime-500/70"></span>
-          </div>
-          <div class="p-6 md:p-8">
-            <svg viewBox="0 0 520 220" class="w-full h-auto" role="img" aria-label="Diagrama da Tríade da Clareza: Raio-X, Advising e Plano">
-              <defs>
-                <linearGradient id="tri" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#c7f534" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#c7f534" stop-opacity="0.02"/>
-                </linearGradient>
-              </defs>
-              <path d="M260 26 L470 192 L50 192 Z" fill="url(#tri)" stroke="#c7f534" stroke-opacity="0.45" stroke-width="1.5"/>
-              <circle cx="260" cy="26" r="5" fill="#c7f534"/>
-              <circle cx="470" cy="192" r="5" fill="#c7f534"/>
-              <circle cx="50" cy="192" r="5" fill="#c7f534"/>
-              <text x="260" y="14" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" font-family="Onest, sans-serif">Raio-X</text>
-              <text x="470" y="212" text-anchor="end" fill="#fff" font-size="13" font-weight="600" font-family="Onest, sans-serif">Plano</text>
-              <text x="50" y="212" text-anchor="start" fill="#fff" font-size="13" font-weight="600" font-family="Onest, sans-serif">Advising</text>
-              <text x="260" y="120" text-anchor="middle" fill="#a3a3a3" font-size="11" font-family="Onest, sans-serif">desenvolvimento integrado</text>
-              <text x="260" y="138" text-anchor="middle" fill="#a3a3a3" font-size="11" font-family="Onest, sans-serif">do Empreendedor e do Empreendimento</text>
-            </svg>
-          </div>
-        </div>
-      </article>
-
-      <!-- orbit card -->
-      <article data-reveal style="--reveal-delay:120ms" class="spotlight lift rounded-[28px] border border-white/10 bg-surface p-8 flex flex-col">
-        <div class="relative grid place-items-center h-56 mb-8">
-          <div class="absolute w-52 h-52 rounded-full border border-white/8"></div>
-          <div class="absolute w-36 h-36 rounded-full border border-white/8"></div>
-          <div class="absolute w-52 h-52 orbit">
-            <span class="absolute -top-2 left-1/2 -translate-x-1/2 grid place-items-center w-9 h-9 rounded-xl bg-surface-3 border border-white/10 text-[11px] font-semibold">RX</span>
-            <span class="absolute top-1/2 -right-2 -translate-y-1/2 grid place-items-center w-9 h-9 rounded-xl bg-surface-3 border border-white/10 text-[11px] font-semibold">AD</span>
-            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 grid place-items-center w-9 h-9 rounded-xl bg-surface-3 border border-white/10 text-[11px] font-semibold">PL</span>
-          </div>
-          <div class="absolute w-36 h-36 orbit-rev">
-            <span class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-white/25"></span>
-          </div>
-          <span class="relative grid place-items-center w-14 h-14 rounded-2xl bg-lime-500">
-            <svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 L23.2 17.4 L38.5 20 L23.2 22.6 L20 38.5 L16.8 22.6 L1.5 20 L16.8 17.4 Z" fill="#000"/></svg>
-          </span>
-        </div>
-        <h3 class="font-semibold text-xl tracking-tight mb-2.5">Métodos autorais</h3>
-        <p class="text-muted text-[15px] leading-relaxed">
-          Baseados em conhecimento tácito, inspirados nas experiências, histórias e
-          trajetórias reais do advisor. Mentoria prática e enraizada na realidade vivida.
-        </p>
-      </article>
-
-      <!-- ghost number card -->
-      <article data-reveal style="--reveal-delay:60ms" class="spotlight lift relative rounded-[28px] border border-white/10 bg-surface p-8 overflow-hidden flex flex-col justify-end min-h-[300px]">
-        <span class="pointer-events-none absolute -top-6 -right-2 font-semibold text-[190px] leading-none text-white/[0.045] select-none" aria-hidden="true">3</span>
-        <span class="absolute top-8 left-8 inline-flex items-center gap-2 rounded-full bg-lime-500 text-black text-sm font-semibold px-4 py-2">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Clarezas essenciais
-        </span>
-        <h3 class="relative font-semibold text-xl tracking-tight mb-2.5">Onde está, para onde vai, por onde começa</h3>
-        <p class="relative text-muted text-[15px] leading-relaxed">
-          O diferencial está em ir além das técnicas convencionais de gestão: resultados
-          sustentáveis nascem quando empreendedor e empreendimento crescem juntos.
-        </p>
-      </article>
-
-      <!-- wide stat card -->
-      <article data-reveal style="--reveal-delay:150ms" class="spotlight lift lg:col-span-2 rounded-[28px] border border-white/10 bg-surface p-8 md:p-10 grid sm:grid-cols-3 gap-8">
-        <div>
-          <p class="font-semibold text-4xl md:text-5xl tracking-tight text-lime-500"><span data-count="1">0</span>–<span data-count="2">0</span>h</p>
-          <p class="mt-2 text-muted text-sm">Duração de cada sessão, conduzida de forma personalizada.</p>
-        </div>
-        <div>
-          <p class="font-semibold text-4xl md:text-5xl tracking-tight text-lime-500"><span data-count="3">0</span> fases</p>
-          <p class="mt-2 text-muted text-sm">Raio-X, Advising e Plano — uma estrutura lógica orientada a resultados.</p>
-        </div>
-        <div>
-          <p class="font-semibold text-4xl md:text-5xl tracking-tight text-lime-500">2<span class="text-white/25">×</span></p>
-          <p class="mt-2 text-muted text-sm">Formatos disponíveis: online via Google Meet ou presencial em Maputo.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ PROGRAMA (3 FASES) ============================ -->
-<section id="programa" class="relative py-24 md:py-32 overflow-hidden">
-  <div class="orb animate-float-alt w-[500px] h-[500px] bg-lime-500/8 right-[-140px] top-24"></div>
-  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <span data-reveal class="inline-block rounded-full border border-lime-500/25 bg-lime-500/10 text-lime-500 text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 mb-6">O programa</span>
-      <h2 data-reveal style="--reveal-delay:80ms" class="font-semibold tracking-[-0.035em] leading-[1.05] text-[clamp(2rem,5.2vw,3.4rem)]">
-        Três fases, um documento final acionável
-      </h2>
-      <p data-reveal style="--reveal-delay:150ms" class="mt-5 text-muted text-lg leading-relaxed">
-        A sessão começa com um Raio-X da situação atual, passa pela identificação dos
-        gargalos e culmina num plano de ação com prioridades e próximos passos claros.
-      </p>
-    </div>
-
-    <div class="grid lg:grid-cols-3 gap-4 items-start">
-      <article data-reveal class="spotlight lift rounded-[28px] border border-white/10 bg-surface p-8">
-        <span class="inline-grid place-items-center w-11 h-11 rounded-2xl bg-surface-3 border border-white/10 mb-6 text-sm font-semibold text-lime-500">01</span>
-        <h3 class="font-semibold text-2xl tracking-tight">Raio-X</h3>
-        <p class="text-faint text-sm mt-1.5 mb-6">Diagnóstico</p>
-        <p class="text-muted text-[15px] leading-relaxed mb-7">Levantamento da situação atual (pessoa, negócio ou equipa).</p>
-        <ul class="space-y-3.5 text-[15px]">
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Levantamento da situação atual</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Identificação de pontos cegos: dores, gargalos e oportunidades</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Análise de dados financeiros, operacionais e de mercado</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Definição clara do ponto de partida</span></li>
-        </ul>
-      </article>
-
-      <article data-reveal style="--reveal-delay:110ms" class="spotlight lift rounded-[28px] border border-white/10 bg-surface p-8">
-        <span class="inline-grid place-items-center w-11 h-11 rounded-2xl bg-surface-3 border border-white/10 mb-6 text-sm font-semibold text-lime-500">02</span>
-        <h3 class="font-semibold text-2xl tracking-tight">Advising</h3>
-        <p class="text-faint text-sm mt-1.5 mb-6">Aconselhamento</p>
-        <p class="text-muted text-[15px] leading-relaxed mb-7">Direção estratégica clara a partir das dores identificadas.</p>
-        <ul class="space-y-3.5 text-[15px]">
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Desenho da(s) solução(ões) recomendada(s)</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Definição de objetivos e metas</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Estabelecimento de KPIs de desempenho</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-lime-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-white/80">Alinhamento de expectativas: o que é realista e em que prazo</span></li>
-        </ul>
-      </article>
-
-      <!-- highlighted lime card -->
-      <article data-reveal style="--reveal-delay:220ms" class="relative lift rounded-[28px] bg-lime-500 text-black p-8 lg:-mt-4 lg:pb-12">
-        <span class="absolute top-6 right-6 rounded-full bg-black text-white text-[11px] font-semibold uppercase tracking-wide px-3 py-1.5">Entregável final</span>
-        <span class="inline-grid place-items-center w-11 h-11 rounded-2xl bg-black/10 border border-black/10 mb-6 text-sm font-semibold">03</span>
-        <h3 class="font-semibold text-2xl tracking-tight">Plano</h3>
-        <p class="text-black/60 text-sm mt-1.5 mb-6">Roadmap</p>
-        <p class="text-black/75 text-[15px] leading-relaxed mb-7">Transformação da solução num roteiro executável com sequenciamento lógico.</p>
-        <ul class="space-y-3.5 text-[15px]">
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-black/85">O que resolver primeiro para destravar o resto</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-black/85">Roadmap com etapas, prioridades e responsáveis</span></li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span class="text-black/85">Documento final claro e acionável, pronto para executar</span></li>
-        </ul>
-        <a href="#contacto" data-magnetic class="group btn-shine mt-9 w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-black text-white font-semibold px-6 py-3.5 hover:bg-surface-3 transition-colors">
-          <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          Começar agora
-        </a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ PARA QUEM É / NÃO É ============================ -->
-<section id="para-quem" class="relative py-24 md:py-32">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="max-w-3xl mb-14">
-      <span data-reveal class="inline-block rounded-full border border-lime-500/25 bg-lime-500/10 text-lime-500 text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 mb-6">Fit</span>
-      <h2 data-reveal style="--reveal-delay:80ms" class="font-semibold tracking-[-0.035em] leading-[1.05] text-[clamp(2rem,5.2vw,3.4rem)]">
-        Para quem é — e para quem <span class="text-faint">não é</span>
-      </h2>
-      <p data-reveal style="--reveal-delay:150ms" class="mt-5 text-muted text-lg leading-relaxed">
-        O Advising é para quem reconhece que precisa de clareza, estrutura e direção, e está
-        disposto a fazer o necessário para avançar.
-      </p>
-    </div>
-
-    <div class="grid lg:grid-cols-2 gap-4">
-      <div data-reveal class="spotlight lift rounded-[28px] border border-lime-500/25 bg-surface p-8 md:p-10">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="grid place-items-center w-10 h-10 rounded-2xl bg-lime-500 text-black">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          </span>
-          <h3 class="font-semibold text-xl tracking-tight">É para si se…</h3>
-        </div>
-        <ul class="space-y-4">
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>Tem um negócio, mas sente que está estagnado</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>As vendas deixaram de crescer ou estão abaixo do esperado</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>A sua equipa não mantém uma boa performance</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>Tem uma ideia de negócio, mas não sabe como torná-la realidade</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>A empresa depende demasiado de si</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>Tem dificuldade em estruturar processos internos</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>É especialista e quer entender como monetizar o seu conhecimento</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>Quer deixar de ser indispensável para o funcionamento da empresa</li>
-          <li class="flex gap-3.5 text-white/80"><span class="text-lime-500 mt-px">+</span>Está disposto a rever decisões, comportamentos e estruturas</li>
+    <div class="para-quem">
+      <div class="revela">
+        <h3 class="t4">Esta sessão é para ti se…</h3>
+        <ul class="lista-nao lista-sim cartao medio">
+          <li><svg><use href="#i-certo"/></svg>Estás a preparar o lançamento de um novo produto ou serviço e precisas de definir a melhor estratégia.</li>
+          <li><svg><use href="#i-certo"/></svg>Queres estruturar melhor a operação do teu negócio para crescer com mais organização e eficiência.</li>
+          <li><svg><use href="#i-certo"/></svg>Precisas de contratar e estruturar uma equipa alinhada com os objectivos do negócio.</li>
+          <li><svg><use href="#i-certo"/></svg>Sentes que o teu posicionamento actual já não representa o valor que o teu negócio entrega.</li>
+          <li><svg><use href="#i-certo"/></svg>Precisas de desenvolver ou rever o plano de negócios da tua empresa.</li>
+          <li><svg><use href="#i-certo"/></svg>Estás perante uma decisão de investimento e precisas de avaliar as oportunidades, os riscos e os próximos passos.</li>
         </ul>
       </div>
-
-      <div data-reveal style="--reveal-delay:130ms" class="spotlight lift rounded-[28px] border border-white/10 bg-surface/60 p-8 md:p-10">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="grid place-items-center w-10 h-10 rounded-2xl bg-white/10 border border-white/10 text-white/70">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </span>
-          <h3 class="font-semibold text-xl tracking-tight text-white/75">Não é para si se…</h3>
+      <div class="revela">
+        <h3 class="t4">Esta sessão <strong>NÃO</strong> é para ti se…</h3>
+        <ul class="lista-nao cartao medio">
+          <li><svg><use href="#i-x"/></svg>Procuras fórmulas mágicas ou resultados sem implementar mudanças.</li>
+          <li><svg><use href="#i-x"/></svg>Esperas que alguém tome todas as decisões por ti.</li>
+          <li><svg><use href="#i-x"/></svg>Não estás disposto a questionar a forma como tens conduzido o teu negócio.</li>
+          <li><svg><use href="#i-x"/></svg>Procuras apenas ideias soltas, motivação ou conselhos genéricos.</li>
+          <li><svg><use href="#i-x"/></svg>Não estás disposto a investir tempo e recursos na implementação das soluções identificadas.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="recebes-cta centro revela">
+      <a href="/agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
+    </div>
+  </div>
+</section>
+<!-- ============ 4. COMO FUNCIONA: A TRÍADE DA CLAREZA ============ -->
+<section class="seccao claro" id="como">
+  <div class="contentor">
+    <div class="cabeca revela">
+      <h2>Como funciona</h2>
+      <p class="entrada">Numa única sessão, o Shelton conduz-te pelas três fases da Tríade da Clareza.</p>
+    </div>
+    <div class="fases">
+      <article class="fase revela">
+        <span class="num">1</span>
+        <small>Onde estás</small>
+        <h3>Raio-X</h3>
+        <p>O Shelton analisa os teus números, a operação e o mercado para encontrar os pontos-cegos, os gargalos e as oportunidades que estás a deixar passar.</p>
+      </article>
+      <article class="fase revela">
+        <span class="num">2</span>
+        <small>O que fazer</small>
+        <h3>Advising</h3>
+        <p>Para cada problema, o Shelton define contigo a solução, a meta e o indicador que te mostra se está a resultar.</p>
+      </article>
+      <article class="fase revela">
+        <span class="num">3</span>
+        <small>Por onde começar</small>
+        <h3>Plano</h3>
+        <p>As acções ficam por ordem de prioridade, com etapas e responsáveis, para saberes o que fazer logo a seguir à sessão.</p>
+      </article>
+    </div>
+    <div class="teasers-cabeca revela">
+      <h3>Um Dia com o Conselheiro</h3>
+      <p>Bastidores de «Um Dia com o Conselheiro»: momentos reais das sessões de Advising, partilhando insights, estratégias e decisões que ajudam a transformar negócios.</p>
+    </div>
+    <ul class="teasers revela" data-teasers>
+      <li class="teaser">
+        <div class="video-sessao">
+          <video src="/video/advising-1.mp4" poster="/video/advising-1.webp" preload="none" playsinline width="540" height="960" aria-label="Um Dia com o Conselheiro, excerto 1"></video>
+          <button type="button" class="tocar" aria-label="Ver o excerto 1, 0:52"><svg><use href="#i-play-cheio"/></svg></button>
+          <span class="rotulo-aula">0:52</span>
         </div>
-        <ul class="space-y-4">
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Não está disposto a implementar o que for definido</li>
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Não aceita rever os próprios comportamentos e decisões</li>
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Procura apenas motivação momentânea</li>
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Quer crescimento sem mudar processos, equipa ou forma de trabalhar</li>
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Não tem abertura para receber feedback direto</li>
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Não está disposto a investir tempo e energia no processo</li>
-          <li class="flex gap-3.5 text-muted"><span class="text-faint mt-px">—</span>Quer terceirizar completamente a responsabilidade pelo negócio</li>
+      </li>
+      <li class="teaser">
+        <div class="video-sessao">
+          <video src="/video/advising-2.mp4" poster="/video/advising-2.webp" preload="none" playsinline width="540" height="960" aria-label="Um Dia com o Conselheiro, excerto 2"></video>
+          <button type="button" class="tocar" aria-label="Ver o excerto 2, 0:45"><svg><use href="#i-play-cheio"/></svg></button>
+          <span class="rotulo-aula">0:45</span>
+        </div>
+      </li>
+      <li class="teaser">
+        <div class="video-sessao">
+          <video src="/video/advising-3.mp4" poster="/video/advising-3.webp" preload="none" playsinline width="540" height="960" aria-label="Um Dia com o Conselheiro, excerto 3"></video>
+          <button type="button" class="tocar" aria-label="Ver o excerto 3, 0:31"><svg><use href="#i-play-cheio"/></svg></button>
+          <span class="rotulo-aula">0:31</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5. O QUE RECEBES ============ -->
+<section class="seccao" id="recebes">
+  <div class="contentor">
+    <div class="cabeca centro revela">
+      <p class="sobretitulo"><i></i>O que recebes</p>
+      <h2>O que levas da sessão.</h2>
+      <p class="entrada">Sais com muito mais do que recomendações: um diagnóstico claro dos principais problemas do teu negócio, um plano de acção estratégico com prioridades definidas e as ferramentas de que precisas para executar cada etapa.</p>
+    </div>
+    <div class="inclui">
+      <article class="revela">
+        <span class="ico"><svg><use href="#i-relogio"/></svg></span>
+        <h3>Sessão de Advising</h3>
+        <p>Até 2 horas com o Shelton, online por Google Meet ou presencial em Maputo.</p>
+      </article>
+      <article class="revela">
+        <span class="ico"><svg><use href="#i-documento"/></svg></span>
+        <h3>Relatório de Advising</h3>
+        <p>O diagnóstico, as soluções e o plano da sessão num documento, para voltares a ele sempre que precisares.</p>
+      </article>
+      <article class="revela">
+        <span class="ico"><svg><use href="#i-alvo"/></svg></span>
+        <h3>Plano de acção personalizado</h3>
+        <p>As acções por ordem, com metas e indicadores. Sabes o que fazer primeiro e o que pode esperar.</p>
+      </article>
+      <article class="revela">
+        <span class="ico"><svg><use href="#i-pasta"/></svg></span>
+        <h3>Ferramentas e documentos estratégicos</h3>
+        <p>As ferramentas e os documentos de que precisas para aplicar as soluções definidas na tua sessão.</p>
+      </article>
+      <article class="revela">
+        <span class="ico"><svg><use href="#i-conversa"/></svg></span>
+        <h3>Suporte por WhatsApp</h3>
+        <p>Nos 30 dias até à revisão, tiras dúvidas sobre a execução sem esperar pela próxima sessão.</p>
+      </article>
+      <article class="revela">
+        <span class="ico"><svg><use href="#i-calendario"/></svg></span>
+        <h3>Sessão de revisão aos 30 dias</h3>
+        <p>O Shelton revê contigo o que avançou e o que ficou parado, e ajusta o plano. Sem custo adicional.</p>
+      </article>
+    </div>
+    <div class="recebes-cta centro revela">
+      <a href="/agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CASO DE SUCESSO (estilo da Escala Previsível) ============ -->
+<section class="seccao claro" id="caso">
+  <div class="contentor">
+    <div class="caso-ep">
+      <div class="revela">
+        <p class="sobretitulo"><i></i>Caso de sucesso</p>
+        <h2>Do anonimato à referência nacional.</h2>
+        <p class="entrada">A Dra. Domingas Trindade tinha acabado de concluir os estudos e estava desempregada. Chegou ao Shelton sem clareza no posicionamento, sem uma oferta definida e sem forma de chegar a clientes.</p>
+        <p class="entrada">Com o diagnóstico e o plano de acção definidos, o Shelton acompanhou a execução. Na quarta semana chegaram os primeiros resultados. Em 3 meses ganhou mais de 106.600 seguidores e, em menos de 90 dias, facturou mais de 758.200 MT. Hoje é uma referência na sua área em Moçambique.</p>
+      </div>
+      <figure class="foto-caso revela">
+        <img src="/img/casos/domingas-trindade.webp" srcset="/img/casos/domingas-trindade-600.webp 600w, /img/casos/domingas-trindade.webp 900w" sizes="(max-width:900px) 400px, 440px" alt="Dra. Domingas Trindade, advogada e referência na sua área" width="900" height="1125" loading="lazy">
+        <span class="lbl">Referência nacional</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O CONSELHEIRO ============ -->
+<section class="seccao" id="conselheiro">
+  <div class="contentor conselheiro">
+    <div class="retrato revela">
+      <img src="/img/shelton.jpg" alt="Shelton Douglas" width="800" height="698" loading="lazy">
+      <span class="pilula">O Conselheiro</span>
+    </div>
+    <div class="revela">
+      <h2>Shelton Douglas</h2>
+      <p class="papel">Conselheiro de empresas e mentor de empreendedores</p>
+      <p class="entrada">As sessões são conduzidas pessoalmente por Shelton Douglas, fundador da Kingdom Company.</p>
+      <p class="entrada">Aconselha empresas, figuras públicas e empreendedores. Nas sessões faz as perguntas que costumas evitar, aponta o que não estás a ver e ajuda-te a decidir com base nos teus números.</p>
+      <div class="certificacoes">
+        <p>Certificações internacionais</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-google"/></svg>Google</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-anthropic"/></svg>Anthropic</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-semrush"/></svg>Semrush</li>
+          <li class="so-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-wix"/></svg><span class="visual-oculto">Wix</span></li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================ QUEM CONDUZ ============================ -->
-<section id="conselheiro" class="relative py-24 md:py-32 overflow-hidden">
-  <div class="orb animate-float w-[380px] h-[380px] bg-lime-500/10 left-[-100px] top-1/3"></div>
-  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="grid lg:grid-cols-12 gap-5 items-stretch">
-      <!-- portrait / emblem card -->
-      <div data-reveal class="lg:col-span-4 spotlight lift rounded-[28px] border border-white/10 bg-surface relative overflow-hidden min-h-[380px] grid place-items-center">
-        <div class="absolute inset-0 opacity-[0.07]" aria-hidden="true">
-          <svg viewBox="0 0 200 200" class="w-full h-full"><path d="M100 10 L112 88 L190 100 L112 112 L100 190 L88 112 L10 100 L88 88 Z" fill="#c7f534"/></svg>
-        </div>
-        <div class="relative text-center px-8">
-          <span class="grid place-items-center w-20 h-20 rounded-3xl bg-lime-500 mx-auto mb-6">
-            <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 L23.2 17.4 L38.5 20 L23.2 22.6 L20 38.5 L16.8 22.6 L1.5 20 L16.8 17.4 Z" fill="#000"/></svg>
-          </span>
-          <p class="font-semibold text-2xl tracking-tight">Shelton Douglas</p>
-          <p class="text-lime-500 text-sm mt-1.5">O Conselheiro</p>
-          <p class="text-faint text-xs mt-6">Kingdom Company · Maputo, Moçambique</p>
-        </div>
-      </div>
 
-      <!-- bio -->
-      <div class="lg:col-span-8 flex flex-col gap-4">
-        <div data-reveal style="--reveal-delay:110ms" class="spotlight lift rounded-[28px] border border-white/10 bg-surface p-8 md:p-10">
-          <span class="inline-block rounded-full border border-lime-500/25 bg-lime-500/10 text-lime-500 text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 mb-6">Quem conduz</span>
-          <h2 class="font-semibold tracking-[-0.03em] leading-[1.1] text-[clamp(1.7rem,3.6vw,2.4rem)] mb-5">
-            As sessões são conduzidas pessoalmente por Shelton Douglas.
-          </h2>
-          <p class="text-muted leading-relaxed mb-4">
-            Profissional com ampla experiência no desenvolvimento de pequenas e médias
-            empresas e na orientação de empreendedores. A sua abordagem combina mentalidade
-            orientada para resultados, visão estratégica e elevada capacidade de analisar
-            cenários, identificar pontos cegos em estruturas empresariais e reconhecer
-            bloqueios pessoais que limitam o crescimento.
-          </p>
-          <p class="text-muted leading-relaxed">
-            Atua como conselheiro de empresas, personalidades públicas e mentor de
-            empreendedores, ajudando os seus clientes a obter maior clareza, estruturar
-            soluções e tomar decisões mais assertivas.
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div data-reveal style="--reveal-delay:170ms" class="spotlight lift rounded-[28px] border border-lime-500/25 bg-lime-500/[0.06] p-8">
-            <svg class="text-lime-500 mb-4" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6 4 8.5 4 11.5S6.5 17 9.5 17c.6 0 1-.4 1-1s-.4-1-1-1C7.6 15 6 13.4 6 11.5S7.6 8 9.5 8c.6 0 1-.4 1-1s-.4-1-1-1zm9 0c-3 0-5.5 2.5-5.5 5.5S15.5 17 18.5 17c.6 0 1-.4 1-1s-.4-1-1-1c-1.9 0-3.5-1.6-3.5-3.5S16.6 8 18.5 8c.6 0 1-.4 1-1s-.4-1-1-1z"/></svg>
-            <p class="text-white/90 leading-relaxed">
-              “Mais do que oferecer respostas prontas, atua como conselheiro: faz as perguntas
-              certas, identifica o que muitas vezes não é evidente e ajuda o empreendedor a
-              encontrar clareza para decidir e avançar.”
-            </p>
-          </div>
-
-          <div data-reveal style="--reveal-delay:230ms" class="spotlight lift rounded-[28px] border border-white/10 bg-surface p-8">
-            <p class="text-faint text-xs uppercase tracking-[0.16em] mb-5">Certificações internacionais</p>
-            <ul class="space-y-3">
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-500 shrink-0"></span>
-                <span><span class="text-white font-medium">Google Display Ads</span><br><span class="text-faint text-sm">Google Skills, USA</span></span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-500 shrink-0"></span>
-                <span><span class="text-white font-medium">Inteligência Artificial</span><br><span class="text-faint text-sm">Atrophic, USA</span></span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime-500 shrink-0"></span>
-                <span><span class="text-white font-medium">Inbound Marketing</span><br><span class="text-faint text-sm">Rock Content University, Brasil</span></span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<!-- ============ O TEU ADVISING: STACK E BOTÃO ============ -->
+<section class="seccao" id="agendar-advising">
+  <div class="contentor">
+    <div class="cartao plano destaque stack revela">
+      <div class="plano-tipo">Business Advising com o Shelton</div>
+      <h3>O teu Advising</h3>
+      <a href="/agendar" class="botao botao-principal botao-largo" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a>
+      <p class="stack-nota nota-botao">Após a submissão, entraremos em contacto para confirmar a disponibilidade da agenda e validar o agendamento.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================ COMO FUNCIONA ============================ -->
-<section id="como-funciona" class="relative py-24 md:py-32">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span data-reveal class="inline-block rounded-full border border-lime-500/25 bg-lime-500/10 text-lime-500 text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 mb-6">Como funciona</span>
-      <h2 data-reveal style="--reveal-delay:80ms" class="font-semibold tracking-[-0.035em] leading-[1.05] text-[clamp(2rem,5.2vw,3.4rem)]">
-        Escolha o formato da sua sessão
-      </h2>
-    </div>
-
-    <!-- toggle -->
-    <div data-reveal style="--reveal-delay:130ms" class="flex items-center justify-center gap-4 mb-10">
-      <span id="label-online" class="text-sm font-medium text-white">Online</span>
-      <button id="format-toggle" role="switch" aria-checked="false" aria-label="Alternar entre sessão online e presencial" class="relative w-14 h-8 rounded-full bg-surface-3 border border-white/10 transition-colors">
-        <span id="toggle-knob" class="absolute top-1 left-1 w-6 h-6 rounded-full bg-lime-500 transition-transform duration-300"></span>
-      </button>
-      <span id="label-presencial" class="text-sm font-medium text-muted">Presencial</span>
-    </div>
-
-    <div data-reveal style="--reveal-delay:180ms" class="spotlight rounded-[28px] border border-white/10 bg-surface p-8 md:p-10">
-      <div id="panel-online">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="grid place-items-center w-10 h-10 rounded-2xl bg-lime-500 text-black">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2.5"/></svg>
-          </span>
-          <h3 class="font-semibold text-xl tracking-tight">Sessão online</h3>
-        </div>
-        <p class="text-muted leading-relaxed">
-          Realizada através do Google Meet, com a mesma profundidade da sessão presencial.
-          Cada sessão tem a duração de 1 a 2 horas e é conduzida de forma personalizada, com
-          foco nos desafios, objetivos e contexto específico de cada cliente.
-        </p>
-      </div>
-
-      <div id="panel-presencial" class="hidden">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="grid place-items-center w-10 h-10 rounded-2xl bg-lime-500 text-black">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          </span>
-          <h3 class="font-semibold text-xl tracking-tight">Sessão presencial</h3>
-        </div>
-        <p class="text-muted leading-relaxed">
-          Realizada num local previamente acordado ou nas instalações da Kingdom Company, em
-          Maputo. Cada sessão tem a duração de 1 a 2 horas e é conduzida de forma
-          personalizada, com foco nos desafios, objetivos e contexto específico de cada
-          cliente.
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-3 gap-4 mt-9 pt-9 border-t border-white/8">
-        <div>
-          <p class="text-white font-medium mb-1.5">Venha preparado</p>
-          <p class="text-muted text-sm leading-relaxed">Com as suas principais dúvidas, desafios, decisões pendentes e objetivos.</p>
-        </div>
-        <div>
-          <p class="text-white font-medium mb-1.5">Estrutura lógica</p>
-          <p class="text-muted text-sm leading-relaxed">Raio-X da situação, identificação dos pontos críticos e plano de ação.</p>
-        </div>
-        <div>
-          <p class="text-white font-medium mb-1.5">Saída da sessão</p>
-          <p class="text-muted text-sm leading-relaxed">Não apenas respostas: clareza sobre o que fazer, por onde começar e como avançar.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ CTA ============================ -->
-<section id="contacto" class="relative py-28 md:py-36 overflow-hidden">
-  <div class="absolute left-1/2 -translate-x-1/2 bottom-[-40%] w-[130vw] max-w-[1500px] aspect-square rounded-full planet" aria-hidden="true"></div>
-  <div class="orb animate-float w-[360px] h-[360px] bg-lime-500/14 left-[12%] top-[10%]"></div>
-
-  <div class="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
-    <h2 data-reveal class="font-semibold tracking-[-0.04em] leading-[1.02] text-[clamp(2.2rem,6.4vw,4.2rem)]">
-      Pronto para ter <span class="text-lime-500">clareza</span> sobre o próximo passo?
-    </h2>
-    <p data-reveal style="--reveal-delay:100ms" class="mt-6 text-muted text-lg leading-relaxed max-w-xl mx-auto">
-      Fale com a Kingdom Company e agende a sua sessão de Advising com O Conselheiro.
-    </p>
-
-    <div data-reveal style="--reveal-delay:190ms" class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-      <a href="mailto:comercial@kingdomcompany.co.za" data-magnetic class="group btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-lime-500 text-black font-semibold px-7 py-4 hover:bg-lime-400 transition-colors">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
-        comercial@kingdomcompany.co.za
-      </a>
-      <a href="tel:+258851800920" data-magnetic class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-white font-semibold px-7 py-4 hover:bg-white/15 transition-colors">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.4-2.2 1.3a12 12 0 006.7 6.7l1.3-2.2 4.4 1.8V19a2 2 0 01-2.2 2A16.5 16.5 0 013 5.7 2 2 0 015 3.5z"/></svg>
-        +258 85 1800 920
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ FOOTER ============================ -->
-<footer class="relative border-t border-white/8 bg-surface/50">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
-    <div class="grid md:grid-cols-3 gap-10 md:gap-8">
+    <div class="garantia revela">
+      <span class="selo-garantia"><svg><use href="#i-escudo"/></svg></span>
       <div>
-        <a href="#top" class="flex items-center gap-2.5 mb-5">
-          <span class="grid place-items-center w-9 h-9 rounded-xl bg-lime-500">
-            <svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 L23.2 17.4 L38.5 20 L23.2 22.6 L20 38.5 L16.8 22.6 L1.5 20 L16.8 17.4 Z" fill="#000"/></svg>
-          </span>
-          <span class="font-semibold tracking-tight">O Conselheiro<span class="text-lime-500">.</span></span>
-        </a>
-        <p class="text-muted text-sm leading-relaxed max-w-xs">
-          Para quem precisa de menos informação e mais clareza.
-        </p>
-      </div>
-
-      <div>
-        <p class="text-white font-medium mb-4 text-sm">Navegação</p>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="#metodologia" class="text-muted hover:text-lime-500 transition-colors">Metodologia</a></li>
-          <li><a href="#programa" class="text-muted hover:text-lime-500 transition-colors">Programa</a></li>
-          <li><a href="#para-quem" class="text-muted hover:text-lime-500 transition-colors">Para Quem É</a></li>
-          <li><a href="#conselheiro" class="text-muted hover:text-lime-500 transition-colors">O Conselheiro</a></li>
-          <li><a href="#como-funciona" class="text-muted hover:text-lime-500 transition-colors">Como Funciona</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="text-white font-medium mb-4 text-sm">Contacto</p>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="mailto:comercial@kingdomcompany.co.za" class="text-muted hover:text-lime-500 transition-colors break-all">comercial@kingdomcompany.co.za</a></li>
-          <li><a href="tel:+258851800920" class="text-muted hover:text-lime-500 transition-colors">+258 85 1800 920</a></li>
-          <li class="text-muted leading-relaxed pt-2">Av. de Moçambique, Prédio do Talho<br>Flat No. 9, Maputo, Moçambique</li>
-        </ul>
+        <h3>Garantia de 24 horas</h3>
+        <p>Se participares no Advising e sentires que não tiveste nenhum proveito, pede o reembolso por email ou WhatsApp até 24 horas depois da sessão e recebes 100% do valor de volta.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="mt-14 pt-8 border-t border-white/8 flex flex-col md:flex-row gap-5 md:items-center md:justify-between">
-      <p class="text-faint text-xs leading-relaxed max-w-2xl">
-        Ao concluir a inscrição no Advising, o cliente declara ter aceite integralmente os
-        Termos, celebrando com a Kingdom Company um contrato de prestação de serviços de
-        consultoria, nos termos dos artigos 405.º e 406.º do Código Civil.
-      </p>
-      <p class="text-faint text-xs shrink-0">© 2026 Kingdom Company PYT</p>
+<!-- ============ PERGUNTAS ============ -->
+<section class="seccao claro" id="perguntas">
+  <div class="contentor">
+    <div class="cabeca centro revela">
+      <h2>Perguntas frequentes</h2>
     </div>
+    <div class="perguntas revela" id="lista-perguntas">
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false" aria-controls="r2" id="p2">Como marco a sessão?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r2" role="region" aria-labelledby="p2"><div><p>Carregas em «Agendar o meu Advising», respondes a algumas perguntas sobre o teu negócio e escolhes o dia que preferes. Se houver agenda e o Advising fizer sentido para o teu caso, o Shelton liga-te para confirmar a data e o formato.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false" aria-controls="r3" id="p3">Quanto custa?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r3" role="region" aria-labelledby="p3"><div><p>O valor depende do formato e aparece no pedido, antes de o enviares. O pagamento só é feito depois de o Shelton confirmar a data contigo na chamada. Se fizeres a sessão e não tiveres nenhum proveito, tens 24 horas para pedir o reembolso de 100% do valor.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false" aria-controls="r4" id="p4">Online ou presencial: qual devo escolher?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r4" role="region" aria-labelledby="p4"><div><p>Online, por Google Meet, se estás fora de Maputo ou preferes não sair do escritório. Presencial, em Maputo, se o caso pede mais tempo, análise de documentos ou a presença dos sócios e da equipa.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false" aria-controls="r6" id="p6">O que devo preparar antes?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta" id="r6" role="region" aria-labelledby="p6"><div><p>Traz os números que tiveres (vendas, custos, clientes), as dúvidas, as decisões pendentes e os objectivos para os próximos meses. Quanto mais concreto for o cenário, mais concreto sai o plano.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FECHO ============ -->
+<section class="fecho" id="marcar">
+  <canvas id="estrelas" aria-hidden="true"></canvas>
+  <div class="nascer" aria-hidden="true"></div>
+  <div class="horizonte" aria-hidden="true"></div>
+  <div class="contentor">
+    <div class="selo revela"><img src="/img/logo-offwhite.png" alt="" width="360" height="360"></div>
+    <h2 class="revela">Uma sessão pode mudar a forma como vês o teu negócio.</h2>
+    <p class="entrada revela">Em vez de mais meses de tentativa e erro, marca uma sessão, descobre o que está a travar o negócio e sai com o plano para os próximos resultados.</p>
+    <div class="tres revela"><span>Mais clareza</span><span>Melhores decisões</span><span>Resultados tangíveis</span></div>
+    <div class="revela"><a href="/agendar" class="botao botao-principal" data-agendar>Agendar o meu Advising <svg><use href="#i-seta"/></svg></a><p class="nota-botao">Após a submissão, entraremos em contacto para confirmar a disponibilidade da agenda e validar o agendamento.</p></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 12. RODAPÉ ============ -->
+<footer>
+  <div class="contentor">
+    <div class="rodape">
+      <div>
+        <a href="#topo" class="marca"><img src="/img/logo-offwhite.png" alt="" width="360" height="360"><span><b>Advising com O Conselheiro</b><small>Kingdom Company</small></span></a>
+        <p>Para quem precisa de mais clareza e resultados tangíveis.</p>
+      </div>
+      <div>
+        <h3 class="t4">Página</h3>
+        <div class="rodape-links">
+          <a href="#como">Como funciona</a><a href="#recebes">O que recebes</a><a href="#caso">Caso de sucesso</a><a href="#conselheiro">O Conselheiro</a><a href="#perguntas">Perguntas</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="t4">Contacto</h3>
+        <div class="rodape-links">
+          <a href="mailto:shelton.d@kingdomcompany.co.za"><svg><use href="#i-email"/></svg>shelton.d@kingdomcompany.co.za</a>
+          <a href="tel:+258878803178"><svg><use href="#i-telefone"/></svg>+258 87 880 3178</a>
+          <a href="tel:+258851800920"><svg><use href="#i-telefone"/></svg>+258 85 1800 920</a>
+          <a href="https://www.google.com/maps?q=-25.9719557,32.5755053+(Kingdom+Company)" target="_blank" rel="noopener"><svg><use href="#i-local"/></svg>Edifício Millennium Park, Av. Vladimir Lenine, n.º 174, Maputo</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">© 2026 Kingdom Company. Todos os direitos reservados.</div>
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+
+
+<script src="/site.js" defer></script>
+<script>if(location.hash==="#agendar")location.replace("/agendar");</script>
+<script>
+/* excertos de sessões: o vídeo só carrega quando se carrega no play; um de cada vez */
+(function(){
+  var caixas = document.querySelectorAll('.video-sessao');
+  caixas.forEach(function(cx){
+    var v = cx.querySelector('video'), b = cx.querySelector('.tocar');
+    b.addEventListener('click', function(){ v.controls = true; cx.classList.add('a-tocar'); v.play(); });
+    v.addEventListener('play', function(){
+      cx.classList.add('a-tocar');
+      document.querySelectorAll('.video-sessao video').forEach(function(o){ if(o !== v) o.pause(); });
+    });
+  });
+})();
+</script>
 </body>
 </html>

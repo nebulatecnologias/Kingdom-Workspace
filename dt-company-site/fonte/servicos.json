@@ -1,0 +1,463 @@
+{
+ "origem": "Playbook de vendas · DT Company, versão 2.0 (dt-company-brand/playbook/playbook.json): fichas dos serviços; rótulo, fronteira para o site, urgência e SEO escritos para o site",
+ "servicos": [
+  {
+   "area": "Consultoria Estratégica",
+   "area_slug": "consultoria-estrategica",
+   "nome": "Plano de Negócios",
+   "slug": "plano-de-negocios",
+   "rotulo": "Números para bancos e investidores",
+   "oque": "É um serviço de elaboração do plano de negócios, que estrutura o modelo de negócio, o mercado, a concorrência e as projecções financeiras num documento que bancos, investidores e parceiros conseguem avaliar.",
+   "problema": "Resolve a dificuldade de empreendedores e empresas que precisam de financiamento ou de validar um investimento, mas não conseguem demonstrar, com números sólidos, que o negócio é viável.",
+   "dores": [
+    "O banco ou o investidor pede um plano e não sabe por onde começar.",
+    "As projecções financeiras não resistem às primeiras perguntas.",
+    "Não sabe quanto pedir, para quê, nem em quanto tempo consegue pagar.",
+    "A ideia tem potencial, mas não é apresentada de forma convincente.",
+    "Vai investir sem ter validado o mercado, os custos e o retorno."
+   ],
+   "quem": [
+    "Empreendedores que estão a iniciar um negócio.",
+    "Empresas que vão pedir crédito bancário.",
+    "Empresas que querem captar investidores ou sócios.",
+    "Empresas que vão expandir, abrir uma nova unidade ou lançar uma linha de negócio.",
+    "Candidatos a programas de financiamento com prazo de submissão."
+   ],
+   "antes": "Uma ideia ou um projecto de expansão sem estrutura nem números que convençam quem financia.",
+   "depois": "Um plano de negócios sólido, com números que se defendem, pronto a apresentar a bancos e investidores e a orientar o crescimento.",
+   "entrega": [
+    "Análise do mercado e da concorrência.",
+    "Modelo de negócio.",
+    "Projecções financeiras.",
+    "Plano de negócios completo.",
+    "Pitch deck para investidores.",
+    "Modelo financeiro editável.",
+    "Preparação para a reunião com bancos e investidores."
+   ],
+   "fronteira": "A DT Company não presta serviços jurídicos nem de contabilidade. Quando um tema o exige, indicamo-lo por escrito e a empresa contrata directamente o profissional habilitado.",
+   "pitch": "Ajudamos empreendedores e empresas a transformar uma ideia ou um projecto de expansão num plano de negócios sólido. Estruturamos o mercado, o modelo e os números para que chegue ao banco ou ao investidor preparado para responder a todas as perguntas.",
+   "urgencia": [
+    "Sem números que se defendam, o banco ou o investidor diz não.",
+    "Os programas de financiamento têm prazos de submissão, e um plano feito à pressa não resiste às primeiras perguntas."
+   ],
+   "seo": [
+    "Plano de Negócios para Bancos e Investidores",
+    "Plano de negócios em Moçambique: mercado, modelo de negócio, projecções financeiras, pitch deck e preparação para bancos e investidores."
+   ]
+  },
+  {
+   "area": "Consultoria Estratégica",
+   "area_slug": "consultoria-estrategica",
+   "nome": "Planeamento Estratégico",
+   "slug": "planeamento-estrategico",
+   "rotulo": "Prioridades, metas e responsáveis",
+   "oque": "É um serviço de consultoria que conduz a direcção na definição das prioridades, metas e responsáveis para o ano, e transforma essas decisões num plano de acção que se consegue acompanhar.",
+   "problema": "Resolve a dificuldade de empresas que crescem ou mudam sem um rumo claro, em que a equipa trabalha muito mas sem prioridades, metas nem responsabilidades definidas.",
+   "dores": [
+    "A empresa trabalha muito, mas não sabe para onde vai.",
+    "Tudo é urgente e nada avança.",
+    "As metas ficam no papel e ninguém responde por elas.",
+    "O dono passa o dia a apagar fogos em vez de dirigir.",
+    "Sócios e directores puxam em direcções diferentes."
+   ],
+   "quem": [
+    "Empresas em crescimento que perderam o foco.",
+    "Empresas no início de um novo ano fiscal.",
+    "Empresas com vendas ou resultados estagnados.",
+    "Empresas com novos sócios, nova direcção ou uma mudança de estratégia."
+   ],
+   "antes": "Uma empresa que reage ao dia a dia, com uma equipa ocupada mas desalinhada.",
+   "depois": "Uma empresa com um rumo definido, metas claras, responsáveis por cada uma e uma direcção que acompanha os resultados.",
+   "entrega": [
+    "Diagnóstico da situação actual.",
+    "Sessões de trabalho com a direcção.",
+    "Prioridades e metas para o ano.",
+    "Plano de acção com responsáveis e prazos.",
+    "Indicadores de acompanhamento.",
+    "Reuniões de acompanhamento da execução."
+   ],
+   "fronteira": "A DT Company não presta serviços jurídicos nem de contabilidade. Quando um tema o exige, indicamo-lo por escrito e a empresa contrata directamente o profissional habilitado.",
+   "pitch": "Ajudamos a direcção a definir para onde a empresa vai e como lá chegar. Transformamos as prioridades em metas, responsáveis e um plano de acção acompanhado, para que a equipa trabalhe na mesma direcção e os resultados apareçam.",
+   "urgencia": [
+    "Cada mês sem rumo é um mês de esforço na direcção errada.",
+    "Sem prioridades, metas e responsáveis, a equipa continua ocupada e os resultados continuam por aparecer."
+   ],
+   "seo": [
+    "Planeamento Estratégico para Empresas em Moçambique",
+    "Planeamento estratégico com a direcção: prioridades, metas, responsáveis e um plano de acção acompanhado, para empresas em Moçambique."
+   ]
+  },
+  {
+   "area": "Consultoria Estratégica",
+   "area_slug": "consultoria-estrategica",
+   "nome": "Advisory (Aconselhamento Empresarial)",
+   "slug": "aconselhamento-empresarial",
+   "rotulo": "Decisões importantes, com cenários",
+   "oque": "É um serviço de aconselhamento empresarial que apoia donos e directores na análise de uma decisão importante, dos seus cenários e riscos, antes de avançar.",
+   "problema": "Resolve a dificuldade de quem tem de tomar decisões com grande impacto na empresa sem uma opinião independente e experiente com quem as discutir.",
+   "dores": [
+    "Decide sozinho, sem ninguém de confiança com quem discutir.",
+    "Tem uma decisão grande à frente e muito em jogo.",
+    "Já perdeu dinheiro por decidir com pressa ou sem informação.",
+    "Os conselhos que recebe vêm de quem tem algo a ganhar.",
+    "Adia a decisão porque não consegue ver os riscos com clareza."
+   ],
+   "quem": [
+    "Donos e sócios perante um investimento importante.",
+    "Empresas a escolher um novo sócio, parceiro ou mercado.",
+    "Directores perante uma reestruturação, uma contratação-chave ou uma mudança de modelo de negócio."
+   ],
+   "antes": "Uma decisão adiada ou tomada às cegas, com medo de errar.",
+   "depois": "Uma decisão tomada com clareza e segurança, conhecendo os cenários, os riscos e o plano B.",
+   "entrega": [
+    "Sessão para perceber a decisão e o contexto.",
+    "Análise de cenários e riscos.",
+    "Recomendação por escrito.",
+    "Sessões de acompanhamento da execução."
+   ],
+   "fronteira": "É aconselhamento de gestão. Decisões com efeitos jurídicos ou fiscais são confirmadas pelo advogado ou pelo contabilista do cliente, contratados directamente por ele.",
+   "pitch": "Ajudamos donos e directores a tomar decisões importantes com mais clareza e menos risco. Analisamos consigo os cenários e as consequências, para que avance com segurança e com um plano para o que pode correr mal.",
+   "urgencia": [
+    "Uma decisão grande tomada às cegas sai mais cara do que prepará-la.",
+    "Analisar os cenários e os riscos antes de avançar custa menos do que corrigir uma decisão já tomada."
+   ],
+   "seo": [
+    "Advisory: Aconselhamento Empresarial em Moçambique",
+    "Aconselhamento empresarial a donos e directores em Moçambique: cenários, riscos e recomendação por escrito antes de uma decisão importante."
+   ]
+  },
+  {
+   "area": "Compliance e Governança Corporativa",
+   "area_slug": "compliance-e-governanca",
+   "nome": "Programa de Compliance e Integridade",
+   "slug": "programa-de-compliance-e-integridade",
+   "rotulo": "Regras, controlos e formação",
+   "oque": "É um serviço que organiza as regras internas, os controlos e a formação de que a empresa precisa para prevenir fraudes, cumprir as exigências de clientes e financiadores e provar que actua com integridade.",
+   "problema": "Resolve a dificuldade de empresas que perdem contratos e financiamentos por não terem regras internas, e que sofrem fraudes por falta de controlos.",
+   "dores": [
+    "Perde concursos ou financiamentos por não ter um programa de compliance.",
+    "Já sofreu fraudes ou pagamentos desviados, por exemplo com pedidos de mudança de NIB.",
+    "Não tem regras escritas sobre ofertas, brindes ou conflitos de interesse.",
+    "Não tem um canal para receber denúncias.",
+    "Não consegue provar aos clientes e financiadores que a equipa foi formada."
+   ],
+   "quem": [
+    "Empresas que concorrem a contratos com grandes clientes, multinacionais ou o Estado.",
+    "Empresas à procura de financiamento de bancos ou financiadores internacionais.",
+    "Empresas que já sofreram fraudes ou desvios de pagamentos.",
+    "Empresas em crescimento, com cada vez mais fornecedores e pagamentos."
+   ],
+   "antes": "Uma empresa sem regras escritas nem controlos, exposta a fraudes e a perder contratos e financiamentos.",
+   "depois": "Uma empresa com regras, controlos, canal de denúncia e equipa formada, capaz de provar a clientes e financiadores que actua com integridade.",
+   "entrega": [
+    "Mapa de riscos de compliance e fraude.",
+    "Código de conduta.",
+    "Políticas: anticorrupção, conflitos de interesse, ofertas e brindes, pagamentos e mudança de NIB.",
+    "Controlos anti-fraude: caixa, compras, recepção de mercadoria, stock e pagamentos.",
+    "Canal de denúncia, montado pela nossa equipa de tecnologia.",
+    "Formação em ética, anticorrupção e prevenção de fraude, com registo de presenças."
+   ],
+   "avenca": "Compliance officer externo, com relatório mensal.",
+   "fronteira": "A DT Company não presta serviços jurídicos nem de contabilidade. Quando uma denúncia ou um risco exige uma decisão jurídica, indicamo-lo por escrito e a empresa contrata directamente o profissional habilitado.",
+   "pitch": "Ajudamos empresas a organizar as regras, os controlos e a formação que clientes e financiadores exigem. Preparamos o código de conduta, as políticas e o canal de denúncia, para que a empresa reduza o risco de fraude e possa provar que actua com integridade.",
+   "urgencia": [
+    "Sem regras que se possam provar, o próximo cliente ou financiador pode dizer não.",
+    "Cada vez mais contratos e créditos pedem um programa de compliance antes de assinar."
+   ],
+   "seo": [
+    "Programa de Compliance e Integridade em Moçambique",
+    "Programa de compliance para empresas em Moçambique: mapa de riscos, código de conduta, políticas, controlos anti-fraude, canal de denúncia e formação."
+   ]
+  },
+  {
+   "area": "Compliance e Governança Corporativa",
+   "area_slug": "compliance-e-governanca",
+   "nome": "Due Diligence de Terceiros",
+   "slug": "due-diligence-de-terceiros",
+   "rotulo": "Verificação antes de assinar",
+   "oque": "É um serviço de verificação de fornecedores, parceiros, sócios e vendedores antes de a empresa assinar ou pagar.",
+   "problema": "Resolve o risco de perder dinheiro com fornecedores, parceiros, sócios ou vendedores que não são o que dizem.",
+   "dores": [
+    "Já pagou a um fornecedor que não entregou.",
+    "Não sabe quem são os verdadeiros donos das empresas com quem negoceia.",
+    "Vai assinar com um sócio ou parceiro que mal conhece.",
+    "Não tem forma de verificar a base de fornecedores ao longo do tempo."
+   ],
+   "quem": [
+    "Empresas que vão escolher um novo fornecedor ou parceiro.",
+    "Investidores e empresários que vão entrar numa sociedade.",
+    "Empresas com muitos fornecedores e pagamentos frequentes."
+   ],
+   "antes": "Decisões de contratar, pagar ou comprar tomadas com base na confiança, sem verificar quem está do outro lado.",
+   "depois": "Decisões tomadas com um relatório factual: o que foi confirmado, o que não foi, o nível de risco e os pontos a confirmar antes de assinar.",
+   "entrega": [
+    "Relatório de verificação: existência, sócios e beneficiários efectivos declarados, ligações políticas, sanções e reputação, com base em fontes públicas e documentos fornecidos.",
+    "Visita ao local e verificação no terreno.",
+    "Classificação de risco: baixo, médio ou alto.",
+    "Lista de sinais de alerta e de pontos a confirmar antes de assinar."
+   ],
+   "avenca": "Monitorização periódica da base de fornecedores.",
+   "fronteira": "Os relatórios são factuais: indicam o que foi confirmado e o que não foi, e não concluem sobre a validade jurídica de negócios ou documentos. Consultas em conservatórias e no cadastro, queixas às autoridades, processos disciplinares, acordos entre sócios, estatutos e registos são tratados pelo advogado do cliente, contratado directamente por ele.",
+   "pitch": "Verificamos quem está do outro lado antes de assinar ou pagar. O relatório mostra o que foi confirmado e o que não foi, classifica o risco e lista os pontos a confirmar, para que a decisão seja tomada com informação e não só com confiança.",
+   "urgencia": [
+    "Depois de pagar, já é tarde para verificar.",
+    "Uma verificação antes de assinar custa menos do que tentar recuperar um adiantamento perdido."
+   ],
+   "seo": [
+    "Due Diligence de Terceiros em Moçambique",
+    "Due diligence de fornecedores, parceiros, sócios e vendedores em Moçambique, com relatório factual e classificação de risco antes de assinar ou pagar."
+   ]
+  },
+  {
+   "area": "Compliance e Governança Corporativa",
+   "area_slug": "compliance-e-governanca",
+   "nome": "Apuramento Interno de Denúncias e Desvios",
+   "slug": "apuramento-interno-de-denuncias-e-desvios",
+   "rotulo": "Denúncias tratadas com método",
+   "oque": "É um serviço que apura, de forma factual e organizada, uma suspeita ou denúncia de desvio dentro da empresa, e propõe controlos para que não se repita.",
+   "problema": "Resolve a dificuldade de empresas em que suspeitas e denúncias de desvios ficam sem resposta ou são tratadas de forma informal, e o problema repete-se.",
+   "dores": [
+    "Recebeu uma denúncia e não sabe como a tratar sem criar conflito.",
+    "Desconfia de um desvio, mas não tem factos para decidir.",
+    "Os casos são tratados de forma informal e acabam esquecidos.",
+    "O mesmo tipo de desvio volta a acontecer.",
+    "Tem medo de acusar alguém sem provas organizadas."
+   ],
+   "quem": [
+    "Empresas que receberam uma denúncia pelo canal ou por outra via.",
+    "Empresas com diferenças de caixa, stock ou pagamentos por explicar.",
+    "Direcções que precisam de factos organizados antes de decidir.",
+    "Empresas com programa de compliance que precisam de tratar as denúncias recebidas."
+   ],
+   "antes": "Uma suspeita sem resposta, tratada de forma informal, e um problema que se repete.",
+   "depois": "Factos organizados num relatório, uma decisão tomada com informação e controlos novos para que não se repita.",
+   "entrega": [
+    "Recolha e análise factual de documentos e registos.",
+    "Entrevistas e cronologia dos factos.",
+    "Relatório factual do que foi apurado e do que não foi.",
+    "Recomendações de controlo para que não se repita."
+   ],
+   "fronteira": "Os relatórios são factuais e não concluem sobre a validade jurídica de negócios ou documentos. Consultas em conservatórias e no cadastro, queixas às autoridades, processos disciplinares, acordos entre sócios, estatutos e registos são tratados pelo advogado do cliente, contratado directamente por ele.",
+   "pitch": "Ajudamos a direcção a tratar suspeitas e denúncias com método. Organizamos os documentos, as entrevistas e a cronologia num relatório factual do que foi apurado e do que não foi, e propomos os controlos para que não se repita.",
+   "urgencia": [
+    "Uma denúncia sem resposta é um desvio que se pode repetir.",
+    "Quanto mais tempo passa, mais difícil é reunir os documentos e os registos e reconstruir os factos."
+   ],
+   "seo": [
+    "Apuramento Interno de Denúncias e Desvios",
+    "Apuramento factual de denúncias e suspeitas de desvio na empresa: documentos, entrevistas, cronologia, relatório e controlos para que não se repita."
+   ]
+  },
+  {
+   "area": "Compliance e Governança Corporativa",
+   "area_slug": "compliance-e-governanca",
+   "nome": "Governança Corporativa e Familiar",
+   "slug": "governanca-corporativa-e-familiar",
+   "rotulo": "Decisões, órgãos e sucessão",
+   "oque": "É um serviço que organiza quem decide o quê na empresa, os órgãos de gestão e a passagem entre gerações, para que a empresa não dependa de uma só pessoa.",
+   "problema": "Resolve a dificuldade de empresas que dependem de uma pessoa, com conflitos entre sócios ou familiares e documentação societária desorganizada que trava crédito e investimento.",
+   "dores": [
+    "Todas as decisões passam por uma só pessoa.",
+    "Há conflitos entre sócios ou entre familiares sobre quem decide.",
+    "Ninguém sabe quem pode aprovar o quê, nem até que valor.",
+    "Actas, livros e documentos societários estão desorganizados ou em falta.",
+    "O banco ou o investidor pede documentação que a empresa não consegue apresentar.",
+    "Não há um plano de sucessão na gestão."
+   ],
+   "quem": [
+    "Empresas familiares a preparar a passagem para a geração seguinte.",
+    "Empresas com vários sócios e decisões travadas.",
+    "Empresas que vão pedir crédito ou receber investimento.",
+    "Empresas que cresceram e já não podem depender do fundador para tudo."
+   ],
+   "antes": "Uma empresa que depende de uma pessoa, com decisões informais, conflitos e documentação que trava o crédito e o investimento.",
+   "depois": "Uma empresa com regras claras de decisão, órgãos a funcionar, documentação em ordem e um plano de sucessão na gestão.",
+   "entrega": [
+    "Diagnóstico de governança.",
+    "Matriz de decisões: quem aprova o quê e até que valor.",
+    "Regimentos da administração, comités e conselho consultivo.",
+    "Regras de governança familiar e plano de sucessão na gestão."
+   ],
+   "avenca": "Secretariado interno: calendário de obrigações, convocatórias, actas e livros.",
+   "fronteira": "A DT Company não presta serviços jurídicos nem de contabilidade. Consultas em conservatórias e no cadastro, queixas às autoridades, processos disciplinares, acordos entre sócios, estatutos e registos são tratados pelo advogado do cliente, contratado directamente por ele.",
+   "pitch": "Organizamos a forma como a empresa decide: quem aprova o quê, como funcionam a administração e os comités e como se prepara a sucessão. A empresa deixa de depender de uma só pessoa e fica com a documentação pronta para o banco e para os investidores.",
+   "urgencia": [
+    "Uma empresa que depende de uma só pessoa está sempre a uma ausência de parar.",
+    "Sem regras de decisão e de sucessão, o banco e os investidores vêem risco onde podia haver confiança."
+   ],
+   "seo": [
+    "Governança Corporativa e Familiar em Moçambique",
+    "Governança corporativa e familiar em Moçambique: matriz de decisões, regimentos dos órgãos de gestão e plano de sucessão, prontos para o banco e investidores."
+   ]
+  },
+  {
+   "area": "Treinamento Corporativo",
+   "area_slug": "treinamento-corporativo",
+   "nome": "Liderança Corporativa",
+   "slug": "lideranca-corporativa",
+   "rotulo": "Chefias que motivam, delegam e decidem",
+   "oque": "É um programa de formação para chefias, adaptado ao nível da empresa, que prepara quem lidera para motivar a equipa, delegar e decidir.",
+   "problema": "Resolve a dificuldade de empresas com chefias promovidas sem preparação: equipas desmotivadas, conflitos, rotatividade alta e decisões que dependem sempre do dono.",
+   "dores": [
+    "Promoveu bons técnicos que não sabem liderar.",
+    "A equipa está desmotivada e há conflitos que ninguém resolve.",
+    "A rotatividade é alta.",
+    "Todas as decisões voltam para o dono.",
+    "As chefias não dão feedback nem delegam."
+   ],
+   "quem": [
+    "Directores, gestores e chefias.",
+    "Sobretudo chefias promovidas recentemente.",
+    "Empresas em crescimento que precisam de novas lideranças."
+   ],
+   "antes": "Chefias sem preparação, equipas desmotivadas e um dono que decide tudo.",
+   "depois": "Chefias preparadas para motivar, delegar e decidir, com um plano de desenvolvimento para cada uma.",
+   "entrega": [
+    "Programa adaptado ao nível das chefias da empresa.",
+    "Módulos: papel do líder, gestão e motivação de equipas, delegação, comunicação e feedback, gestão de conflitos, tomada de decisão e gestão do tempo.",
+    "Exercícios práticos com situações reais da empresa.",
+    "Plano de desenvolvimento individual para cada participante.",
+    "Avaliação antes e depois, registo de presenças e certificados de participação.",
+    "Relatório final com resultados e recomendações."
+   ],
+   "avenca": "Plano Anual de Formação: levantamento de necessidades, plano anual, organização das acções e relatório anual com indicadores.",
+   "fronteira": "Os participantes recebem certificados de participação, não uma certificação profissional reconhecida. Se a sua empresa precisa dela, diga-nos no pedido de cotação.",
+   "pitch": "Preparamos as chefias para liderar: motivar a equipa, delegar, dar feedback e decidir. O programa usa situações reais da empresa e termina com um plano de desenvolvimento para cada participante.",
+   "urgencia": [
+    "Cada chefia sem preparação custa pessoas, tempo e decisões.",
+    "Equipas desmotivadas e rotatividade alta pesam nos resultados todos os meses, e as decisões continuam a voltar para o dono."
+   ],
+   "seo": [
+    "Formação em Liderança para Chefias em Moçambique",
+    "Programa de liderança corporativa para chefias: motivação de equipas, delegação, feedback, conflitos e decisão, com plano de desenvolvimento individual."
+   ]
+  },
+  {
+   "area": "Treinamento Corporativo",
+   "area_slug": "treinamento-corporativo",
+   "nome": "Atendimento ao Cliente",
+   "slug": "atendimento-ao-cliente",
+   "rotulo": "Padrões, reclamações e fidelização",
+   "oque": "É um programa de formação para quem atende, adaptado ao tipo de atendimento da empresa, que define padrões e prepara a equipa para resolver reclamações e fidelizar.",
+   "problema": "Resolve a dificuldade de empresas que perdem clientes por mau atendimento, reclamações mal resolvidas e más avaliações que afastam novos clientes.",
+   "dores": [
+    "Perde clientes por mau atendimento.",
+    "As reclamações são mal resolvidas ou ficam sem resposta.",
+    "As más avaliações afastam novos clientes.",
+    "Cada colaborador atende à sua maneira.",
+    "A equipa não sabe lidar com clientes difíceis."
+   ],
+   "quem": [
+    "Equipas de loja, recepção, call center, apoio ao cliente e serviços.",
+    "Empresas que atendem por telefone, WhatsApp ou e-mail.",
+    "Empresas com muitas reclamações ou más avaliações."
+   ],
+   "antes": "Um atendimento que depende de quem está ao balcão, com reclamações mal resolvidas.",
+   "depois": "Uma equipa com padrões de atendimento claros, que resolve reclamações e fideliza clientes.",
+   "entrega": [
+    "Programa adaptado ao tipo de atendimento da empresa: presencial, telefone, WhatsApp e e-mail.",
+    "Módulos: padrões de atendimento, comunicação com o cliente, gestão de reclamações e clientes difíceis, fidelização e experiência do cliente.",
+    "Simulações de atendimento (role-play).",
+    "Guia de padrões de atendimento da empresa, para usar no dia a dia.",
+    "Avaliação antes e depois, registo de presenças e certificados de participação.",
+    "Relatório final com resultados e recomendações."
+   ],
+   "avenca": "Plano Anual de Formação: levantamento de necessidades, plano anual, organização das acções e relatório anual com indicadores.",
+   "fronteira": "Os participantes recebem certificados de participação, não uma certificação profissional reconhecida. Se a sua empresa precisa dela, diga-nos no pedido de cotação.",
+   "pitch": "Formamos a equipa que atende para que cada cliente seja bem tratado, em todos os canais. Definimos os padrões da empresa, treinamos com simulações e deixamos um guia para usar no dia a dia.",
+   "urgencia": [
+    "Cada cliente mal atendido pode não voltar, e conta a outros.",
+    "Uma má avaliação continua a afastar novos clientes muito depois de a reclamação ter sido esquecida."
+   ],
+   "seo": [
+    "Formação em Atendimento ao Cliente em Moçambique",
+    "Formação em atendimento ao cliente presencial, por telefone, WhatsApp e e-mail: padrões, reclamações, clientes difíceis e fidelização."
+   ]
+  },
+  {
+   "area": "Treinamento Corporativo",
+   "area_slug": "treinamento-corporativo",
+   "nome": "Vendas",
+   "slug": "vendas",
+   "rotulo": "Método do primeiro contacto ao fecho",
+   "oque": "É um programa de formação para equipas comerciais, adaptado ao produto e ao cliente da empresa, que dá método a todo o processo de venda.",
+   "problema": "Resolve a dificuldade de equipas comerciais sem método: propostas que não fecham, descontos excessivos e metas que não se cumprem.",
+   "dores": [
+    "As propostas não fecham.",
+    "A equipa dá descontos para conseguir vender.",
+    "As metas não se cumprem.",
+    "Cada vendedor vende à sua maneira, sem processo.",
+    "Não sabem tratar objecções nem negociar."
+   ],
+   "quem": [
+    "Equipas comerciais e vendedores.",
+    "Gestores de conta.",
+    "Empresas com metas de vendas por cumprir."
+   ],
+   "antes": "Uma equipa comercial sem método, que fecha pouco e dá descontos a mais.",
+   "depois": "Uma equipa com um processo de venda, um guião próprio e metas por vendedor.",
+   "entrega": [
+    "Programa adaptado ao produto e ao cliente da empresa.",
+    "Módulos: processo de venda, prospecção, apresentação da proposta, tratamento de objecções, negociação comercial, fecho e acompanhamento pós-venda.",
+    "Simulações de venda e de negociação.",
+    "Guião de vendas e de tratamento de objecções da empresa.",
+    "Indicadores comerciais e metas por vendedor.",
+    "Avaliação antes e depois, registo de presenças e certificados de participação.",
+    "Relatório final com resultados e recomendações."
+   ],
+   "avenca": "Plano Anual de Formação: levantamento de necessidades, plano anual, organização das acções e relatório anual com indicadores.",
+   "fronteira": "Os participantes recebem certificados de participação, não uma certificação profissional reconhecida. Se a sua empresa precisa dela, diga-nos no pedido de cotação.",
+   "pitch": "Damos método à equipa comercial: do primeiro contacto ao fecho. Treinamos com simulações do vosso produto e deixamos um guião de vendas e metas por vendedor.",
+   "urgencia": [
+    "Cada proposta que não fecha é trabalho comercial perdido.",
+    "Sem método, a equipa continua a dar descontos para vender e as metas continuam por cumprir."
+   ],
+   "seo": [
+    "Formação em Vendas para Equipas Comerciais",
+    "Formação em vendas adaptada ao seu produto: prospecção, proposta, objecções, negociação e fecho, com guião de vendas e metas por vendedor."
+   ]
+  },
+  {
+   "area": "Treinamento Corporativo",
+   "area_slug": "treinamento-corporativo",
+   "nome": "Marketing",
+   "slug": "marketing",
+   "rotulo": "Posicionamento, conteúdos e medição",
+   "oque": "É um programa de formação em marketing, adaptado ao sector e à dimensão da empresa, que ensina a definir o posicionamento, a comunicar e a medir resultados.",
+   "problema": "Resolve a dificuldade de empresas que investem em redes sociais e publicidade sem estratégia nem resultados mensuráveis.",
+   "dores": [
+    "Investe em redes sociais e publicidade sem ver resultados.",
+    "Não sabe a quem está a vender nem como se diferenciar.",
+    "Publica sem plano nem objectivos.",
+    "Não mede o que traz clientes.",
+    "Depende de fornecedores para tudo o que é marketing."
+   ],
+   "quem": [
+    "Donos de PME.",
+    "Equipas de marketing.",
+    "Equipas comerciais."
+   ],
+   "antes": "Investimento em marketing sem estratégia nem resultados que se meçam.",
+   "depois": "Uma equipa que conhece o cliente, comunica com posicionamento claro e mede resultados, com um plano para 90 dias.",
+   "entrega": [
+    "Programa adaptado ao sector e à dimensão da empresa.",
+    "Módulos: fundamentos de marketing, conhecer o cliente, posicionamento e marca, marketing digital e redes sociais, conteúdos que vendem e medição de resultados.",
+    "Exercícios aplicados à marca da própria empresa.",
+    "Plano de acção de marketing para 90 dias.",
+    "Avaliação antes e depois, registo de presenças e certificados de participação.",
+    "Relatório final com resultados e recomendações."
+   ],
+   "avenca": "Plano Anual de Formação: levantamento de necessidades, plano anual, organização das acções e relatório anual com indicadores.",
+   "fronteira": "Pode ser dado com a nossa equipa de marketing e comunicação. Os participantes recebem certificados de participação, não uma certificação profissional reconhecida. Se a sua empresa precisa dela, diga-nos no pedido de cotação.",
+   "pitch": "Ensinamos a equipa a fazer marketing com estratégia: conhecer o cliente, posicionar a marca, comunicar e medir. Os exercícios são feitos com a marca da própria empresa e o programa termina com um plano para 90 dias.",
+   "urgencia": [
+    "Investir sem estratégia é pagar sem saber o que funciona.",
+    "Sem posicionamento claro nem medição, o orçamento de marketing gasta-se sem trazer clientes que se possam contar."
+   ],
+   "seo": [
+    "Formação em Marketing para Empresas em Moçambique",
+    "Formação em marketing para PME: cliente, posicionamento, marketing digital, conteúdos e medição de resultados, com plano de acção para 90 dias."
+   ]
+  }
+ ]
+}

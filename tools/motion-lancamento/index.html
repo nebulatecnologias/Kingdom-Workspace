@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Kingdom Company · vídeo de lançamento</title>
+<style>
+  html, body { margin: 0; background: #0A0916; overflow: hidden; }
+  #palco { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0A0916; transform-origin: 0 0; }
+  #palco * { box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="cenas-1.js"></script>
+<script src="cenas-2.js"></script>
+<script src="cenas-3.js"></script>
+<script>
+  // Google Sans Flex (OFL), variável de 300 a 700: texto em Light (300), destaques a laranja em Medium (500).
+  // JetBrains Mono (OFL), 400: etiquetas e texto escrito.
+  const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+  const LATIN_EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
+  const FONTES = [
+    ['Google Sans Flex', 'fontes/gsflex-latin.woff2', LATIN, '300 700'], ['Google Sans Flex', 'fontes/gsflex-latin-ext.woff2', LATIN_EXT, '300 700'],
+    ['JetBrains Mono', 'fontes/jbmono-latin.woff2', LATIN, '400'], ['JetBrains Mono', 'fontes/jbmono-latin-ext.woff2', LATIN_EXT, '400'],
+  ];
+  const fontes = Promise.all(FONTES.map(([n, f, r, w]) => new FontFace(n, `url(${f})`, { weight: w, unicodeRange: r }).load().then((x) => document.fonts.add(x))));
+
+  const palco = document.getElementById('palco');
+  const fundo = criarFundo(palco);
+  const cenas = [cenaAbertura, cenaConversa, cenaMetodo, cenaEquipa, cenaParceiro, cenaServicos, cenaTecnologia, cenaNumeros, cenaChamada, cenaColagem, cenaFinal].map((c) => c(palco));
+
+  // fundo de cada momento: claro no método e nos serviços (entra numa cortina), escuro no resto
+  const estadoFundo = (T) => {
+    const C = CORTES;
+    if (T >= C.metodo - 0.35 && T < C.equipa) return { claridade: prog(T, C.metodo - 0.35, C.metodo + 0.1), foco: [960, 620], raio: 700 };
+    if (T >= C.servicos - 0.25 && T < C.tecnologia) return { claridade: prog(T, C.servicos - 0.25, C.servicos + 0.15), foco: [1300, 560], raio: 700 };
+    if (T < C.conversa) return { foco: [960, 470], raio: 560 };
+    if (T < C.metodo) return { foco: [960, 520], raio: 600, intensidade: 0.8 };
+    if (T < C.parceiro) return { foco: [520, 560], raio: 520, intensidade: 0.9 };
+    if (T < C.servicos) return { foco: [1250, 440], raio: 560, intensidade: 0.9 };
+    if (T < C.numeros) return { foco: [960, 560], raio: 680, intensidade: 0.7 };
+    if (T < C.chamada) return { foco: [700, 520], raio: 700, intensidade: 0.7 };
+    if (T < C.colagem) return { foco: [960, 480], raio: 600 };
+    if (T < C.final) return { foco: [960, 560], raio: 800, intensidade: 0.8 };
+    return { foco: [960, 450], raio: 520 };
+  };
+
+  window.DUR = DUR;
+  window.render = (T) => {
+    fundo(T, estadoFundo(T));
+    cenas.forEach((c) => c(T));
+  };
+  window.pronto = fontes.then(() => document.fonts.ready).then(() => { window.render(0); });
+
+  // pré-visualização no browser: ?t=12.5 fixa um instante; sem parâmetro, toca em tempo real
+  const q = new URLSearchParams(location.search);
+  if (!navigator.webdriver) window.pronto.then(() => {
+    const ajustar = () => { palco.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+    ajustar(); addEventListener('resize', ajustar);
+    if (q.has('t')) { window.render(parseFloat(q.get('t'))); return; }
+    const t0 = performance.now();
+    const passo = () => { window.render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  });
+</script>
+</body>
+</html>

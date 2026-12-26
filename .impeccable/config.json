@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "tools/criativos/escala/molde-v3.html"
+    ],
     "ignoreValues": [
       {
         "rule": "all-caps-body",
@@ -89,6 +91,1301 @@
         ],
         "createdAt": "2026-09-23T18:07:04.184Z",
         "reason": "assistant judgement: false positive — table-wrap sits flush in the card by design while each th/td carries 16px padding (same pattern as the reviewed prototype)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-10-07T11:23:44.203Z",
+        "reason": "GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes 'grelha fina a desvanecer' in the hero"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-10-07T11:23:44.221Z",
+        "reason": "GUIA-SITES-DE-VENDAS.md (user-supplied guide): depth comes from the light behind the featured plan, registered exception for the reference glow"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "site/site.css"
+        ],
+        "createdAt": "2026-10-07T11:23:44.239Z",
+        "reason": "GUIA-SITES-DE-VENDAS.md (user-supplied guide) specifies the tabs indicator moving with translateX and width; carousel dots are 8px"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-10-07T11:57:45.197Z",
+        "reason": "GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes the diffuse light behind the hero window and the rising light in the closing section"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "site/site.css"
+        ],
+        "createdAt": "2026-10-07T11:57:55.150Z",
+        "reason": "GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes 'grelha fina a desvanecer' in the hero"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:18:35.053Z",
+        "reason": "assistant judgement: clipped children are decorative (hero glow/grid, book-cover spine), not tooltips or menus"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:18:35.068Z",
+        "reason": "assistant judgement: cream ring around the logo seal (0 blur, acts as border) and brown elevation shadow on the main link card; same system as site/index.html"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:19:26.945Z",
+        "reason": "assistant judgement: /bio reuses site.css + cafe.css from site/index.html (same exceptions); GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes grid/glow/marquee patterns"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:19:26.959Z",
+        "reason": "assistant judgement: /bio reuses site.css + cafe.css from site/index.html (same exceptions); GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes grid/glow/marquee patterns"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:19:26.969Z",
+        "reason": "assistant judgement: /bio reuses site.css + cafe.css from site/index.html (same exceptions); GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes grid/glow/marquee patterns"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:19:26.980Z",
+        "reason": "assistant judgement: /bio reuses site.css + cafe.css from site/index.html (same exceptions); GUIA-SITES-DE-VENDAS.md (user-supplied guide) prescribes grid/glow/marquee patterns"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/bio/index.html"
+        ],
+        "createdAt": "2026-10-07T17:19:26.992Z",
+        "reason": "assistant judgement: false positive, the inner .bio-coluna carries 20px side padding; checked in mobile screenshot"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.582Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.594Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.607Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.619Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.631Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.643Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.656Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.669Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em site/index.html"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.682Z",
+        "reason": "Apenas titulos display (h1/h2 grandes) com leading apertado; corpo de texto a 1.5+"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.694Z",
+        "reason": "h4 sao rotulos de coluna do rodape, fora da hierarquia do conteudo; igual ao O Conselheiro"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "escala/index.html"
+        ],
+        "createdAt": "2026-10-07T18:42:08.707Z",
+        "reason": "h4 so no rodape como rotulo; hierarquia real e h1 62px / h2 ~48px / h3 19px / corpo 16px"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.449Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.465Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.482Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.497Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.517Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.532Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.546Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/index.html"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.560Z",
+        "reason": "Apenas titulos display com leading apertado; corpo de texto a 1.5+"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.575Z",
+        "reason": "h4 sao rotulos de coluna do rodape, fora da hierarquia do conteudo; igual ao O Conselheiro"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.590Z",
+        "reason": "h4 so no rodape como rotulo; hierarquia real e h1 62px / h2 ~48px / h3 19px / corpo 16px"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "bloqueio/index.html"
+        ],
+        "createdAt": "2026-10-07T19:07:53.605Z",
+        "reason": "user confirmed: o roxo/lilas e a cor da capa do livro O Bloqueio Invisivel, escolhida pelo utilizador"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.158Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/ e bloqueio/"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.172Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/ e bloqueio/"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.186Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/ e bloqueio/"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.199Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/ e bloqueio/"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.214Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/ e bloqueio/"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.229Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/ e bloqueio/"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.243Z",
+        "reason": "Apenas titulos display e a frase de veredicto com leading apertado; corpo de texto a 1.4+"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "criativo/index.html"
+        ],
+        "createdAt": "2026-10-07T19:43:47.257Z",
+        "reason": "h4 sao rotulos de coluna do rodape, fora da hierarquia do conteudo; igual aos outros sites"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.833Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/, bloqueio/ e criativo/"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.850Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/, bloqueio/ e criativo/"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.867Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/, bloqueio/ e criativo/"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.882Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/, bloqueio/ e criativo/"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.900Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/, bloqueio/ e criativo/"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.914Z",
+        "reason": "Mesmo design system do O Conselheiro (guia de sites de venda), aceite pelo utilizador; padrao ja ignorado em escala/, bloqueio/ e criativo/"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.928Z",
+        "reason": "Apenas titulos display, afirmacoes grandes e veredicto com leading apertado; corpo de texto a 1.4+"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.942Z",
+        "reason": "h4 sao rotulos de coluna do rodape, fora da hierarquia do conteudo; igual aos outros sites"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "prisma/index.html"
+        ],
+        "createdAt": "2026-10-07T20:35:09.958Z",
+        "reason": "Um unico uso intencional: o espectro do prisma no titulo da abertura, que e o conceito do livro (luz que se divide em cores)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "prisma/prisma.css"
+        ],
+        "createdAt": "2026-10-07T20:35:18.897Z",
+        "reason": "Regra .espectro: unico uso, o espectro do prisma no titulo da abertura (conceito do livro)"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T10:17:43.983Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro e do design system aceite pelo utilizador; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T10:17:43.998Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro e do design system aceite pelo utilizador; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T10:17:44.015Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro e do design system aceite pelo utilizador; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T10:17:44.037Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro e do design system aceite pelo utilizador; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "training/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T10:33:41.671Z",
+        "reason": "Mesmo ceu estrelado com brilho do fecho das paginas dos livros, pedido pelo utilizador"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "training/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T10:33:41.688Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "training/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T10:33:41.705Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "training/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T10:33:41.720Z",
+        "reason": "Mesmo modelo da bio d'O Conselheiro; padrao ja ignorado nos outros sites"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:14:20.663Z",
+        "reason": "Secções com padding vertical generoso e conteúdo dentro de .envolve com gutter; cartões com inset duplo em box-shadow"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:14:20.682Z",
+        "reason": "Inscrições romanas (versículos em Cinzel, friso arquitectónico) e rótulos curtos: maiúsculas são o conceito clássico da página"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:14:20.700Z",
+        "reason": "Dentículos de entablamento clássico (moldura arquitectónica), não listras decorativas"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:14:20.724Z",
+        "reason": "body/herói cortam só overflow horizontal decorativo; o selo absoluto fica dentro dos limites"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:14:20.742Z",
+        "reason": "Títulos display em Cormorant com entrelinha 1.0–1.15; texto corrido usa 1.6"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:14:20.763Z",
+        "reason": "Rótulos curtos em Cinzel (handles e meses), não texto corrido"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:14:20.782Z",
+        "reason": "Secções com padding vertical generoso e conteúdo dentro de .envolve com gutter; cartões com inset duplo em box-shadow"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:14:20.801Z",
+        "reason": "Inscrições romanas (versículos em Cinzel, friso arquitectónico) e rótulos curtos: maiúsculas são o conceito clássico da página"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:14:20.817Z",
+        "reason": "Dentículos de entablamento clássico (moldura arquitectónica), não listras decorativas"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:14:20.834Z",
+        "reason": "body/herói cortam só overflow horizontal decorativo; o selo absoluto fica dentro dos limites"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:14:20.850Z",
+        "reason": "Títulos display em Cormorant com entrelinha 1.0–1.15; texto corrido usa 1.6"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:14:20.867Z",
+        "reason": "Rótulos curtos em Cinzel (handles e meses), não texto corrido"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:37:57.524Z",
+        "reason": "Composição pedida pelo utilizador (referência Colosseum: 'THE' sobre 'COLOSSEUM'): 'KINGDOM' faz parte do nome da marca"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:37:57.540Z",
+        "reason": "Painéis de vidro fosco pedidos pelo utilizador; o filete de luz e a sombra larga são o que dá profundidade ao vidro"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:37:57.556Z",
+        "reason": "Instrument Serif itálico foi a fonte escolhida explicitamente pelo utilizador"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:37:57.573Z",
+        "reason": "Os h2/h3 de 13-14px são rótulos em capitais espaçadas (preceitos e listas), não títulos; os títulos reais vão de 34 a 176px"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T11:37:57.589Z",
+        "reason": "Fundo pergaminho pedido pelo utilizador (referência Colosseum + paleta Kingdom)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:37:57.604Z",
+        "reason": "Composição pedida pelo utilizador (referência Colosseum: 'THE' sobre 'COLOSSEUM'): 'KINGDOM' faz parte do nome da marca"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:37:57.620Z",
+        "reason": "Painéis de vidro fosco pedidos pelo utilizador; o filete de luz e a sombra larga são o que dá profundidade ao vidro"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:37:57.637Z",
+        "reason": "Instrument Serif itálico foi a fonte escolhida explicitamente pelo utilizador"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:37:57.654Z",
+        "reason": "Os h2/h3 de 13-14px são rótulos em capitais espaçadas (preceitos e listas), não títulos; os títulos reais vão de 34 a 176px"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T11:37:57.670Z",
+        "reason": "Fundo pergaminho pedido pelo utilizador (referência Colosseum + paleta Kingdom)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.392Z",
+        "reason": "Brilho marfim por trás da janela, dos botões e dos cartões em destaque: é o efeito do site de vendas da área de membros que o utilizador pediu como referência (excepção registada no guia)"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.413Z",
+        "reason": "Luz da abertura do sistema de referência (membros.kingdomcompny.com/site), com a cor do selo"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.431Z",
+        "reason": "Luz a nascer no fecho, efeito do sistema de referência"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.449Z",
+        "reason": "Faixas em movimento do sistema de referência; param ao passar o rato e com movimento reduzido"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.467Z",
+        "reason": "Grelha fina a desvanecer na abertura, do sistema de referência"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.486Z",
+        "reason": "Janelas de demonstração dentro dos cartões (mock da área de membros), como na referência"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.502Z",
+        "reason": "Ponto «Ao vivo» da mesa estratégica online; pára com movimento reduzido"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tracktion/index.html"
+        ],
+        "createdAt": "2026-10-08T12:16:06.518Z",
+        "reason": "Falso positivo: o texto branco das capas assenta num véu escuro (vcapa::before), não no realce claro do canto"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.535Z",
+        "reason": "Brilho marfim por trás da janela, dos botões e dos cartões em destaque: é o efeito do site de vendas da área de membros que o utilizador pediu como referência (excepção registada no guia)"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.552Z",
+        "reason": "Luz da abertura do sistema de referência (membros.kingdomcompny.com/site), com a cor do selo"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.568Z",
+        "reason": "Luz a nascer no fecho, efeito do sistema de referência"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.585Z",
+        "reason": "Faixas em movimento do sistema de referência; param ao passar o rato e com movimento reduzido"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.600Z",
+        "reason": "Grelha fina a desvanecer na abertura, do sistema de referência"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.619Z",
+        "reason": "Janelas de demonstração dentro dos cartões (mock da área de membros), como na referência"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.635Z",
+        "reason": "Ponto «Ao vivo» da mesa estratégica online; pára com movimento reduzido"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tracktion/site.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.651Z",
+        "reason": "Falso positivo: o texto branco das capas assenta num véu escuro (vcapa::before), não no realce claro do canto"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.668Z",
+        "reason": "Brilho marfim por trás da janela, dos botões e dos cartões em destaque: é o efeito do site de vendas da área de membros que o utilizador pediu como referência (excepção registada no guia)"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.685Z",
+        "reason": "Luz da abertura do sistema de referência (membros.kingdomcompny.com/site), com a cor do selo"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.708Z",
+        "reason": "Luz a nascer no fecho, efeito do sistema de referência"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.728Z",
+        "reason": "Faixas em movimento do sistema de referência; param ao passar o rato e com movimento reduzido"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.749Z",
+        "reason": "Grelha fina a desvanecer na abertura, do sistema de referência"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.770Z",
+        "reason": "Janelas de demonstração dentro dos cartões (mock da área de membros), como na referência"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.791Z",
+        "reason": "Ponto «Ao vivo» da mesa estratégica online; pára com movimento reduzido"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tracktion/tracktion.css"
+        ],
+        "createdAt": "2026-10-08T12:16:06.808Z",
+        "reason": "Falso positivo: o texto branco das capas assenta num véu escuro (vcapa::before), não no realce claro do canto"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T17:46:48.607Z",
+        "reason": "Efeito do sistema de referência do GUIA-SITES-DE-VENDAS (membros.kingdomcompny.com/site), igual ao Tracktion"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T17:46:48.625Z",
+        "reason": "Efeito do sistema de referência do GUIA-SITES-DE-VENDAS (membros.kingdomcompny.com/site), igual ao Tracktion"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T17:46:48.642Z",
+        "reason": "Efeito do sistema de referência do GUIA-SITES-DE-VENDAS (membros.kingdomcompny.com/site), igual ao Tracktion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T17:46:48.661Z",
+        "reason": "Falso positivo: contentores estruturais (pilares-grelha, faq, versículo) cujos filhos têm padding próprio"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "training/centro.css"
+        ],
+        "createdAt": "2026-10-08T17:46:48.679Z",
+        "reason": "Efeito do sistema de referência do GUIA-SITES-DE-VENDAS (membros.kingdomcompny.com/site), igual ao Tracktion"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "training/index.html"
+        ],
+        "createdAt": "2026-10-08T18:29:33.642Z",
+        "reason": "A janela ilustrativa da plataforma Kingdom Academy (demonstração do GUIA-SITES-DE-VENDAS), igual ao Tracktion"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "academy/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T20:53:24.605Z",
+        "reason": "Do sistema de referência da bio d'O Conselheiro (site.css), igual às outras bios"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "academy/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T20:53:24.626Z",
+        "reason": "Do sistema de referência da bio d'O Conselheiro (site.css), igual às outras bios"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "academy/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T20:53:24.641Z",
+        "reason": "Do sistema de referência da bio d'O Conselheiro (site.css), igual às outras bios"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "academy/bio/index.html"
+        ],
+        "createdAt": "2026-10-08T20:53:24.658Z",
+        "reason": "Do sistema de referência da bio d'O Conselheiro (site.css), igual às outras bios"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "incompany/index.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.788Z",
+        "reason": "Laranja no 'In' do logótipo (marca, isenta) e branco decorativo aria-hidden (palavra grande do rodapé, número do piso) sobre azul-claro; o texto real tem contraste"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "incompany/index.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.808Z",
+        "reason": "Falso positivo: o recuo está no .contentor (padding lateral) dentro de cada secção; confirmado em captura"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-editorial.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.828Z",
+        "reason": "Laranja no 'In' do logótipo (marca, isenta) e branco decorativo aria-hidden (palavra grande do rodapé, número do piso) sobre azul-claro; o texto real tem contraste"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-editorial.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.847Z",
+        "reason": "Falso positivo: o recuo está no .contentor (padding lateral) dentro de cada secção; confirmado em captura"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "incompany/servicos/consultoria-estrategica.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.866Z",
+        "reason": "Laranja no 'In' do logótipo (marca, isenta) e branco decorativo aria-hidden (palavra grande do rodapé, número do piso) sobre azul-claro; o texto real tem contraste"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "incompany/servicos/consultoria-estrategica.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.885Z",
+        "reason": "Falso positivo: o recuo está no .contentor (padding lateral) dentro de cada secção; confirmado em captura"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "incompany/servicos/marketing-e-vendas.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.904Z",
+        "reason": "Laranja no 'In' do logótipo (marca, isenta) e branco decorativo aria-hidden (palavra grande do rodapé, número do piso) sobre azul-claro; o texto real tem contraste"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "incompany/servicos/marketing-e-vendas.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.923Z",
+        "reason": "Falso positivo: o recuo está no .contentor (padding lateral) dentro de cada secção; confirmado em captura"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-tecnologico.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.946Z",
+        "reason": "Laranja no 'In' do logótipo (marca, isenta) e branco decorativo aria-hidden (palavra grande do rodapé, número do piso) sobre azul-claro; o texto real tem contraste"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-tecnologico.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.966Z",
+        "reason": "Falso positivo: o recuo está no .contentor (padding lateral) dentro de cada secção; confirmado em captura"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "incompany/index.html"
+        ],
+        "createdAt": "2026-10-09T08:27:51.989Z",
+        "reason": "Brilho dos botões de elevador acesos (efeito específico do mundo do edifício) e sombra com deslocamento do menu"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "incompany/index.html"
+        ],
+        "createdAt": "2026-10-09T08:27:52.009Z",
+        "reason": "Rótulo curto em maiúsculas no poço do elevador (SVG decorativo), uso sancionado"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "incompany/servicos/consultoria-estrategica.html"
+        ],
+        "createdAt": "2026-10-09T08:27:52.030Z",
+        "reason": "Faixa de tapume de obra na secção 'em acabamentos': material do mundo do edifício, não decoração genérica"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-editorial.html"
+        ],
+        "createdAt": "2026-10-09T08:27:52.051Z",
+        "reason": "Faixa de tapume de obra na secção 'em acabamentos': material do mundo do edifício, não decoração genérica"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-tecnologico.html"
+        ],
+        "createdAt": "2026-10-09T08:27:52.070Z",
+        "reason": "Faixa de tapume de obra na secção 'em acabamentos': material do mundo do edifício, não decoração genérica"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "incompany/servicos/marketing-e-vendas.html"
+        ],
+        "createdAt": "2026-10-09T08:27:52.089Z",
+        "reason": "Faixa de tapume de obra na secção 'em acabamentos': material do mundo do edifício, não decoração genérica"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-editorial.html"
+        ],
+        "createdAt": "2026-10-09T08:28:14.852Z",
+        "reason": "Só os títulos de exibição (h1/h2 a 40-76px) têm entrelinha apertada, como é próprio de display; o texto corrido está a 1.35-1.55"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/index.html"
+        ],
+        "createdAt": "2026-10-09T08:49:38.777Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/servicos/consultoria-estrategica.html"
+        ],
+        "createdAt": "2026-10-09T08:49:38.801Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-editorial.html"
+        ],
+        "createdAt": "2026-10-09T08:49:38.823Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/servicos/desenvolvimento-tecnologico.html"
+        ],
+        "createdAt": "2026-10-09T08:49:38.843Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/servicos/marketing-e-vendas.html"
+        ],
+        "createdAt": "2026-10-09T08:49:38.864Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/ic.css"
+        ],
+        "createdAt": "2026-10-09T08:49:38.882Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "incompany/casa.css"
+        ],
+        "createdAt": "2026-10-09T08:49:38.902Z",
+        "reason": "Grelha fina do cartão de abertura: elemento do sistema visual fixado pelo cliente (template Investflow em anexo)"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "incompany/index.html"
+        ],
+        "createdAt": "2026-10-09T08:51:48.880Z",
+        "reason": "Falso positivo da leitura estática (não carrega /ic.css, mede 'normal'); a leitura no browser (1280 e 390) dá 0 achados"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "tools/relatorio-advising/modelo.html"
+        ],
+        "createdAt": "2026-12-16T20:14:33.992Z",
+        "reason": "Claude: títulos de destaque (h1 1.0, h2 1.06) seguem docs/oconselheiro/DESIGN.md (H1 1.02, H2 1.05); corpo a 1.55"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tools/relatorio-advising/modelo.html"
+        ],
+        "createdAt": "2026-12-18T13:01:13.134Z"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tools/relatorio-advising/email/modelo.html"
+        ],
+        "createdAt": "2026-12-22T16:18:30.784Z",
+        "reason": "brand palette: #EDE6DC is the off-white of the O Conselheiro identity (site/cafe.css --offwhite)"
       }
     ]
   }
