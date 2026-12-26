@@ -384,3 +384,5 @@ body:not([data-passo="0"]) .pp-intro{ display:none; }
 .stack-nota.nota-botao{ margin-top:16px; }
 .fecho{ padding-bottom:200px; }
 .pp-lead + .pp-lead{ margin-top:14px; }
+/* cartão do Advising sem lista: espaço entre o título e o botão */
+.stack h3 + .botao{ margin-top:24px; }
