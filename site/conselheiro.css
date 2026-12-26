@@ -383,3 +383,4 @@ body:not([data-passo="0"]) .pp-intro{ display:none; }
 .recebes-cta.centro .nota-botao{ margin-top:0; }
 .stack-nota.nota-botao{ margin-top:16px; }
 .fecho{ padding-bottom:200px; }
+.pp-lead + .pp-lead{ margin-top:14px; }
