@@ -378,3 +378,8 @@ body:not([data-passo="0"]) .pp-intro{ display:none; }
   .pedido-pagina .pedido-barra i, .pp-sair svg, .pedido-pagina .pedido-pe .seguinte, .pedido-pagina .pedido-pe .seguinte svg{ transition:none; }
 }
 .teasers-cabeca p{ max-width:760px; }
+/* nota por baixo dos botões de agendar (todos menos o da abertura) */
+.nota-botao{ max-width:400px; margin:14px auto 0; text-align:center; font-size:14px; line-height:1.5; color:rgba(var(--t),.62); text-wrap:balance; }
+.recebes-cta.centro .nota-botao{ margin-top:0; }
+.stack-nota.nota-botao{ margin-top:16px; }
+.fecho{ padding-bottom:200px; }
