@@ -377,3 +377,4 @@ body:not([data-passo="0"]) .pp-intro{ display:none; }
   .pedido-pagina .passo.activo{ animation:none; }
   .pedido-pagina .pedido-barra i, .pp-sair svg, .pedido-pagina .pedido-pe .seguinte, .pedido-pagina .pedido-pe .seguinte svg{ transition:none; }
 }
+.teasers-cabeca p{ max-width:760px; }
