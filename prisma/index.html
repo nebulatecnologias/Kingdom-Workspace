@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- O Prisma da Influência: design system do O Conselheiro (site.css + site.js) com o azul da capa e o espectro do prisma (prisma.css).
+     Página curta, pensada primeiro para o telemóvel (gerada por tools/livros-v2/gera.py). -->
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Prisma da Influência | Livro + Masterclass</title>
+<meta name="description" content="Como te posicionares de maneira estratégica e tornares-te uma autoridade dentro do teu nicho. Um livro de Shelton Douglas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prismadainfluencia.kingdomcompny.com/">
+<meta property="og:title" content="O Prisma da Influência | Shelton Douglas">
+<meta property="og:description" content="Como te posicionares de maneira estratégica e tornares-te uma autoridade no teu nicho.">
+<meta property="og:image" content="https://prismadainfluencia.kingdomcompny.com/og-prisma-da-influencia.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="O Prisma da Influência, de Shelton Douglas">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O Prisma da Influência | Shelton Douglas">
+<meta name="twitter:description" content="Como te posicionares de maneira estratégica e tornares-te uma autoridade no teu nicho.">
+<meta name="twitter:image" content="https://prismadainfluencia.kingdomcompny.com/og-prisma-da-influencia.jpg">
+<meta name="theme-color" content="#070A24">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/prisma.css">
+<script>document.documentElement.classList.add('anima');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.2 2.7 2.7L16.2 9.4"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19.5 10 12 21.5 4.5 10Z"/><path d="M4.5 10h15M12 2.5 9 10l3 11.5L15 10Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></symbol>
+    <symbol id="d-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10v4a1.5 1.5 0 0 0 1.5 1.5h2L17 20V4L7 8.5H5A1.5 1.5 0 0 0 3.5 10Z"/><path d="m7.5 15.5 1.3 4.3a1.3 1.3 0 0 0 2.5-.7l-.6-2.4"/><path d="M20.5 9.5v5"/></symbol>
+    <symbol id="d-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 7.5V6a2 2 0 0 1 2-2h10v3.5"/><path d="M20.5 12h-4a2 2 0 0 0 0 4h4"/></symbol>
+    <symbol id="d-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.5a7 7 0 0 0-14 0c0 5.4 7 11.5 7 11.5Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="d-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></symbol>
+    <symbol id="d-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m12 5.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3Z" fill="currentColor"/><path d="m8.2 14.3-1.7 7.2L12 19l5.5 2.5-1.7-7.2"/></symbol>
+    <symbol id="d-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 3.6h-2A2.2 2.2 0 0 0 3 5.9C3 14.2 9.8 21 18.1 21a2.2 2.2 0 0 0 2.3-2.2v-2l-4.3-1.6-2 2.2a14.5 14.5 0 0 1-5.5-5.5l2.2-2Z"/></symbol>
+    <symbol id="d-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="d-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 16.4c.9.6 2.6 1.1 4.5 1.1 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.6-2.1-4-2.4"/><path d="M19.5 15v4c0 1.4-2.5 2.5-5.5 2.5s-5.5-1.1-5.5-2.5v-1.5"/></symbol>
+    <symbol id="d-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11l4 5.5L12 21 2.5 9Z"/><path d="M2.5 9h19M9 3.5 7.5 9 12 21l4.5-12L15 3.5"/></symbol>
+    <symbol id="d-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/></symbol>
+    <symbol id="d-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></symbol>
+    <symbol id="d-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21.5V3.5"/><path d="M5 4h12.5l-2.5 4 2.5 4H5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.2 7.5-9.5V5.6L12 2.5 4.5 5.6V12c0 6.3 7.5 9.5 7.5 9.5Z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
+    <symbol id="l-google" viewBox="0 0 24 24"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+    <symbol id="l-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
+    <symbol id="l-semrush" viewBox="0 0 24 24"><path fill="currentColor" d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></symbol>
+    <symbol id="l-wix" viewBox="0 0 24 24"><path fill="currentColor" d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. BARRA DE CIMA ============ -->
+<header class="barra" id="barra">
+  <div class="barra-dentro">
+    <a href="#topo" class="marca" aria-label="O Prisma da Influência, início">
+      <span class="selo-escala"><svg><use href="#i-logo"/></svg></span>
+      <span><b><span class="nome-longo">O Prisma da Influência</span><span class="nome-curto">O Prisma</span></b><small>Shelton Douglas</small></span>
+    </a>
+    <nav aria-label="Secções">
+      <a href="#recebes">O que recebes</a>
+      <a href="#autor">O autor</a>
+      <a href="#preco">Preço</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ============ 2. ABERTURA: promessa, preço e botão no primeiro ecrã ============ -->
+<section class="abertura claro">
+  <div class="abertura-fundo" aria-hidden="true"><div class="grelha"></div><div class="luz"></div></div>
+  <div class="contentor">
+    <div class="abertura-grelha">
+      <div class="abertura-texto">
+        <h1>Não precisas de gritar mais alto. <em>Precisas de ser a referência.</em></h1>
+        <p class="entrada">Livro e masterclass para te posicionares de forma estratégica e te tornares a autoridade do teu nicho, sem depender de sorte nem de milhares de seguidores.</p>
+        <div class="oferta-curta">
+          <div class="preco-linha">
+            <s>947 MT</s>
+            <b>399<small>MT</small></b>
+            <span>livro + masterclass</span>
+          </div>
+          <a href="https://payflow.kingdomcompny.com/o-prisma-da-influencia-manual-masterclass" class="botao botao-principal botao-grande">Quero o pacote por 399 MT <svg><use href="#i-arrow"/></svg></a>
+          <a href="#preco" class="so-playbook">ou só o livro por 199 MT</a>
+        </div>
+        <ul class="garantias">
+          <li><svg><use href="#d-wallet"/></svg>Pagas por M-Pesa</li>
+          <li><svg><use href="#d-mail"/></svg>Acesso imediato no email</li>
+          <li><svg><use href="#i-escudo"/></svg>Garantia de 7 dias</li>
+        </ul>
+      </div>
+      <div class="pacote" aria-hidden="true">
+        <img class="pacote-capa" src="/img/capa.webp" alt="" width="300" height="600" fetchpriority="high">
+        <div class="pacote-aula">
+          <img src="/img/masterclass.jpg" alt="" width="900" height="624">
+          <span class="tocar"><svg><use href="#i-play"/></svg></span>
+          <span class="rotulo-aula">Masterclass gravada</span>
+        </div>
+        <div class="pacote-funis"><svg><use href="#d-gem"/></svg><span class="so-largo">Método das </span>5 faces</div>
+      </div>
+    </div>
+
+    <dl class="provas">
+      <div><dt>+13.000 alunos</dt><dd>no O Segredo, o curso mais vendido de 2022 e 2023</dd></div>
+      <div><dt>+100 empresários</dt><dd>mentorados no Kingdom Founders</dd></div>
+      <div><dt>4 livros</dt><dd>sobre vendas, marketing e mentalidade</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 3. A DOR ============ -->
+<section class="seccao dor">
+  <div class="contentor">
+    <div class="cabeca">
+      <h2>Porque é que quem sabe menos, às vezes, ganha mais?</h2>
+      <p class="entrada">Se és bom no que fazes, provavelmente já sentiste isto:</p>
+    </div>
+    <ul class="dores">
+      <li class="revela"><svg><use href="#d-eye"/></svg><span>Sabes mais do que muita gente que é mais conhecida do que tu.</span></li>
+      <li class="revela"><svg><use href="#d-megaphone"/></svg><span>Publicas, mas ninguém se lembra do que disseste.</span></li>
+      <li class="revela"><svg><use href="#d-coins"/></svg><span>Competes pelo preço porque ninguém te vê como especialista.</span></li>
+      <li class="revela"><svg><use href="#d-users"/></svg><span>Dependes de indicações que não controlas.</span></li>
+    </ul>
+    <p class="viragem revela">Influência não é sorte nem número de seguidores. É posicionamento. <strong>É isso que este livro te ensina.</strong></p>
+  </div>
+</section>
+
+<!-- ============ 4. O QUE RECEBES ============ -->
+<section class="seccao recebes-seccao" id="recebes">
+  <div class="contentor">
+    <div class="cabeca">
+      <h2>O que recebes</h2>
+      <p class="entrada">Simples de ler, simples de aplicar. Com exemplos reais do mercado moçambicano.</p>
+    </div>
+
+    <article class="cartao playbook revela">
+      <div class="playbook-lado">
+        <img src="/img/capa.webp" alt="Capa do livro O Prisma da Influência" width="300" height="600" loading="lazy">
+        <div>
+          <h3>O Prisma da Influência</h3>
+          <p>Um guia directo para saíres do barulho e passares a ser lembrado pelo que sabes.</p>
+        </div>
+      </div>
+      <ol class="ganhos">
+        <li><svg><use href="#i-check-circle"/></svg><span>Percebe porque é que ser bom não chega para seres escolhido.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Escolhe e domina um nicho.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Resume o teu posicionamento numa frase.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Cria uma mensagem que as pessoas repetem.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Aparece nos sítios certos, sem te espalhares por todo o lado.</span></li>
+        <li class="chave"><svg><use href="#i-check-circle"/></svg><span>Faz com que te procurem pelo nome. <small>O ponto em que deixas de correr atrás de clientes.</small></span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Transforma autoridade em oportunidades.</span></li>
+      </ol>
+    </article>
+
+    <div class="extras">
+      <article class="cartao extra revela">
+        <div class="aula">
+          <img src="/img/masterclass.jpg" alt="Shelton Douglas na masterclass O Prisma da Influência" width="900" height="624" loading="lazy">
+          <span class="tocar" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="rotulo-aula">Gravada</span>
+        </div>
+        <h3>Masterclass gravada</h3>
+        <p>O Shelton mostra, na prática, como construir autoridade num nicho, com exemplos do mercado moçambicano.</p>
+      </article>
+      <article class="cartao extra revela">
+        <h3>Para quem quer ser referência</h3>
+        <p>No negócio, na profissão ou dentro da empresa.</p>
+        <ul class="tipos">
+          <li><svg><use href="#d-briefcase"/></svg>Empreendedores</li>
+          <li><svg><use href="#d-gem"/></svg>Profissionais liberais</li>
+          <li><svg><use href="#d-users"/></svg>Consultores e mentores</li>
+          <li><svg><use href="#d-mic"/></svg>Criadores de conteúdo</li>
+          <li><svg><use href="#d-flag"/></svg>Gestores e líderes</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. O AUTOR ============ -->
+<section class="seccao claro mentor-seccao" id="autor">
+  <div class="contentor">
+    <div class="mentor">
+      <div class="retrato revela">
+        <img src="/img/shelton.jpg" alt="Shelton Douglas" width="800" height="698" loading="lazy">
+        <span class="pilula"><svg><use href="#d-award"/></svg>Best Seller · O Segredo</span>
+      </div>
+      <div class="revela">
+        <h2>Shelton Douglas</h2>
+        <p class="papel">Empreendedor moçambicano, mentor e autor</p>
+        <p class="entrada">Há 5 anos que constrói autoridade e vende online em Moçambique. Criou O Segredo, o curso mais vendido do mercado em 2022 e 2023, com mais de 13.000 alunos, e já mentorou mais de 100 empresários no Kingdom Founders.</p>
+        <p class="entrada">É fundador da Kingdom Company, que já acompanhou mais de 50 empresas em marketing e vendas, e autor de 4 livros.</p>
+        <div class="certificacoes">
+          <p>Certificações internacionais</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-google"/></svg>Google</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-anthropic"/></svg>Anthropic</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-semrush"/></svg>Semrush</li>
+            <li class="so-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-wix"/></svg><span class="visual-oculto">Wix</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PREÇO ============ -->
+<section class="seccao seccao-escura-pos-clara preco-seccao" id="preco">
+  <div class="precos-fundo" aria-hidden="true"></div>
+  <div class="contentor">
+    <div class="cabeca centro">
+      <h2>Escolhe como queres começar.</h2>
+    </div>
+    <div class="planos">
+      <div class="cartao plano destaque revela" id="checkout">
+        <div class="plano-tipo">Livro + Masterclass<span class="promo">Recomendado</span></div>
+        <h3>O pacote completo</h3>
+        <div class="plano-preco"><span class="antes">Antes 947 MT</span><span class="valor" data-valor="399">399</span><span class="unidade">MT</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Livro O Prisma da Influência</li>
+          <li><svg><use href="#i-check"/></svg>Masterclass gravada com exemplos reais</li>
+          <li><svg><use href="#i-check"/></svg>Acesso imediato na área de membros</li>
+        </ul>
+        <a href="https://payflow.kingdomcompny.com/o-prisma-da-influencia-manual-masterclass" class="botao botao-principal botao-largo">Quero o pacote completo <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="cartao plano revela">
+        <div class="plano-tipo">Apenas o livro</div>
+        <h3>Só o livro</h3>
+        <div class="plano-preco"><span class="antes">Antes 325 MT</span><span class="valor" data-valor="199">199</span><span class="unidade">MT</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Livro O Prisma da Influência</li>
+          <li><svg><use href="#i-check"/></svg>Acesso imediato na área de membros</li>
+        </ul>
+        <a href="https://payflow.kingdomcompny.com/o-prisma-da-influencia-manual" class="botao botao-linha botao-largo">Quero só o livro <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="garantia revela">
+      <span class="selo-garantia"><svg><use href="#i-escudo"/></svg></span>
+      <div>
+        <h3>Garantia de 7 dias</h3>
+        <p>Se nos primeiros 7 dias achares que não é para ti, pede o reembolso por email ou WhatsApp e devolvemos 100% do valor.</p>
+      </div>
+    </div>
+    <p class="pagamento"><svg><use href="#d-wallet"/></svg>Pagas por M-Pesa e recebes o acesso imediato no teu email.</p>
+  </div>
+</section>
+
+<!-- ============ 7. PERGUNTAS ============ -->
+<section class="seccao claro" id="perguntas">
+  <div class="contentor">
+    <div class="cabeca centro">
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="perguntas">
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">O que recebo exactamente?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>No pacote completo recebes o livro e a masterclass gravada. Na opção mais simples recebes só o livro. É um livro digital: lês no telemóvel, no tablet ou no computador.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Como pago e quando recebo o acesso?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Pagas por M-Pesa numa página de pagamento segura. Assim que o pagamento é confirmado, recebes no teu email o acesso à nossa área de membros.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">E se eu achar que não é para mim?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Tens 7 dias de garantia. Pede o reembolso por email para <a href="mailto:comercial@kingdomcompny.com">comercial@kingdomcompny.com</a> ou por <a href="https://wa.me/258851800920" target="_blank" rel="noopener">WhatsApp</a> e devolvemos 100% do valor.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Preciso de muitos seguidores?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Não. Autoridade começa pela clareza e pelo posicionamento, não pelo número de seguidores. Muitas referências têm audiências pequenas, mas certas.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Tenho de aparecer em vídeo?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Não necessariamente. Escolhes os canais onde fazes sentido: vídeo, escrita, palestras ou relações directas.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Funciona para nichos pequenos?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Sim. Num nicho pequeno é mais fácil tornares-te a referência, e é aí que o posicionamento faz mais diferença.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">A masterclass é ao vivo?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Não. É gravada, por isso vês à hora que quiseres e revês as vezes que precisares.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FECHO ============ -->
+<section class="fecho">
+  <div class="nascer" aria-hidden="true"></div>
+  <div class="horizonte" aria-hidden="true"></div>
+  <div class="contentor">
+    <h2>A tua luz já existe. Falta dar-lhe direcção.</h2>
+    <p class="entrada">Posiciona-te, cria a tua mensagem e torna-te a referência do teu nicho.</p>
+    <a href="https://payflow.kingdomcompny.com/o-prisma-da-influencia-manual-masterclass" class="botao botao-principal botao-grande">Quero o pacote por 399 MT <svg><use href="#i-arrow"/></svg></a>
+    <ul class="garantias centro">
+      <li><svg><use href="#d-wallet"/></svg>Pagas por M-Pesa</li>
+      <li><svg><use href="#d-mail"/></svg>Acesso imediato no email</li>
+      <li><svg><use href="#i-escudo"/></svg>Garantia de 7 dias</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 9. RODAPÉ ============ -->
+<footer>
+  <div class="contentor">
+    <div class="rodape">
+      <div>
+        <a href="#topo" class="marca"><span class="selo-escala"><svg><use href="#i-logo"/></svg></span><span><b>O Prisma da Influência</b><small>Kingdom Company</small></span></a>
+        <p>Como te posicionares de maneira estratégica e tornares-te uma autoridade dentro do teu nicho.</p>
+      </div>
+      <div>
+        <h4 class="t4">Página</h4>
+        <div class="rodape-links"><a href="#recebes">O que recebes</a><a href="#autor">O autor</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas frequentes</a></div>
+      </div>
+      <div>
+        <h4 class="t4">Kingdom Company</h4>
+        <div class="rodape-links">
+          <a href="mailto:comercial@kingdomcompny.com"><svg><use href="#d-mail"/></svg>comercial@kingdomcompny.com</a>
+          <a href="tel:+258851800920"><svg><use href="#i-telefone"/></svg>+258 85 1800 920</a>
+          <a href="#topo"><svg><use href="#d-pin"/></svg>Av. Marginal, Glória Mall, Maputo</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">© 2026 Kingdom Company. Todos os direitos reservados.<br><span class="aviso-resultados">Os resultados dependem da aplicação de cada pessoa e não são garantidos.</span></div>
+  </div>
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# Kingdom Company
+
+> Empresa moçambicana de desenvolvimento empresarial, com sede em Maputo, membro da SDG (Pty) Ltd. Reúne numa só equipa desenvolvimento editorial, consultoria estratégica, assessoria estratégica e desenvolvimento tecnológico, para ajudar empresas a crescer, organizar-se, posicionar-se e competir.
+
+Factos principais:
+- Serve empresas em Moçambique: PME, grandes empresas, startups, instituições, associações e empreendedores.
+- 12 serviços em 4 áreas, com o mesmo método em seis fases: diagnóstico, proposição de soluções, implementação, avaliação de resultados, treinamento e acompanhamento.
+- Mais de 50 negócios atendidos, 6 anos de mercado e 5 certificações internacionais em marketing, inteligência artificial e vendas.
+- Cada proposta é feita à medida: o site não publica preços. Os projetos pagam-se por marcos.
+- Pedido de cotação ou avaliação inicial: https://www.kingdomcompany.co.za/pedido-de-cotacao
+- Contactos: contact@kingdomcompany.co.za · +258 87 880 3178 · +258 85 1800 920
+- Morada: Edifício Millennium Park, Av. Vladimir Lenine, n.º 174, Maputo 1106, Moçambique
+- Língua do site: português europeu.
+
+## Desenvolvimento Editorial
+
+[Desenvolvimento Editorial](https://www.kingdomcompany.co.za/desenvolvimento-editorial): Ajudamos empresas a apresentar-se ao nível do que já entregam. Construímos a identidade visual, as propostas técnicas e o perfil corporativo que clientes, júris e financiadores lêem antes de decidir, e deixamos modelos que a sua equipa continua a usar.
+
+- [Criação de Logótipo e Identidade Visual](https://www.kingdomcompany.co.za/desenvolvimento-editorial/identidade-visual): É um serviço de desenvolvimento estratégico e criativo da identidade visual de uma marca, que transforma o seu posicionamento, personalidade e valores em elementos visuais que orientam a forma como a empresa se apresenta e é reconhecida no mercado.
+- [Propostas Técnicas e Financeiras para Concursos Públicos](https://www.kingdomcompany.co.za/desenvolvimento-editorial/modelos-de-propostas-tecnicas): É um serviço de construção de propostas técnicas e financeiras para concursos públicos e privados, feitas a partir do caderno de encargos e dos critérios de avaliação, que deixa à empresa modelos editáveis para os concursos seguintes.
+- [Perfil Corporativo (Company Profile)](https://www.kingdomcompany.co.za/desenvolvimento-editorial/perfis-corporativos): É um serviço de redacção e paginação do perfil corporativo, o documento que apresenta a empresa (história, serviços, equipa, clientes e projectos) em reuniões, propostas, parcerias e candidaturas.
+
+## Consultoria Estratégica
+
+[Consultoria Estratégica](https://www.kingdomcompany.co.za/consultoria-estrategica): Ajudamos donos e directores a decidir com clareza e a pôr a empresa a trabalhar na mesma direcção. Estruturamos o plano de negócios, as prioridades e as decisões importantes com números e cenários, para que avance com segurança.
+
+- [Elaboração de Plano de Negócio](https://www.kingdomcompany.co.za/consultoria-estrategica/plano-de-negocios): É um serviço de elaboração do plano de negócios, que estrutura o modelo de negócio, o mercado, a concorrência e as projecções financeiras num documento que bancos, investidores e parceiros conseguem avaliar.
+- [Planeamento Estratégico](https://www.kingdomcompany.co.za/consultoria-estrategica/planeamento-estrategico): É um serviço de consultoria que conduz a direcção na definição das prioridades, metas e responsáveis para o ano, e transforma essas decisões num plano de acção que se consegue acompanhar.
+- [Consultoria Empresarial](https://www.kingdomcompany.co.za/consultoria-estrategica/advisory): É um serviço de consultoria empresarial que apoia donos e directores na análise de uma decisão importante, dos seus cenários e riscos, antes de avançar.
+
+## Assessoria Estratégica
+
+[Assessoria Estratégica](https://www.kingdomcompany.co.za/assessoria): Ajudamos empresas a ser vistas por quem decide e a vender. Produzimos os vídeos e as fotografias, mantemos as redes activas, gerimos as campanhas e colocamos uma equipa a vender os seus produtos e serviços, para que o mercado conheça o seu trabalho e saiba o que cada investimento trouxe.
+
+- [Vídeo Institucional e Filmagem de Eventos](https://www.kingdomcompany.co.za/assessoria/producao-audiovisual): É um serviço de produção de vídeo e fotografia, do guião à edição, para vídeos institucionais e para a cobertura de eventos, que mostra a empresa, a equipa, os produtos e os projectos com qualidade profissional.
+- [Gestão de Redes Sociais](https://www.kingdomcompany.co.za/assessoria/gestao-de-redes-sociais): É um serviço mensal de gestão das redes sociais da empresa, que planeia, cria e publica os conteúdos e mede o que resultou.
+- [Publicidade e Anúncios no Facebook e Instagram](https://www.kingdomcompany.co.za/assessoria/campanhas-publicitarias): É um serviço de planeamento e produção de campanhas publicitárias, do objectivo e da mensagem aos criativos e aos anúncios, com o resultado medido no fim.
+- [Kingdom Sales Performance](https://www.kingdomcompany.co.za/assessoria/sales-performance): Desenvolvemos um processo comercial estruturado, com um sistema de acompanhamento de resultados em tempo real e a nossa equipa comercial de profissionais treinados para vender nas suas campanhas, eventos e lançamentos.
+
+## Desenvolvimento Tecnológico
+
+[Desenvolvimento Tecnológico](https://www.kingdomcompany.co.za/desenvolvimento-tecnologico): Ajudamos empresas a vender e a gerir com sistemas, não com memória e folhas de Excel. Desenvolvemos o site, o CRM e os painéis de gestão, para que os clientes encontrem a sua empresa, nenhuma venda se perca e a direcção decida com números em que confia.
+
+- [Dashboards de Gestão em Power BI](https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/dashboards-de-gestao): É um serviço de desenvolvimento de painéis de gestão, em Power BI ou noutra ferramenta adequada, que reúnem os dados da empresa (vendas, finanças e operações) num só lugar, com os indicadores que a direcção precisa de acompanhar.
+- [Criação de Sites e Aplicativos Móveis](https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/websites-e-aplicativos): É um serviço de desenho e desenvolvimento de sites e aplicações pensados para apresentar a empresa com credibilidade e gerar contactos e vendas, com alojamento e manutenção.
+- [Sistema CRM para Gestão de Clientes](https://www.kingdomcompany.co.za/desenvolvimento-tecnologico/crm-e-sistemas-de-vendas): É um serviço de implementação de um CRM e de um processo de vendas, que regista cada cliente, oportunidade e conversa, e organiza o acompanhamento comercial da equipa.
+
+## Empresa
+
+- [Página inicial](https://www.kingdomcompany.co.za/): quem somos, áreas, método, perguntas frequentes
+- [Contactos](https://www.kingdomcompany.co.za/contactos): moradas, telefones, email e mapa
+- [Pedido de cotação](https://www.kingdomcompany.co.za/pedido-de-cotacao): formulário para pedir cotação ou avaliação inicial
+
+## Recursos gratuitos
+
+- [Ferramentas gratuitas](https://www.kingdomcompany.co.za/ferramentas-gratuitas): diagnóstico do negócio, calculadora do ponto de equilíbrio e calculadora do retorno de campanhas, em meticais
+- [Checklist da proposta técnica para concursos](https://www.kingdomcompany.co.za/materiais-gratuitos/checklist-proposta-tecnica): Os pontos a confirmar antes de entregar uma proposta técnica, do caderno de encargos à entrega.
+- [O que deve ter um perfil corporativo](https://www.kingdomcompany.co.za/materiais-gratuitos/guia-perfil-corporativo): A estrutura de um perfil corporativo que convence clientes, parceiros e financiadores.
+- [Estrutura de um plano de negócios para o banco](https://www.kingdomcompany.co.za/materiais-gratuitos/estrutura-plano-de-negocios): As secções que um banco ou um investidor espera encontrar num plano de negócios.
+- [Modelo de plano de negócio para Moçambique](https://www.kingdomcompany.co.za/materiais-gratuitos/modelo-plano-de-negocio): Um plano de negócio pronto a preencher, secção a secção, com exemplos e os documentos pedidos em Moçambique.
+- [Marketing digital em Moçambique: guia para empresas](https://www.kingdomcompany.co.za/materiais-gratuitos/marketing-digital-mocambique): Os passos para transformar as redes sociais, o WhatsApp e o Google em contactos e vendas.
+- [Como criar o perfil da empresa no Google](https://www.kingdomcompany.co.za/materiais-gratuitos/perfil-da-empresa-no-google): O passo a passo para aparecer no Google e no Google Maps quando procuram o que vende.
+
+## Blog
+
+- [Como fazer um plano de negócios que o banco aprova em Moçambique](https://www.kingdomcompany.co.za/blog/plano-de-negocios-que-o-banco-aprova): O banco não financia ideias, financia a capacidade de pagar. Veja o que o analista procura no seu plano de negócios, os documentos que costuma pedir e os erros que levam a um não.
+- [Quanto custa criar um site em Moçambique e de que depende](https://www.kingdomcompany.co.za/blog/quanto-custa-criar-um-site-em-mocambique): Dois sites podem custar valores muito diferentes e ambos estarem bem orçamentados. Veja o que faz variar o preço, os custos que se repetem todos os anos e as perguntas a fazer antes de contratar.
+- [Onde estão as oportunidades de negócio em Moçambique em 2027](https://www.kingdomcompany.co.za/blog/oportunidades-de-negocio-mocambique-2027): 2027 será um ano de crescimento lento e dinheiro caro, mas não de oportunidades paradas. Os números do Plano e Orçamento do Estado mostram onde vale a pena apostar e o que exige cautela.
+- [Os agentes de IA chegaram ao trabalho. O que isso muda para as PME moçambicanas](https://www.kingdomcompany.co.za/blog/agentes-de-ia-chegam-aos-negocios): Nas últimas semanas, a Google, a Adobe e outras gigantes deixaram de vender "chatbots" e passaram a vender agentes que executam tarefas. A tecnologia já está ao alcance de pequenas empresas, sobretudo através do WhatsApp.
+- [6 tendências de marketing para 2027, com dados](https://www.kingdomcompany.co.za/blog/tendencias-de-marketing-2027): A inteligência artificial acelerou a produção de conteúdo, mas também aumentou a desconfiança do público. Os estudos mais recentes mostram o que vai pesar no marketing em 2027.
+
+## Casos de clientes
+
+- [Uma estrutura comercial montada em menos de 24 horas para converter os leads de O Despertar.](https://www.kingdomcompany.co.za/cases/o-despertar): Em seis dias, a equipa abordou 1.294 leads por chamada e WhatsApp, e as vendas da última semana ficaram 35 % acima da média diária anterior.
+
+## Opcional
+
+- [Política de privacidade](https://www.kingdomcompany.co.za/privacidade)
+- [Termos de utilização](https://www.kingdomcompany.co.za/termos)

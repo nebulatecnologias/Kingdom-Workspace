@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<title>Relatório de Advising · {{ cliente.nome }}</title>
+<style>
+@font-face { font-family: 'Google Sans'; src: url('letra/google-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: 'Caveat'; src: url('letra/caveat-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
+@page { size: {{ '420mm 297mm' if paisagem else 'A4' }}; margin: 0; }
+:root {
+  --off: #EDE6DC; --off-texto: #F3EEE6; --laranja: #FF5E1E; --coffee: #49372D; --escuro: #2D1E17;
+  --cafe-claro: #5b463a; --cafe-escuro: #3a2b23; --doc: #F4EFE8;
+  --texto: #2D1E17; --texto-2: #56463c; --texto-3: #6e5d52;
+  --linha: rgba(45, 30, 23, .12); --linha-forte: rgba(45, 30, 23, .22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Google Sans', 'Product Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--texto); background: #8a7f76; font-size: 10.5pt; line-height: 1.55; }
+.pagina { position: relative; width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto 12mm; padding: 15mm 17mm 20mm; background: var(--off); page-break-after: always; break-after: page; }
+@media print { body { background: none; } .pagina { margin: 0; } }
+h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.escuro { background: var(--escuro); color: var(--off-texto); }
+
+/* Cabeça e rodapé das páginas interiores */
+.cabeca { display: flex; align-items: center; justify-content: space-between; padding-bottom: 5mm; margin-bottom: 7mm; border-bottom: 1px solid var(--linha); font-size: 8.5pt; color: var(--texto-3); }
+.cabeca-marca { display: flex; align-items: center; gap: 3mm; color: var(--texto); font-weight: 500; }
+.cabeca-marca img { width: 9mm; height: 9mm; }
+.rodape { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--texto-3); }
+.rodape b { font-weight: 500; color: var(--texto-2); }
+.rodape .pag { color: var(--texto); }
+
+/* Títulos de fase */
+.fase { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 2mm; }
+.fase-n { font-size: 9pt; font-weight: 500; color: var(--laranja); letter-spacing: .02em; }
+.fase-nome { font-size: 9pt; font-weight: 500; color: var(--texto-3); }
+h2 { font-size: 23pt; line-height: 1.06; letter-spacing: -.035em; }
+h2 em { font-style: normal; color: var(--texto-3); }
+.entrada { margin-top: 3mm; max-width: none; font-size: 10.5pt; line-height: 1.6; color: var(--texto-2); }
+h3 { font-size: 13pt; line-height: 1.25; letter-spacing: -.02em; }
+h4, h3.t4 { font-size: 10.5pt; line-height: 1.3; letter-spacing: -.01em; }
+.bloco { margin-top: 7mm; }
+.bloco > h3:not(.t4) { margin-bottom: 4mm; }
+.nota-ilustr { display: inline-block; margin-left: 2mm; padding: .4mm 2.4mm; border: 1px solid var(--linha-forte); border-radius: 99px; font-size: 7pt; font-weight: 400; color: var(--texto-3); letter-spacing: 0; vertical-align: middle; }
+.escuro .nota-ilustr { border-color: rgba(237, 230, 220, .25); color: #b5a291; }
+
+/* Cartões */
+.cartao { border-radius: 5mm; padding: 5mm 6mm; background: linear-gradient(135deg, #f4efe8, #e3dacd); box-shadow: inset 0 0 0 1px var(--linha); }
+.cartao-cafe { border-radius: 5mm; padding: 5mm 6mm; background: linear-gradient(135deg, var(--cafe-claro), var(--cafe-escuro)); color: var(--off-texto); }
+.cartao-cafe .rotulo { color: #d8ccbf; }
+.rotulo { font-size: 8pt; font-weight: 500; color: var(--texto-3); letter-spacing: .01em; }
+
+/* Cartões em esboço: o fundo e o contorno a lápis são desenhados por esbocar() */
+.esbocado { position: relative; isolation: isolate; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+.esbocado > .e-fundo, .esbocado > .e-contorno { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.esbocado > .e-contorno { overflow: visible; }
+
+/* Capa */
+.capa { padding: 20mm 18mm; display: flex; flex-direction: column; }
+.capa::before { content: ''; position: absolute; width: 180mm; height: 180mm; right: -70mm; bottom: -80mm; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 94, 30, .85), rgba(255, 94, 30, .38) 40%, rgba(255, 94, 30, .1) 72%, rgba(255, 94, 30, 0)); }
+.capa::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(237, 230, 220, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(237, 230, 220, .045) 1px, transparent 1px); background-size: 12mm 12mm; -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+.capa > * { position: relative; z-index: 1; }
+.capa-topo { display: flex; align-items: center; justify-content: space-between; }
+.capa-topo img { width: 26mm; height: 26mm; }
+.capa-conf { padding: 1.6mm 4mm; border: 1px solid rgba(237, 230, 220, .22); border-radius: 99px; font-size: 8pt; color: #d8ccbf; }
+.capa-titulo { margin-top: 48mm; }
+.capa-titulo .rotulo { color: #b5a291; font-size: 10pt; }
+.capa h1 { margin-top: 4mm; font-size: 46pt; line-height: 1; letter-spacing: -.045em; }
+.capa h1 em { font-style: normal; color: #b5a291; }
+.capa-cliente { margin-top: 12mm; font-size: 17pt; line-height: 1.25; letter-spacing: -.02em; }
+.capa-cliente span { display: block; margin-top: 1.5mm; font-size: 11.5pt; letter-spacing: 0; color: #d8ccbf; }
+.capa-meta { margin-top: auto; display: grid; grid-template-columns: 38mm 1fr; max-width: 150mm; border-bottom: 1px solid rgba(237, 230, 220, .16); }
+.capa-meta dt, .capa-meta dd { padding: 3.2mm 0; border-top: 1px solid rgba(237, 230, 220, .16); }
+.capa-meta dt { font-size: 8.5pt; color: #b5a291; padding-top: 3.6mm; }
+.capa-meta dd { font-size: 10.5pt; font-weight: 500; line-height: 1.4; }
+.capa-autor { margin-top: 11mm; display: flex; align-items: center; gap: 4mm; }
+.capa-autor img { width: 13mm; height: 13mm; border-radius: 50%; object-fit: cover; }
+.capa-autor b { display: block; font-weight: 500; font-size: 10.5pt; }
+.capa-autor span { font-size: 8.5pt; color: #b5a291; }
+
+/* Paisagem A3 (420 × 297 mm): a página é desenhada a 1/1,25 e impressa com escala 1,25,
+   para a letra crescer na mesma proporção que o papel.
+   Cada página interior: faixa de cabeçalho (título à esquerda, introdução à direita) e um corpo
+   em largura total que ocupa a altura toda até ao rodapé. */
+.paisagem .pagina { width: 336mm; height: 237.4mm; padding: 14mm 20mm 18mm; }
+.paisagem .pagina:not(.capa) { display: flex; flex-direction: column; }
+.paisagem .rodape { left: 20mm; right: 20mm; bottom: 7mm; font-size: 9pt; }
+.paisagem .cabeca { font-size: 9.6pt; }
+.paisagem .fase-n, .paisagem .fase-nome { font-size: 10pt; }
+.paisagem .colunas { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; row-gap: 10mm; }
+.paisagem .col-a { display: grid; grid-template-columns: 100mm 1fr; column-gap: 14mm; align-items: end; }
+.paisagem .col-a > .fase { grid-column: 1; grid-row: 1; }
+.paisagem .col-a > h2 { grid-column: 1; grid-row: 2; font-size: 28pt; }
+.paisagem .col-a > .entrada { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; font-size: 11.6pt; line-height: 1.55; }
+.paisagem .col-b { min-height: 0; }
+.paisagem .col-b > .bloco:first-child, .paisagem .col-b > .prioridades:first-child, .paisagem .col-b > .fluxo:first-child { margin-top: 0; }
+.paisagem .bloco > h3:not(.t4) { font-size: 15pt; margin-bottom: 5mm; }
+
+/* Resumo: três pontos-chave lado a lado, os pontos abordados em duas colunas até ao fundo */
+.paisagem .c-resumo { display: flex; flex-direction: column; gap: 10mm; }
+.paisagem .c-resumo .pontos-chave { margin-top: 0; grid-template-columns: repeat(3, 1fr); gap: 7mm; }
+.paisagem .c-resumo .pontos-chave li { grid-template-columns: 10mm 1fr; gap: 5mm; padding: 7mm 7mm; font-size: 13pt; line-height: 1.35; }
+.paisagem .c-resumo .pontos-chave .n { width: 10mm; height: 10mm; font-size: 10.5pt; }
+.paisagem .c-resumo > .bloco { flex: 1; min-height: 0; margin-top: 0; display: flex; flex-direction: column; }
+.paisagem .c-resumo .pontos { flex: 1; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--filas, 3), 1fr); grid-auto-flow: column; column-gap: 14mm; border-top: 0; }
+.paisagem .c-resumo .pontos li { grid-template-columns: 10mm 1fr; align-content: center; padding: 4mm 0; border-bottom: 0; border-top: 1px solid var(--linha); }
+.paisagem .c-resumo .pontos li:nth-child(3n) { border-bottom: 1px solid var(--linha); }
+.paisagem .c-resumo .pontos .n { font-size: 11pt; }
+.paisagem .c-resumo .pontos h4 { font-size: 13.5pt; }
+.paisagem .c-resumo .pontos h4 + p { margin-top: 1.5mm; font-size: 11.6pt; line-height: 1.45; }
+
+.paisagem .c-resumo > .objectivo { margin-top: 0; flex: 1; gap: 7mm; }
+.paisagem .c-resumo > .objectivo > div { padding: 8mm 8mm; }
+.paisagem .c-resumo > .objectivo p:not(.rotulo) { margin-top: 3mm; font-size: 14pt; line-height: 1.4; color: var(--texto); }
+.paisagem .c-resumo > .conclusao { margin-top: 0; padding: 8mm 8mm; }
+.paisagem .c-resumo > .conclusao p:not(.rotulo) { margin-top: 3mm; font-size: 18pt; line-height: 1.3; }
+
+/* Raio-X: frentes e leitura à esquerda, gargalos à direita, ambos até ao fundo */
+.paisagem .c-raio { display: grid; grid-template-columns: 100mm 1fr; grid-template-rows: auto 1fr; column-gap: 14mm; row-gap: 6mm; }
+.paisagem .c-raio > .b-raio { grid-column: 1; grid-row: 1; }
+.paisagem .b-raio > h3 { font-size: 15pt; margin-bottom: 5mm; }
+.paisagem .c-raio .raio { margin-top: 0; gap: 3.2mm; }
+.paisagem .c-raio .dim { grid-template-columns: 28mm 1fr 32mm; }
+.paisagem .c-raio .dim-nome { font-size: 11.6pt; }
+.paisagem .c-raio .dim-nivel { font-size: 10pt; }
+.paisagem .c-raio > .b-gargalos { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; display: flex; flex-direction: column; }
+.paisagem .c-raio .gargalos { flex: 1; grid-auto-rows: 1fr; gap: 5mm; }
+.paisagem .c-raio .gargalo { align-content: center; gap: 3mm 5mm; padding: 5mm 7mm; grid-template-columns: 10mm 1fr auto; }
+.paisagem .c-raio .gargalo .n { width: 10mm; height: 10mm; font-size: 10pt; }
+.paisagem .c-raio .gargalo h4 { font-size: 13.5pt; }
+.paisagem .c-raio .gargalo p { margin-top: 1.5mm; font-size: 11.4pt; line-height: 1.45; }
+.paisagem .c-raio .grav { font-size: 9.6pt; padding: 1.2mm 3.6mm; }
+.paisagem .c-raio > .b-duas { grid-column: 1; grid-row: 2; margin-top: 0; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 4mm; }
+.paisagem .c-raio > .b-duas > div { padding: 5mm 7mm; }
+.paisagem .c-raio > .b-duas h4 { font-size: 13pt; }
+.paisagem .c-raio > .b-duas .lista { gap: 2.6mm; }
+.paisagem .c-raio > .b-duas .lista li { font-size: 11.4pt; line-height: 1.45; }
+.paisagem .c-raio > .b-duas .lista li::before { top: 2.5mm; }
+
+/* Advising: a jornada do cliente em grande, o que deixam de fazer ao lado */
+.paisagem .c-jornada { display: grid; grid-template-columns: 1fr 98mm; column-gap: 12mm; align-items: center; }
+.paisagem .c-jornada > .esboco { grid-column: 1; margin: 0; }
+.paisagem .c-jornada > .j-legenda { grid-column: 1; }
+.paisagem .j-lado { grid-column: 2; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 6mm; }
+.paisagem .j-lado > .bloco { margin-top: 0; grid-template-columns: 1fr; gap: 6mm; }
+.paisagem .j-lado > .bloco > div, .paisagem .j-lado > .cartao { padding: 6mm 7mm; }
+.paisagem .j-lado h3.t4 { font-size: 13.5pt; }
+.paisagem .j-lado .lista { margin-top: 3.5mm; gap: 2.6mm; }
+.paisagem .j-lado .lista li { font-size: 11.4pt; line-height: 1.45; }
+.paisagem .j-lado .lista li::before { top: 2.5mm; }
+.paisagem .j-lado .exp-texto { margin-top: 3mm; font-size: 11.4pt; line-height: 1.5; }
+.paisagem .e-titulo { font-size: 40pt; }
+.paisagem .e-rot { font-size: 20pt; }
+.paisagem .e-n { width: 11mm; height: 11mm; margin: -5.5mm 0 0 -5.5mm; font-size: 13pt; }
+.paisagem .e-cel { padding: 4mm 5mm; }
+.paisagem .e-oferta { padding-top: 11mm; }
+.paisagem .e-cel h3 { font-size: 14pt; }
+.paisagem .e-cel p { margin-top: 2.4mm; font-size: 11.4pt; line-height: 1.4; }
+.paisagem .e-cel ul { gap: 2.4mm; }
+.paisagem .e-cel li { padding-left: 5mm; font-size: 12pt; }
+
+/* Advising: a tabela dor → solução em largura total (as expectativas vão para a página da jornada) */
+.paisagem .c-fluxo { display: flex; flex-direction: column; }
+.paisagem .c-fluxo .fluxo { flex: 1; grid-template-rows: min-content; grid-auto-rows: auto; gap: 3.5mm; }
+.paisagem .c-fluxo .fluxo-cab, .paisagem .c-fluxo .fluxo-linha { grid-template-columns: 1fr 1.4fr 1.3fr 0.95fr; gap: 9mm; }
+.paisagem .c-fluxo .fluxo-cab { padding: 0 8mm 0; font-size: 10pt; }
+.paisagem .c-fluxo .fluxo-linha { padding: 4.2mm 8mm; font-size: 12pt; line-height: 1.45; }
+.paisagem .c-fluxo .fluxo-linha .meta { margin-top: 1.6mm; }
+
+/* Plano: as prioridades em três colunas, da esquerda para a direita, até ao fundo */
+.paisagem .c-plano { display: flex; flex-direction: column; }
+.paisagem .c-plano > .bloco { margin-top: 7mm; }
+.paisagem .c-plano .prioridades, .paisagem .c-plano .prioridades.amplas { flex: 1; margin-top: 0; grid-template-columns: repeat(var(--n, 3), 1fr); grid-auto-flow: column; gap: 8mm; }
+.paisagem .c-plano .prio { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.paisagem .c-plano .prio-lado, .paisagem .c-plano .prioridades.amplas .prio-lado { padding: 8mm 8mm 9mm; }
+.paisagem .c-plano .prio-lado .rotulo { font-size: 10.5pt; }
+.paisagem .c-plano .prio-lado .urg { margin-top: 3mm; font-size: 26pt; }
+.paisagem .c-plano .nivel { gap: 1.4mm; margin-top: 4mm; }
+.paisagem .c-plano .nivel i { width: 11mm; height: 2mm; }
+.paisagem .c-plano .prio-corpo, .paisagem .c-plano .prioridades.amplas .prio-corpo { padding: 9mm 8mm; }
+.paisagem .c-plano .prio-corpo h3, .paisagem .c-plano .prioridades.amplas .prio-corpo h3 { font-size: 15pt; line-height: 1.25; }
+.paisagem .c-plano .accoes, .paisagem .c-plano .prioridades.amplas .accoes { margin-top: 7mm; gap: 6mm; }
+.paisagem .c-plano .accoes li, .paisagem .c-plano .prioridades.amplas .accoes li { grid-template-columns: 5mm 1fr; gap: 3.5mm; font-size: 12.2pt; line-height: 1.45; }
+.paisagem .c-plano .caixa { width: 4.4mm; height: 4.4mm; margin-top: 1.2mm; }
+.paisagem .c-plano .revisao { margin-top: 8mm; }
+
+/* Letra mínima para impressão nas peças sem regra própria */
+.paisagem .lista li { font-size: 10.8pt; line-height: 1.45; }
+.paisagem .lista li::before { top: 2.4mm; }
+.paisagem .prio-meta, .paisagem .c-plano .prio[class*="urg-"] .prio-meta { font-size: 9.8pt; }
+.paisagem .exp-texto { font-size: 11pt; }
+.paisagem .gantt-cab, .paisagem .kpi th { font-size: 9pt; }
+.paisagem .addon-tipo { font-size: 9pt; }
+.paisagem .addon h3 { font-size: 13pt; }
+.paisagem .addon p { font-size: 10.6pt; }
+.paisagem .addon .porque { font-size: 10.2pt; }
+.paisagem .selo-rec { font-size: 8.8pt; }
+.paisagem .fecho-caixa p { font-size: 10.8pt; }
+.paisagem .fecho-caixa .rotulo, .paisagem .rotulo { font-size: 9pt; }
+
+/* Decisões e expectativas (A3 sem jornada): duas colunas até ao fundo */
+.paisagem .c-decisoes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; }
+.paisagem .c-decisoes > .bloco:not(.cartao) { margin-top: 0; display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 8mm; }
+.paisagem .c-decisoes > .bloco > div, .paisagem .c-decisoes > .cartao { padding: 9mm 9mm; }
+.paisagem .c-decisoes h3.t4 { font-size: 15pt; }
+.paisagem .c-decisoes .lista { margin-top: 5mm; gap: 4mm; }
+.paisagem .c-decisoes .lista li { font-size: 13pt; padding-left: 6mm; }
+.paisagem .c-decisoes .lista li::before { top: 2.8mm; width: 2.2mm; height: 2.2mm; }
+.paisagem .c-decisoes > .cartao { margin-top: 0; }
+.paisagem .c-decisoes .exp-texto { margin-top: 5mm; font-size: 15pt; line-height: 1.5; color: var(--texto); }
+
+/* Plano com expectativas ou revisão: ficam numa coluna à direita das prioridades */
+.paisagem .c-plano:has(> .bloco, > .revisao) { display: grid; grid-template-columns: 1fr 78mm; column-gap: 8mm; }
+.paisagem .c-plano > .bloco, .paisagem .c-plano > .revisao { margin-top: 0; align-self: start; }
+.paisagem .c-plano > .revisao { grid-template-columns: 1fr; }
+.paisagem .c-plano:has(> .bloco, > .revisao) .prioridades { gap: 6mm; }
+.paisagem .c-plano:has(> .bloco, > .revisao) .prio-corpo { padding: 7mm 6mm; }
+/* Tabela com decisões por baixo: linhas mais justas */
+.paisagem .c-fluxo:has(> .bloco) .fluxo { gap: 3mm; }
+.paisagem .c-fluxo:has(> .bloco) .fluxo-linha { padding: 3.4mm 8mm; }
+.paisagem .c-fluxo > .bloco { margin-top: 6mm; }
+.paisagem .c-fluxo > .bloco > div { padding: 5mm 7mm; }
+
+/* Páginas opcionais (exemplo) */
+.paisagem .c-indic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 14mm; }
+.paisagem .c-indic > .gantt { grid-column: 1; grid-row: 1 / span 3; margin-top: 0 !important; }
+.paisagem .c-indic > .gantt:only-of-type ~ .bloco { grid-column: 2; }
+.paisagem .c-indic > .bloco:not(.duas) { grid-column: 2; grid-row: 1; margin-top: 0; }
+.paisagem .c-indic > .kpi { grid-column: 2; grid-row: 2; }
+.paisagem .c-indic > .duas { grid-column: 1 / -1; grid-row: 4; margin-top: 6mm; }
+.paisagem .c-indic > .duas > div { padding: 5mm 6mm; }
+.paisagem .c-indic .gantt-linha { font-size: 10pt; padding: 2.6mm 0; }
+.paisagem .c-indic .kpi { font-size: 10pt; }
+.paisagem .c-indic .kpi td { padding: 2.2mm 3mm 2.2mm 0; }
+.paisagem .c-indic .lista li { font-size: 10.6pt; }
+.paisagem .c-addons { display: grid; grid-template-columns: 1fr 86mm; column-gap: 10mm; }
+.paisagem .c-addons > .addons { margin-top: 0; gap: 5mm; align-content: start; }
+.paisagem .c-addons > .fecho { margin-top: 0; grid-template-columns: 1fr; align-content: start; gap: 5mm; }
+
+/* Capa e contra-capa */
+.paisagem .capa { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 20mm; padding: 18mm 20mm; }
+.paisagem .capa-topo { grid-column: 1 / -1; }
+.paisagem .capa-titulo { grid-column: 1; grid-row: 2; align-self: center; margin-top: 0; }
+.paisagem .capa h1 { font-size: 50pt; }
+.paisagem .capa-cliente { font-size: 18pt; }
+.paisagem .capa-cliente span { font-size: 12.5pt; }
+.paisagem .capa-titulo .rotulo { font-size: 11pt; }
+.paisagem .capa-meta dt { font-size: 10pt; }
+.paisagem .capa-meta dd { font-size: 12pt; }
+.paisagem .capa-autor b { font-size: 12pt; }
+.paisagem .capa-autor span { font-size: 10pt; }
+.paisagem .capa-meta { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; max-width: none; }
+.paisagem .capa-autor { grid-column: 1; grid-row: 3; margin-top: 0; }
+.paisagem .capa::before { width: 190mm; height: 190mm; right: -70mm; bottom: -85mm; }
+.paisagem .contracapa { display: flex; }
+.paisagem .cc-contactos { left: 20mm; right: 20mm; bottom: 16mm; }
+.paisagem .cc-centro img { width: 38mm; height: 38mm; }
+.paisagem .cc-nome { margin-top: 8mm; }
+.paisagem .cc-marca { font-size: 12.5pt; }
+.paisagem .cc-contactos dt { font-size: 9.5pt; }
+.paisagem .cc-contactos dd { font-size: 12.5pt; }
+
+/* Contra-capa */
+.contracapa { page-break-after: auto; break-after: auto; margin-bottom: 0; justify-content: center; align-items: center; text-align: center; }
+.contracapa::before { content: none; }
+.contracapa::after { -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+.cc-centro img { width: 46mm; height: 46mm; }
+.cc-nome { margin-top: 12mm; font-size: 20pt; font-weight: 500; letter-spacing: -.02em; }
+.cc-marca { margin-top: 1.5mm; font-size: 11.5pt; color: #b5a291; }
+.cc-contactos { position: absolute; left: 18mm; right: 18mm; bottom: 22mm; display: flex; justify-content: center; gap: 16mm; padding-top: 6mm; border-top: 1px solid rgba(237, 230, 220, .16); }
+.cc-contactos dt { font-size: 7.5pt; color: #b5a291; }
+.cc-contactos dd { margin-top: 1mm; font-size: 10.5pt; font-weight: 500; }
+
+/* Resumo */
+.pontos-chave { list-style: none; margin-top: 6mm; display: grid; gap: 3mm; }
+.pontos-chave li { display: grid; grid-template-columns: 8mm 1fr; align-items: center; gap: 4mm; padding: 4mm 5mm; background: var(--doc); font-size: 10.5pt; font-weight: 500; }
+.pontos-chave .n { display: grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--escuro); color: var(--off-texto); font-size: 8.5pt; }
+.objectivo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 7mm; }
+.objectivo p { margin-top: 2mm; font-size: 10.5pt; color: var(--texto-2); }
+.cartao-cafe p { color: var(--off-texto); }
+.conclusao { margin-top: 4mm; }
+.conclusao p { margin-top: 2mm; font-size: 14pt; line-height: 1.32; letter-spacing: -.02em; font-weight: 500; }
+.conclusao .ponto { display: inline-block; width: 2.2mm; height: 2.2mm; margin-right: 2mm; border-radius: 50%; background: var(--laranja); vertical-align: middle; }
+.pontos { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--linha); }
+.pontos li { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; padding: 2.3mm 0; border-bottom: 1px solid var(--linha); }
+.pontos .n { font-size: 9pt; font-weight: 500; color: var(--texto-3); padding-top: .4mm; }
+.pontos h4 + p { margin-top: 1mm; color: var(--texto-2); font-size: 9.8pt; }
+
+/* Raio-X */
+.raio { display: grid; grid-template-columns: 1fr; gap: 2.2mm; margin-top: 6mm; }
+.dim { display: grid; grid-template-columns: 26mm 1fr 29mm; align-items: center; gap: 4mm; }
+.dim-nome { font-weight: 500; font-size: 10pt; }
+.barra { position: relative; height: 2.2mm; border-radius: 99px; background: rgba(45, 30, 23, .09); overflow: hidden; }
+.barra i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--coffee); }
+.barra i.alta { background: var(--laranja); }
+.dim-nivel { font-size: 8.5pt; color: var(--texto-3); text-align: right; white-space: nowrap; }
+.dim-nivel.alta { color: var(--escuro); font-weight: 500; }
+.gargalos { display: grid; gap: 3mm; }
+.gargalo { display: grid; grid-template-columns: 9mm 1fr auto; gap: 3mm 4mm; align-items: start; padding: 3.6mm 5mm; border-radius: 4mm; background: var(--doc); box-shadow: inset 0 0 0 1px var(--linha); }
+.gargalo .n { display: grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; background: var(--escuro); color: var(--off-texto); font-size: 8.5pt; font-weight: 500; }
+.gargalo p { margin-top: .8mm; font-size: 9.6pt; color: var(--texto-2); }
+.gargalo p b { font-weight: 500; color: var(--texto); }
+.grav { padding: .8mm 3mm; border-radius: 99px; font-size: 7.5pt; font-weight: 500; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--linha-forte); color: var(--texto-2); }
+.grav.alta { background: var(--laranja); color: var(--escuro); box-shadow: none; }
+.grav.media { background: var(--coffee); color: var(--off-texto); box-shadow: none; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.lista { list-style: none; margin-top: 3mm; display: grid; gap: 2.2mm; }
+.lista li { position: relative; padding-left: 5mm; font-size: 9.6pt; color: var(--texto-2); }
+.lista li::before { content: ''; position: absolute; left: 0; top: 2mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--coffee); }
+.cartao-cafe .lista li { color: #e8dfd4; }
+.cartao-cafe .lista li::before { background: var(--laranja); }
+
+/* Advising: tabela dor → solução */
+.fluxo { margin-top: 6mm; display: grid; gap: 3mm; }
+.fluxo-cab, .fluxo-linha { display: grid; grid-template-columns: 1fr 1.35fr 1fr 1fr; gap: 4mm; }
+.fluxo-cab { padding: 0 5mm 1mm; font-size: 7.8pt; font-weight: 500; color: var(--texto-3); }
+.fluxo-linha { padding: 3.8mm 5mm; border-radius: 4mm; background: var(--doc); box-shadow: inset 0 0 0 1px var(--linha); font-size: 9.2pt; color: var(--texto-2); }
+.fluxo-linha > div:first-child { font-weight: 500; color: var(--texto); }
+.fluxo-linha > div:nth-child(2) { color: var(--texto); }
+.fluxo-linha .meta { display: block; margin-top: 1mm; font-weight: 500; color: var(--texto); }
+.parar { margin-top: 9mm; }
+
+/* Advising: jornada do cliente, em esboço a lápis */
+.esboco { position: relative; margin-top: 11mm; margin-bottom: 4mm; width: 176mm; }
+.esboco svg { position: absolute; inset: 0; overflow: visible; }
+.e-cel { position: absolute; padding: 3.6mm 3.6mm; }
+.e-rot { position: absolute; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 15pt; font-weight: 500; line-height: 1; color: #3d3632; }
+.e-n { position: absolute; display: grid; place-items: center; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm; font-size: 10.5pt; font-weight: 500; }
+.e-cel .rotulo { font-size: 7.6pt; }
+.e-cel h3 { font-size: 11pt; line-height: 1.25; }
+.e-oferta { padding-top: 8mm; }
+.e-oferta p { margin-top: 1mm; }
+.e-n.primeiro { color: var(--laranja); }
+.e-titulo { position: absolute; text-align: center; font-family: 'Caveat', cursive; font-size: 30pt; font-weight: 500; line-height: 1; color: #3d3632; transform: rotate(-1.2deg); }
+.e-cel p { margin-top: 2mm; font-size: 8.8pt; line-height: 1.4; color: var(--texto-2); }
+.e-cel ul { list-style: none; display: grid; gap: 1.6mm; }
+.e-cel li { position: relative; padding-left: 4mm; font-size: 9.6pt; line-height: 1.35; font-weight: 500; }
+.e-cel li::before { content: '–'; position: absolute; left: 0; color: var(--texto-3); }
+.j-legenda { margin-top: 5mm; font-size: 8.6pt; color: var(--texto-3); }
+.exp-texto { margin-top: 1.5mm; font-size: 9.8pt; color: var(--texto-2); }
+
+/* Plano */
+.prioridades { margin-top: 6mm; display: grid; gap: 3mm; }
+.prio { display: grid; grid-template-columns: 30mm 1fr; border-radius: 4.5mm; overflow: hidden; box-shadow: inset 0 0 0 1px var(--linha); background: var(--doc); }
+.prio-lado { padding: 5mm; background: var(--escuro); color: var(--off-texto); }
+.prio:first-child .prio-lado { background: linear-gradient(160deg, var(--cafe-claro), var(--escuro)); }
+.prio-lado .rotulo { color: #b5a291; }
+.prio-lado strong { display: block; margin-top: 1mm; font-size: 22pt; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
+.prio:first-child .prio-lado strong { color: var(--laranja); }
+/* Níveis de urgência */
+.prio-lado .urg { margin-top: 2mm; font-size: 15pt; letter-spacing: -.02em; color: var(--off-texto); }
+.nivel { display: flex; gap: .9mm; margin-top: 2.4mm; }
+.nivel i { width: 5mm; height: 1.5mm; border-radius: 99px; background: rgba(237, 230, 220, .18); }
+.nivel i.on { background: var(--off-texto); }
+.prio.urg-urgente .prio-lado { background: linear-gradient(160deg, var(--cafe-claro), var(--escuro)); }
+.prio.urg-urgente .urg { color: var(--laranja); }
+.prio.urg-urgente .nivel i.on { background: var(--laranja); }
+.prio.urg-media .prio-lado, .prio.urg-baixa .prio-lado { background: var(--coffee); }
+.prio.urg-media .urg, .prio.urg-baixa .urg { color: #e8dfd4; }
+.prio-quando { display: block; margin-top: 1.2mm; font-size: 7.8pt; color: #b5a291; }
+/* Prioridades sozinhas na página: mais ar entre elas */
+.prioridades.amplas { margin-top: 10mm; gap: 10mm; }
+.prioridades.amplas .prio-lado { padding: 10mm 6mm; }
+.prioridades.amplas .prio-corpo { padding: 10mm 9mm; }
+.prioridades.amplas .prio-corpo h3 { font-size: 12pt; }
+.prioridades.amplas .accoes { margin-top: 5mm; gap: 3.8mm; }
+.prioridades.amplas .accoes li { font-size: 10pt; }
+/* Revisão (quando não há página de add-ons) */
+.revisao { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1.15fr; gap: 6mm; }
+.revisao strong { display: block; margin-top: 1mm; font-size: 15pt; line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
+.revisao .quando { margin-top: 1mm; font-size: 9.5pt; color: #d8ccbf; }
+.revisao .msg { margin-top: 3mm; font-size: 9.4pt; line-height: 1.5; color: #e8dfd4; }
+.revisao .lista { margin-top: 2mm; }
+.revisao-contactos { margin-top: 3.5mm; padding-top: 3mm; border-top: 1px solid rgba(237, 230, 220, .16); font-size: 8.5pt; color: #d8ccbf; }
+.prio-corpo { padding: 4.2mm 6mm; }
+.urg-urgente .prio-corpo, .urg-alta .prio-corpo, .urg-media .prio-corpo, .urg-baixa .prio-corpo { padding: 3.6mm 6mm; }
+.prio[class*="urg-"] .prio-meta { margin-top: 2mm; padding-top: 1.8mm; gap: .6mm 6mm; }
+.revisao .msg { margin-top: 2mm; }
+.revisao-contactos { margin-top: 2.5mm; padding-top: 2.2mm; }
+.accoes { list-style: none; margin-top: 2mm; display: grid; gap: 1.4mm; }
+.accoes li { display: grid; grid-template-columns: 4.2mm 1fr; gap: 2.5mm; font-size: 9.4pt; color: var(--texto-2); }
+.caixa { width: 3.6mm; height: 3.6mm; margin-top: .9mm; border-radius: 1mm; box-shadow: inset 0 0 0 1.2px var(--linha-forte); }
+.prio-meta { display: flex; flex-wrap: wrap; gap: 1.2mm 6mm; margin-top: 2.8mm; padding-top: 2.4mm; border-top: 1px solid var(--linha); font-size: 8.3pt; color: var(--texto-3); }
+.prio-meta b { font-weight: 500; color: var(--texto); }
+.gantt { margin-top: 7mm; }
+.gantt-grelha { position: relative; margin-top: 4mm; }
+.gantt-cab, .gantt-linha { display: grid; grid-template-columns: 52mm 1fr; align-items: center; }
+.gantt-cab { font-size: 7.8pt; color: var(--texto-3); }
+.gantt-meses { display: grid; grid-template-columns: repeat(3, 1fr); }
+.gantt-meses span { padding-left: 2mm; border-left: 1px solid var(--linha); }
+.gantt-linha { padding: 1.8mm 0; border-bottom: 1px solid var(--linha); font-size: 9pt; }
+.gantt-pista { position: relative; height: 4mm; }
+.gantt-pista::before { content: ''; position: absolute; inset: -2mm 0; background-image: linear-gradient(90deg, var(--linha) 1px, transparent 1px); background-size: 33.333% 100%; }
+.gantt-pista i { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: var(--coffee); }
+.gantt-pista i.p1 { background: var(--laranja); }
+
+/* Indicadores */
+.kpi { margin-top: 5mm; width: 100%; border-collapse: collapse; font-size: 9.3pt; }
+.kpi th { padding: 0 3mm 2mm 0; text-align: left; font-size: 7.8pt; font-weight: 500; color: var(--texto-3); border-bottom: 1px solid var(--linha-forte); }
+.kpi td { padding: 3mm 3mm 3mm 0; border-bottom: 1px solid var(--linha); color: var(--texto-2); vertical-align: top; }
+.kpi td:first-child { font-weight: 500; color: var(--texto); }
+.kpi td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi td.meta { color: var(--texto); font-weight: 500; }
+
+/* Add-ons (página escura) */
+.escuro .cabeca { border-color: rgba(237, 230, 220, .12); color: #b5a291; }
+.escuro .cabeca-marca { color: var(--off-texto); }
+.escuro .rodape { color: #b5a291; }
+.escuro .rodape b { color: #d8ccbf; }
+.escuro .fase-nome, .escuro h2 em { color: #b5a291; }
+.escuro .entrada { color: #d8ccbf; }
+.addons { margin-top: 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.addon { position: relative; padding: 5.5mm 5.5mm 5mm; border-radius: 4.5mm; background: linear-gradient(135deg, #3f2f26, #30211a); box-shadow: inset 0 0 0 1px rgba(237, 230, 220, .1); }
+.addon.recomendado { background: linear-gradient(135deg, var(--cafe-claro), var(--cafe-escuro)); box-shadow: inset 0 0 0 1px rgba(255, 94, 30, .45); }
+.addon-tipo { font-size: 7.6pt; color: #b5a291; }
+.addon h3 { margin-top: 1.2mm; font-size: 11.5pt; }
+.addon p { margin-top: 1.5mm; font-size: 9pt; line-height: 1.5; color: #d8ccbf; }
+.addon .porque { margin-top: 2.5mm; padding-top: 2.5mm; border-top: 1px solid rgba(237, 230, 220, .12); font-size: 8.5pt; color: var(--off-texto); }
+.addon .porque b { font-weight: 500; }
+.selo-rec { position: absolute; top: 5mm; right: 5mm; padding: .7mm 2.6mm; border-radius: 99px; background: var(--laranja); color: var(--escuro); font-size: 7pt; font-weight: 500; }
+.fecho { margin-top: 9mm; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4mm; }
+.fecho-caixa { padding: 5.5mm 6mm; border-radius: 4.5mm; box-shadow: inset 0 0 0 1px rgba(237, 230, 220, .14); }
+.fecho-caixa .rotulo { color: #b5a291; }
+.fecho-caixa p { margin-top: 1.5mm; font-size: 9.5pt; color: #d8ccbf; }
+.fecho-caixa strong { display: block; margin-top: 1mm; font-size: 14pt; font-weight: 500; letter-spacing: -.02em; color: var(--off-texto); }
+.assinatura { display: flex; align-items: center; gap: 4mm; margin-top: 4mm; }
+.assinatura img { width: 12mm; height: 12mm; }
+.assinatura b { display: block; font-weight: 500; font-size: 10pt; color: var(--off-texto); }
+.assinatura span { font-size: 8.3pt; color: #b5a291; }
+</style>
+</head>
+<body{% if paisagem %} class="paisagem"{% endif %}>
+{% set ns = namespace(p=0) %}
+{# Em paisagem (A3), cada página interior tem uma faixa de cabeçalho (título à esquerda, introdução à direita)
+   e um corpo em largura total que desce até ao rodapé, com uma grelha própria por página. #}
+{% macro abre() %}{% if paisagem %}<div class="colunas"><div class="col-a">{% endif %}{% endmacro %}
+{% macro quebra(v="") %}{% if paisagem %}</div><div class="col-b {{ v }}">{% endif %}{% endmacro %}
+{% macro fecha() %}{% if paisagem %}</div></div>{% endif %}{% endmacro %}
+{% set urgencias = {'urgente': ('Urgente', 3), 'alta': ('Alta', 2), 'media': ('Média', 1), 'baixa': ('Baixa', 0)} %}
+
+{# ───────────────────────── Capa ───────────────────────── #}
+<section class="pagina escuro capa">
+  <div class="capa-topo">
+    <img src="logo-offwhite.png" alt="O Conselheiro · Shelton Douglas">
+    {% if exemplo %}<span class="capa-conf">Exemplo ilustrativo</span>{% endif %}
+  </div>
+  <div class="capa-titulo">
+    <p class="rotulo">Advising com O Conselheiro</p>
+    <h1>Relatório de <em>Advising</em></h1>
+    <p class="capa-cliente">{{ cliente.nome }}<span>{{ cliente.negocio }}</span></p>
+  </div>
+  <dl class="capa-meta">
+    {% for chave, nome in [('data', 'Data da sessão'), ('horario', 'Horário'), ('duracao', 'Duração'), ('formato', 'Formato'), ('local', 'Local'), ('revisao', 'Próxima revisão')] if sessao.get(chave) %}
+    <dt>{{ nome }}</dt><dd>{{ sessao[chave] }}</dd>
+    {% endfor %}
+  </dl>
+  <div class="capa-autor">
+    <img src="shelton-rosto.jpg" alt="">
+    <div><b>Shelton Douglas</b><span>O Conselheiro</span></div>
+  </div>
+</section>
+
+{% macro cabeca(n) -%}
+<div class="cabeca">
+  <span class="cabeca-marca"><img src="{{ 'logo-offwhite.png' if n == 'escuro' else 'logo-castanho.png' }}" alt="">O Conselheiro</span>
+  <span>Relatório de Advising · {{ cliente.get("cabeca", cliente.nome) }}</span>
+</div>
+{%- endmacro %}
+{% macro rodape(p) -%}
+<div class="rodape"><span><b>Shelton Douglas</b> · O Conselheiro</span><span>{% if sessao.get("data") %}{{ sessao.get("data_curta", sessao.data) }} · {% endif %}<b class="pag">Página {{ p }} de {{ total }}</b></span></div>
+{%- endmacro %}
+{% macro fase(n, nome) -%}
+<p class="fase"><span class="fase-n">{{ n }}</span><span class="fase-nome">{{ nome }}</span></p>
+{%- endmacro %}
+{% set jornada = advising.get("jornada") %}
+{# Em A3, um resumo com cartões de objectivo ou conclusão passa os pontos abordados para uma página própria #}
+{% set resumo_parte = paisagem and (resumo.get("objectivo") or resumo.get("conclusao")) %}
+{# Em A3 sem jornada, as decisões e as expectativas ganham uma página própria a seguir à tabela #}
+{% set advising_parte = paisagem and not jornada %}
+{% set total = 4 + (1 if resumo_parte else 0) + (1 if advising_parte else 0) + (1 if jornada else 0) + (1 if (indicadores or plano.get("calendario")) else 0) + (1 if addons else 0) %}
+
+{# ───────────────────────── 01 Resumo ───────────────────────── #}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('01', 'Resumo') }}
+  <h2>{{ t.resumo }} <em>{{ t.resumo_em }}</em>{% if exemplo %}<span class="nota-ilustr">Exemplo ilustrativo</span>{% endif %}</h2>
+  <p class="entrada">{{ resumo.contexto }}</p>
+  {{ quebra('c-resumo') }}
+  {% if resumo.get("objectivo") %}
+  <div class="objectivo">
+    <div class="cartao"><p class="rotulo">{{ t.trouxe }}</p><p>{{ resumo.objectivo }}</p></div>
+    <div class="cartao"><p class="rotulo">{{ t.decidir }}</p><p>{{ resumo.decisao }}</p></div>
+  </div>
+  {% endif %}
+  {% if resumo.get("conclusao") %}
+  <div class="cartao-cafe conclusao">
+    <p class="rotulo">A conclusão principal</p>
+    <p><span class="ponto"></span>{{ resumo.conclusao }}</p>
+  </div>
+  {% endif %}
+  {% if resumo.get("pontos_chave") %}
+  <ul class="pontos-chave">{% for x in resumo.pontos_chave %}<li><span class="n">{{ loop.index }}</span>{{ x }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if resumo_parte %}
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('01', 'Resumo') }}
+  <h2>{{ t.conversa }}<em>.</em></h2>
+  {{ quebra('c-resumo') }}
+  {% endif %}
+  <div class="bloco">
+    {% if not resumo_parte %}<h3>{{ t.conversa }}</h3>{% endif %}
+    <ol class="pontos" style="--filas: {{ (conversa | length + 1) // 2 }}">
+      {% for p in conversa %}
+      <li><span class="n">{{ '%02d' % loop.index }}</span><div><h4>{{ p.tema }}</h4><p>{{ p.ficou_claro }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+
+{# ───────────────────────── 02 Raio-X ───────────────────────── #}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('02', 'Raio-X · Diagnóstico') }}
+  <h2>{{ t.onde }} <em>{{ t.onde_em }}</em></h2>
+  <p class="entrada">{{ raiox.leitura }}</p>
+  {{ quebra('c-raio') }}
+  <div class="b-raio">
+  {% if paisagem %}<h3>Frentes avaliadas</h3>{% endif %}
+  <div class="raio">
+    {% for d in raiox.dimensoes %}
+    <div class="dim">
+      <span class="dim-nome">{{ d.nome }}</span>
+      <span class="barra"><i class="{{ 'alta' if d.pressao >= 70 }}" style="width: {{ d.pressao }}%"></i></span>
+      <span class="dim-nivel {{ 'alta' if d.pressao >= 70 }}">{{ 'Requer atenção' if d.pressao >= 70 else ('Atenção moderada' if d.pressao >= 40 else 'Sob controlo') }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  </div>
+  <div class="bloco b-gargalos">
+    <h3>Gargalos encontrados</h3>
+    <div class="gargalos">
+      {% for g in raiox.gargalos %}
+      <div class="gargalo">
+        <span class="n">{{ loop.index }}</span>
+        <div>
+          <h4>{{ g.titulo }}</h4>
+          <p><b>{{ t.vimos }}</b> {{ g.evidencia }}</p>
+          <p><b>{{ t.custa }}</b> {{ g.impacto }}</p>
+        </div>
+        <span class="grav {{ g.gravidade }}">{{ {'alta': 'Prioridade alta', 'media': 'Prioridade média', 'baixa': 'A vigiar'}[g.gravidade] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="bloco duas b-duas">
+    <div class="cartao"><h4>Pontos cegos</h4><ul class="lista">{% for x in raiox.pontos_cegos %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="cartao-cafe"><h4>Oportunidades</h4><ul class="lista">{% for x in raiox.oportunidades %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+
+{% macro decisoes_parar() -%}
+<div class="bloco{{ ' duas' if advising.decisoes }}">
+  {% if advising.decisoes %}<div class="cartao"><h3 class="t4">{{ advising.get("decisoes_titulo", "Decisões tomadas na sessão") }}</h3><ul class="lista">{% for x in advising.decisoes %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+  <div class="{{ 'cartao-cafe' if advising.decisoes else 'cartao' }}"><h3 class="t4">{{ t.parar }}</h3><ul class="lista">{% for x in advising.parar %}<li>{{ x }}</li>{% endfor %}</ul></div>
+</div>
+{%- endmacro %}
+{% macro expectativas() -%}
+<div class="bloco cartao">
+  <h3 class="t4">Expectativas realistas</h3>
+  <p class="exp-texto">{{ advising.expectativas }}</p>
+</div>
+{%- endmacro %}
+
+{# ───────────────────────── 03 Advising: jornada do cliente ───────────────────────── #}
+{% if jornada %}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('03', 'Advising · Estrutura comercial') }}
+  <h2>{{ jornada.get("titulo", "A estrutura") }} <em>{{ jornada.get("titulo_em", "comercial.") }}</em></h2>
+  <p class="entrada">{{ jornada.leitura }}</p>
+  {{ quebra('c-jornada') }}
+  {% set n = jornada.etapas | length %}
+  {% if paisagem %}{% set W, L, X0, YN, LINHA, FIM, R = 186, 23, 35, 26, 96, 139, 4.8 %}{% else %}{% set W, L, X0, YN, LINHA, FIM, R = 176, 19, 29, 24, 72, 104, 4 %}{% endif %}
+  {% set C = (W - X0) / n %}
+  <div class="esboco" style="width: {{ W }}mm; height: {{ FIM + 2 }}mm">
+    <svg viewBox="0 0 {{ W }} {{ FIM + 2 }}" width="{{ W }}mm" height="{{ FIM + 2 }}mm" aria-hidden="true">
+      <defs><filter id="grafite" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="7" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="0.45"/></filter></defs>
+      {% for i in range(n) %}{{ circulo(X0 + C * (i + 0.5), YN, R, '#FF5E1E' if i == 0 else '#3d3632') }}{% endfor %}
+      {% for i in range(1, n) %}{{ traco(X0 + C * i, YN - 2, X0 + C * i, FIM) }}{% endfor %}
+      {{ traco(X0 - 3, LINHA, W, LINHA) }}
+      {{ tracejado(X0 - 2, LINHA - 2.2, W - 1) }}
+      {{ pessoa(L + 4, LINHA - 2.4) }}
+    </svg>
+    <p class="e-titulo" style="left: 0; width: {{ W }}mm; top: 0;">{{ jornada.get("rotulo_seta", "Jornada do cliente") }}</p>
+    <div class="e-rot" style="left: 0; top: {{ LINHA - 20 }}mm; width: {{ L - 2 }}mm; height: 14mm;">Ofertas</div>
+    <div class="e-rot" style="left: 0; top: {{ LINHA }}mm; width: {{ L - 2 }}mm; height: {{ FIM - LINHA }}mm;">Canal de vendas</div>
+    {% for e in jornada.etapas %}
+    {% set x = X0 + C * loop.index0 %}
+    <span class="e-n{{ ' primeiro' if loop.first }}" style="left: {{ x + C / 2 }}mm; top: {{ YN }}mm;">{{ loop.index }}</span>
+    <div class="e-cel e-oferta" style="left: {{ x }}mm; top: {{ YN + 6 }}mm; width: {{ C }}mm; height: {{ LINHA - YN - 9 }}mm;"><h3>{{ e.oferta }}</h3>{% if e.get("nota") %}<p>{{ e.nota }}</p>{% endif %}</div>
+    <div class="e-cel" style="left: {{ x }}mm; top: {{ LINHA + 1 }}mm; width: {{ C }}mm; height: {{ FIM - LINHA - 1 }}mm;"><ul>{% for c in e.canal %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    {% endfor %}
+  </div>
+  {% if jornada.get("legenda") %}<p class="j-legenda">{{ jornada.legenda }}</p>{% endif %}
+  {% if paisagem %}<div class="j-lado">{{ decisoes_parar() }}{{ expectativas() }}</div>{% else %}{{ decisoes_parar() }}{% endif %}
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+{% endif %}
+
+{# ───────────────────────── 03 Advising: dor → solução ───────────────────────── #}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('03', 'Advising · Aconselhamento') }}
+  <h2>O que precisa <em>de ser feito.</em></h2>
+  <p class="entrada">{{ advising.leitura }}</p>
+  {{ quebra('c-fluxo') }}
+  <div class="fluxo">
+    <div class="fluxo-cab"><span>Dor identificada</span><span>Solução recomendada</span><span>Objectivo e meta</span><span>Indicador</span></div>
+    {% for s in advising.solucoes %}
+    <div class="fluxo-linha">
+      <div>{{ s.dor }}</div>
+      <div>{{ s.solucao }}</div>
+      <div>{{ s.objectivo }}<span class="meta">{{ s.meta }}</span></div>
+      <div>{{ s.indicador }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if jornada %}{% if not paisagem %}{{ expectativas() }}{% endif %}{% elif not advising_parte %}{{ decisoes_parar() }}{% endif %}
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+{% if advising_parte %}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('03', 'Advising · Decisões') }}
+  <h2>Decisões <em>e expectativas.</em></h2>
+  {{ quebra('c-decisoes') }}
+  {{ decisoes_parar() }}
+  {{ expectativas() }}
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+{% endif %}
+
+{# ───────────────────────── 04 Plano de acção ───────────────────────── #}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  {{ fase('04', 'Plano de acção') }}
+  <h2>{{ plano.get("titulo", "Por onde começar,") }} <em>{{ plano.get("titulo_em", "e em que ordem.") }}</em></h2>
+  <p class="entrada">{{ plano.leitura }}</p>
+  {{ quebra('c-plano') }}
+  <div class="prioridades{{ ' amplas' if not addons and not trazer }}" style="--n: {{ plano.prioridades | length }}">
+    {% for p in plano.prioridades %}
+    {% set u = urgencias.get(p.get("urgencia")) %}
+    <div class="prio{% if u %} urg-{{ p.urgencia }}{% endif %}">
+      <div class="prio-lado">
+        {% if u %}
+        <span class="rotulo">Prioridade {{ loop.index }}</span>
+        <strong class="urg">{{ u[0] }}</strong>
+        <span class="nivel" aria-label="Urgência {{ u[0] }}">{% for i in range(3) %}<i class="{{ 'on' if i < u[1] }}"></i>{% endfor %}</span>
+        {% if p.get("quando") %}<span class="prio-quando">{{ p.quando }}</span>{% endif %}
+        {% else %}
+        <span class="rotulo">Prioridade</span><strong>{{ loop.index }}</strong>
+        {% endif %}
+      </div>
+      <div class="prio-corpo">
+        <h3 class="t4">{{ p.titulo }}</h3>
+        <ul class="accoes">{% for a in p.accoes %}<li><span class="caixa"></span><span>{{ a }}</span></li>{% endfor %}</ul>
+        {% if p.get("responsavel") or p.get("prazo") or p.get("concluido") %}
+        <div class="prio-meta">{% if p.get("responsavel") %}<span>Responsável: <b>{{ p.responsavel }}</b></span>{% endif %}{% if p.get("prazo") %}<span>Prazo: <b>{{ p.prazo }}</b></span>{% endif %}{% if p.get("concluido") %}<span>Concluído quando: <b>{{ p.concluido }}</b></span>{% endif %}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if addons %}
+  {% if not jornada and not paisagem %}{{ expectativas() }}{% endif %}
+  {% elif trazer %}
+  <div class="cartao-cafe revisao">
+    <div>
+      <p class="rotulo">{{ t.revisao }}</p>
+      <strong>{{ fecho.proximo_passo }}</strong>
+      {% if fecho.get("quando", sessao.get("revisao")) %}<p class="quando">{{ fecho.get("quando", sessao.get("revisao")) }}</p>{% endif %}
+      {% if fecho.get("mensagem") %}<p class="msg">{{ fecho.mensagem }}</p>{% endif %}
+    </div>
+    <div>
+      <p class="rotulo">{{ t.trazer }}</p>
+      <ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  {% endif %}
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+
+{# ───────────────────────── Os próximos 90 dias (opcional) ───────────────────────── #}
+{% if indicadores or plano.get("calendario") %}
+<section class="pagina">
+  {{ cabeca('claro') }}
+  {{ abre() }}
+  <h2>Os próximos 90 dias, <em>e como medir.</em></h2>
+  {{ quebra('c-indic') }}
+  {% if plano.get("calendario") %}
+  <div class="gantt" style="margin-top: 5mm;">
+    <div class="gantt-grelha">
+      <div class="gantt-cab"><span></span><div class="gantt-meses"><span>Mês 1</span><span>Mês 2</span><span>Mês 3</span></div></div>
+      {% for g in plano.calendario %}
+      <div class="gantt-linha"><span>{{ g.tarefa }}</span><div class="gantt-pista"><i class="p{{ g.prioridade }}" style="left: {{ (g.inicio - 1) / 12 * 100 }}%; width: {{ (g.fim - g.inicio + 1) / 12 * 100 }}%"></i></div></div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if indicadores %}
+  <div class="bloco">
+    <h3>Como saber se está a funcionar</h3>
+    <p class="entrada" style="margin-top: 1.5mm;">{{ indicadores.leitura }}</p>
+  </div>
+  <table class="kpi">
+    <thead><tr><th>Indicador</th><th>Hoje</th><th>Meta</th><th>Prazo</th><th>Com que frequência medir</th></tr></thead>
+    <tbody>
+      {% for k in indicadores.lista %}
+      <tr><td>{{ k.nome }}</td><td class="num">{{ k.hoje }}</td><td class="num meta">{{ k.meta }}</td><td class="num">{{ k.prazo }}</td><td>{{ k.frequencia }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% if addons %}
+  <div class="bloco duas">
+    {% if recursos %}<div class="cartao"><h4>Recursos recomendados</h4><ul class="lista">{% for x in recursos %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+    <div class="cartao-cafe"><h4>{{ t.trazer }}</h4><ul class="lista">{% for x in trazer %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+  {% endif %}
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+{% endif %}
+
+{# ───────────────────────── Para ires mais longe (opcional) ───────────────────────── #}
+{% if addons %}
+<section class="pagina escuro">
+  {{ cabeca('escuro') }}
+  {{ abre() }}
+  <h2>{{ t.ir }} <em>mais longe.</em></h2>
+  <p class="entrada">{{ addons.leitura }}</p>
+  {{ quebra('c-addons') }}
+  <div class="addons">
+    {% for a in addons.lista %}
+    <div class="addon {{ 'recomendado' if a.recomendado }}">
+      {% if a.recomendado %}<span class="selo-rec">{{ t.rec }}</span>{% endif %}
+      <p class="addon-tipo">{{ a.tipo }}</p>
+      <h3 class="t4">{{ a.nome }}</h3>
+      <p>{{ a.descricao }}</p>
+      {% if a.porque %}<p class="porque"><b>{{ t.porque }}</b> {{ a.porque }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="fecho">
+    <div class="fecho-caixa">
+      <p class="rotulo">Próximo passo</p>
+      <strong>{{ fecho.proximo_passo }}</strong>
+      <p>{{ fecho.mensagem }}</p>
+      <div class="assinatura"><img src="logo-offwhite.png" alt=""><div><b>Shelton Douglas</b><span>O Conselheiro</span></div></div>
+    </div>
+    <div class="fecho-caixa">
+      <p class="rotulo">Falar comigo</p>
+      {% for c in fecho.contactos %}<p>{{ c }}</p>{% endfor %}
+    </div>
+  </div>
+  {{ fecha() }}
+  {% set ns.p = ns.p + 1 %}{{ rodape(ns.p) }}
+</section>
+{% endif %}
+
+
+{# ───────────────────────── Contra-capa ───────────────────────── #}
+<section class="pagina escuro capa contracapa">
+  <div class="cc-centro">
+    <img src="logo-offwhite.png" alt="O Conselheiro · Shelton Douglas">
+    <p class="cc-nome">Shelton Douglas</p>
+    <p class="cc-marca">O Conselheiro</p>
+  </div>
+  <dl class="cc-contactos">
+    {% for c in fecho.contactos %}<div><dt>{{ 'Email' if '@' in c else 'Site' }}</dt><dd>{{ c }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<svg width="0" height="0" style="position: absolute"><defs><filter id="grafite-cartao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.63" numOctaves="2" seed="3" result="grao"/><feDisplacementMap in="SourceGraphic" in2="grao" scale="1.7"/></filter></defs></svg>
+<script>
+// Desenha cada cartão como um esboço a lápis: fundo com cantos à mão e contorno em várias passagens.
+window.esbocar = function () {
+  const MM = 96 / 25.4, NS = 'http://www.w3.org/2000/svg';
+  let semente = 11;
+  const r = () => { semente = (semente * 16807) % 2147483647; return (semente - 1) / 2147483646; };
+  const u = (a, b) => a + (b - a) * r();
+  const cartoes = '.cartao, .cartao-cafe, .gargalo, .fluxo-linha, .prio, .prio-lado, .addon, .fecho-caixa, .pontos-chave li';
+  const pt = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  function curva(a, b, bojo) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], c = Math.hypot(dx, dy) || 1, nx = -dy / c, ny = dx / c;
+    const d1 = u(-bojo, bojo), d2 = u(-bojo, bojo);
+    return [[a[0] + dx * .33 + nx * d1, a[1] + dy * .33 + ny * d1], [a[0] + dx * .67 + nx * d2, a[1] + dy * .67 + ny * d2], b];
+  }
+  document.querySelectorAll(cartoes).forEach((el) => {
+    const w = el.offsetWidth, h = el.offsetHeight, cs = getComputedStyle(el);
+    const lado = el.classList.contains('prio-lado');
+    const j = 1.1 * MM * (lado ? .4 : 1);
+    const cantos = [[u(-j, j * .4), u(-j, j * .4)], [w + u(-j * .4, j), u(-j, j * .4)], [w + u(-j * .4, j), h + u(-j * .4, j)], [u(-j, j * .4), h + u(-j * .4, j)]];
+    const bojo = (len) => Math.min(1.6 * MM, len * .012 + .4 * MM) * (lado ? .3 : 1);
+    // Fundo: a mesma cor do cartão, recortada pela forma à mão
+    let d = 'M' + pt(cantos[0]);
+    for (let i = 0; i < 4; i++) {
+      const a = cantos[i], b = cantos[(i + 1) % 4];
+      const [c1, c2, p] = curva(a, b, bojo(Math.hypot(b[0] - a[0], b[1] - a[1])));
+      d += ' C' + pt(c1) + ' ' + pt(c2) + ' ' + pt(p);
+    }
+    const fundo = document.createElement('div');
+    fundo.className = 'e-fundo';
+    fundo.style.backgroundColor = cs.backgroundColor;
+    fundo.style.backgroundImage = cs.backgroundImage;
+    fundo.style.clipPath = "path('" + d + " Z')";
+    el.classList.add('esbocado');
+    el.prepend(fundo);
+    if (lado) return;
+    // Contorno: cada lado em três passagens, com pontas que passam do canto
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'e-contorno');
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    const escuro = el.matches('.cartao-cafe, .addon, .fecho-caixa');
+    const cor = escuro ? '#2a1d16' : '#3d3632';
+    for (let i = 0; i < 4; i++) {
+      const a = cantos[i], b = cantos[(i + 1) % 4];
+      const dx = b[0] - a[0], dy = b[1] - a[1], c = Math.hypot(dx, dy), ux = dx / c, uy = dy / c;
+      [[1.4, .7], [.85, .5], [.6, .35]].forEach(([lw, op]) => {
+        const e0 = u(-1.8, .5) * MM, e1 = u(-.5, 1.8) * MM, q = .5 * MM;
+        const p0 = [a[0] - ux * e0 + u(-q, q), a[1] - uy * e0 + u(-q, q)];
+        const p1 = [b[0] + ux * e1 + u(-q, q), b[1] + uy * e1 + u(-q, q)];
+        const [c1, c2, p] = curva(p0, p1, bojo(c));
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', 'M' + pt(p0) + ' C' + pt(c1) + ' ' + pt(c2) + ' ' + pt(p));
+        path.setAttribute('fill', 'none'); path.setAttribute('stroke', cor);
+        path.setAttribute('stroke-width', lw); path.setAttribute('stroke-opacity', op);
+        path.setAttribute('stroke-linecap', 'round'); path.setAttribute('filter', 'url(#grafite-cartao)');
+        svg.appendChild(path);
+      });
+    }
+    el.prepend(svg);
+  });
+};
+</script>
+</body>
+</html>

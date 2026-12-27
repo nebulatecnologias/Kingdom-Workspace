@@ -1,0 +1,66 @@
+{
+ "materiais": [
+  {
+   "slug": "checklist-due-diligence-fornecedor",
+   "titulo": "Checklist de verificação de um fornecedor",
+   "seo": [
+    "Checklist de Due Diligence de Fornecedores em Moçambique",
+    "Checklist gratuita para verificar um fornecedor ou parceiro antes de assinar ou pagar: existência, donos reais, documentos e sinais de alerta."
+   ],
+   "resumo": "O que confirmar sobre um fornecedor ou parceiro antes de assinar um contrato ou fazer um pagamento.",
+   "tipo": "Checklist",
+   "servico": [
+    "compliance-e-governanca",
+    "due-diligence-de-terceiros"
+   ],
+   "intro": "Muitas perdas começam num fornecedor que ninguém verificou. Use esta lista antes de assinar ou pagar, e guarde as respostas com o processo de compra. Quando um ponto não se confirma, trate-o como um sinal de alerta, não como um detalhe.",
+   "grupos": [
+    [
+     "A empresa existe",
+     [
+      "Pedir a certidão do registo comercial e confirmar que a empresa está activa.",
+      "Confirmar o NUIT e que o nome nas facturas é o mesmo do registo.",
+      "Confirmar a morada e visitar as instalações quando o valor o justifica.",
+      "Confirmar que tem a licença de actividade para o que vai fornecer."
+     ]
+    ],
+    [
+     "Quem são os donos",
+     [
+      "Identificar os sócios e os administradores no registo.",
+      "Perguntar quem são os beneficiários efectivos, as pessoas que de facto controlam a empresa.",
+      "Confirmar se algum dono ou administrador tem ligação a alguém da sua empresa.",
+      "Confirmar se algum dono ou administrador ocupa ou ocupou um cargo público."
+     ]
+    ],
+    [
+     "Situação e reputação",
+     [
+      "Pedir os comprovativos de situação regularizada nas Finanças e no INSS.",
+      "Pedir duas ou três referências de clientes e contactá-las.",
+      "Pesquisar o nome da empresa e dos donos em notícias e listas públicas de sanções.",
+      "Confirmar se a empresa tem experiência em contratos do mesmo tipo e valor."
+     ]
+    ],
+    [
+     "Pagamentos",
+     [
+      "Confirmar que a conta bancária está em nome da própria empresa.",
+      "Confirmar por telefone, com um contacto já conhecido, qualquer pedido de mudança de NIB.",
+      "Evitar adiantamentos altos antes da primeira entrega.",
+      "Pagar só contra factura e comprovativo de entrega."
+     ]
+    ],
+    [
+     "Antes de assinar",
+     [
+      "Ter um contrato escrito com o âmbito, os prazos e as penalidades.",
+      "Guardar todos os documentos recolhidos no processo do fornecedor.",
+      "Classificar o risco do fornecedor: baixo, médio ou alto.",
+      "Enviar ao advogado da empresa as questões que exigem uma decisão jurídica."
+     ]
+    ]
+   ]
+  }
+ ]
+}

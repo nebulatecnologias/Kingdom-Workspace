@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<!-- Link da bio: mesmo design system do site (site.css + cafe.css), com os estilos próprios abaixo. -->
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelton Douglas · O Conselheiro</title>
+<meta name="description" content="Conselheiro de empresas e mentor de empreendedores. Advising, Founders Podcast, os meus livros e contacto directo.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://oconselheiro.kingdomcompny.com/bio">
+<meta property="og:title" content="Shelton Douglas · O Conselheiro">
+<meta property="og:description" content="Para quem precisa de mais clareza e resultados tangíveis.">
+<meta property="og:image" content="https://oconselheiro.kingdomcompny.com/og-oconselheiro.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDE6DC">
+<link rel="icon" href="/img/logo-castanho.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cafe.css">
+<style>
+  .bio-coluna{ max-width:560px; margin:0 auto; padding:0 20px; position:relative; }
+
+  /* topo: fotografia, nome e bio */
+  .bio-topo{ position:relative; padding:64px 0 36px; text-align:center; overflow:hidden; }
+  .bio-topo .abertura-fundo .grelha{ mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, #000 15%, transparent 75%); -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, #000 15%, transparent 75%); }
+  .bio-topo .abertura-fundo .luz{ top:10%; width:700px; height:500px; }
+  .foto-circulo{ position:relative; width:148px; height:148px; margin:0 auto 22px; }
+  .foto-circulo img{ width:100%; height:100%; border-radius:50%; object-fit:cover; border:4px solid #F4EFE8; box-shadow:0 0 0 1px rgba(45,30,23,.14), 0 24px 50px -22px rgba(45,30,23,.6); }
+  .foto-circulo .selo{ position:absolute; right:-6px; bottom:-2px; width:52px; height:52px; border-radius:50%; background:#2D1E17; display:grid; place-items:center; box-shadow:0 0 0 4px #EDE6DC; }
+  .foto-circulo .selo img{ width:46px; height:46px; border:0; box-shadow:none; animation:gira 30s linear infinite; }
+  .bio-topo h1{ font-size:clamp(32px,8vw,42px); margin-bottom:6px; }
+  .bio-papel{ font-size:15px; color:var(--texto-3); margin-bottom:18px; }
+  .bio-texto{ font-size:16px; color:var(--texto-2); max-width:440px; margin:0 auto; }
+  .bio-factos{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .bio-factos span{ padding:7px 14px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--linha-forte); font-size:13.5px; color:var(--texto-2); }
+
+  /* cards de links */
+  .links{ display:flex; flex-direction:column; gap:12px; padding:8px 20px 56px; }
+  .link{ display:flex; align-items:center; gap:16px; padding:18px 18px 18px 18px; border-radius:22px; transition:transform .3s var(--sai), box-shadow .3s; }
+  a.link:hover{ transform:translateY(-2px); }
+  a.link:active{ transform:scale(.98); }
+  .link .ico-caixa{ width:50px; height:50px; border-radius:16px; display:grid; place-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(var(--t),.18); }
+  .link .ico-caixa svg{ width:22px; height:22px; }
+  .link-texto{ flex:1; min-width:0; text-align:left; }
+  .link-texto b{ display:block; font-weight:500; font-size:17px; letter-spacing:-.015em; line-height:1.3; }
+  .link-texto small{ display:block; font-size:14px; color:var(--texto-3); line-height:1.4; margin-top:2px; }
+  .link .bolha{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; flex:none; background:var(--laranja); color:#2D1E17; transition:transform .45s var(--sai); }
+  .link .bolha svg{ width:16px; height:16px; }
+  a.link:hover .bolha{ transform:rotate(-45deg); }
+  .link.principal{ background:var(--marca); color:#F3EEE6; border:1px solid #6a5446; box-shadow:0 20px 50px -24px rgba(45,30,23,.7); }
+  .link.principal .link-texto small{ color:#d8ccbf; }
+  .link.principal .ico-caixa{ background:var(--laranja); color:#2D1E17; box-shadow:none; }
+
+  /* vídeo de boas-vindas do canal */
+  .canal{ padding:64px 0 8px; }
+  .canal h2{ font-size:clamp(28px,7vw,36px); margin-bottom:8px; }
+  .canal .entrada{ font-size:16px; margin-bottom:22px; }
+  .video-cartao{ padding:10px; border-radius:26px; }
+  .video-previa{ position:relative; display:block; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#2D1E17; }
+  .video-previa img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--sai); }
+  .video-previa::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(45,30,23,0) 45%, rgba(45,30,23,.55)); }
+  a.video-previa:hover img{ transform:scale(1.03); }
+  .video-previa .tocar{ position:absolute; left:50%; top:50%; z-index:1; width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; display:grid; place-items:center; background:var(--laranja); color:#2D1E17; box-shadow:0 0 0 8px rgba(243,238,230,.25), 0 16px 34px -12px rgba(0,0,0,.6); transition:transform .35s var(--sai); }
+  .video-previa .tocar svg{ width:24px; height:24px; margin-left:4px; }
+  a.video-previa:hover .tocar{ transform:scale(1.07); }
+  .video-previa .etiqueta-video{ position:absolute; left:14px; bottom:12px; z-index:1; font-size:13px; color:#F3EEE6; }
+  .video-previa iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-previa iframe.previa-movel{ pointer-events:none; transform:scale(1.18); opacity:0; transition:opacity .8s ease; }
+  .video-previa iframe.previa-movel.pronta{ opacity:1; }
+  .video-previa .tocar, .video-previa .etiqueta-video{ z-index:2; }
+  .video-previa::after{ z-index:1; }
+  .canal-linha{ display:flex; align-items:center; gap:10px; padding:14px 4px 4px; }
+  .canal-linha .avatar-canal{ width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 0 0 1px var(--linha-forte); }
+  .canal-linha .canal-nome{ flex:1; min-width:0; text-align:left; }
+  .canal-linha .canal-nome b{ display:block; font-weight:500; font-size:16px; letter-spacing:-.015em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .canal-linha .canal-nome small{ display:block; font-size:13.5px; color:var(--texto-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .canal-linha .botao{ min-height:42px; padding:0 15px; font-size:14px; gap:7px; flex:none; }
+  .canal-linha .botao svg{ width:17px; height:17px; }
+  @media (max-width:380px){ .canal-linha{ flex-wrap:wrap; } .canal-linha .botao{ width:100%; justify-content:center; } }
+
+  /* livros */
+  .livros{ padding:64px 0 56px; }
+  .livros h2{ font-size:clamp(28px,7vw,36px); margin-bottom:8px; }
+  .livros .entrada{ font-size:16px; margin-bottom:28px; }
+  .livro{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:18px; padding:16px; border-radius:22px; margin-bottom:12px; }
+  .capa{ width:100%; height:auto; align-self:center; filter:drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
+  .livro-info{ display:flex; flex-direction:column; min-width:0; }
+  .livro-info .tipo-livro{ font-size:12.5px; color:var(--texto-3); margin-bottom:4px; }
+  .livro-info h3{ font-size:19px; line-height:1.2; letter-spacing:-.02em; margin-bottom:6px; }
+  .livro-info p{ font-size:14.5px; line-height:1.5; }
+  .livro-info .accao{ margin-top:auto; padding-top:12px; }
+  .livro-info .botao{ min-height:40px; padding:0 16px; font-size:14px; gap:8px; }
+  .livro-info .botao svg{ width:14px; height:14px; }
+  @media (max-width:380px){ .livro{ grid-template-columns:84px minmax(0,1fr); gap:14px; } }
+
+  .bio-rodape{ padding:30px 0 calc(env(safe-area-inset-bottom,0px) + 34px); text-align:center; border-top:1px solid var(--linha); }
+  .bio-rodape img{ width:40px; height:40px; margin:0 auto 10px; }
+  .bio-rodape p{ font-size:13px; color:var(--texto-3); }
+</style>
+<script>document.documentElement.classList.add('anima');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-seta-sobe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-bussola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4Z"/></symbol>
+    <symbol id="i-microfone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2Z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l1.1-1.6-2-.9-.9.8a4.6 4.6 0 0 1-2.7-2.7l.8-.9-.9-2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <!-- ============ TOPO ============ -->
+  <header class="bio-topo claro">
+    <div class="abertura-fundo" aria-hidden="true"><div class="grelha"></div><div class="luz"></div></div>
+    <div class="bio-coluna">
+      <div class="foto-circulo revela">
+        <img src="/img/shelton-rosto.jpg" alt="Shelton Douglas" width="480" height="480">
+        <span class="selo"><img src="/img/logo-offwhite.png" alt="" width="360" height="360"></span>
+      </div>
+      <h1 class="revela">Shelton Douglas</h1>
+      <p class="bio-papel revela">O Conselheiro · Kingdom Company</p>
+      <p class="bio-texto revela">Conselheiro de empresas e mentor de empreendedores. Ajudo empreendedores, líderes e especialistas a ver com clareza o que os trava, estruturar soluções e decidir o próximo passo.</p>
+      <div class="bio-factos revela">
+        <span>Advising estratégico</span><span>Autor de 4 livros</span><span>Maputo, Moçambique</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ LINKS ============ -->
+  <section class="claro" aria-label="Links">
+    <div class="bio-coluna links">
+      <a class="link principal revela" href="/">
+        <span class="ico-caixa"><svg><use href="#i-bussola"/></svg></span>
+        <span class="link-texto"><b>Advising com O Conselheiro</b><small>Sessão estratégica, online ou presencial em Maputo</small></span>
+        <span class="bolha" aria-hidden="true"><svg><use href="#i-seta-sobe"/></svg></span>
+      </a>
+      <a class="link cartao medio revela" href="https://www.youtube.com/@sheltondouglaschairman/podcasts" target="_blank" rel="noopener">
+        <span class="ico-caixa"><svg><use href="#i-microfone"/></svg></span>
+        <span class="link-texto"><b>Founders Podcast</b><small>Conversas sobre empreender com clareza, no YouTube</small></span>
+        <span class="bolha" aria-hidden="true"><svg><use href="#i-seta-sobe"/></svg></span>
+      </a>
+      <a class="link cartao medio revela" href="https://wa.me/258878803178?text=Ol%C3%A1%20Shelton%2C%20vim%20pelo%20link%20da%20tua%20bio." target="_blank" rel="noopener">
+        <span class="ico-caixa"><svg><use href="#i-whatsapp"/></svg></span>
+        <span class="link-texto"><b>Fala comigo no WhatsApp</b><small>+258 87 880 3178</small></span>
+        <span class="bolha" aria-hidden="true"><svg><use href="#i-seta-sobe"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ CANAL DO YOUTUBE ============ -->
+  <section class="canal" id="canal" aria-labelledby="canal-titulo">
+    <div class="bio-coluna">
+      <h2 class="revela" id="canal-titulo">Bem-vindo ao meu canal</h2>
+      <p class="entrada revela">Começa por este vídeo de boas-vindas e subscreve para acompanhares os próximos.</p>
+      <div class="video-cartao cartao medio revela">
+        <a class="video-previa" id="video-previa" href="https://youtu.be/VDmkFY1j_3k" target="_blank" rel="noopener" data-video="VDmkFY1j_3k" aria-label="Ver o vídeo de boas-vindas do canal">
+          <img src="/img/video-boas-vindas.webp" alt="" width="1280" height="720" loading="lazy">
+          <span class="tocar" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="etiqueta-video">Prévia · toca para ver com som</span>
+        </a>
+        <div class="canal-linha">
+          <img class="avatar-canal" src="/img/shelton-rosto.jpg" alt="" width="480" height="480" loading="lazy">
+          <span class="canal-nome"><b>Shelton Douglas</b><small>@sheltondouglaschairman</small></span>
+          <a class="botao botao-principal" href="https://www.youtube.com/@sheltondouglaschairman?sub_confirmation=1" target="_blank" rel="noopener"><svg><use href="#i-youtube"/></svg>Subscrever</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVROS ============ -->
+  <section class="livros" id="livros">
+    <div class="bio-coluna">
+      <h2 class="revela">Os meus livros</h2>
+      <p class="entrada revela">Ferramentas práticas para ganhar clareza, vender melhor e posicionar-te com autoridade.</p>
+
+      <article class="livro cartao medio revela">
+        <img class="capa" src="/img/livros/o-bloqueio-invisivel.webp" alt="Capa do livro O Bloqueio Invisível, de Shelton Douglas" width="300" height="600" loading="lazy">
+        <div class="livro-info">
+          <span class="tipo-livro">Livro</span>
+          <h3>O Bloqueio Invisível</h3>
+          <p>Um mapa prático para descobrires o que se passa contigo e começares a enxergar com clareza o que te impede de avançar, sem te sentires culpado.</p>
+          <div class="accao"><a class="botao botao-linha" href="https://obloqueio.kingdomcompny.com" aria-label="Conhecer o livro O Bloqueio Invisível">Conhecer o livro <svg><use href="#i-seta-sobe"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="livro cartao medio revela">
+        <img class="capa" src="/img/livros/escala-previsivel.webp" alt="Capa do livro Escala Previsível, de Shelton Douglas" width="300" height="600" loading="lazy">
+        <div class="livro-info">
+          <span class="tipo-livro">Workbook</span>
+          <h3>Escala Previsível</h3>
+          <p>O workbook de vendas em escala para pequenos e médios negócios.</p>
+          <div class="accao"><a class="botao botao-linha" href="https://escalaprevisivel.kingdomcompny.com" aria-label="Conhecer o livro Escala Previsível">Conhecer o livro <svg><use href="#i-seta-sobe"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="livro cartao medio revela">
+        <img class="capa" src="/img/livros/o-criativo.webp" alt="Capa do livro O Criativo que Aprendeu a Vender, de Shelton Douglas" width="300" height="600" loading="lazy">
+        <div class="livro-info">
+          <span class="tipo-livro">Workbook</span>
+          <h3>O Criativo que Aprendeu a Vender</h3>
+          <p>Um guia prático para profissionais criativos que desejam transformar talento em rendimento.</p>
+          <div class="accao"><a class="botao botao-linha" href="https://ocriativo.kingdomcompny.com" aria-label="Conhecer o livro O Criativo que Aprendeu a Vender">Conhecer o livro <svg><use href="#i-seta-sobe"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="livro cartao medio revela">
+        <img class="capa" src="/img/livros/prisma-da-influencia.webp" alt="Capa do livro O Prisma da Influência, de Shelton Douglas" width="300" height="600" loading="lazy">
+        <div class="livro-info">
+          <span class="tipo-livro">Manual</span>
+          <h3>O Prisma da Influência</h3>
+          <p>Como se posicionar de maneira estratégica e tornar-se uma autoridade dentro do seu nicho.</p>
+          <div class="accao"><a class="botao botao-linha" href="https://prismadainfluencia.kingdomcompny.com" aria-label="Conhecer o livro O Prisma da Influência">Conhecer o livro <svg><use href="#i-seta-sobe"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="bio-rodape">
+  <div class="bio-coluna">
+    <img src="/img/logo-offwhite.png" alt="" width="360" height="360">
+    <p>Para quem precisa de mais clareza e resultados tangíveis.</p>
+    <p style="margin-top:4px">© 2026 Kingdom Company</p>
+  </div>
+</footer>
+
+<script>
+/* entrar ao deslizar, como no site; sem JavaScript tudo fica visível */
+(function(){
+  var els = document.querySelectorAll(".revela");
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  els.forEach(function(el){
+    var irmaos = Array.prototype.filter.call(el.parentNode.children, function(c){ return c.classList.contains("revela"); });
+    var i = irmaos.indexOf(el);
+    if(i > 0) el.style.setProperty("--atraso", Math.min(i * 0.07, 0.35) + "s");
+  });
+  if(!("IntersectionObserver" in window) || reduz){ els.forEach(function(el){ el.classList.add("visto"); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("visto"); io.unobserve(e.target); } });
+  }, { threshold:0.1 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* vídeo: prévia em movimento (sem som, em loop) quando aparece no ecrã; ao tocar, abre o leitor com som */
+(function(){
+  var previa = document.getElementById("video-previa");
+  if(!previa) return;
+  var id = previa.getAttribute("data-video");
+  var base = "https://www.youtube-nocookie.com/embed/" + id;
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if(!reduz && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      io.disconnect();
+      var m = document.createElement("iframe");
+      m.className = "previa-movel";
+      m.src = base + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&cc_load_policy=0";
+      m.title = "Prévia do vídeo de boas-vindas";
+      m.allow = "autoplay; encrypted-media";
+      m.tabIndex = -1;
+      m.setAttribute("aria-hidden", "true");
+      m.addEventListener("load", function(){ setTimeout(function(){ m.classList.add("pronta"); }, 900); });
+      previa.insertBefore(m, previa.querySelector(".tocar"));
+    }, { threshold:.4 });
+    io.observe(previa);
+  }
+
+  previa.addEventListener("click", function(e){
+    e.preventDefault();
+    var f = document.createElement("iframe");
+    f.src = base + "?autoplay=1&rel=0&playsinline=1";
+    f.title = "Vídeo de boas-vindas do canal de Shelton Douglas";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    var caixa = document.createElement("div");
+    caixa.className = "video-previa";
+    caixa.appendChild(f);
+    previa.replaceWith(caixa);
+  });
+})();
+</script>
+</body>
+</html>

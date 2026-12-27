@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<!-- O Criativo que Aprendeu a Vender: design system do O Conselheiro (site.css + site.js) com o preto e laranja da capa (criativo.css).
+     Página curta, pensada primeiro para o telemóvel (gerada por tools/livros-v2/gera.py). -->
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Criativo que Aprendeu a Vender | Livro + Masterclass</title>
+<meta name="description" content="Um guia prático para profissionais criativos que desejam transformar talento em rendimento. De Shelton Douglas, fundador da agência Vintage Corp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ocriativo.kingdomcompny.com/">
+<meta property="og:title" content="O Criativo que Aprendeu a Vender | Shelton Douglas">
+<meta property="og:description" content="Um guia prático para transformares talento em rendimento.">
+<meta property="og:image" content="https://ocriativo.kingdomcompny.com/og-o-criativo.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="O Criativo que Aprendeu a Vender, de Shelton Douglas">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O Criativo que Aprendeu a Vender | Shelton Douglas">
+<meta name="twitter:description" content="Um guia prático para transformares talento em rendimento.">
+<meta name="twitter:image" content="https://ocriativo.kingdomcompny.com/og-o-criativo.jpg">
+<meta name="theme-color" content="#0F0F0F">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/criativo.css">
+<script>document.documentElement.classList.add('anima');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.2 2.7 2.7L16.2 9.4"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5 11 13"/><path d="M9.5 12.5c-2.5 0-4 1.6-4 3.8 0 1.6-.9 2.6-2 3.2 3.6 1 7.5.3 8.2-3.2.3-1.6-.6-3.1-2.2-3.8Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></symbol>
+    <symbol id="d-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 7.5V6a2 2 0 0 1 2-2h10v3.5"/><path d="M20.5 12h-4a2 2 0 0 0 0 4h4"/></symbol>
+    <symbol id="d-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10.5 5-3v9l-5-3"/><path d="m8 9.5 4 2.5-4 2.5Z" fill="currentColor"/></symbol>
+    <symbol id="d-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.5a7 7 0 0 0-14 0c0 5.4 7 11.5 7 11.5Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="d-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m12 5.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3Z" fill="currentColor"/><path d="m8.2 14.3-1.7 7.2L12 19l5.5 2.5-1.7-7.2"/></symbol>
+    <symbol id="d-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 3.6h-2A2.2 2.2 0 0 0 3 5.9C3 14.2 9.8 21 18.1 21a2.2 2.2 0 0 0 2.3-2.2v-2l-4.3-1.6-2 2.2a14.5 14.5 0 0 1-5.5-5.5l2.2-2Z"/></symbol>
+    <symbol id="d-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.6-2.5h5.4l1.6 2.5h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.8" r="3.6"/></symbol>
+    <symbol id="d-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5 11 13"/><path d="M9.5 12.5c-2.5 0-4 1.6-4 3.8 0 1.6-.9 2.6-2 3.2 3.6 1 7.5.3 8.2-3.2.3-1.6-.6-3.1-2.2-3.8Z"/></symbol>
+    <symbol id="d-pentool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 6.5 9-6.5 9-6.5-9Z"/><path d="M12 3v6.5"/><circle cx="12" cy="11" r="1.5"/></symbol>
+    <symbol id="d-smart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M12 8.2c-1.2-1.6-3.5-.6-3 1.1.4 1.3 3 3 3 3s2.6-1.7 3-3c.5-1.7-1.8-2.7-3-1.1Z"/></symbol>
+    <symbol id="d-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7V4.5h15V7"/><path d="M12 4.5v15"/><path d="M9 19.5h6"/></symbol>
+    <symbol id="d-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5Z"/><path d="M14 2.5v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></symbol>
+    <symbol id="d-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.9 7l-4.6 1.2 1.2-4.4A8 8 0 1 1 20.5 11.5Z"/></symbol>
+    <symbol id="d-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 16.4c.9.6 2.6 1.1 4.5 1.1 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.6-2.1-4-2.4"/><path d="M19.5 15v4c0 1.4-2.5 2.5-5.5 2.5s-5.5-1.1-5.5-2.5v-1.5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.2 7.5-9.5V5.6L12 2.5 4.5 5.6V12c0 6.3 7.5 9.5 7.5 9.5Z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
+    <symbol id="l-google" viewBox="0 0 24 24"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+    <symbol id="l-anthropic" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol>
+    <symbol id="l-semrush" viewBox="0 0 24 24"><path fill="currentColor" d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></symbol>
+    <symbol id="l-wix" viewBox="0 0 24 24"><path fill="currentColor" d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. BARRA DE CIMA ============ -->
+<header class="barra" id="barra">
+  <div class="barra-dentro">
+    <a href="#topo" class="marca" aria-label="O Criativo que Aprendeu a Vender, início">
+      <span class="selo-escala"><svg><use href="#i-logo"/></svg></span>
+      <span><b><span class="nome-longo">O Criativo que Aprendeu a Vender</span><span class="nome-curto">O Criativo</span></b><small>Shelton Douglas</small></span>
+    </a>
+    <nav aria-label="Secções">
+      <a href="#recebes">O que recebes</a>
+      <a href="#autor">O autor</a>
+      <a href="#preco">Preço</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ============ 2. ABERTURA: promessa, preço e botão no primeiro ecrã ============ -->
+<section class="abertura claro">
+  <div class="abertura-fundo" aria-hidden="true"><div class="grelha"></div><div class="luz"></div></div>
+  <div class="contentor">
+    <div class="abertura-grelha">
+      <div class="abertura-texto">
+        <h1>Talento não paga as contas. <em>Vender paga.</em></h1>
+        <p class="entrada">Livro e masterclass para profissionais criativos cobrarem o que valem, apresentarem propostas que fecham e deixarem de competir pelo preço.</p>
+        <div class="oferta-curta">
+          <div class="preco-linha">
+            <s>947 MT</s>
+            <b>399<small>MT</small></b>
+            <span>livro + masterclass</span>
+          </div>
+          <a href="https://payflow.kingdomcompny.com/o-criativo-que-aprendeu-a-vender-masterclass" class="botao botao-principal botao-grande">Quero o pacote por 399 MT <svg><use href="#i-arrow"/></svg></a>
+          <a href="#preco" class="so-playbook">ou só o livro por 199 MT</a>
+        </div>
+        <ul class="garantias">
+          <li><svg><use href="#d-wallet"/></svg>Pagas por M-Pesa</li>
+          <li><svg><use href="#d-mail"/></svg>Acesso imediato no email</li>
+          <li><svg><use href="#i-escudo"/></svg>Garantia de 7 dias</li>
+        </ul>
+      </div>
+      <div class="pacote" aria-hidden="true">
+        <img class="pacote-capa" src="/img/capa.webp" alt="" width="300" height="600" fetchpriority="high">
+        <div class="pacote-aula">
+          <img src="/img/masterclass.jpg" alt="" width="900" height="624">
+          <span class="tocar"><svg><use href="#i-play"/></svg></span>
+          <span class="rotulo-aula">Masterclass gravada</span>
+        </div>
+        <div class="pacote-funis"><svg><use href="#d-doc"/></svg>Propostas<span class="so-largo"> que fecham</span></div>
+      </div>
+    </div>
+
+    <dl class="provas">
+      <div><dt>+50 empresas</dt><dd>acompanhadas em marketing e vendas</dd></div>
+      <div><dt>+13.000 alunos</dt><dd>no O Segredo, o curso mais vendido de 2022 e 2023</dd></div>
+      <div><dt>4 livros</dt><dd>sobre vendas, marketing e mentalidade</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 3. A DOR ============ -->
+<section class="seccao dor">
+  <div class="contentor">
+    <div class="cabeca">
+      <h2>Quantas destas já ouviste? Ou disseste?</h2>
+      <p class="entrada">Todo o criativo conhece estas frases. E todas custam dinheiro.</p>
+    </div>
+    <ul class="dores">
+      <li class="revela"><svg><use href="#d-chat"/></svg><span>“Fazes só um logozinho rápido?”</span></li>
+      <li class="revela"><svg><use href="#d-coins"/></svg><span>“Faço mais barato porque és amigo.”</span></li>
+      <li class="revela"><svg><use href="#d-doc"/></svg><span>“O cliente desapareceu depois do orçamento.”</span></li>
+      <li class="revela"><svg><use href="#d-wallet"/></svg><span>“Tenho trabalho, mas não tenho dinheiro.”</span></li>
+    </ul>
+    <p class="viragem revela">O problema não é o teu talento. É que ninguém te ensinou a vender. <strong>É isso que este livro resolve.</strong></p>
+  </div>
+</section>
+
+<!-- ============ 4. O QUE RECEBES ============ -->
+<section class="seccao recebes-seccao" id="recebes">
+  <div class="contentor">
+    <div class="cabeca">
+      <h2>O que recebes</h2>
+      <p class="entrada">Simples de ler, simples de aplicar no próximo cliente. Com exemplos reais do mercado moçambicano.</p>
+    </div>
+
+    <article class="cartao playbook revela">
+      <div class="playbook-lado">
+        <img src="/img/capa.webp" alt="Capa do livro O Criativo que Aprendeu a Vender" width="300" height="600" loading="lazy">
+        <div>
+          <h3>O Criativo que Aprendeu a Vender</h3>
+          <p>Um guia prático e directo, escrito para quem vive do que cria.</p>
+        </div>
+      </div>
+      <ol class="ganhos">
+        <li><svg><use href="#i-check-circle"/></svg><span>Posiciona-te para seres escolhido, e não comparado pelo preço.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Transforma o teu serviço numa oferta clara e fácil de comprar.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Define preços sem medo e sem pedir desculpa.</span></li>
+        <li class="chave"><svg><use href="#i-check-circle"/></svg><span>Sabe o que responder quando te perguntam «quanto custa?». <small>A resposta que muda o resto da conversa.</small></span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Apresenta propostas que fecham.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Lida com pedidos de desconto sem perder o cliente.</span></li>
+        <li><svg><use href="#i-check-circle"/></svg><span>Passa de trabalhos soltos a clientes que voltam.</span></li>
+      </ol>
+    </article>
+
+    <div class="extras">
+      <article class="cartao extra revela">
+        <div class="aula">
+          <img src="/img/masterclass.jpg" alt="Shelton Douglas na masterclass O Criativo que Aprendeu a Vender" width="900" height="624" loading="lazy">
+          <span class="tocar" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          <span class="rotulo-aula">Gravada</span>
+        </div>
+        <h3>Masterclass gravada</h3>
+        <p>O Shelton mostra, na prática, como posicionar, apresentar e vender serviços criativos, com exemplos reais.</p>
+      </article>
+      <article class="cartao extra revela">
+        <h3>Escrito para quem vive do que cria</h3>
+        <p>E para todas as áreas onde o talento precisa de virar rendimento.</p>
+        <ul class="tipos duas">
+          <li><svg><use href="#d-pentool"/></svg>Designers</li>
+          <li><svg><use href="#d-camera"/></svg>Fotógrafos</li>
+          <li><svg><use href="#d-video"/></svg>Videomakers</li>
+          <li><svg><use href="#d-brush"/></svg>Ilustradores</li>
+          <li><svg><use href="#d-smart"/></svg>Social media</li>
+          <li><svg><use href="#d-type"/></svg>Copywriters</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. O AUTOR ============ -->
+<section class="seccao claro mentor-seccao" id="autor">
+  <div class="contentor">
+    <div class="mentor">
+      <div class="retrato revela">
+        <img src="/img/shelton.jpg" alt="Shelton Douglas" width="800" height="698" loading="lazy">
+        <span class="pilula"><svg><use href="#d-award"/></svg>Best Seller · O Segredo</span>
+      </div>
+      <div class="revela">
+        <h2>Shelton Douglas</h2>
+        <p class="papel">Empreendedor moçambicano, mentor e autor</p>
+        <p class="entrada">Fundou uma agência de marketing digital e viveu os dois lados: o de quem cria e o de quem tem de vender o que cria. Hoje a Kingdom Company já acompanhou mais de 50 empresas em marketing e vendas.</p>
+        <p class="entrada">Criou O Segredo, o curso mais vendido do mercado em 2022 e 2023, com mais de 13.000 alunos, e já mentorou mais de 100 empresários no Kingdom Founders. É autor de 4 livros.</p>
+        <div class="certificacoes">
+          <p>Certificações internacionais</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-google"/></svg>Google</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-anthropic"/></svg>Anthropic</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-semrush"/></svg>Semrush</li>
+            <li class="so-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-wix"/></svg><span class="visual-oculto">Wix</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PREÇO ============ -->
+<section class="seccao seccao-escura-pos-clara preco-seccao" id="preco">
+  <div class="precos-fundo" aria-hidden="true"></div>
+  <div class="contentor">
+    <div class="cabeca centro">
+      <h2>Escolhe como queres começar.</h2>
+    </div>
+    <div class="planos">
+      <div class="cartao plano destaque revela" id="checkout">
+        <div class="plano-tipo">Livro + Masterclass<span class="promo">Recomendado</span></div>
+        <h3>O pacote completo</h3>
+        <div class="plano-preco"><span class="antes">Antes 947 MT</span><span class="valor" data-valor="399">399</span><span class="unidade">MT</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Livro O Criativo que Aprendeu a Vender</li>
+          <li><svg><use href="#i-check"/></svg>Masterclass gravada com exemplos reais</li>
+          <li><svg><use href="#i-check"/></svg>Acesso imediato na área de membros</li>
+        </ul>
+        <a href="https://payflow.kingdomcompny.com/o-criativo-que-aprendeu-a-vender-masterclass" class="botao botao-principal botao-largo">Quero o pacote completo <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="cartao plano revela">
+        <div class="plano-tipo">Apenas o livro</div>
+        <h3>Só o livro</h3>
+        <div class="plano-preco"><span class="antes">Antes 325 MT</span><span class="valor" data-valor="199">199</span><span class="unidade">MT</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Livro O Criativo que Aprendeu a Vender</li>
+          <li><svg><use href="#i-check"/></svg>Acesso imediato na área de membros</li>
+        </ul>
+        <a href="https://payflow.kingdomcompny.com/o-criativo-que-aprendeu-a-vender" class="botao botao-linha botao-largo">Quero só o livro <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="garantia revela">
+      <span class="selo-garantia"><svg><use href="#i-escudo"/></svg></span>
+      <div>
+        <h3>Garantia de 7 dias</h3>
+        <p>Se nos primeiros 7 dias achares que não é para ti, pede o reembolso por email ou WhatsApp e devolvemos 100% do valor.</p>
+      </div>
+    </div>
+    <p class="pagamento"><svg><use href="#d-wallet"/></svg>Pagas por M-Pesa e recebes o acesso imediato no teu email.</p>
+  </div>
+</section>
+
+<!-- ============ 7. PERGUNTAS ============ -->
+<section class="seccao claro" id="perguntas">
+  <div class="contentor">
+    <div class="cabeca centro">
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="perguntas">
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">O que recebo exactamente?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>No pacote completo recebes o livro e a masterclass gravada. Na opção mais simples recebes só o livro. É um livro digital: lês no telemóvel, no tablet ou no computador.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Como pago e quando recebo o acesso?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Pagas por M-Pesa numa página de pagamento segura. Assim que o pagamento é confirmado, recebes no teu email o acesso à nossa área de membros.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">E se eu achar que não é para mim?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Tens 7 dias de garantia. Pede o reembolso por email para <a href="mailto:comercial@kingdomcompny.com">comercial@kingdomcompny.com</a> ou por <a href="https://wa.me/258851800920" target="_blank" rel="noopener">WhatsApp</a> e devolvemos 100% do valor.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Serve para quem está a começar?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Sim. Se estás a começar, aprendes a cobrar bem desde o primeiro cliente. Se já tens clientes, aprendes a cobrar melhor e a deixar de competir pelo preço.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">Funciona para a minha área criativa?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Se vendes serviços criativos, sim: design, fotografia, vídeo, ilustração, redes sociais, escrita, música, arquitectura e outras áreas onde o talento precisa de se transformar em rendimento.</p></div></div>
+      </div>
+      <div class="pergunta-item">
+        <button type="button" aria-expanded="false">A masterclass é ao vivo?<span class="mais" aria-hidden="true"></span></button>
+        <div class="resposta"><div><p>Não. É gravada, por isso vês à hora que quiseres e revês as vezes que precisares.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FECHO ============ -->
+<section class="fecho">
+  <div class="nascer" aria-hidden="true"></div>
+  <div class="horizonte" aria-hidden="true"></div>
+  <div class="contentor">
+    <h2>O teu talento já está aí. Agora aprende a vendê-lo.</h2>
+    <p class="entrada">Cobra o que vales, apresenta propostas que fecham e deixa de competir pelo preço.</p>
+    <a href="https://payflow.kingdomcompny.com/o-criativo-que-aprendeu-a-vender-masterclass" class="botao botao-principal botao-grande">Quero o pacote por 399 MT <svg><use href="#i-arrow"/></svg></a>
+    <ul class="garantias centro">
+      <li><svg><use href="#d-wallet"/></svg>Pagas por M-Pesa</li>
+      <li><svg><use href="#d-mail"/></svg>Acesso imediato no email</li>
+      <li><svg><use href="#i-escudo"/></svg>Garantia de 7 dias</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 9. RODAPÉ ============ -->
+<footer>
+  <div class="contentor">
+    <div class="rodape">
+      <div>
+        <a href="#topo" class="marca"><span class="selo-escala"><svg><use href="#i-logo"/></svg></span><span><b>O Criativo que Aprendeu a Vender</b><small>Kingdom Company</small></span></a>
+        <p>Um guia prático para profissionais criativos que desejam transformar talento em rendimento.</p>
+      </div>
+      <div>
+        <h4 class="t4">Página</h4>
+        <div class="rodape-links"><a href="#recebes">O que recebes</a><a href="#autor">O autor</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas frequentes</a></div>
+      </div>
+      <div>
+        <h4 class="t4">Kingdom Company</h4>
+        <div class="rodape-links">
+          <a href="mailto:comercial@kingdomcompny.com"><svg><use href="#d-mail"/></svg>comercial@kingdomcompny.com</a>
+          <a href="tel:+258851800920"><svg><use href="#i-telefone"/></svg>+258 85 1800 920</a>
+          <a href="#topo"><svg><use href="#d-pin"/></svg>Av. Marginal, Glória Mall, Maputo</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">© 2026 Kingdom Company. Todos os direitos reservados.<br><span class="aviso-resultados">Os exemplos apresentados são ilustrativos e não representam uma garantia de resultado.</span></div>
+  </div>
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>

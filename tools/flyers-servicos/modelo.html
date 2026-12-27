@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+:root{--noite:#0E0C1F;--tinta:#1C1A30;--indigo:#2B2850;--luz:#6F67D6;--lilas:#B9B3F2;--claro-1:#D8D5E8;--claro-2:#B4B0CC;--laranja:#FF521A;--branco:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:900px}
+body{font-family:'Google Sans',system-ui,sans-serif;color:var(--branco);-webkit-font-smoothing:antialiased}
+.f{position:relative;width:1200px;height:900px;overflow:hidden;isolation:isolate;padding:68px 76px 64px;display:flex;flex-direction:column;
+ background:radial-gradient(70% 80% at 88% 8%,rgba(185,179,242,.42) 0,transparent 55%),radial-gradient(55% 60% at 0% 100%,rgba(255,82,26,.22) 0,transparent 60%),linear-gradient(135deg,var(--noite) 0%,var(--tinta) 32%,var(--indigo) 68%,#3B3478 100%)}
+.grao{position:absolute;inset:0;z-index:0;background:url(../../kingdom-company/assets/grao.png) 0 0/128px;opacity:.07;mix-blend-mode:overlay}
+.luz{position:absolute;inset:0;z-index:0;overflow:hidden}
+.luz i{position:absolute;top:-30%;width:220px;height:170%;background:radial-gradient(closest-side,rgba(185,179,242,.28),rgba(185,179,242,.1) 55%,rgba(185,179,242,0));transform:rotate(32deg)}
+.luz i:nth-child(1){left:40%}.luz i:nth-child(2){left:62%;width:120px;opacity:.8}.luz i:nth-child(3){left:82%;width:170px;opacity:.6}
+.arte{position:absolute;z-index:0;right:-250px;top:50%;width:880px;transform:translateY(-50%) rotate(-14deg);opacity:.11}
+.arte img{width:100%;display:block}
+.f>*:not(.grao):not(.luz):not(.arte){position:relative;z-index:1}
+.topo{display:flex;align-items:center;justify-content:space-between}
+.topo img{height:40px;display:block}
+.pilula{padding:11px 22px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(20,18,40,.22);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 20px -8px rgba(14,12,31,.45);font-size:19px;font-weight:500;letter-spacing:-.005em}
+.corpo{margin-top:auto;margin-bottom:auto;padding-top:24px}
+.icone{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);margin-bottom:28px}
+.icone svg{width:32px;height:32px;color:var(--branco)}
+h1{font-weight:500;letter-spacing:-.035em;line-height:1.04;font-size:76px;max-width:960px;text-wrap:balance}
+.frase{margin-top:22px;font-size:27px;line-height:1.4;color:var(--claro-1);max-width:940px;letter-spacing:-.01em;text-wrap:balance}
+.itens{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:40px;padding:28px 32px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(10px)}
+.itens li{display:flex;align-items:center;gap:14px;font-size:22px;line-height:1.3;letter-spacing:-.005em}
+.itens li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--laranja);color:var(--branco);border-radius:999px;padding:17px 30px;font-size:22px;font-weight:500}
+.cta svg{width:22px;height:22px}
+.contactos{text-align:right;font-size:21px;line-height:1.45;color:var(--claro-1)}
+.contactos b{display:block;font-weight:500;color:var(--branco);font-size:23px}
+
+/* Versão de partilha (1200 x 630) para o link no WhatsApp, Facebook e Google */
+body.og,body.og .f{width:1200px;height:630px}
+body.og .f{padding:52px 64px 48px}
+body.og .icone,body.og .itens{display:none}
+body.og .corpo{padding-top:0}
+body.og h1{font-size:64px}
+body.og .frase{margin-top:16px;font-size:25px}
+body.og .arte{width:720px;right:-200px}
+body.og .cta{padding:14px 26px;font-size:20px}
+body.og .contactos{font-size:19px}
+body.og .contactos b{font-size:21px}
+</style></head>
+<body><div class="f">
+<div class="grao"></div><div class="luz"><i></i><i></i><i></i></div>
+<div class="arte"><img src="../../kingdom-company/assets/marca/globo-aurora.svg" alt=""></div>
+<div class="topo"><img src="../../kingdom-company/assets/marca/kingdom-company-horizontal-simples-branco.svg" alt="Kingdom Company"><span class="pilula" id="area"></span></div>
+<div class="corpo">
+ <div class="icone"><svg id="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg></div>
+ <h1 id="titulo"></h1>
+ <p class="frase" id="frase"></p>
+ <ul class="itens" id="itens"></ul>
+</div>
+<div class="pe">
+ <span class="cta">Peça uma cotação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+ <span class="contactos"><b>kingdomcompany.co.za</b>+258 87 880 3178 · Maputo</span>
+</div>
+</div>
+<script>
+const ICONES={
+ 'i-documento':'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ 'i-alvo':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ 'i-camara':'<rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/>',
+ 'i-codigo':'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+ 'i-grafico':'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>'};
+window.preencher=async function(d,og){
+ if(og)document.body.classList.add('og');
+ document.getElementById('area').textContent=d.area;
+ document.getElementById('icone').innerHTML=ICONES[d.icone];
+ const h=document.getElementById('titulo'); h.textContent=d.titulo;
+ document.getElementById('frase').textContent=d.frase;
+ document.getElementById('itens').innerHTML=d.itens.map(i=>'<li>'+i.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('');
+ await document.fonts.ready;
+ let s=og?64:76; const corpo=document.querySelector('.corpo'), pe=document.querySelector('.pe'), topo=document.querySelector('.topo');
+ const folga=()=>Math.min(pe.getBoundingClientRect().top-corpo.getBoundingClientRect().bottom, corpo.getBoundingClientRect().top-topo.getBoundingClientRect().bottom);
+ const linhas=()=>Math.round(h.getBoundingClientRect().height/(s*1.04));
+ while((folga()<28 || linhas()>3) && s>48){s-=2;h.style.fontSize=s+'px'}
+ return {s, folga:Math.round(folga()), linhas:linhas()};
+};
+</script>
+</body></html>

@@ -1,0 +1,443 @@
+{
+ "materiais": [
+  {
+   "slug": "checklist-proposta-tecnica",
+   "titulo": "Checklist da proposta técnica para concursos",
+   "seo": [
+    "Checklist da Proposta Técnica para Concursos Públicos",
+    "Checklist gratuita para preparar a proposta técnica de um concurso em Moçambique: do caderno de encargos à entrega, sem perder pontos."
+   ],
+   "resumo": "Os pontos a confirmar antes de entregar uma proposta técnica, do caderno de encargos à entrega.",
+   "tipo": "Checklist",
+   "servico": [
+    "desenvolvimento-editorial",
+    "modelos-de-propostas-tecnicas"
+   ],
+   "intro": "A maioria das propostas técnicas perde pontos por falhas de forma e de estrutura, não por falta de capacidade. Use esta lista em cada concurso, de preferência com duas pessoas: uma escreve e a outra confirma.",
+   "grupos": [
+    [
+     "Antes de escrever",
+     [
+      "Li o caderno de encargos inteiro e sublinhei tudo o que é obrigatório.",
+      "Fiz uma tabela com os critérios de avaliação e o peso de cada um.",
+      "Confirmei o prazo, a hora e a forma de entrega (papel, plataforma ou email).",
+      "Confirmei os documentos administrativos pedidos e a validade de cada um.",
+      "Defini quem escreve, quem revê e quem aprova, com datas."
+     ]
+    ],
+    [
+     "Estrutura",
+     [
+      "A proposta segue a ordem dos critérios de avaliação, com os mesmos títulos.",
+      "Há um índice e as páginas estão numeradas.",
+      "Cada critério tem uma secção que responde só a esse critério.",
+      "O sumário executivo cabe numa página e diz porque somos a melhor escolha."
+     ]
+    ],
+    [
+     "Conteúdo técnico",
+     [
+      "A metodologia explica como vamos fazer o trabalho, fase a fase, e não só o que vamos fazer.",
+      "O plano de trabalho tem actividades, prazos e responsáveis, coerentes com o prazo do concurso.",
+      "A equipa proposta tem os perfis pedidos, com currículos no formato exigido.",
+      "A experiência mostra projectos parecidos, com cliente, ano, valor e resultado, e declarações quando são pedidas.",
+      "Os riscos do projecto estão identificados, com a forma de os reduzir."
+     ]
+    ],
+    [
+     "Apresentação",
+     [
+      "O texto é claro, em frases curtas, sem copiar o caderno de encargos.",
+      "Tabelas e esquemas resumem o que é complexo.",
+      "A identidade visual é coerente em todo o documento.",
+      "Não há erros de ortografia, nomes errados ou referências a outros concursos."
+     ]
+    ],
+    [
+     "Antes de entregar",
+     [
+      "Confirmei, critério a critério, que respondi a tudo o que é avaliado.",
+      "As declarações estão assinadas e carimbadas, onde é pedido.",
+      "O número de cópias, o formato e a identificação dos envelopes estão como pedido.",
+      "Guardei uma cópia final e editável para o próximo concurso."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "guia-perfil-corporativo",
+   "titulo": "O que deve ter um perfil corporativo",
+   "seo": [
+    "O Que Deve Ter um Perfil Corporativo: Guia e Checklist",
+    "Guia gratuito com a estrutura de um perfil corporativo de empresa: o que incluir, por que ordem e em que formatos, para clientes e financiadores."
+   ],
+   "resumo": "A estrutura de um perfil corporativo que convence clientes, parceiros e financiadores.",
+   "tipo": "Guia",
+   "servico": [
+    "desenvolvimento-editorial",
+    "perfis-corporativos"
+   ],
+   "intro": "O perfil corporativo é muitas vezes o primeiro documento que um cliente ou financiador lê sobre a sua empresa. Deve mostrar, em poucas páginas, quem são, o que fazem e as provas de que fazem bem.",
+   "grupos": [
+    [
+     "Abertura",
+     [
+      "Capa com o logótipo, o nome da empresa e uma frase que diz o que fazem.",
+      "Uma página de apresentação: o que fazem, para quem e onde, em três ou quatro frases."
+     ]
+    ],
+    [
+     "Quem somos",
+     [
+      "A história em poucas linhas: quando começaram e os marcos principais.",
+      "Missão, visão e valores, só se forem usados no dia-a-dia.",
+      "Números que provam a dimensão: anos de mercado, projectos, clientes, equipa."
+     ]
+    ],
+    [
+     "O que fazemos",
+     [
+      "Os serviços ou produtos, agrupados como o cliente os procura.",
+      "Para cada serviço: o problema que resolve e o que o cliente recebe.",
+      "O método de trabalho, em passos simples."
+     ]
+    ],
+    [
+     "Provas",
+     [
+      "Projectos de referência, com cliente, ano, o que foi feito e o resultado.",
+      "Logótipos de clientes, só com autorização.",
+      "Certificações, licenças, alvarás e filiações relevantes.",
+      "Testemunhos de clientes, com nome e cargo, e com autorização."
+     ]
+    ],
+    [
+     "Equipa e contactos",
+     [
+      "A direcção e as pessoas-chave, com fotografia e uma linha de experiência.",
+      "Contactos completos: morada, telefone, email, site e redes.",
+      "Dados legais quando são pedidos: NUIT, registo comercial."
+     ]
+    ],
+    [
+     "Formato",
+     [
+      "Entre 8 e 16 páginas para a versão principal.",
+      "Uma versão em PDF para enviar e uma editável (PPTX ou DOCX) para adaptar a cada proposta.",
+      "Fotografias reais da empresa e da equipa, sem imagens de banco.",
+      "A identidade visual da marca em todas as páginas.",
+      "Data de actualização na última página, e revisão pelo menos uma vez por ano."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "estrutura-plano-de-negocios",
+   "titulo": "Estrutura de um plano de negócios para o banco",
+   "seo": [
+    "Estrutura de um Plano de Negócios para o Banco",
+    "Guia gratuito com a estrutura de um plano de negócios para pedir financiamento a um banco ou investidor em Moçambique, secção a secção."
+   ],
+   "resumo": "As secções que um banco ou um investidor espera encontrar num plano de negócios.",
+   "tipo": "Guia",
+   "servico": [
+    "consultoria-estrategica",
+    "plano-de-negocios"
+   ],
+   "intro": "Quem financia lê o plano de negócios para responder a três perguntas: o negócio faz sentido, a equipa consegue executá-lo e o dinheiro volta. Esta estrutura segue essas perguntas.",
+   "grupos": [
+    [
+     "Sumário executivo",
+     [
+      "Uma ou duas páginas, escritas no fim: o negócio, o mercado, o que pede e para quê.",
+      "O valor do financiamento, a sua utilização e o prazo de reembolso previsto."
+     ]
+    ],
+    [
+     "A empresa e os promotores",
+     [
+      "Forma jurídica, data de constituição, sócios e participações.",
+      "Experiência dos promotores e da equipa de gestão no sector."
+     ]
+    ],
+    [
+     "Produto ou serviço",
+     [
+      "O que vende, a quem e que problema resolve.",
+      "O que o distingue da concorrência."
+     ]
+    ],
+    [
+     "Mercado e concorrência",
+     [
+      "Dimensão do mercado e tendência, com fontes.",
+      "Os clientes-alvo e como compram.",
+      "Os principais concorrentes, os seus preços e os seus pontos fracos."
+     ]
+    ],
+    [
+     "Marketing e vendas",
+     [
+      "Preços e política de preços.",
+      "Canais de venda e de comunicação.",
+      "Metas de vendas por mês no primeiro ano e por ano depois."
+     ]
+    ],
+    [
+     "Operações",
+     [
+      "Localização, instalações e equipamentos.",
+      "Fornecedores principais e prazos.",
+      "Equipa necessária, por função, e calendário de contratações."
+     ]
+    ],
+    [
+     "Plano financeiro",
+     [
+      "Investimento inicial, item a item.",
+      "Fontes de financiamento: capitais próprios, empréstimo, outros.",
+      "Projecções de vendas, custos e resultados para 3 a 5 anos.",
+      "Mapa de tesouraria mensal no primeiro ano.",
+      "Ponto de equilíbrio e indicadores: margem, VAL, TIR e prazo de recuperação.",
+      "Pressupostos das projecções explicados e realistas."
+     ]
+    ],
+    [
+     "Riscos e anexos",
+     [
+      "Os principais riscos e o plano para cada um.",
+      "Anexos: documentos da empresa, orçamentos de fornecedores, licenças e currículos."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "modelo-plano-de-negocio",
+   "titulo": "Modelo de plano de negócio para Moçambique",
+   "seo": [
+    "Modelo de Plano de Negócio em PDF para Moçambique",
+    "Modelo gratuito de plano de negócio pronto a preencher, com o que escrever em cada secção e exemplos, para guardar em PDF. Feito para empresas em Moçambique."
+   ],
+   "resumo": "Um plano de negócio pronto a preencher, secção a secção, com exemplos e os documentos pedidos em Moçambique.",
+   "tipo": "Modelo",
+   "servico": [
+    "consultoria-estrategica",
+    "plano-de-negocios"
+   ],
+   "intro": "Um plano de negócio já feito por outra pessoa não serve ao seu negócio, mas um bom modelo poupa semanas. Preencha cada secção pela ordem, substitua os exemplos pelos seus dados e guarde o resultado em PDF.",
+   "grupos": [
+    [
+     "Capa e sumário executivo",
+     [
+      "Capa com o nome da empresa, o logótipo, o título «Plano de negócio», a data e os contactos do promotor.",
+      "Sumário executivo numa página, escrito no fim: o que a empresa faz, para quem, quanto dinheiro precisa e para quê.",
+      "Exemplo de sumário: «A Padaria Boa Massa vai produzir pão e bolos para famílias e cafés da Matola. Precisamos de [valor] MT para um forno e uma amassadeira, a reembolsar em [prazo] meses.»"
+     ]
+    ],
+    [
+     "A empresa e os promotores",
+     [
+      "Nome, forma jurídica (empresário em nome individual, sociedade por quotas ou outra), sócios e participações.",
+      "NUIT, número de registo na Conservatória do Registo das Entidades Legais e alvará ou licença da actividade, se já existirem.",
+      "Experiência dos promotores no sector: anos de trabalho, empresas anteriores e formação relevante."
+     ]
+    ],
+    [
+     "Produto ou serviço",
+     [
+      "O que vende, em linguagem simples, e o problema que resolve ao cliente.",
+      "O que o distingue dos concorrentes: preço, qualidade, localização, prazo de entrega ou atendimento.",
+      "Exemplo: «Entregamos pão fresco nos cafés antes das 6h, todos os dias, incluindo domingos.»"
+     ]
+    ],
+    [
+     "Mercado e clientes",
+     [
+      "Quem são os clientes, onde estão e como compram hoje.",
+      "Dados do mercado com fonte: Instituto Nacional de Estatística, associações do sector ou uma pesquisa feita por si junto de clientes.",
+      "Os três a cinco concorrentes principais, com os preços e os pontos fracos de cada um."
+     ]
+    ],
+    [
+     "Marketing e vendas",
+     [
+      "Preço de cada produto ou serviço e como foi calculado.",
+      "Canais de venda: loja, revendedores, WhatsApp, Facebook, site ou equipa comercial.",
+      "Metas de vendas por mês no primeiro ano e por ano nos dois anos seguintes."
+     ]
+    ],
+    [
+     "Operações e equipa",
+     [
+      "Local, instalações e equipamentos, com o que já existe e o que falta comprar.",
+      "Fornecedores principais, condições de pagamento e prazos de entrega.",
+      "Equipa necessária por função, com o calendário de contratações."
+     ]
+    ],
+    [
+     "Plano financeiro",
+     [
+      "Investimento inicial item a item, em meticais, com orçamentos de fornecedores em anexo.",
+      "Fontes de financiamento: capitais próprios, empréstimo bancário, investidores ou subsídios.",
+      "Vendas previstas mês a mês nos primeiros 12 meses, com custos fixos e custos variáveis.",
+      "Ponto de equilíbrio: quanto precisa de vender por mês para cobrir os custos (pode calculá-lo nas nossas ferramentas gratuitas).",
+      "Fluxo de caixa mensal do primeiro ano e três cenários: prudente, provável e optimista."
+     ]
+    ],
+    [
+     "Riscos e anexos",
+     [
+      "Os três riscos principais do negócio e o que fará se cada um acontecer.",
+      "Anexos: documentos da empresa, orçamentos, currículos dos promotores, cartas de intenção de clientes e fotografias do local."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "marketing-digital-mocambique",
+   "titulo": "Marketing digital em Moçambique: guia para empresas",
+   "seo": [
+    "Marketing Digital em Moçambique: Guia Prático para Empresas",
+    "Guia gratuito de marketing digital para empresas em Moçambique: presença no Google, redes sociais, WhatsApp, anúncios pagos e como medir os resultados."
+   ],
+   "resumo": "Os passos para transformar as redes sociais, o WhatsApp e o Google em contactos e vendas.",
+   "tipo": "Guia",
+   "servico": [
+    "assessoria",
+    "gestao-de-redes-sociais"
+   ],
+   "intro": "O marketing digital dá resultado quando tem um objectivo, um público definido e alguém a responder aos contactos. Este guia segue essa ordem, da presença básica aos anúncios e à medição.",
+   "grupos": [
+    [
+     "Antes de começar",
+     [
+      "Um objectivo que se mede: número de mensagens, pedidos de cotação, visitas à loja ou vendas por mês.",
+      "O cliente-alvo descrito: idade, cidade, profissão e o que o leva a comprar.",
+      "Um orçamento mensal em meticais para conteúdo e anúncios, mantido durante pelo menos três meses.",
+      "Uma pessoa responsável por responder às mensagens e aos comentários todos os dias."
+     ]
+    ],
+    [
+     "Presença básica",
+     [
+      "Perfil da empresa no Google com morada, horário, telefone, fotografias e serviços.",
+      "WhatsApp Business com catálogo, horário e mensagem automática de boas-vindas.",
+      "Página no Facebook e conta no Instagram com o mesmo nome, logótipo e contactos.",
+      "Um site simples com os serviços, provas de trabalho e formas de contacto, para dar credibilidade."
+     ]
+    ],
+    [
+     "Canais certos",
+     [
+      "Dois ou três canais onde os seus clientes já estão, em vez de todos ao mesmo tempo.",
+      "Facebook, Instagram e WhatsApp para vender a consumidores; LinkedIn e email para vender a empresas.",
+      "Google para quem já procura o que vende: perfil da empresa, site e anúncios na pesquisa."
+     ]
+    ],
+    [
+     "Conteúdo",
+     [
+      "Um calendário mensal com datas, temas e formatos definidos com antecedência.",
+      "Três tipos de publicação: mostrar o produto ou serviço, provar com clientes e resultados, e ensinar algo útil.",
+      "Fotografias e vídeos reais da empresa, da equipa e dos clientes, com autorização.",
+      "Vídeos curtos, legendados, com a mensagem principal nos primeiros segundos."
+     ]
+    ],
+    [
+     "Anúncios pagos",
+     [
+      "Uma campanha por objectivo, por exemplo mensagens no WhatsApp ou pedidos de cotação.",
+      "Segmentação por cidade, idade e interesses do cliente-alvo.",
+      "Dois ou três anúncios diferentes em teste, mantendo o que traz contactos mais baratos.",
+      "Um cartão aceite para pagamentos internacionais, confirmado com o banco antes de começar."
+     ]
+    ],
+    [
+     "Atendimento e vendas",
+     [
+      "Resposta às mensagens no próprio dia, de preferência na primeira hora.",
+      "Registo de cada contacto numa folha ou num CRM, com a origem e a data.",
+      "Seguimento dos contactos que não compraram, dois a três dias depois do primeiro contacto."
+     ]
+    ],
+    [
+     "Medir os resultados",
+     [
+      "Um relatório mensal com alcance, mensagens recebidas, custo por contacto e vendas fechadas.",
+      "A pergunta «Como nos conheceu?» em cada venda, para saber que canal funciona.",
+      "Decisão mensal: reforçar o que traz vendas e cortar o que só traz alcance."
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "perfil-da-empresa-no-google",
+   "titulo": "Como criar o perfil da empresa no Google",
+   "seo": [
+    "Como Criar o Perfil da Empresa no Google (Google Meu Negócio)",
+    "Guia gratuito, passo a passo, para criar, verificar e completar o perfil da empresa no Google e no Google Maps, para empresas em Moçambique."
+   ],
+   "resumo": "O passo a passo para aparecer no Google e no Google Maps quando procuram o que vende.",
+   "tipo": "Guia",
+   "servico": [
+    "desenvolvimento-tecnologico",
+    "websites-e-aplicativos"
+   ],
+   "intro": "O perfil da empresa no Google, antes chamado Google Meu Negócio, é gratuito e mostra a sua empresa na pesquisa e no Google Maps, com morada, telefone, horário e avaliações. Siga estes passos pela ordem.",
+   "grupos": [
+    [
+     "Antes de começar",
+     [
+      "Uma conta Google da empresa, e não pessoal, guardada por mais de uma pessoa da direcção.",
+      "O nome oficial da empresa, como aparece na fachada, nos documentos e no site.",
+      "A morada exacta, um telefone fixo ou móvel da empresa e o endereço do site, se existir."
+     ]
+    ],
+    [
+     "Criar o perfil",
+     [
+      "Abra business.google.com, entre com a conta da empresa e escolha «Adicionar empresa».",
+      "Escreva o nome da empresa sem palavras-chave nem cidades acrescentadas, para não arriscar a suspensão do perfil.",
+      "Escolha a categoria principal que melhor descreve o negócio; as secundárias juntam-se depois.",
+      "Indique se recebe clientes num local ou se vai até eles, e defina a morada ou a área de serviço.",
+      "Coloque o marcador no sítio exacto do mapa, sobretudo em zonas sem número de porta."
+     ]
+    ],
+    [
+     "Verificar a empresa",
+     [
+      "Escolha o método de verificação que o Google oferecer: vídeo, telefone, SMS, email ou carta.",
+      "Na verificação por vídeo, mostre a fachada com o nome, o interior, os equipamentos e um documento da empresa.",
+      "Aguarde a confirmação, que pode demorar alguns dias, sem alterar o nome nem a morada entretanto."
+     ]
+    ],
+    [
+     "Completar o perfil",
+     [
+      "Horário de funcionamento, incluindo feriados e horários especiais.",
+      "Descrição até 750 caracteres: o que faz, para quem e onde, em linguagem simples.",
+      "Serviços ou produtos, cada um com uma descrição curta.",
+      "Fotografias reais: logótipo, capa, fachada, interior, equipa e trabalhos feitos.",
+      "Telefone, site, WhatsApp e redes sociais, iguais aos que usa no resto da comunicação."
+     ]
+    ],
+    [
+     "Avaliações",
+     [
+      "Peça uma avaliação a cada cliente satisfeito, com a ligação directa enviada por WhatsApp ou email.",
+      "Responda a todas as avaliações, boas e más, com educação e em poucos dias.",
+      "Nunca compre avaliações nem as escreva em nome de outras pessoas."
+     ]
+    ],
+    [
+     "Manter actualizado",
+     [
+      "Publique novidades, promoções ou eventos pelo menos uma vez por mês.",
+      "Actualize o horário, o telefone e as fotografias sempre que mudarem.",
+      "Consulte as estatísticas do perfil todos os meses: pesquisas, chamadas, pedidos de direcções e visitas ao site."
+     ]
+    ]
+   ]
+  }
+ ]
+}
