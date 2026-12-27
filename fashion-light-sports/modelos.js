@@ -17,6 +17,12 @@ const simbolo = largura => `<svg viewBox="150 50 4500 4700" style="width:${largu
 const sombras = l => l.map(([x, y, w, h, b, o]) => `<div class=sh style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;filter:blur(${b}px);background:rgba(0,0,0,${o})"></div>`).join('');
 const contactos = (topo, t) => `<div class="a c" style="top:${topo}px;display:flex;justify-content:center;align-items:center;gap:26px;font:600 ${t}px/1 GS;letter-spacing:-.03em;white-space:nowrap"><span><span style="font:340 ${t}px/1 GF;letter-spacing:-.045em;margin-right:12px">NOSSO WHATSAPP</span>${WHATSAPP}</span><span style="width:1.5px;height:${t + 1}px;background:#000"></span><span>${PERFIL}</span></div>`;
 
+// Sapatilha de lado. Com "contorno": true (calçado escuro) abre um filete da cor do fundo na parte de cima, para não se confundir com o preto atrás.
+const lateral = (p, foto, x, base) => {
+  const est = `width:800px;left:${x}px;bottom:${1350 - base}px`, r = 1.4, f = [...Array(12)].map((_, i) => `drop-shadow(${(r / 3 * Math.cos(i * Math.PI / 6)).toFixed(2)}px ${(r / 3 * Math.sin(i * Math.PI / 6)).toFixed(2)}px 0 ${FUNDO})`).join(' ');
+  return (p.contorno ? `<img src="${foto('lado')}" class=a style="${est};filter:${f};clip-path:inset(-12px -12px 32% -12px)">` : '') + `<img src="${foto('lado')}" class=a style="${est}">`;
+};
+
 // ---------- 1. Venda ----------
 // Cada texto ocupa exactamente a caixa do flyer original: [texto, fonte, peso, x0, x1, linha de base, altura da maiúscula, cor]
 exports.venda = (p, foto) => css + `<body><img class=a src="${foto('venda')}" style="left:0;top:0;width:1080px;height:1350px">
@@ -45,7 +51,7 @@ exports.exibicao = (p, foto) => {
   return css + `<body>
 ${linhas.map((t, i) => `<div class="a l" data-a="${margens[i][0]}" data-b="${margens[i][1]}" data-t="${topo + i * (alt + esp)}" style="left:0;top:0;transform-origin:0 0;white-space:nowrap;font:900 300px/1 LS;letter-spacing:${ls}em;word-spacing:-.1em;-webkit-text-stroke:${contorno}px #000">${t}</div>`).join('')}
 <div class=a style="left:488px;top:100px">${simbolo(104)}</div>
-${sombras([[550, 904, 735, 16, 9, .4], [550, 916, 800, 50, 26, .26], [550, 949, 880, 120, 48, .2]])}<img src="${foto('lado')}" class=a style="width:800px;left:150px;bottom:${1350 - base}px">
+${sombras([[550, 904, 735, 16, 9, .4], [550, 916, 800, 50, 26, .26], [550, 949, 880, 120, 48, .2]])}${lateral(p, foto, 150, base)}
 <div class="a c" style="top:977px;font:700 54px/1 GS;letter-spacing:-.03em">${p.nome}</div>
 <div class="a c" style="top:1051px;font:400 31px/1 GS;letter-spacing:-.015em">${p.cores}</div>
 ${contactos(1222, 29)}<script>
@@ -63,7 +69,7 @@ exports.angulos = (p, foto) => {
   // x, y: centro do pormenor em fracção da foto recortada; zoom: largura total da foto a dividir pela largura vista
   const painel = (o, i) => `<div class=a style="left:${96 + i * 308}px;top:92px;width:${W}px;height:${H}px;overflow:hidden;background:linear-gradient(#C4C4C4,#E4E4E4)"><img src="${foto(o.foto)}" class=a style="width:${W * o.zoom}px;left:${W / 2}px;top:${H / 2}px;transform:translate(${-o.x * 100}%,${-o.y * 100}%)"><div class=a style="inset:0;background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.34))"></div></div>`;
   return css + `<body>${p.paineis.map(painel).join('')}
-${sombras([[540, 822, 735, 16, 9, .45], [540, 832, 800, 44, 24, .3], [540, 846, 860, 80, 44, .2]])}<img src="${foto('lado')}" class=a style="width:800px;left:140px;bottom:${1350 - base}px">
+${sombras([[540, 822, 735, 16, 9, .45], [540, 832, 800, 44, 24, .3], [540, 846, 860, 80, 44, .2]])}${lateral(p, foto, 140, base)}
 <div class=a style="left:94.5px;top:958px">${simbolo(112)}</div><div class=a style="left:233px;top:960px;width:2px;height:112px;background:#000"></div>
 <div class=a style="left:263px;top:960px;width:721px;height:112px;display:flex;flex-direction:column;justify-content:space-between;padding:11px 0">${p.descricao.map(t => `<div class=jl style="font:600 20px/1 GS;letter-spacing:-.03em;word-spacing:-1.5px;text-align-last:justify;white-space:nowrap">${t}</div>`).join('')}</div>
 ${contactos(1224, 27)}<script>

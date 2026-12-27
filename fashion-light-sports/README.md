@@ -29,6 +29,7 @@ python3 preparar.py nome-do-produto par=par.jpg tras=tras.jpg lado=lado.jpg
 2. Copiar `produtos/adidas-sambae/produto.json` para a pasta do produto e mudar os dados:
    - `preco`: com milhares, por exemplo `"2.800"`.
    - `descricao`: três linhas de 60 a 65 letras cada. O comando avisa se uma linha for comprida ou curta demais.
+   - `contorno`: `true` em calçado escuro, para a sapatilha não se confundir com as letras e os painéis pretos.
    - `paineis`: o pormenor que cada painel mostra. `x` e `y` são o centro, de 0 a 1 na foto recortada; `zoom` maior aproxima mais.
 3. Correr `node gerar.js nome-do-produto` e ver as três artes antes de publicar.
 
