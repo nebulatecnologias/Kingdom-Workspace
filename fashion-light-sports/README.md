@@ -28,6 +28,7 @@ python3 preparar.py nome-do-produto par=par.jpg tras=tras.jpg lado=lado.jpg
 
 2. Copiar `produtos/adidas-sambae/produto.json` para a pasta do produto e mudar os dados:
    - `preco`: com milhares, por exemplo `"2.800"`.
+   - `etiqueta` (opcional): palavra por baixo do preço, por exemplo `"ATACADO"`. Sem ela fica `PROMOÇÃO`.
    - `descricao`: três linhas de 60 a 65 letras cada. O comando avisa se uma linha for comprida ou curta demais.
    - `escuro`: `true` em calçado preto. A sapatilha passa a ter uma sombra suave sobre as letras e os painéis.
    - `paineis`: o pormenor que cada painel mostra. `x` e `y` são o centro, de 0 a 1 na foto recortada; `zoom` maior aproxima mais.

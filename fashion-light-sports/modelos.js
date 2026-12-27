@@ -34,7 +34,9 @@ const P=[[milhar,'SG',700,76,119,1209,81],['.','SG',700,126,148,1209,81],[resto,
 const R=[['PROMOÇÃO','GF',340,77,206,1261,17.6],['|','GF',340,216.5,218,1261,17.6],['ENTREGA IMEDIATA','GF',340,229,422,1261,17.6]];
 if(milhar!='1'){c.font='700 1000px SG';const m1=c.measureText('1').actualBoundingBoxAscent,m=c.measureText(milhar),w=(m.actualBoundingBoxRight+m.actualBoundingBoxLeft)*81/m1*.951;P[0][4]=76+w;for(const r of P.slice(1)){r[3]+=w-43;r[4]+=w-43}}
 if(/00/.test(resto)){P[2][4]+=20;P[3][3]+=20;P[3][4]+=20} // dois zeros seguidos precisam de mais largura
-const q=(P[3][4]-77)/(422-77);for(const r of R){r[3]=77+(r[3]-77)*q;r[4]=77+(r[4]-77)*q;r[6]*=q;r[5]+=17.6*(q-1)} // a linha acaba onde acaba o MZN
+const etiqueta=${JSON.stringify(p.etiqueta || 'PROMOÇÃO')};let fim=422;
+if(etiqueta!='PROMOÇÃO'){c.font='340 1000px GF';const k=17.6/c.measureText('H').actualBoundingBoxAscent,d=(c.measureText(etiqueta).width-c.measureText('PROMOÇÃO').width)*k;R[0][0]=etiqueta;R[0][4]+=d;for(const r of R.slice(1)){r[3]+=d;r[4]+=d}fim+=d}
+const q=(P[3][4]-77)/(fim-77);for(const r of R){r[3]=77+(r[3]-77)*q;r[4]=77+(r[4]-77)*q;r[6]*=q;r[5]+=17.6*(q-1)} // a linha acaba onde acaba o MZN
 const T=[['NOSSO WHATSAPP','GF',340,552,792,121,21.3],['${WHATSAPP}','GS',600,805,1011,121,21],
 ['PROMOÇÃO','GS',600,457,592,190,18,'#fff'],['|','GS',600,602.5,605.5,190,18,'#fff'],['DISPONÍVEL','GS',600,612,739,190,18,'#fff'],['-','GS',600,745,753,190,18,'#fff'],['ENTREGA IMEDIATA','GS',600,764,973,190,18,'#fff'],
 [${JSON.stringify('TAMANHOS: ' + p.tamanhos)},'GS',600,743,969,266.5,18.3],...P,...R];
