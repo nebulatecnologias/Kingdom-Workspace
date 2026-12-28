@@ -1,0 +1,16 @@
+{
+  "nome": "ADIDAS SAMBAE",
+  "cores": "CINZA / COBRE / LILÁS",
+  "preco": "2.800",
+  "tamanhos": "37 A 42",
+  "descricao": [
+    "O ADIDAS SAMBAE JUNTA CINZA-CLARO, COBRE E LILÁS NO MESMO PAR.",
+    "TRÊS RISCAS BORDADAS, CALCANHAR ALMOFADADO E BIQUEIRA TEXTURADA,",
+    "SOBRE UMA SOLA ALTA EM BORRACHA CARAMELO, PARA TODOS OS DIAS."
+  ],
+  "paineis": [
+    { "foto": "par", "x": 0.6867, "y": 0.3909, "zoom": 4.905 },
+    { "foto": "tras", "x": 0.1793, "y": 0.3645, "zoom": 3.967 },
+    { "foto": "tras", "x": 0.6527, "y": 0.3888, "zoom": 4.151 }
+  ]
+}
