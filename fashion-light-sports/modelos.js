@@ -54,11 +54,11 @@ exports.exibicao = (p, foto) => {
 ${linhas.map((t, i) => `<div class="a l" data-a="${margens[i][0]}" data-b="${margens[i][1]}" data-t="${topo + i * (alt + esp)}" style="left:0;top:0;transform-origin:0 0;white-space:nowrap;font:900 300px/1 LS;letter-spacing:${ls}em;word-spacing:-.1em;-webkit-text-stroke:${contorno}px #000">${t}</div>`).join('')}
 <div class=a style="left:488px;top:100px">${simbolo(104)}</div>
 ${sombras([[550, 904, 735, 16, 9, .4], [550, 916, 800, 50, 26, .26], [550, 949, 880, 120, 48, .2]])}${lateral(p, foto, 150, base, 661)}
-<div class="a c" style="top:977px;font:700 54px/1 GS;letter-spacing:-.03em">${p.nome}</div>
+<div class="a c nome" style="top:977px;font:700 54px/54px GS;letter-spacing:-.03em;white-space:nowrap"><span>${p.nome}</span></div>
 <div class="a c" style="top:1051px;font:400 31px/1 GS;letter-spacing:-.015em">${p.cores}</div>
 ${contactos(1222, 29)}<script>
-// estica cada linha do título até às margens exactas
-window.pronto=(async()=>{await document.fonts.load('900 300px LS');const c=document.createElement('canvas').getContext('2d');c.font='900 300px LS';const cap=c.measureText('H').actualBoundingBoxAscent,st=${contorno / 2};
+// estica cada linha do título até às margens exactas; um nome comprido encolhe até à largura da sapatilha
+window.pronto=(async()=>{await document.fonts.load('700 54px GS');const n=document.querySelector('.nome span'),larg=n.getBoundingClientRect().width;if(larg>800)n.parentNode.style.fontSize=54*800/larg+'px';await document.fonts.load('900 300px LS');const c=document.createElement('canvas').getContext('2d');c.font='900 300px LS';const cap=c.measureText('H').actualBoundingBoxAscent,st=${contorno / 2};
 for(const e of document.querySelectorAll('.l')){const d=e.dataset,t=e.textContent,m0=c.measureText(t[0]),m1=c.measureText(t.at(-1)),r=document.createRange();r.selectNodeContents(e);const w=r.getBoundingClientRect().width;
 const L=-m0.actualBoundingBoxLeft-st,R=w-(${ls})*300-m1.width+m1.actualBoundingBoxRight+st,sx=(d.b-d.a)/(R-L),sy=${alt}/(cap+2*st);
 const s=document.createElement('span');s.style.cssText='display:inline-block;width:0;height:0';e.append(s);const b=s.getBoundingClientRect().bottom;s.remove();
